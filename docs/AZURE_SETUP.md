@@ -4,17 +4,16 @@ What it gives: a natural Dutch voice (Azure neural, Netherlands) for every word 
 Cost: the free tier (F0) gives 500,000 characters a month; the whole A1 pack is about 11,000. So free.
 
 ## What you do (about 10 minutes)
-1. Go to portal.azure.com and sign in. A new account asks for a card to verify; the free tier is not charged.
+1. Go to portal.azure.com and sign in with a personal Microsoft account (the university account is blocked from Azure). A new account asks for a card to verify; the free tier is not charged.
 2. Search "Speech service" and click Create:
    - Resource group: new, `language-learning`
-   - Region: West Europe
+   - Region: Sweden Central (West Europe refused new customers in Dec 2026; North Europe also works)
    - Name: anything, e.g. `dutch-voice`
    - Pricing tier: **Free F0**
 3. Open the new resource, then "Keys and Endpoint". Copy **KEY 1** and the **Location/Region**.
-4. In the project folder, make a file called `.azure_key` (it is in .gitignore, never uploaded) with:
+4. On the laptop with the project, in PowerShell, run this and paste KEY 1 when asked. It writes `.azure_key` (in .gitignore, never uploaded):
    ```
-   KEY=paste-key-1-here
-   REGION=westeurope
+   $k = Read-Host "Paste KEY 1"; Set-Content -Path "C:\Users\gilon001\source\repos\Dutch\.azure_key" -Value "KEY=$k`nREGION=swedencentral" -Encoding ascii
    ```
    Don't paste the key in the chat; the file is enough.
 
