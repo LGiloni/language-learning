@@ -2488,8 +2488,8 @@
 "en": "to get; to receive",
 "theme": "verbs",
 "note": "",
-"exNl": "Wat krijgt u?",
-"exEn": "What can I get you?"
+"exNl": "Ik krijg morgen een nieuwe fiets.",
+"exEn": "I'm getting a new bike tomorrow."
 },
 {
 "id": "zonder",
@@ -3089,7 +3089,7 @@
 "pos": "adj",
 "en": "happy; glad",
 "theme": "adjectives",
-"note": "",
+"note": "happy right now; gelukkig = happy in life",
 "exNl": "Ik ben blij dat je er bent.",
 "exEn": "I'm glad you're here."
 },
@@ -3160,8 +3160,8 @@
 "en": "good evening",
 "theme": "greetings",
 "note": "",
-"exNl": "Goedenavond, hoe maakt u het?",
-"exEn": "Good evening, how are you?"
+"exNl": "Goedenavond! Hoe gaat het?",
+"exEn": "Good evening! How are you?"
 },
 {
 "id": "vijf",
@@ -3594,8 +3594,8 @@
 "en": "night",
 "theme": "time",
 "note": "",
-"exNl": "Hij werkt in de nacht.",
-"exEn": "He works at night."
+"exNl": "De nacht was kort.",
+"exEn": "The night was short."
 },
 {
 "id": "bed",
@@ -3621,7 +3621,7 @@
 "pos": "verb",
 "en": "to walk",
 "theme": "verbs",
-"note": "",
+"note": "to run = rennen",
 "exNl": "Ik loop naar huis.",
 "exEn": "I'm walking home."
 },
@@ -3635,7 +3635,7 @@
 "pos": "adj",
 "en": "happy; luckily",
 "theme": "adjectives",
-"note": "",
+"note": "happy in life; blij = happy right now",
 "exNl": "Ze is gelukkig.",
 "exEn": "She is happy."
 },
@@ -4079,11 +4079,11 @@
 "word": "koffie",
 "hint": "",
 "article": "de",
-"plural": "",
+"plural": "koffies",
 "pos": "noun",
 "en": "coffee",
 "theme": "food",
-"note": "",
+"note": "twee koffies = two coffees",
 "exNl": "Maar de koffie is niet goed.",
 "exEn": "But the coffee's not good."
 },
@@ -4784,7 +4784,7 @@
 "en": "right; on the right",
 "theme": "places",
 "note": "",
-"exNl": "Ga hier rechts.",
+"exNl": "Ga hier naar rechts.",
 "exEn": "Turn right here."
 },
 {
@@ -4868,8 +4868,8 @@
 "en": "slow",
 "theme": "adjectives",
 "note": "",
-"exNl": "Kunt u langzaam praten?",
-"exEn": "Can you speak slowly?"
+"exNl": "De bus rijdt langzaam.",
+"exEn": "The bus is going slowly."
 },
 {
 "id": "vis",
@@ -5316,8 +5316,8 @@
 "en": "afternoon",
 "theme": "time",
 "note": "",
-"exNl": "Ik ben in de middag thuis.",
-"exEn": "I'm home in the afternoon."
+"exNl": "Ik ben de hele middag thuis.",
+"exEn": "I'm home all afternoon."
 },
 {
 "id": "gezellig",
@@ -5593,9 +5593,9 @@
 "article": "de",
 "plural": "groenten",
 "pos": "noun",
-"en": "vegetable",
+"en": "vegetable; vegetables",
 "theme": "food",
-"note": "plural also groentes",
+"note": "often used for vegetables in general; plural also groentes",
 "exNl": "Ik eet veel groente.",
 "exEn": "I eat a lot of vegetables."
 },

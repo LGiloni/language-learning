@@ -120,7 +120,7 @@ graag | Ik drink graag thee. | I like drinking tea.
 drie | Ik heb drie kinderen. | I have three children.
 maakt niet uit | Koffie of thee? Maakt niet uit. | Coffee or tea? It doesn't matter.
 alsjeblieft | Alsjeblieft, je koffie. | Here you are, your coffee.
-krijgen | Wat krijgt u? | What can I get you?
+krijgen | Ik krijg morgen een nieuwe fiets. | I'm getting a new bike tomorrow.
 hallo | Hallo, ik ben Sam. | Hello, I'm Sam.
 idee | Het is een goed idee. | It's a good idea.
 achter | De fiets staat achter het huis. | The bike is behind the house.
@@ -201,10 +201,10 @@ rekening | Ik betaal de rekening. | I'll pay the bill.
 opa | Mijn opa is oud. | My grandpa is old.
 zwart | Ik drink mijn koffie zwart. | I drink my coffee black.
 fijne dag! | Dank je, fijne dag! | Thanks, have a nice day!
-rechts | Ga hier rechts. | Turn right here.
+rechts | Ga hier naar rechts. | Turn right here.
 bier | Het bier is koud. | The beer is cold.
 welterusten | Welterusten, tot morgen! | Good night, see you tomorrow!
-langzaam | Kunt u langzaam praten? | Can you speak slowly?
+langzaam | De bus rijdt langzaam. | The bus is going slowly.
 vis | De vis is lekker. | The fish is good.
 minuut | De trein komt over een minuut. | The train arrives in a minute.
 een momentje | Een momentje, alstublieft. | One moment, please.
@@ -215,7 +215,7 @@ taal | Nederlands is een moeilijke taal. | Dutch is a difficult language.
 zondag | Op zondag zijn veel winkels dicht. | On Sundays many shops are closed.
 maandag | Tot maandag! | See you on Monday!
 centrum | Ik woon in het centrum. | I live in the city centre.
-middag | Ik ben in de middag thuis. | I'm home in the afternoon.
+middag | Ik ben de hele middag thuis. | I'm home all afternoon.
 fietsen | Ik fiets naar mijn werk. | I cycle to work.
 dinsdag | Dinsdag heb ik les. | I have class on Tuesday.
 donderdag | Donderdag ben ik vrij. | I'm off on Thursday.
@@ -229,7 +229,7 @@ weer#weather | Hoe is het weer? | What's the weather like?
 geven | Ik geef het boek aan Tom. | I'm giving the book to Tom.
 doen | Wat doe je? | What are you doing?
 wanneer | Wanneer kom je? | When are you coming?
-nacht | Hij werkt in de nacht. | He works at night.
+nacht | De nacht was kort. | The night was short.
 kantoor | Het kantoor is dicht. | The office is closed.
 oma | Mijn oma kookt lekker. | My grandma is a good cook.
 vlees | Ik eet geen vlees. | I don't eat meat.
@@ -239,3 +239,4 @@ café | We gaan naar het café. | We're going to the pub.
 geel | Het is geel. | It's yellow.
 groente | Ik eet veel groente. | I eat a lot of vegetables.
 aardappel | We eten vis met aardappelen. | We're having fish with potatoes.
+goedenavond | Goedenavond! Hoe gaat het? | Good evening! How are you?

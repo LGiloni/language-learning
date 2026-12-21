@@ -22,6 +22,8 @@ Goal: an Anki-like app for learning Dutch, built on our own clean word pack, lat
 - Repo: github.com/LGiloni/language-learning (public). App on GitHub Pages from the `gh-pages` branch: deploy with `sh scripts/deploy.sh`. (`docs/later/pages.yml` = automatic deploy, needs the gh token with `workflow` scope.)
 
 ## Current state
-- Step 1: A1 pack v1 built (403 entries). User review pending (`your_comment` column); then fold changes back into the work files.
+- Step 1: A1 pack done (403 entries). The user does not know Dutch, so Claude owns the checking: de/het, plurals and meanings verified against Wiktionary (`scripts/kaikki_check.py`, 0 real problems); examples re-read. User reports odd cards in-app (Words > Reported, copy list).
 - Step 2a+2b done and live at https://lgiloni.github.io/language-learning/ : study loop, Anki-style settings (sliders), word list with pause, backup/restore, leeches, bury siblings. Smoke + settings tests pass locally and live (`APP_URL=... node tests/...`).
-- Open: user's pack review; login + sync (Supabase + Google sign-in proposed); offline install (PWA); gh `workflow` scope for auto-deploy (optional).
+- Defaults: 95% retention, steps 1m 10m (decided 2026-12-21; refit FSRS on own reviews after ~1 month).
+- App works offline (PWA via vite-plugin-pwa). Word ids are slugs of dutch+hint: keep them stable or progress is lost.
+- Next: step 3 Azure voices, then login + sync (Supabase + Google sign-in); gh `workflow` scope for auto-deploy (optional).

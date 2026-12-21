@@ -203,7 +203,7 @@ zaterdag | | de | zaterdagen | noun | Saturday | time | |
 zondag | | de | zondagen | noun | Sunday | time | | 
 eten | food | het | | noun | food | food | | eten (verb) = to eat
 water | | het | | noun | water | food | | 
-koffie | | de | | noun | coffee | food | | 
+koffie | | de | koffies | noun | coffee | food | | twee koffies = two coffees
 thee | | de | | noun | tea | food | | 
 melk | | de | | noun | milk | food | | 
 bier | | het | bieren | noun | beer | food | | twee biertjes = two beers
@@ -212,7 +212,7 @@ brood | | het | broden | noun | bread | food | |
 kaas | | de | kazen | noun | cheese | food | | 
 vlees | | het | | noun | meat | food | | 
 vis | | de | vissen | noun | fish | food | | 
-groente | | de | groenten | noun | vegetable | food | | plural also groentes
+groente | | de | groenten | noun | vegetable; vegetables | food | | often used for vegetables in general; plural also groentes
 fruit | | het | | noun | fruit | food | | 
 appel | | de | appels | noun | apple | food | | 
 ei | | het | eieren | noun | egg | food | | 
@@ -343,7 +343,7 @@ krijgen | | | | verb | to get; to receive | verbs | krijg;krijgt;krijgen;kreeg |
 helpen | | | | verb | to help | verbs | help;helpt;helpen;hielp | 
 zoeken | | | | verb | to look for | verbs | zoek;zoekt;zoeken;zocht | 
 wachten | | | | verb | to wait | verbs | wacht;wachten;wachtte | wachten op = to wait for
-lopen | | | | verb | to walk | verbs | loop;loopt;lopen;liep | 
+lopen | | | | verb | to walk | verbs | loop;loopt;lopen;liep | to run = rennen
 fietsen | | | | verb | to cycle | verbs | fiets;fietst;fietsen;fietste | 
 rijden | | | | verb | to drive; to ride | verbs | rijd;rijdt;rijden;reed | 
 beginnen | | | | verb | to begin; to start | verbs | begin;begint;beginnen;begon | 
@@ -373,7 +373,7 @@ leuk | | | | adj | nice; fun | adjectives | |
 lekker | | | | adj | tasty; nice; comfortable | adjectives | | used for food and for anything pleasant
 gezellig | | | | adj | cosy; fun; nice (company) | adjectives | | a very Dutch word: a warm, sociable atmosphere
 aardig | | | | adj | kind; friendly | adjectives | | 
-blij | | | | adj | happy; glad | adjectives | | 
+blij | | | | adj | happy; glad | adjectives | | happy right now; gelukkig = happy in life
 moe | | | | adj | tired | adjectives | | 
 ziek | | | | adj | ill; sick | adjectives | | 
 druk | | | | adj | busy | adjectives | | 
@@ -395,7 +395,7 @@ dicht | | | | adj | closed; shut | adjectives | |
 vrij | | | | adj | free; off (not working) | adjectives | | 
 klaar | | | | adj | ready; finished | adjectives | | 
 belangrijk | | | | adj | important | adjectives | | 
-gelukkig | | | | adj | happy; luckily | adjectives | | 
+gelukkig | | | | adj | happy; luckily | adjectives | | happy in life; blij = happy right now
 rood | | | | adj | red | colours | | 
 blauw | | | | adj | blue | colours | | 
 groen | | | | adj | green | colours | | 

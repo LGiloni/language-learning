@@ -4,3 +4,4 @@ app/node_modules/
 app/dist/
 CLAUDE.local.md
 app/tests/*.png
+data/work/wiktionary/

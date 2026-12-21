@@ -1,0 +1,943 @@
+PROBLEMS
+een beetje: not in Wiktionary, check by hand
+ook niet: not in Wiktionary, check by hand
+water: we give no plural, Wiktionary ['wateren', 'waters']
+koffie: we give no plural, Wiktionary ['koffies']
+thee: we give no plural, Wiktionary ['theeën']
+vlees: we give no plural, Wiktionary ['vlezen']
+meisje: no gender found, check by hand
+ouders: no gender found, check by hand
+werk: we give no plural, Wiktionary ['werken']
+geld: we give no plural, Wiktionary ['gelden']
+Nederlands: no gender found, check by hand
+Engels: no gender found, check by hand
+weer: we give no plural, Wiktionary ['weren']
+houden van: not in Wiktionary, check by hand
+
+ALL ENTRIES
+hallo [phrase] = hello
+    wikt: hello (a general greeting used when meeting somebody) | Asks for a response or attention | Used when asking for an already known answer. | Indication signalling that something is obvious and was seen as inconspicuous, or vice versa. | Exclamation of puzzlement or confusion. | A quick and friendly greeting.
+hoi [phrase] = hi
+    wikt: A greeting acknowledging someone’s arrival or presence, comparable to English hey, hi | A farewell acknowledging someone's departure, comparable to English goodbye, bye | An exclamation of joy.
+dag! [phrase] = hello; bye
+    wikt: day (period of 24 hours) | daytime (time between sunrise and sunset) | a meeting or assembly with legal or political power, originally convened on a specific day; a diet | hello, short for goedendag (“good day”) 'goodday; goodbye' | goodbye, same shortening | a piece of rope, used to punish sailors with, on the spot or in running the gauntlet
+goedemorgen [phrase] = good morning
+    wikt: good morning
+goedemiddag [phrase] = good afternoon
+    wikt: good afternoon
+goedenavond [phrase] = good evening
+    wikt: good evening
+welterusten [phrase] = good night; sleep well
+    wikt: good night; sleep well
+tot ziens [phrase] = goodbye
+    wikt: see you; bye
+doei [phrase] = bye
+    wikt: bye, goodbye
+tot straks [phrase] = see you later
+    wikt: see you later (implies that you will see the person later the same day)
+tot morgen [phrase] = see you tomorrow
+    wikt: see you tomorrow
+dank je wel [phrase] = thank you
+    wikt: thank you very much
+dank u wel [phrase] = thank you
+    wikt: thank you very much
+bedankt [phrase] = thanks
+    wikt: thanks | inflection of bedanken: | past participle of bedanken
+alsjeblieft [phrase] = please; here you are
+    wikt: please | here you are
+alstublieft [phrase] = please; here you are
+    wikt: please | here you are (when handing something to someone else)
+graag gedaan [phrase] = you're welcome
+    wikt: you're welcome; my pleasure (after being thanked); literally: gladly done
+sorry [phrase] = sorry
+    wikt: sorry (expressing regret) | sorry, pardon, excuse me
+pardon [phrase] = excuse me; pardon?
+    wikt: I'm sorry, pardon | pardon, clemency
+het spijt me [phrase] = I'm sorry
+    wikt: I'm sorry (literally, “it cause me regret”)
+hoe gaat het? [phrase] = how are you?
+    wikt: how are you
+goed, en met jou? [phrase] = fine, and you?
+    wikt: (no Dutch entry)
+prima [phrase] = fine; great
+    wikt: excellent | OK, satisfactory, reasonably good; not exceptional | good, fine
+oké [phrase] = okay
+    wikt: okay, correct, acceptable, satisfactory | good | OK
+ja [interj] = yes
+    wikt: yes! | A casual greeting acknowledging the presence of a person; hey, hi, what's up | Used as a request for someone to repeat something not heard or understood clearly; say again, what's that
+nee [interj] = no
+    wikt: no
+natuurlijk [adv] = of course
+    wikt: naturally | of course
+ik heet ... [phrase] = my name is ...
+    wikt: (no Dutch entry)
+hoe heet je? [phrase] = what's your name?
+    wikt: (no Dutch entry)
+waar kom je vandaan? [phrase] = where are you from?
+    wikt: where are you from?
+ik kom uit ... [phrase] = I'm from ...
+    wikt: (no Dutch entry)
+leuk je te ontmoeten [phrase] = nice to meet you
+    wikt: (no Dutch entry)
+ik spreek een beetje Nederlands [phrase] = I speak a little Dutch
+    wikt: (no Dutch entry)
+spreekt u Engels? [phrase] = do you speak English?
+    wikt: do you speak English?
+ik begrijp het niet [phrase] = I don't understand
+    wikt: I don't understand
+kunt u dat herhalen? [phrase] = can you repeat that?
+    wikt: (no Dutch entry)
+wat betekent ...? [phrase] = what does ... mean?
+    wikt: (no Dutch entry)
+ik weet het niet [phrase] = I don't know
+    wikt: (no Dutch entry)
+geen idee [phrase] = no idea
+    wikt: (no Dutch entry)
+dat klopt [phrase] = that's right
+    wikt: (no Dutch entry)
+geen probleem [phrase] = no problem
+    wikt: no problem
+maakt niet uit [phrase] = it doesn't matter
+    wikt: it's all right, it's OK, it doesn't make a difference
+jammer [phrase] = what a pity; too bad
+    wikt: too bad, unfortunately | unfortunate, sad | too bad, a pity | inflection of jammeren:
+een momentje [phrase] = just a moment
+    wikt: (no Dutch entry)
+ik wil graag ... [phrase] = I would like ...
+    wikt: (no Dutch entry)
+mag ik ...? [phrase] = may I have ...?; can I ...?
+    wikt: (no Dutch entry)
+hoeveel kost het? [phrase] = how much is it?
+    wikt: (no Dutch entry)
+de rekening, alstublieft [phrase] = the bill, please
+    wikt: (no Dutch entry)
+waar is ...? [phrase] = where is ...?
+    wikt: (no Dutch entry)
+eet smakelijk [phrase] = enjoy your meal
+    wikt: enjoy your meal, bon appétit
+proost [phrase] = cheers
+    wikt: cheers (toast when drinking) | bless you (response to sneezing) | provost
+fijne dag! [phrase] = have a nice day!
+    wikt: (no Dutch entry)
+succes! [phrase] = good luck!
+    wikt: success | good luck
+ik heb zin in ... [phrase] = I feel like ...; I'm looking forward to ...
+    wikt: (no Dutch entry)
+ik [pron] = I
+    wikt: I; first-person singular subjective personal pronoun
+jij [pron] = you
+    wikt: you; second-person singular subjective personal pronoun
+je [pron] = you; your
+    wikt: subjective unstressed form of jij (“you (singular)”) | objective unstressed form of jij (“you (singular)”) | subjective unstressed form of jullie (“you (plural), y'all”) | objective unstressed form of jullie (“you (plural), y'all”) | one, people, you, someone, anyone; an unspecified individual or group of individuals (as subject or object) | I, one; used to talk about oneself indirectly, especially about feelings or personal experiences
+u [pron] = you
+    wikt: you (polite) | thee (dialectal) | yourself (polite) | yourselves (polite) | thyself (dialectal) | yourselves (dialectal)
+hij [pron] = he
+    wikt: he; third-person singular masculine subjective personal pronoun
+zij [pron] = she; they
+    wikt: she; third-person singular feminine subjective personal pronoun | they; third-person plural subjective pronoun
+ze [pron] = she; they; them
+    wikt: unstressed form of zij (“she”) (feminine singular subject) | unstressed form of zij (“they”) (plural subject) | unstressed form of haar (“her”) (feminine singular object) | unstressed form of hen and hun (“them”) (plural object)
+het [pron] = it
+    wikt: it; third-person singular neuter subjective personal pronoun | it; third-person singular neuter objective personal pronoun | it; impersonal pronoun
+wij [pron] = we
+    wikt: we; first-person plural subjective personal pronoun
+we [pron] = we
+    wikt: unstressed form of wij (“we”)
+jullie [pron] = you (plural); your (plural)
+    wikt: you; second-person plural subjective personal pronoun | you; second-person plural objective personal pronoun
+mij [pron] = me
+    wikt: me; first-person singular objective personal pronoun
+jou [pron] = you (object)
+    wikt: you; second-person singular objective personal pronoun | misspelling of jouw (“your”)
+hem [pron] = him
+    wikt: him; third-person singular masculine objective personal pronoun | it (tagger in a game of tag)
+haar [pron] = her
+    wikt: her; third-person singular feminine objective personal pronoun
+ons [pron] = us; our
+    wikt: us; first-person plural objective personal pronoun | ourselves; first-person plural reflexive pronoun
+mijn [pron] = my
+    wikt: my; first-person singular possessive determiner | mine (place where ore is taken out of the ground) | mine (device meant to explode when stepped upon or touched) | mine (tunnel used for sapping enemy defence works or lines) | shaft dug by an insect larva in plant organs, such as leaves | a Dutch auction (reverse auction with gradual reduction of the price until a buyer is found)
+jouw [pron] = your
+    wikt: your; second-person singular possessive determiner | Expression of scorn. | a jeer | inflection of jouwen:
+zijn [pron] = his
+    wikt: to be, to exist | Used to connect a noun to an adjective that describes it. | Used to form the perfect tense of the active voice of some verbs, together with a past participle. | Used to form the perfect tense of the active voice of some verbs, together with a past participle.
+Note: The perfect tense of most other verbs is formed using hebben. | Used to form the perfect tense of the passive voice, together with a past participle. | Used to form the perfect tense of the passive voice, together with a past participle.
+Note: The imperfect tense passive is formed using worden.
+uw [pron] = your
+    wikt: your; second-person singular and plural possessive determiner
+hun [pron] = their; them
+    wikt: dative case of the third-person plural personal pronoun: them, to them | accusative case of the third-person plural personal pronoun: them | The nominative case of the third-person plural personal pronoun: they (only referring to people)
+dit [pron] = this
+    wikt: neuter singular of deze; this, this here
+deze [pron] = this; these
+    wikt: this (one) | these (ones)
+dat [pron] = that
+    wikt: neuter singular of die | that, those (regardless of gender and number)
+die [pron] = that; those; who
+    wikt: that (one) (singular) | those (ones) (plural) | who, whom, which, that
+er [adv] = there
+    wikt: there (can refer to any place, used when not emphasizing the distance to the speaker, see usage notes) | there (used in more constructions than in English, often not translated) | pronominal adverb form of het: it; him, her, them | of them, of those (often not translated in English)
+iets [pron] = something
+    wikt: something | anything
+niets [pron] = nothing
+    wikt: nothing
+alles [pron] = everything
+    wikt: everything
+iedereen [pron] = everyone
+    wikt: everyone
+niemand [pron] = nobody
+    wikt: nobody, no one
+de [art] = the
+    wikt: the; definite article, masculine and feminine singular, plural
+het [art] = the
+    wikt: neuter singular of de (“the”), the definite article
+een [art] = a; an
+    wikt: a, an; indefinite article, placed before a singular noun, indicating a general case of a person or thing
+wie [q] = who
+    wikt: who, whom | who, whom; the one who, whoever
+wat [q] = what
+    wikt: what: e.g. (1) asking for a subject complement; (2) asking for a sentence object | what: e.g. (1) as the object of a sentence; (2) ditto | that: e.g. (1) modifying an indefinite pronoun like iets, niets, alles or het enige; (2) modifying an adjective that is used as a noun, usually a superlative | which: e.g. (1) modifying the demonstrative pronouns dat and datgene; (2) referring back to an entire sentence | something: e.g. (1) as subject; (2) as subject complement | some (for countable and uncountable nouns)
+waar [q] = where
+    wikt: where, in which place | where, the place that | pronominal adverb form of wat | pronominal adverb form of wie; who | true | authentic
+wanneer [q] = when
+    wikt: when | whenever
+waarom [q] = why
+    wikt: why, because of what | pronominal adverb form of om + wat
+hoe [q] = how
+    wikt: how | the ... the, forms a parallel comparative
+hoeveel [q] = how much; how many
+    wikt: how much, how many
+welke [q] = which
+    wikt: inflection of welk: | nominative masculine/feminine/plural of welk; which
+en [conj] = and
+    wikt: and | well, so | plus, and
+of [conj] = or; whether
+    wikt: or | whether, if | either ... or | whether ... or
+maar [conj] = but
+    wikt: but | yet; only | but then
+want [conj] = because
+    wikt: for, because, as
+omdat [conj] = because
+    wikt: because
+als [conj] = if; when; as
+    wikt: if, when | when, as soon as | as though, as if | if, whether
+dus [conj] = so
+    wikt: so, therefore, thus, ergo
+in [prep] = in
+    wikt: in (expressing containment)
+op [prep] = on; at
+    wikt: on, upon; indicates physical location | on, in, at; indicates more abstract location | on; referencing a date | after, following | in; indicates a ratio between two numbers | bar, except; used to form ordinal numbers in relation to a superlative quality. The number that is used is 1 lower than in the English translation.
+aan [prep] = on; at; to
+    wikt: on (positioned at the outer surface of; attached to) | at, on (near; adjacent to; alongside; just off) | to, indicates the target or recipient of an action | from, of, because of, as a result of | about (concerning) | up to, indicates responsibility
+met [prep] = with
+    wikt: with, along with (another person) | with, using (a tool, instrument or other means) | at, for, during (a holiday/festivity) | ellipsis of u spreekt met... (“you are speaking to...”) Used to answer a telephone call, followed by one's name or the name of one's company or institution
+naar [prep] = to
+    wikt: to, towards in time, space, consequence, purpose etc. | according to, in accordance with
+van [prep] = of; from
+    wikt: of (possession, property) | of (general association) | by, of (creator) | from (origin) | from (starting point of a movement or change) | from (starting point in time)
+voor [prep] = for; in front of; before
+    wikt: for | before | in front of | for, in favor of
+bij [prep] = at; near; with
+    wikt: at, with | by, close to | to, towards | by, through, by means of, through the action or presence of
+uit [prep] = out of; from
+    wikt: out of, from
+over [prep] = about; over
+    wikt: over | about, concerning | in
+om [prep] = at (time); around
+    wikt: around, about | at (a time) | for (some purpose or object), concerning
+tot [prep] = until
+    wikt: to, up to | until | ellipsis of u spreekt tot... (“you are speaking to...”) Used to answer a telephone call, followed by one's name or the name of one's company or institution
+door [prep] = through; by
+    wikt: through | across, around (within a certain space) | because of, due to | by, by means of
+na [prep] = after
+    wikt: after | bar, except Used to form ordinal numbers in relation to a superlative quality. The number that is used is 1 lower than in the English translation. | archaic form of naar
+zonder [prep] = without
+    wikt: without
+naast [prep] = next to
+    wikt: beside, next to | in addition to
+tussen [prep] = between
+    wikt: between | among, amidst
+achter [prep] = behind
+    wikt: behind | beyond
+onder [prep] = under
+    wikt: under, below, beneath, underneath | covered with | among, in the midst of, including | during
+tegen [prep] = against; to
+    wikt: against | to, towards | to, versus (in scores/results)
+niet [adv] = not
+    wikt: not, no, don't: used to express negation.
+geen [pron] = no; not a
+    wikt: alternative form of gene
+ook [adv] = also; too
+    wikt: also, too, moreover | either | -ever | particle for emphasis
+nog [adv] = still; yet; more
+    wikt: still, as before | yet | more, in addition | to indicate the time is soon, soon after another event or within the same timespan → as early as, already | to indicate the time is recent or just before another event → as recently as, as late as, just
+al [adv] = already
+    wikt: already | yet | emphatic modifier of adverbs | synonym of wel (“opposite of not”)
+wel [adv] = indeed; certainly
+    wikt: the opposite of not (used to add positive emphasis to the verb, much like the auxiliaries do or does in affirmative sentences in English) | no less than, as much as, as many as (expressing amazement) | fairly | well
+nu [adv] = now
+    wikt: now, at the present moment | now, this time (indicating a certain amount of impatience)
+dan [adv] = then; than
+    wikt: then, at that time (in the future) | then, after that | then, in that case
+hier [adv] = here
+    wikt: here | pronominal adverb form of dit; this
+daar [adv] = there
+    wikt: there | pronominal adverb form of dat; that
+zo [adv] = so; like this; in a moment
+    wikt: so, thus, like that/this | so, that, to such an extent | as .. as | right away, in a second/minute, very soon
+heel [adv] = very
+    wikt: very
+erg [adv] = very; really
+    wikt: very | much; very much
+veel [adv] = a lot; many; much
+    wikt: much | often, frequently
+weinig [adv] = little; few
+    wikt: little, not much | not often
+meer [adv] = more
+    wikt: anymore, any longer
+een beetje [adv] = a little; a bit
+    wikt: (no Dutch entry)
+te [adv] = too
+    wikt: too (indicating excess)
+graag [adv] = gladly; with pleasure
+    wikt: willingly, gladly (meaning that the subject enjoys doing the action of the verb)
+altijd [adv] = always
+    wikt: always
+nooit [adv] = never
+    wikt: never
+soms [adv] = sometimes
+    wikt: sometimes | maybe, perhaps
+vaak [adv] = often
+    wikt: often
+weer [adv] = again
+    wikt: again, once more | back
+alleen [adv] = alone; only
+    wikt: only, exclusively | just, only, merely
+samen [adv] = together
+    wikt: together
+misschien [adv] = maybe
+    wikt: perhaps, maybe
+bijna [adv] = almost
+    wikt: almost | soon
+echt [adv] = really; real
+    wikt: really
+toch [adv] = still; anyway; right?
+    wikt: still, nevertheless, anyway | after all, despite what was expected | yes, surely; implies a positive contradiction, used to contradict a negative. | In positive statements, a modal particle indicating certainty or emphasis, implying that the speaker considers his statement to be obvious. | In questions, a modal particle indicating uncertainty or sometimes worry, implying that the speaker hopes to be confirmed or reassured; may also be postpositioned as a tag question.; right? is that so?
+even [adv] = just; for a moment
+    wikt: shortly, briefly | for a short period, for a while | for a moment; modal particle indicating that the speaker expects that something will require little time or effort. | just as, to the same degree (used with an adjective) | quite, rather
+gewoon [adv] = just; simply; normal
+    wikt: simply, just
+eigenlijk [adv] = actually
+    wikt: actually, really, in reality, strictly speaking
+ook niet [adv] = not either; neither
+    wikt: (no Dutch entry)
+straks [adv] = later; soon
+    wikt: later today, shortly, in a moment | soon (in an unspecified amount of time) | soon (used to indicate what will happen if things continue as present) | immediately, right now
+vandaag [adv] = today
+    wikt: today
+morgen [adv] = tomorrow
+    wikt: tomorrow
+gisteren [adv] = yesterday
+    wikt: yesterday
+later [adv] = later
+    wikt: later | in the future
+thuis [adv] = at home
+    wikt: at home (at one's dwelling or in one's home area)
+links [adv] = left; on the left
+    wikt: on the left | to the left
+rechts [adv] = right; on the right
+    wikt: on the right | to the right
+rechtdoor [adv] = straight on
+    wikt: straight, straight ahead
+nul [num] = zero
+    wikt: zero, nought
+één [num] = one
+    wikt: alternative form of een (“one”)
+twee [num] = two
+    wikt: two
+drie [num] = three
+    wikt: three
+vier [num] = four
+    wikt: four
+vijf [num] = five
+    wikt: five
+zes [num] = six
+    wikt: six
+zeven [num] = seven
+    wikt: seven
+acht [num] = eight
+    wikt: eight
+negen [num] = nine
+    wikt: nine
+tien [num] = ten
+    wikt: ten
+elf [num] = eleven
+    wikt: eleven
+twaalf [num] = twelve
+    wikt: twelve
+twintig [num] = twenty
+    wikt: twenty
+honderd [num] = hundred
+    wikt: hundred
+duizend [num] = thousand
+    wikt: thousand
+half [num] = half
+    wikt: half | half before the next whole | the middle of that month
+de dag [noun] = day
+    wikt: day (period of 24 hours) | daytime (time between sunrise and sunset) | a meeting or assembly with legal or political power, originally convened on a specific day; a diet | a piece of rope, used to punish sailors with, on the spot or in running the gauntlet | a line used to fasten young sailors while training boarding a hostile ship or climbing the rigging
+    noun: ['f', 'm'] plural ['dagen', 'daggen']
+de week [noun] = week
+    wikt: week, period of seven days
+    noun: ['f'] plural ['weken']
+de maand [noun] = month
+    wikt: a month
+    noun: ['f'] plural ['maanden']
+het jaar [noun] = year
+    wikt: year (the time it takes the Earth to circle the Sun; its equivalent on other planets) | year (the individuals associated with a year, notably the students in or graduates from an annual class at school)
+    noun: ['n'] plural ['jaren']
+het uur [noun] = hour; o'clock
+    wikt: an hour, a period of time | the hour, the time of day | o'clock
+    noun: ['n'] plural ['uren']
+de minuut [noun] = minute
+    wikt: minute (unit of time)
+    noun: ['f'] plural ['minuten']
+de tijd [noun] = time
+    wikt: time | tense
+    noun: ['f', 'm'] plural ['tijden']
+de ochtend [noun] = morning
+    wikt: morning
+    noun: ['m'] plural ['ochtenden']
+de middag [noun] = afternoon
+    wikt: midday, noon | afternoon (period from 12 PM to 6 PM) | afternoon and early evening (period from 12 PM to 7 PM)
+    noun: ['m'] plural ['middagen']
+de avond [noun] = evening
+    wikt: evening, night
+    noun: ['m'] plural ['avonden']
+de nacht [noun] = night
+    wikt: night
+    noun: ['m'] plural ['nachten']
+het weekend [noun] = weekend
+    wikt: weekend
+    noun: ['n'] plural ['weekenden', 'weekends']
+de maandag [noun] = Monday
+    wikt: Monday
+    noun: ['m'] plural ['maandagen']
+de dinsdag [noun] = Tuesday
+    wikt: Tuesday
+    noun: ['m'] plural ['dinsdagen']
+de woensdag [noun] = Wednesday
+    wikt: Wednesday
+    noun: ['m'] plural ['woensdagen']
+de donderdag [noun] = Thursday
+    wikt: Thursday
+    noun: ['m'] plural ['donderdagen']
+de vrijdag [noun] = Friday
+    wikt: Friday
+    noun: ['m'] plural ['vrijdagen']
+de zaterdag [noun] = Saturday
+    wikt: Saturday
+    noun: ['m'] plural ['zaterdagen']
+de zondag [noun] = Sunday
+    wikt: Sunday
+    noun: ['m'] plural ['zondagen']
+het eten [noun] = food
+    wikt: food | dinner
+    noun: ['n'] plural []
+het water [noun] = water
+    wikt: water (H₂O) | body of water (such as a lake, ditch or stream) | bodily fluid (especially amniotic fluid)
+    noun: ['n'] plural ['wateren', 'waters']
+de koffie [noun] = coffee
+    wikt: coffee (beverage) | coffee (serving of the above beverage)
+    noun: ['f', 'm'] plural ['koffies']
+de thee [noun] = tea
+    wikt: tea | tea-time, tea break, meeting in which tea is served | half-time
+    noun: ['m'] plural ['theeën']
+de melk [noun] = milk
+    wikt: milk (nutritious liquid produced by a lactating mammalian mother) | milk (nutritious liquid derived from vegetable sources, sometimes as a deliberate substitute of mammalian milk) | various 'milky' juices (that resembles or looks like milk), as secreted by certain plants and insects
+    noun: ['f'] plural []
+het bier [noun] = beer
+    wikt: beer (alcoholic drink brewed from grains or other starch material) | a serving of beer | a variety of beer
+    noun: ['n'] plural ['bieren']
+de wijn [noun] = wine
+    wikt: wine (an alcoholic beverage produced by a certain fermentation procedure; unless otherwise specified or indicated by context, made from grapes)
+    noun: ['m'] plural ['wijnen']
+het brood [noun] = bread
+    wikt: bread | a loaf of bread | a similar bakery product or other baked dish | someone's livelihood
+    noun: ['n'] plural ['broden']
+de kaas [noun] = cheese
+    wikt: cheese
+    noun: ['m'] plural ['kazen']
+het vlees [noun] = meat
+    wikt: meat | flesh
+    noun: ['n'] plural ['vlezen']
+de vis [noun] = fish
+    wikt: fish (aquatic organism) | fish (quantity of the above seen as catch, product, meat)
+    noun: ['m'] plural ['vissen']
+de groente [noun] = vegetable
+    wikt: vegetables | a (type of) vegetable
+    noun: ['f'] plural ['groenten', 'groentes']
+het fruit [noun] = fruit
+    wikt: fruit (produced by trees or bushes, or any sweet vegetable; only literal sense)
+    noun: ['n'] plural []
+de appel [noun] = apple
+    wikt: apple (Malus domestica, fruit or tree) | wax apple (Syzygium samarangense) | appeal (act of imploring or exhorting; a discourse wherein this is done) | appeal (application for legal review and overturning) | roll call (muster of troops at which names are read out, to see if all are present)
+    noun: ['m', 'n'] plural ['appelen', 'appels']
+het ei [noun] = egg
+    wikt: egg | female gamete | The digraph ei.
+    noun: ['mf', 'n'] plural ["ei's", 'eieren']
+de aardappel [noun] = potato
+    wikt: potato (tuber eaten as vegetable) | potato plant (Solanum tuberosum)
+    noun: ['m'] plural ['aardappelen', 'aardappels']
+het ontbijt [noun] = breakfast
+    wikt: a breakfast, first meal of the day, usually in the morning
+    noun: ['n'] plural ['ontbijten']
+de lunch [noun] = lunch
+    wikt: a lunch, a meal eaten around noon
+    noun: ['m'] plural ['lunchen', 'lunches']
+het avondeten [noun] = dinner
+    wikt: supper, dinner, evening meal
+    noun: ['n'] plural []
+de rekening [noun] = bill; account
+    wikt: a calculation | a mathematically consistent set of data in accounting | a client's account at a bank etc. | Reckoning, account, justification | a bill, a check; hence the cost of something | an invoice
+    noun: ['f'] plural ['rekeningen']
+het restaurant [noun] = restaurant
+    wikt: restaurant
+    noun: ['n'] plural ['restauranten', 'restaurants']
+het café [noun] = café; pub
+    wikt: café; coffee shop | pub, bar | snackbar
+    noun: ['n'] plural ['cafés']
+de boodschappen [noun] = groceries; shopping
+    wikt: shopping, groceries | plural of boodschap
+    noun: ['p'] plural []
+de man [noun] = man; husband
+    wikt: man, human male, either adult or age-irrespective | husband, male spouse
+    noun: ['m'] plural ['man', 'mannen', 'mans']
+de vrouw [noun] = woman; wife
+    wikt: woman | wife
+    noun: ['f'] plural ['vrouwen']
+het kind [noun] = child
+    wikt: child, kid, non-adult human | first-degree descendant, still a minor or irrespective of age | product of influence, breeding etc.
+    noun: ['n'] plural ['kinderen', 'kinders']
+de jongen [noun] = boy
+    wikt: a boy, any male child | members of a male 'peers' group, e.g. a military unit | Informal term used to address multiple children of masculine or mixed gender; kids, guys (may be considered insufficiently gender-inclusive) | Colloquial term used by men to address other familiar men; mate, dude, bro | a male servant, especially but not exclusively a younger one (using it for older men may be dated and offensive) | a male trainee or newcomer in a job
+    noun: ['m'] plural ['jongens']
+het meisje [noun] = girl
+    wikt: diminutive of meid | girl (especially of a premature age) | girlfriend
+    noun: [] plural ['meisjes']
+de moeder [noun] = mother
+    wikt: mother, female parent | womb
+    noun: ['f'] plural ['gemoederen', 'moeders']
+de vader [noun] = father
+    wikt: father, male parent | forefather
+    noun: ['m'] plural ['gevaderen', 'vaderen', 'vaders']
+de ouders [noun] = parents
+    wikt: plural of ouder
+    noun: [] plural []
+de broer [noun] = brother
+    wikt: brother (male sibling) | bro
+    noun: ['m'] plural ['broers']
+de zus [noun] = sister
+    wikt: sister
+    noun: ['f'] plural ['zussen']
+de zoon [noun] = son
+    wikt: son
+    noun: ['m'] plural ['zonen', 'zoons']
+de dochter [noun] = daughter
+    wikt: daughter (female offspring) | offshoot, something derivative or subordinate
+    noun: ['f'] plural ['dochters']
+de familie [noun] = family; relatives
+    wikt: relatives (extended kin) | family (close kin) | family
+    noun: ['f'] plural ['families']
+de vriend [noun] = friend; boyfriend
+    wikt: friend | boyfriend (romantic partner)
+    noun: ['m'] plural ['vrienden']
+de vriendin [noun] = friend (female); girlfriend
+    wikt: female friend | girlfriend (unmarried female romantic partner)
+    noun: ['f'] plural ['vriendinnen']
+de mens [noun] = person; human
+    wikt: human, any member of the species Homo sapiens | person | woman
+    noun: ['m', 'n'] plural ['mensen']
+meneer [noun] = sir; Mr
+    wikt: sir, mister
+mevrouw [noun] = madam; Mrs; Ms
+    wikt: madam, miss
+de collega [noun] = colleague
+    wikt: colleague
+    noun: ['f', 'm'] plural ["collega's", 'collegae']
+de opa [noun] = grandpa
+    wikt: granddad, grandpa, pops | any old man
+    noun: ['m'] plural ["opa's"]
+de oma [noun] = grandma
+    wikt: grandma, granny, nan | any old woman
+    noun: ['f'] plural ["oma's"]
+de dokter [noun] = doctor
+    wikt: doctor (physician, medical doctor)
+    noun: ['m'] plural ['dokters', 'doktoren']
+het huis [noun] = house; home
+    wikt: a house, home; residence | an adjoining building with a separate function | a genealogical house, such as a dynasty | a house or chamber in a legislative assembly | a housing structure, casing
+    noun: ['n'] plural ['huizen']
+de stad [noun] = city; town
+    wikt: city, town | the town/city centre
+    noun: ['f'] plural ['steden']
+het dorp [noun] = village
+    wikt: village, small settlement
+    noun: ['n'] plural ['dorpen']
+de straat [noun] = street
+    wikt: street, paved way | channel, strait | straight
+    noun: ['f'] plural ['straten']
+de winkel [noun] = shop
+    wikt: shop, store (establishment that sells goods to the public) | a shop, service point | a corner, as in winkelhaak
+    noun: ['m'] plural ['winkels']
+de supermarkt [noun] = supermarket
+    wikt: supermarket
+    noun: ['c'] plural ['supermarkten']
+de school [noun] = school
+    wikt: a school, educational institution that provides education, whether combined with research or not | a thematic educational institute within a larger one, such as in a university for a single research field | any organisation providing instruction | a movement or stylistic trend | a crowd, group
+    noun: ['f', 'n'] plural ['scholen']
+het werk [noun] = work; job
+    wikt: work, labor | profession, job, employment, line of work | workplace | product, creation; production, output, result of work | tow, oakum
+    noun: ['n'] plural ['werken']
+het kantoor [noun] = office
+    wikt: office | cabinet
+    noun: ['n'] plural ['kantoren']
+het station [noun] = station
+    wikt: station (place for vehicles to stop) | disk drive | radio station or television station
+    noun: ['n'] plural ['stations']
+de trein [noun] = train
+    wikt: train (railway vehicle) | train, convoy, retinue, procession
+    noun: ['m'] plural ['treinen']
+de bus [noun] = bus
+    wikt: bus, omnibus (vehicle) | minibus, minivan | bus (electrical conductor) | a container, a box, a tin | a bushing | one of a variety of early modern firearms, such as flintlock and matchlock guns
+    noun: ['f', 'm'] plural ['bussen']
+de tram [noun] = tram
+    wikt: a tram, a streetcar, vehicle on rails for passenger transport in cities
+    noun: ['m'] plural ['trammen', 'trams']
+de fiets [noun] = bike
+    wikt: bicycle | motorbike
+    noun: ['f'] plural ['fietsen']
+de auto [noun] = car
+    wikt: car, automobile
+    noun: ['m'] plural ["auto's"]
+het vliegveld [noun] = airport
+    wikt: airfield | airport
+    noun: ['n'] plural ['vliegvelden']
+het ziekenhuis [noun] = hospital
+    wikt: a hospital, medical care facility | an infirmary
+    noun: ['n'] plural ['ziekenhuizen']
+de bank [noun] = bank; sofa
+    wikt: bench | couch, sofa | place where seashells are found | shallow part of the sea near the coast | a bank (financial institution) | the bank, a player who controls a deposit in some card games or board games and in gambling
+    noun: ['f'] plural ['banken']
+het park [noun] = park
+    wikt: park
+    noun: ['n'] plural ['parken']
+het centrum [noun] = centre; city centre
+    wikt: the centre, middle of focal part (e.g. of activity) | centre (UK) | a centre, centralised facility; also, gathering place | city centre, town centre
+    noun: ['n'] plural ['centra', 'centrums']
+de kamer [noun] = room
+    wikt: a room, physical chamber in a building | a non-campus residence for students | a board, judicial court or other institution with a specific competence | a chamber or division of a legisative assembly such as a parliament | a separated section in a structured object, e.g. chamber of a gun
+    noun: ['f'] plural ['kamers']
+de keuken [noun] = kitchen
+    wikt: kitchen | cuisine
+    noun: ['f'] plural ['keukens']
+de badkamer [noun] = bathroom
+    wikt: bathroom
+    noun: ['f'] plural ['badkamers']
+de slaapkamer [noun] = bedroom
+    wikt: bedroom
+    noun: ['f'] plural ['slaapkamers']
+het toilet [noun] = toilet
+    wikt: toilet, bathroom (room containing a lavatory) | toilet (fixture used for urination and defecation) | personal grooming
+    noun: ['n'] plural ['toiletten']
+de deur [noun] = door
+    wikt: door
+    noun: ['f'] plural ['deuren']
+het raam [noun] = window
+    wikt: window | frame, framework, context | estimate | run, as preparation (notably for a jump)
+    noun: ['f', 'm', 'n'] plural ['ramen']
+de tafel [noun] = table
+    wikt: table (item of furniture) | meal, spread on (a) table(s) | multiplication table | writing tablet
+    noun: ['f'] plural ['tafelen', 'tafels']
+de stoel [noun] = chair
+    wikt: a chair, a piece of furniture used for sitting, normally portable and having four legs | any seat, from stool to throne; a dais | the base on which something rests, e.g. platform; something fixed on it, notably a workbench | a place of residence, headquarters, powerbase | a receptacle, stool, a type of stump | a confessional chair
+    noun: ['m'] plural ['stoelen']
+het bed [noun] = bed
+    wikt: bed (furniture for sleeping) | patch, bed | layer, often a substratum | bed of a body of water
+    noun: ['n'] plural ['bedden']
+de telefoon [noun] = phone
+    wikt: telephone (device) | telephone call
+    noun: ['m'] plural ['telefonen', 'telefoons']
+het boek [noun] = book
+    wikt: book | omasum
+    noun: ['n'] plural ['boeken']
+de tas [noun] = bag
+    wikt: bag | cup (like a cup of coffee or tea) | heap
+    noun: ['f'] plural ['tassen']
+de sleutel [noun] = key
+    wikt: a key | a wrench, a spanner | a clef
+    noun: ['m'] plural ['sleutels']
+het geld [noun] = money
+    wikt: money
+    noun: ['n'] plural ['gelden']
+de naam [noun] = name
+    wikt: name | reputation
+    noun: ['m'] plural ['namen']
+het adres [noun] = address
+    wikt: address (direction for letters)
+    noun: ['n'] plural ['adressen']
+het telefoonnummer [noun] = phone number
+    wikt: telephone number
+    noun: ['n'] plural ['telefoonnummers']
+de taal [noun] = language
+    wikt: language (form of communication consisting of vocabulary and grammar) | language (capability to communicate with words) | language (means or manner of expression) | language (specific lect or jargon) | language (particular words of a text or speech act)
+    noun: ['f'] plural ['talen']
+het Nederlands [noun] = Dutch (language)
+    wikt: of the Netherlands; Dutch, Netherlandish | of the Dutch language; Dutch | Dutch, the language spoken in the Netherlands and in Flanders (i.e. the north of Belgium); Netherlandish
+    noun: [] plural []
+het Engels [noun] = English (language)
+    wikt: English | English (language) | angelical
+    noun: [] plural []
+de vraag [noun] = question
+    wikt: question, query | question, issue, problem | interrogative, question (sentence form formulating a query) | demand
+    noun: ['f'] plural ['vragen']
+het antwoord [noun] = answer
+    wikt: answer, reply
+    noun: ['n'] plural ['antwoorden']
+het ding [noun] = thing
+    wikt: matter, thing | thing (popular assembly or judicial council in early Germanic society)
+    noun: ['n'] plural ['dingen']
+het probleem [noun] = problem
+    wikt: problem
+    noun: ['n'] plural ['problemen']
+het idee [noun] = idea
+    wikt: idea | idea, notion
+    noun: ['n'] plural ['ideeën']
+de les [noun] = lesson; class
+    wikt: course, lesson
+    noun: ['f'] plural ['lessen']
+de muziek [noun] = music
+    wikt: music (sound; art)
+    noun: ['f'] plural []
+het weer [noun] = weather
+    wikt: weather | defense | resistance | seisin | wether | callus
+    noun: ['f', 'm', 'n'] plural ['weren']
+de hond [noun] = dog
+    wikt: dog (Canis lupus familiaris) | A derogatory term for a human; a reprehensible person | an old unit of area measuring 100 roeden, approximately 0.14 hectares
+    noun: ['m', 'n'] plural ['honden']
+de kat [noun] = cat
+    wikt: domestic cat, pussy, Felis silvestris catus | feline | female cat | cat, tortoise (a wheeled gallery offering protection to approaching besiegers; a medieval siege weapon) | cavalier (a raised firing platform) | alternative spelling of qat
+    noun: ['f', 'm'] plural ['katten']
+de afspraak [noun] = appointment; agreement
+    wikt: arrangement, agreement, understanding | appointment, date
+    noun: ['f', 'm'] plural ['afspraken']
+het feest [noun] = party
+    wikt: party | feast | celebration
+    noun: ['n'] plural ['feesten']
+de vakantie [noun] = holiday; vacation
+    wikt: a holiday, vacation | an easy, carefree time
+    noun: ['f'] plural ['vakanties', 'vakantiën']
+zijn [verb] = to be
+    wikt: to be, to exist | Used to connect a noun to an adjective that describes it. | Used to form the perfect tense of the active voice of some verbs, together with a past participle. | Used to form the perfect tense of the active voice of some verbs, together with a past participle.
+Note: The perfect tense of most other verbs is formed using hebben. | Used to form the perfect tense of the passive voice, together with a past participle. | Used to form the perfect tense of the passive voice, together with a past participle.
+Note: The imperfect tense passive is formed using worden.
+hebben [verb] = to have
+    wikt: to have, to possess, own, hold | to be afflicted with a disease | Used to form the perfect tense of the active voice of most verbs, together with a past participle. | must, to be obliged to, to be to
+gaan [verb] = to go
+    wikt: to go, to move from one place to another | to leave or depart, to move away | to lead (in a direction) | to proceed (well or poorly) | Forms the future tense of a verb, similarly to English going to future tense | to start to, begin to, to be going to
+komen [verb] = to come
+    wikt: to come | to happen, to arise, to come to be, to be caused | to become | synonym of klaarkomen (“to orgasm, come”)
+doen [verb] = to do
+    wikt: to do | to put | to cause to, to make; forms causative verbs | to give, serve, bring | to do, to have sex with someone | to touch a nerve; to strike a chord in
+maken [verb] = to make
+    wikt: to make, create, prepare | to fix, to repair, to mend | to make, cause to become | Translated with to do with.
+zeggen [verb] = to say
+    wikt: to say, tell
+kunnen [verb] = can; to be able to
+    wikt: can, to be able to | may, can, to be allowed to | to be possible | can go, to be able to go, can get | to be able to do, to be capable of | to be available (for any type of meeting or appointment)
+moeten [verb] = must; to have to
+    wikt: to be necessary, to be required | to have to, must | should, be meant to, be supposed to | to have to go, to need to go, must go | to need to go to the toilet
+willen [verb] = to want
+    wikt: to want, desire | to want to, will, be willing to | to want to go somewhere (cf. English want in) | to wish, would like, would (as in dated English I would that)
+mogen [verb] = may; to be allowed to
+    wikt: to be allowed | may, can, be allowed to | may go, can go, to be allowed to go | may have, can have | to like (of food or of a person)
+zullen [verb] = shall; will
+    wikt: used to form the future tense of a verb, together with an infinitive; will, going to | used to form the conditional mood of a verb, together with an infinitive; would | used to indicate intent or disposition to perform an action in the future: will, shall, be going to, may, might
+worden [verb] = to become
+    wikt: to become, to get, to grow, to turn | Used to form the imperfect tense of the passive voice, together with a past participle.
+weten [verb] = to know (a fact)
+    wikt: to know (knowledge), to be aware of something | to remember | to be able to, to manage to (literally, "to know how to/to know of a way to") | inflection of wijten:
+kennen [verb] = to know (a person, a place)
+    wikt: to know (a person, a thing), be acquainted with, to have knowledge of the properties of a particular person, object or concept, through personal experience, teaching, practice, or habit; to be familiar with | to know, experience | alternative form of kunnen
+denken [verb] = to think
+    wikt: to think
+vinden [verb] = to find; to think (opinion)
+    wikt: to find (after searching) | to find, to come across | to find, to think, to feel, to be of opinion
+zien [verb] = to see
+    wikt: to see
+kijken [verb] = to look; to watch
+    wikt: to look | to watch (e.g. a film), to observe
+horen [verb] = to hear
+    wikt: to hear | to belong | to be supposed to, to be meant to | to be appropriate, polite or agreeing with social norms (lit. to be heard of)
+luisteren [verb] = to listen
+    wikt: to listen | to listen, to obey, comply with
+spreken [verb] = to speak
+    wikt: to speak
+praten [verb] = to talk
+    wikt: to talk
+vragen [verb] = to ask
+    wikt: to ask (a question) | to demand, exact | to require, need
+antwoorden [verb] = to answer
+    wikt: to answer, reply
+eten [verb] = to eat
+    wikt: to eat
+drinken [verb] = to drink
+    wikt: to drink, consume a liquid | to be an alcoholic
+slapen [verb] = to sleep
+    wikt: to sleep
+wonen [verb] = to live (somewhere)
+    wikt: to live (in a certain place)
+werken [verb] = to work
+    wikt: to work, labour | to function, work, be in working order | to warp, settle | to contact
+leren [verb] = to learn; to teach
+    wikt: to learn, to study | to teach
+studeren [verb] = to study
+    wikt: to study (to take part in organized education) | to study, to major in
+lezen [verb] = to read
+    wikt: to read | to gather (esp. fruits)
+schrijven [verb] = to write
+    wikt: to write | to write (data)
+kopen [verb] = to buy
+    wikt: to buy, purchase
+betalen [verb] = to pay
+    wikt: to pay | to pay for, suffer the consequences of
+kosten [verb] = to cost
+    wikt: to cost | take, require (time, effort, etc.)
+nemen [verb] = to take
+    wikt: to take, to take hold of, to grasp or grab | to take, to choose out of some options, to pick | to take, to use a particular route or type of transport | to take, to consume, to eat or drink | to have sex with, to take, to fuck
+geven [verb] = to give
+    wikt: to give | to have a negative effect | to care about
+krijgen [verb] = to get; to receive
+    wikt: to get, to receive, to come into possession of (anything ranging from concrete to abstract inputs such as news, gift, punishment, et cetera) | to get, to be presented with | to get, to (manage to) cause to become | Used to form a passive sentence with a ditransitive verb, with the original indirect object becoming the subject of krijgen. | to catch (a disease), to become ill with | to wage war, to battle
+helpen [verb] = to help
+    wikt: to help | to provide, to supply | to get hooked, to cause (someone) to be very keen (on), addicted or depended
+zoeken [verb] = to look for
+    wikt: to search | to look for, to seek
+wachten [verb] = to wait
+    wikt: to wait
+lopen [verb] = to walk
+    wikt: to run, go fast on one's own legs | to run, cover distance, follow a track etc. | to walk, go somewhere regardless of speed | to walk in general | to stretch, to run (to extend in space or through a range) (often of relatively elongated objects or constructs) | to be current, activated, in progress
+fietsen [verb] = to cycle
+    wikt: to ride or cycle a bicycle, to bike
+rijden [verb] = to drive; to ride
+    wikt: to ride | to drive | inflection of rijen:
+beginnen [verb] = to begin; to start
+    wikt: to begin
+stoppen [verb] = to stop
+    wikt: to stop, to halt | to plug | to stuff, to put, to insert | to darn
+staan [verb] = to stand
+    wikt: to stand, to be upright | to be, to be placed or located | Forms a continuous aspect. Although it carries an implication of standing, this is vague and is not strictly required or emphasized. | to be present, have a stand or location | to say, to be written, to be said (to be indicated in written form) | to suit, fit, befit (of clothing)
+zitten [verb] = to sit
+    wikt: to sit | to be, to be placed or located | Forms a continuous aspect. Although it carries an implication of sitting, this is vague and is not strictly required or emphasized. | to have a meeting, to consult, to sit down | to be in prison
+liggen [verb] = to lie (down)
+    wikt: to lie; to be lying down | to be, to be placed or located | Forms a continuous aspect. | to be one's thing; to suit
+blijven [verb] = to stay
+    wikt: to stay, to remain | to stay, to remain, to still be | to keep/keep on, to continue (remain doing/behaving)
+heten [verb] = to be called
+    wikt: to be named; to have as name; to be called | to be (a translation or synonym of); to be called | to name, to call (to provide with a name, to define a name as) | to be claimed; to be asserted | to mean; to have as meaning | to heat, make warmer
+houden van [verb] = to love; to like
+    wikt: (no Dutch entry)
+begrijpen [verb] = to understand
+    wikt: to understand (concepts, ideas), to comprehend, to grasp | to encompass, include
+bellen [verb] = to call (phone)
+    wikt: to ring, like using a bell | to call, by bell (originally) or (now mostly) telephone; to dial | (intransitive) to bark, like a canine | (transitive) to bark, scold, insult, rage at
+koken [verb] = to cook
+    wikt: to cook, boil | to seethe, boil with anger
+spelen [verb] = to play
+    wikt: to play | to play (a game) | to play (a musical instrument) | to play (a role)
+gebruiken [verb] = to use
+    wikt: to use | to consume, to eat or drink (food or drink) | to consume (resources or goods)
+leven [verb] = to live (be alive)
+    wikt: to live
+nodig hebben [verb] = to need
+    wikt: to need
+goed [adj] = good; well; right
+    wikt: good (not bad) | correct, right (factually or morally) | all right, fine | considerable (in amount or size) | at least as much as | given, certain (unknown, undetermined or unspecified) (used in prepositional phrases with op)
+slecht [adj] = bad
+    wikt: bad | ordinary, simple, common, mean
+groot [adj] = big; tall
+    wikt: big, large, great | great, important, eminent | tall | adult
+klein [adj] = small; little
+    wikt: small, little | almost
+nieuw [adj] = new
+    wikt: new
+oud [adj] = old
+    wikt: old (having existed for a relatively long period of time) | old (of an earlier time) | stale
+jong [adj] = young
+    wikt: young | new
+mooi [adj] = beautiful; nice
+    wikt: beautiful, pretty, handsome | nice, good
+leuk [adj] = nice; fun
+    wikt: nice, pleasant, enjoyable | attractive | calm, level-headed | lukewarm
+lekker [adj] = tasty; nice; comfortable
+    wikt: having a nice taste, tasty, delectable | good, nice, pleasant, satisfying in a more generic sense | hot, sexy, physically attractive | Healthy, well, in good health (not afflicted by illness) | sound of mind, sane | comparative degree of lek
+gezellig [adj] = cosy; fun; nice (company)
+    wikt: having an inviting and friendly ambiance; cosy, nice, pleasant, sociable, convivial | inclined to seek the company of others
+aardig [adj] = kind; friendly
+    wikt: friendly, nice | nice | considerable, substantial
+blij [adj] = happy; glad
+    wikt: happy; momentarily. For generally in life, see gelukkig. | glad
+moe [adj] = tired
+    wikt: tired, weary
+ziek [adj] = ill; sick
+    wikt: sick, ill | excellent
+druk [adj] = busy
+    wikt: busy, crowded, hectic (of a place) | busy, preoccupied (of a person) | restless, uneasy | gaudy, messy, restless
+rustig [adj] = quiet; calm
+    wikt: calm, tranquil, quiet | taking one's time, not hurried
+warm [adj] = warm; hot
+    wikt: warm, hot | 20 °C or more
+koud [adj] = cold
+    wikt: cold (temperature) | cold (unfriendly) | bad, insignificant
+duur [adj] = expensive
+    wikt: expensive, dear
+goedkoop [adj] = cheap
+    wikt: cheap, inexpensive, affordable | cheap (of inferior quality or little value) | cheap, being uncharitable or simplistic
+makkelijk [adj] = easy
+    wikt: easy | complacent
+moeilijk [adj] = difficult
+    wikt: hard, difficult
+snel [adj] = fast; quick
+    wikt: fast, quick, rapid
+langzaam [adj] = slow
+    wikt: slow
+lang [adj] = long; tall
+    wikt: long | tall | long (time), lengthy, a long time
+kort [adj] = short
+    wikt: short
+vroeg [adj] = early
+    wikt: early
+laat [adj] = late
+    wikt: late (not early) | tardy
+open [adj] = open
+    wikt: open, not closed | open for business | open, receptive
+dicht [adj] = closed; shut
+    wikt: closed, shut | thick, tight, dense
+vrij [adj] = free; off (not working)
+    wikt: free; not imprisoned or enslaved. | free; unconstrained. | free; unobstructed, without blockages. | free; without obligations or work.
+klaar [adj] = ready; finished
+    wikt: ready | finished, done (of a task) | finished, done (of a person performing a task) | clear, pure, not turbid | clear, obvious, evident
+belangrijk [adj] = important
+    wikt: important
+gelukkig [adj] = happy; luckily
+    wikt: happy; generally in life. For momentarily, see blij. | pleased, satisfied, fulfilled | lucky
+rood [adj] = red
+    wikt: red | left, socialist, labor
+blauw [adj] = blue
+    wikt: blue | visibly bruised | pertaining to aquatic nature | drunk
+groen [adj] = green
+    wikt: green | pertaining to terrestrial nature | green, relating to green parties, green politics or sustainability in general
+geel [adj] = yellow
+    wikt: yellow
+zwart [adj] = black
+    wikt: black | dark, black | illegally obtained, without paying due taxes
+wit [adj] = white
+    wikt: white | legally obtained by having paid the appropriate taxes | having a white skin colour, light-skinned (see usage note) | having a relatively light skin colour | clear-lighted, not dark at all
