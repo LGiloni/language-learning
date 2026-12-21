@@ -206,8 +206,8 @@
 "theme": "pronouns",
 "note": "unstressed",
 "cue": "unstressed",
-"exNl": "We wonen in Utrecht.",
-"exEn": "We live in Utrecht."
+"exNl": "We wonen in Haarlem.",
+"exEn": "We live in Haarlem."
 },
 {
 "id": "in",
@@ -4434,10 +4434,10 @@
 "pos": "verb",
 "en": "to live (somewhere)",
 "theme": "verbs",
-"note": "ik woon in Utrecht",
+"note": "ik woon in Groningen",
 "cue": "",
-"exNl": "Ik woon in Utrecht.",
-"exEn": "I live in Utrecht."
+"exNl": "Ik woon in Groningen.",
+"exEn": "I live in Groningen."
 },
 {
 "id": "muziek",
@@ -7151,8 +7151,8 @@
 "theme": "time",
 "note": "",
 "cue": "",
-"exNl": "Ik woon sinds vorig jaar in Utrecht.",
-"exEn": "I've been living in Utrecht since last year."
+"exNl": "Ik woon sinds vorig jaar in Haarlem.",
+"exEn": "I've been living in Haarlem since last year."
 },
 {
 "id": "land",
@@ -9716,8 +9716,8 @@
 "theme": "transport",
 "note": "",
 "cue": "",
-"exNl": "Een kaartje naar Utrecht, alstublieft.",
-"exEn": "A ticket to Utrecht, please."
+"exNl": "Een kaartje naar Amsterdam, alstublieft.",
+"exEn": "A ticket to Amsterdam, please."
 },
 {
 "id": "lelijk",

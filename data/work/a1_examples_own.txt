@@ -11,7 +11,7 @@ niet | Ik ben niet moe. | I'm not tired.
 en | Ik heb een broer en een zus. | I have a brother and a sister.
 van | Dit is de fiets van mijn broer. | This is my brother's bike.
 wat | Wat is dat? | What is that?
-we | We wonen in Utrecht. | We live in Utrecht.
+we | We wonen in Haarlem. | We live in Haarlem.
 in | Ik woon in Amsterdam. | I live in Amsterdam.
 ze | Ze is mijn collega. | She's my colleague.
 hij | Hij werkt in een winkel. | He works in a shop.
@@ -180,7 +180,7 @@ mens | Hij is een aardig mens. | He's a nice person.
 half | Het is half drie. | It's half past two.
 weinig | Ik heb weinig tijd. | I have little time.
 tot ziens | Tot ziens, en bedankt! | Goodbye, and thanks!
-wonen | Ik woon in Utrecht. | I live in Utrecht.
+wonen | Ik woon in Groningen. | I live in Groningen.
 succes! | Succes morgen! | Good luck tomorrow!
 afspraak | Ik heb een afspraak bij de dokter. | I have an appointment with the doctor.
 lezen | Ik lees een boek. | I'm reading a book.
@@ -294,7 +294,7 @@ brengen | Ik breng je naar het station. | I'll take you to the station.
 heet | De soep is heet. | The soup is hot.
 plek | Is deze plek vrij? | Is this seat free?
 eerder | Kun je eerder komen? | Can you come earlier?
-sinds | Ik woon sinds vorig jaar in Utrecht. | I've been living in Utrecht since last year.
+sinds | Ik woon sinds vorig jaar in Haarlem. | I've been living in Haarlem since last year.
 land | Nederland is een klein land. | The Netherlands is a small country.
 hetzelfde | Ik wil hetzelfde, alstublieft. | I'd like the same, please.
 snappen | Ik snap het! | I get it!
@@ -365,7 +365,7 @@ buik | Ik heb pijn in mijn buik. | I have a stomach ache.
 nat | Mijn jas is nat. | My coat is wet.
 regen | De regen houdt niet op. | The rain won't stop.
 oor | Ik hoor niks met dit oor. | I can't hear anything with this ear.
-kaartje | Een kaartje naar Utrecht, alstublieft. | A ticket to Utrecht, please.
+kaartje | Een kaartje naar Amsterdam, alstublieft. | A ticket to Amsterdam, please.
 zacht | Dit bed is heel zacht. | This bed is very soft.
 sporten | Ik sport twee keer per week. | I exercise twice a week.
 kopje | Wil je een kopje thee? | Would you like a cup of tea?

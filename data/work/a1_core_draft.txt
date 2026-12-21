@@ -323,7 +323,7 @@ antwoorden | | | | verb | to answer | verbs | antwoord;antwoordt;antwoorden |
 eten | | | | verb/noun | to eat; food | food | eet;eten;at | to eat: ik eet, wij eten, ik at. food: het eten (always het)
 drinken | | | | verb | to drink | verbs | drink;drinkt;drinken;dronk | 
 slapen | | | | verb | to sleep | verbs | slaap;slaapt;slapen;sliep | 
-wonen | | | | verb | to live (somewhere) | verbs | woon;woont;wonen;woonde | ik woon in Utrecht
+wonen | | | | verb | to live (somewhere) | verbs | woon;woont;wonen;woonde | ik woon in Groningen
 werken | | | | verb | to work | verbs | werk;werkt;werken;werkte | 
 leren | | | | verb | to learn; to teach | verbs | leer;leert;leren;leerde | 
 studeren | | | | verb | to study | verbs | studeer;studeert;studeren | 
