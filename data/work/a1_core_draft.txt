@@ -67,7 +67,7 @@ mij | | | | pron | me | pronouns | | unstressed: me
 jou | | | | pron | you (object) | pronouns | | informal
 hem | | | | pron | him | pronouns | | 
 haar | | | | pron | her | pronouns | | also: hair (het haar)
-ons | | | | pron | us; our | pronouns | | onze before de-words
+ons | | | | pron | us; our | pronouns | | our: ons with het-words (ons huis), onze with de-words (onze auto)
 mijn | | | | pron | my | pronouns | | 
 jouw | | | | pron | your | pronouns | | informal; unstressed: je | informal, stressed
 uw | | | | pron | your | pronouns | | formal | formal
@@ -135,7 +135,7 @@ heel | | | | adv | very | grammar | |
 erg | | | | adv | very; really | grammar | | also: bad (dat is erg)
 veel | | | | adv | a lot; many; much | grammar | | 
 weinig | | | | adv | little; few | grammar | | | not much, few
-meer | | | | adv | more | grammar | | | a larger amount
+meer | | | | adv | more | grammar | | niet meer = not anymore | a larger amount
 een beetje | | | | adv | a little; a bit | grammar | | 
 te | | | | adv | too | grammar | | te duur = too expensive; also 'to' before a verb | too much, too big
 graag | | | | adv | gladly; with pleasure | grammar | | ik drink graag koffie = I like drinking coffee
@@ -236,8 +236,8 @@ familie | | de | families | noun | family; relatives | people | | het gezin = th
 vriend | | de | vrienden | noun | friend; boyfriend | people | | 
 vriendin | | de | vriendinnen | noun | friend (female); girlfriend | people | | 
 mens | | de | mensen | noun | person; human | people | | 
-meneer | | | | noun | sir; Mr | people | | 
-mevrouw | | | | noun | madam; Mrs; Ms | people | | 
+meneer | | de | meneren | noun | sir; Mr | people | | 
+mevrouw | | de | mevrouwen | noun | madam; Mrs; Ms | people | | 
 collega | | de | collega's | noun | colleague | people | | 
 opa | | de | opa's | noun | grandpa | people | | 
 oma | | de | oma's | noun | grandma | people | | 

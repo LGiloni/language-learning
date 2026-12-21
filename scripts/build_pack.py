@@ -57,10 +57,12 @@ def patterns(r):
     return [('phrase', ' ' + core + ' ', None)]
 
 used = set()
+own_texts = {' ' + norm(nl_) + ' ' for nl_, _ in own.values()}  # never reuse one of our own examples on another card
+
 def example(r):
     for kind, p, extra in patterns(r):
         for s in sents:
-            if s[1] in used: continue
+            if s[1] in used or s[4] in own_texts: continue
             if kind == 'forms':
                 if not (p & s[5]) or any(e not in s[5] for e in extra): continue
             elif p not in s[4]: continue
@@ -123,4 +125,6 @@ for r in outrows:
 same = [f"{m}: " + ', '.join(f"{r['dutch']}" + (f" [{r['cue']}]" if r['cue'] else '') for r in rs)
         for m, rs in mean.items() if len(rs) > 1 and len({r['cue'] for r in rs}) < len(rs)]
 print('same English, not told apart by a cue (fine for true synonyms):', *same, sep='\n  ')
+rep = [x for x, n in collections.Counter(r['example_nl'] for r in outrows if r['example_nl']).items() if n > 1]
+print('SAME EXAMPLE ON TWO CARDS:', rep) if rep else print('same example twice: none')
 print('de/het flags:', *flags, sep='\n  ') if flags else print('de/het: no conflicts')

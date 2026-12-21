@@ -371,7 +371,7 @@
 "theme": "talk",
 "note": "",
 "cue": "",
-"exNl": "Met mij gaat het goed en met jou?",
+"exNl": "Met mij gaat het goed, en met jou?",
 "exEn": "I'm fine, and you?"
 },
 {
@@ -807,7 +807,7 @@
 "note": "",
 "cue": "",
 "exNl": "Het is laat. Ik moet gaan.",
-"exEn": "It's late. I should go."
+"exEn": "It's late. I have to go."
 },
 {
 "id": "sorry",
@@ -1194,7 +1194,7 @@
 "pos": "pron",
 "en": "us; our",
 "theme": "pronouns",
-"note": "onze before de-words",
+"note": "our: ons with het-words (ons huis), onze with de-words (onze auto)",
 "cue": "",
 "exNl": "Dit is ons huis.",
 "exEn": "This is our house."
@@ -1314,10 +1314,10 @@
 "pos": "adv",
 "en": "more",
 "theme": "grammar",
-"note": "",
+"note": "niet meer = not anymore",
 "cue": "a larger amount",
-"exNl": "Ik wil het niet meer.",
-"exEn": "I don't want it anymore."
+"exNl": "Ik wil meer weten.",
+"exEn": "I want to know more."
 },
 {
 "id": "ik-begrijp-het-niet",
@@ -1332,7 +1332,7 @@
 "note": "",
 "cue": "",
 "exNl": "Ik begrijp het niet.",
-"exEn": "I do not understand."
+"exEn": "I don't understand."
 },
 {
 "id": "deze",
@@ -1677,7 +1677,7 @@
 "note": "informal",
 "cue": "",
 "exNl": "Hoi, hoe gaat het?",
-"exEn": "Hello, how are you?"
+"exEn": "Hi, how are you?"
 },
 {
 "id": "veel",
@@ -2809,8 +2809,8 @@
 "order": 188,
 "word": "meneer",
 "hint": "",
-"article": "",
-"plural": "",
+"article": "de",
+"plural": "meneren",
 "pos": "noun",
 "en": "sir; Mr",
 "theme": "people",
@@ -3327,7 +3327,7 @@
 "note": "",
 "cue": "",
 "exNl": "Het is vijf voor twee.",
-"exEn": "It's five till two."
+"exEn": "It's five to two."
 },
 {
 "id": "welterusten",
@@ -3552,7 +3552,7 @@
 "note": "",
 "cue": "",
 "exNl": "Spreekt u Engels?",
-"exEn": "Can you speak English?"
+"exEn": "Do you speak English?"
 },
 {
 "id": "een-momentje",
@@ -3724,8 +3724,8 @@
 "order": 249,
 "word": "mevrouw",
 "hint": "",
-"article": "",
-"plural": "",
+"article": "de",
+"plural": "mevrouwen",
 "pos": "noun",
 "en": "madam; Mrs; Ms",
 "theme": "people",
@@ -3791,8 +3791,8 @@
 "theme": "home",
 "note": "",
 "cue": "",
-"exNl": "Het bed is nog niet gemaakt.",
-"exEn": "The bed has not been made up yet."
+"exNl": "Het bed is nog niet opgemaakt.",
+"exEn": "The bed hasn't been made yet."
 },
 {
 "id": "lopen",
@@ -4241,8 +4241,8 @@
 "theme": "things",
 "note": "",
 "cue": "",
-"exNl": "Ik hou van de hond.",
-"exEn": "I like the dog."
+"exNl": "De hond slaapt.",
+"exEn": "The dog is sleeping."
 },
 {
 "id": "rijden",
@@ -4301,8 +4301,8 @@
 "theme": "food",
 "note": "twee koffies = two coffees",
 "cue": "",
-"exNl": "Maar de koffie is niet goed.",
-"exEn": "But the coffee's not good."
+"exNl": "De koffie is lekker.",
+"exEn": "The coffee is good."
 },
 {
 "id": "ziek",
@@ -5037,7 +5037,7 @@
 "note": "",
 "cue": "",
 "exNl": "Je mag op de stoel zitten.",
-"exEn": "You may sit down in the chair."
+"exEn": "You can sit on the chair."
 },
 {
 "id": "rechts",
@@ -5637,7 +5637,7 @@
 "note": "a very Dutch word: a warm, sociable atmosphere",
 "cue": "",
 "exNl": "Het is hier gezellig.",
-"exEn": "It's cozy in here."
+"exEn": "It's cosy here."
 },
 {
 "id": "fiets",
@@ -5741,8 +5741,8 @@
 "theme": "food",
 "note": "",
 "cue": "",
-"exNl": "Het ei is hard.",
-"exEn": "The egg is hard."
+"exNl": "Het ei is lekker.",
+"exEn": "The egg is tasty."
 },
 {
 "id": "boodschappen",
@@ -5862,7 +5862,7 @@
 "note": "",
 "cue": "",
 "exNl": "Wat wil je voor het avondeten?",
-"exEn": "What would you like for supper?"
+"exEn": "What would you like for dinner?"
 },
 {
 "id": "geel",

@@ -235,3 +235,17 @@ aardappel | We eten vis met aardappelen. | We're having fish with potatoes.
 goedenavond | Goedenavond! Hoe gaat het? | Good evening! How are you?
 weer | Het weer is weer slecht. | The weather is bad again.
 eten | Het eten is klaar, we gaan eten! | The food is ready, let's eat!
+goed, en met jou? | Met mij gaat het goed, en met jou? | I'm fine, and you?
+moeten | Het is laat. Ik moet gaan. | It's late. I have to go.
+meer | Ik wil meer weten. | I want to know more.
+hoi | Hoi, hoe gaat het? | Hi, how are you?
+vijf | Het is vijf voor twee. | It's five to two.
+spreekt u Engels? | Spreekt u Engels? | Do you speak English?
+bed | Het bed is nog niet opgemaakt. | The bed hasn't been made yet.
+hond | De hond slaapt. | The dog is sleeping.
+koffie | De koffie is lekker. | The coffee is good.
+stoel | Je mag op de stoel zitten. | You can sit on the chair.
+gezellig | Het is hier gezellig. | It's cosy here.
+ei | Het ei is lekker. | The egg is tasty.
+avondeten | Wat wil je voor het avondeten? | What would you like for dinner?
+ik begrijp het niet | Ik begrijp het niet. | I don't understand.
