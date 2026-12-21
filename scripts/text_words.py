@@ -1,7 +1,7 @@
 """Words in a subtitle file, ebook or text, counted by base word and marked against our packs.
 Reads .srt/.vtt subtitles, .epub ebooks and .txt files (one or more; a folder reads every such file in it).
 Prints how much of the text our packs cover, and writes a TSV: word, count, status, level, spoken rank,
-example line from the text. Status: A1 (in the A1 pack), B2 (batch 2 draft), new.
+example line from the text. Status: A1 (in the app pack), B2 (a next batch draft, batch2_draft.txt, if one is waiting), new.
 With --progress backup.json (the app's Backup file) it also says how much you already know.
 Needs data/work/wiktionary/nl_forms.tsv (python -I scripts/lemma_map.py).
 Usage: python -I scripts/text_words.py FILE_OR_FOLDER... [--out words.tsv] [--progress backup.json] [--top 40]"""

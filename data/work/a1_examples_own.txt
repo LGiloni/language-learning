@@ -249,3 +249,157 @@ gezellig | Het is hier gezellig. | It's cosy here.
 ei | Het ei is lekker. | The egg is tasty.
 avondeten | Wat wil je voor het avondeten? | What would you like for dinner?
 ik begrijp het niet | Ik begrijp het niet. | I don't understand.
+
+doe maar | "Mag ik even bellen?" "Ja, doe maar." | "Can I make a quick call?" "Yes, go ahead."
+tot zo | Ik ga even naar de winkel. Tot zo! | I'm just going to the shop. See you in a bit!
+nog een keer | Ik zeg het nog een keer. | I'll say it once more.
+even kijken | Even kijken... ja, morgen kan ik. | Let me see... yes, I can do tomorrow.
+een paar | Ik blijf een paar dagen. | I'm staying a few days.
+maak je geen zorgen | Maak je geen zorgen, het komt goed. | Don't worry, it'll be fine.
+laten | Ik laat mijn fiets thuis. | I'm leaving my bike at home.
+eens | Kijk eens, dit is mijn nieuwe fiets. | Look, this is my new bike.
+nou | Nou, ik ga naar huis. | Well, I'm going home.
+iemand | Is er iemand thuis? | Is anyone home?
+net | Ik ben net thuis. | I've just got home.
+welkom! | Welkom in Nederland! | Welcome to the Netherlands!
+allemaal | Ze komen allemaal. | They're all coming.
+keer | Dit is de laatste keer. | This is the last time.
+veel plezier! | Veel plezier op het feest! | Have fun at the party!
+beter | Het gaat al beter. | I'm already feeling better.
+genoeg | Ik heb genoeg gegeten. | I've eaten enough.
+elkaar | We kennen elkaar al lang. | We've known each other for a long time.
+eerste | Dit is mijn eerste les. | This is my first lesson.
+steeds | Het wordt steeds kouder. | It's getting colder and colder.
+helemaal | Ik ben het helemaal vergeten. | I completely forgot.
+ik heb honger | Ik heb honger. | I'm hungry.
+lijken | Je lijkt op je moeder. | You look like your mother.
+ooit | Ben je ooit in Amsterdam geweest? | Have you ever been to Amsterdam?
+gek | Ben je gek? | Are you crazy?
+hand | Mijn hand doet pijn. | My hand hurts.
+zelf | Ik doe het zelf. | I'll do it myself.
+geleden | Dat was twee jaar geleden. | That was two years ago.
+wereld | Het is de mooiste stad van de wereld. | It's the most beautiful city in the world.
+eerst | Ik moet eerst even bellen. | I need to make a call first.
+eigen | Ik heb mijn eigen kamer. | I have my own room.
+fijn weekend! | Tot maandag, fijn weekend! | See you on Monday, have a nice weekend!
+halen | Ik haal even brood. | I'm just going to get some bread.
+manier | Op deze manier gaat het sneller. | It goes faster this way.
+hoofd | Hij schudt zijn hoofd. | He shakes his head.
+daarom | Daarom hou ik van je. | That's why I love you.
+gebeuren | Wat is er gebeurd? | What happened?
+volgens | Volgens mij is het al laat. | I think it's already late.
+proberen | Ik probeer het. | I'll try.
+zetten | Ik zet koffie. | I'm making coffee.
+brengen | Ik breng je naar het station. | I'll take you to the station.
+heet | De soep is heet. | The soup is hot.
+plek | Is deze plek vrij? | Is this seat free?
+eerder | Kun je eerder komen? | Can you come earlier?
+sinds | Ik woon sinds vorig jaar in Utrecht. | I've been living in Utrecht since last year.
+land | Nederland is een klein land. | The Netherlands is a small country.
+hetzelfde | Ik wil hetzelfde, alstublieft. | I'd like the same, please.
+snappen | Ik snap het! | I get it!
+waarschijnlijk | Het gaat waarschijnlijk regenen. | It's probably going to rain.
+terwijl | Ik luister naar muziek terwijl ik werk. | I listen to music while I work.
+hart | Zijn hart klopt snel. | His heart is beating fast.
+vol | De trein is vol. | The train is full.
+baas | Mijn baas is aardig. | My boss is nice.
+gezicht | Ik was mijn gezicht. | I'm washing my face.
+wakker | Ben je al wakker? | Are you awake yet?
+dezelfde | We wonen in dezelfde straat. | We live on the same street.
+delen | Zullen we de pizza delen? | Shall we share the pizza?
+vallen | Ik ben van de fiets gevallen. | I fell off my bike.
+buurt | Woon je hier in de buurt? | Do you live around here?
+baan | Ik heb een nieuwe baan. | I have a new job.
+inderdaad | Ja, dat is inderdaad duur. | Yes, that is indeed expensive.
+tijdens | Tijdens de les praat ik Nederlands. | During the lesson I speak Dutch.
+mond | Doe je mond open. | Open your mouth.
+liever | Ik zeg het liever niet. | I'd rather not say.
+vanaf | Vanaf maandag werk ik thuis. | From Monday on I'm working from home.
+ontmoeten | Ik heb haar op het werk ontmoet. | I met her at work.
+allebei | We komen allebei uit Spanje. | We're both from Spain.
+minder | Ik wil minder suiker. | I want less sugar.
+nergens | Ik kan mijn sleutel nergens vinden. | I can't find my key anywhere.
+noemen | Ze noemen hem Bob. | They call him Bob.
+boos | Je vrouw is boos op je. | Your wife is angry with you.
+persoon | Een tafel voor één persoon, alstublieft. | A table for one, please.
+normaal | Dat is heel normaal. | That's completely normal.
+winnen | Wie heeft er gewonnen? | Who won?
+leggen | Leg het boek op de tafel. | Put the book on the table.
+vroeger | Vroeger woonde ik in Rome. | I used to live in Rome.
+ongeveer | Het is ongeveer tien minuten lopen. | It's about ten minutes on foot.
+lief | Wat lief van je! | How sweet of you!
+bekend | Amsterdam is heel bekend. | Amsterdam is very well known.
+ik ben verdwaald | Sorry, ik ben verdwaald. Waar is het station? | Sorry, I'm lost. Where is the station?
+vertrekken | De trein vertrekt om acht uur. | The train leaves at eight.
+verkopen | Ze verkopen hier fietsen. | They sell bikes here.
+rug | Mijn rug doet pijn. | My back hurts.
+dragen | Ik draag een jas. | I'm wearing a coat.
+prijs | Wat is de prijs? | What's the price?
+reis | De reis duurt twee uur. | The trip takes two hours.
+oog | Ik heb iets in mijn oog. | I've got something in my eye.
+arm | Hij heeft zijn arm gebroken. | He broke his arm.
+kaart | Heeft u een kaart van de stad? | Do you have a map of the city?
+zon | De zon schijnt. | The sun is shining.
+zee | We gaan naar de zee. | We're going to the seaside.
+muur | De foto hangt aan de muur. | The photo is hanging on the wall.
+tante | Mijn tante woont in Rotterdam. | My aunt lives in Rotterdam.
+neus | Hij heeft een grote neus. | He has a big nose.
+hangen | Mijn jas hangt daar. | My coat is hanging over there.
+been | Ik sta op één been. | I'm standing on one leg.
+verjaardag | Wanneer is je verjaardag? | When is your birthday?
+zingen | Ze zingt heel mooi. | She sings beautifully.
+knap | Hij is knap. | He's good-looking.
+ijs | Het ijs is lekker. | The ice cream is good.
+glas | Mag ik een glas water? | Can I have a glass of water?
+voet | Ik ga te voet. | I'm going on foot.
+vieren | We vieren mijn verjaardag. | We're celebrating my birthday.
+wind | Er is veel wind vandaag. | It's very windy today.
+jas | Doe je jas aan, het is koud. | Put your coat on, it's cold.
+openen | De winkel opent om negen uur. | The shop opens at nine.
+afspreken | Zullen we morgen afspreken? | Shall we meet up tomorrow?
+opstaan | Ik sta elke dag om zeven uur op. | I get up at seven every day.
+kip | We eten kip met rijst. | We're having chicken with rice.
+zwemmen | Kun je zwemmen? | Can you swim?
+aankomen | Hoe laat komt de trein aan? | What time does the train arrive?
+buik | Ik heb pijn in mijn buik. | I have a stomach ache.
+nat | Mijn jas is nat. | My coat is wet.
+regen | De regen houdt niet op. | The rain won't stop.
+oor | Ik hoor niks met dit oor. | I can't hear anything with this ear.
+kaartje | Een kaartje naar Utrecht, alstublieft. | A ticket to Utrecht, please.
+zacht | Dit bed is heel zacht. | This bed is very soft.
+sporten | Ik sport twee keer per week. | I exercise twice a week.
+kopje | Wil je een kopje thee? | Would you like a cup of tea?
+euro | Een koffie kost drie euro. | A coffee costs three euros.
+kwart | Het is kwart over drie. | It's quarter past three.
+broodje | Ik koop een broodje op het station. | I'm buying a sandwich at the station.
+kan ik pinnen? | Kan ik hier pinnen? | Can I pay by card here?
+schoen | Waar is mijn andere schoen? | Where is my other shoe?
+kwartier | De bus komt over een kwartier. | The bus comes in fifteen minutes.
+bruin | Hij heeft bruine ogen. | He has brown eyes.
+trui | Ik draag een warme trui. | I'm wearing a warm jumper.
+beterschap! | Ben je ziek? Beterschap! | Are you ill? Get well soon!
+bon | Mag ik de bon? | Can I have the receipt?
+vertraging | De trein heeft vertraging. | The train is delayed.
+gemeente | Ik moet naar de gemeente. | I have to go to the town hall.
+zeventien | Mijn zus is zeventien. | My sister is seventeen.
+plein | Het café is aan het plein. | The café is on the square.
+boterham | Ik eet een boterham met kaas. | I'm eating a cheese sandwich.
+halte | Ik stap uit bij de volgende halte. | I'm getting off at the next stop.
+bakker | Ik haal brood bij de bakker. | I'm getting bread at the bakery.
+pinnen | Ik pin altijd. | I always pay by card.
+perron | Ik wacht op het perron. | I'm waiting on the platform.
+huisarts | Bel eerst de huisarts. | Call the GP first.
+gracht | We wonen aan een gracht. | We live on a canal.
+hagelslag | Ik eet brood met hagelslag. | I'm eating bread with chocolate sprinkles.
+zo'n | Wat een mooi huis! Ik wil ook zo'n huis. | What a nice house! I want a house like that too.
+herfst | Ik hou van de herfst. | I love autumn.
+grijs | Ik heb grijs haar. | I have grey hair.
+kassa | Waar is de kassa? | Where's the checkout?
+vertellen | Dat kan ik je niet vertellen. | I can't tell you that.
+verliezen | Ik wil je niet verliezen. | I don't want to lose you.
+vreemd | Ik vind dat niet vreemd. | I don't think that's strange.
+dertien | Ik woon op nummer dertien. | I live at number thirteen.
+regenen | Als het regent, ga ik niet. | If it rains, I'm not going.
+vies | De keuken is vies. | The kitchen is dirty.
+gezond | Fruit is gezond. | Fruit is healthy.
+computer | Ik werk op de computer. | I'm working on the computer.

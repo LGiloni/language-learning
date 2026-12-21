@@ -397,3 +397,323 @@ groen | | | | adj | green | colours | |
 geel | | | | adj | yellow | colours | | 
 zwart | | | | adj | black | colours | | 
 wit | | | | adj | white | colours | | 
+
+# --- batch 2 (added 2026-12-21) ---
+me | | | | pron | me | pronouns | | unstressed form of mij | unstressed
+mee | | | | adv | along; with (someone) | grammar | | ga je mee? = are you coming along?
+terug | | | | adv | back | grammar | | ik ben zo terug = I'll be right back
+laten | | | | verb | to let; to leave (something) | verbs | laat;laten;liet;lieten | laat maar = never mind
+nou | | | | interj | well; so | talk | | very common at the start of a sentence
+eens | | | | adv | once; (softens a request) | grammar | | kijk eens = have a look
+iemand | | | | pron | someone; anyone | pronouns | |
+toen | | | | adv/conj | then (in the past); when (in the past) | time | | toen ik jong was = when I was young
+net | | | | adv | just (a moment ago) | time | | ik ben net thuis = I've just got home
+zeker | | | | adj/adv | sure; certainly | talk | |
+allemaal | | | | adv | all; all of them | grammar | | we gaan allemaal = we're all going
+keer | | de | keren | noun | time (once, twice) | time | | één keer = once; twee keer = twice
+zoals | | | | conj | like; as | grammar | | zoals altijd = as always
+anders | | | | adv | otherwise; different | grammar | |
+niks | | | | pron | nothing | grammar | | spoken form of niets | spoken
+genoeg | | | | adv | enough | grammar | |
+binnen | | | | adv/prep | inside; within | places | |
+buiten | | | | adv/prep | outside | places | |
+elkaar | | | | pron | each other | pronouns | |
+steeds | | | | adv | constantly; more and more | time | | steeds beter = better and better; nog steeds = still
+helemaal | | | | adv | completely; totally | grammar | | helemaal niet = not at all
+ooit | | | | adv | ever; one day | time | |
+een paar | | | | phrase | a few; a couple of | grammar | | het paar = the pair (plural paren)
+zelf | | | | pron | myself; yourself; (one)self | pronouns | | ik doe het zelf = I'll do it myself
+geleden | | | | adv | ago | time | | twee jaar geleden = two years ago
+eerst | | | | adv | first | time | | eerst ..., dan ... = first ..., then ... | before something else
+eigen | | | | adj | own | grammar | | mijn eigen kamer = my own room
+precies | | | | adv | exactly | talk | |
+verder | | | | adv | further; furthermore | grammar | | verder nog iets? = anything else?
+daarom | | | | adv | that's why | grammar | |
+volgens | | | | prep | according to | grammar | | volgens mij = I think
+vanavond | | | | adv | tonight; this evening | time | |
+vanmorgen | | | | adv | this morning | time | |
+gisteravond | | | | adv | last night; yesterday evening | time | |
+ergens | | | | adv | somewhere | places | |
+nergens | | | | adv | nowhere | places | |
+overal | | | | adv | everywhere | places | |
+voordat | | | | conj | before | time | | joins two sentences; the verb goes to the end | joining two sentences
+eerder | | | | adv | earlier | time | |
+sinds | | | | prep | since | time | |
+hetzelfde | | | | pron | the same | grammar | | with het-words; dezelfde with de-words | with het-words
+dezelfde | | | | pron | the same | grammar | | with de-words and plurals; hetzelfde with het-words | with de-words and plurals
+waarschijnlijk | | | | adv | probably | talk | |
+bezig | | | | adj | busy (doing something) | adjectives | | ik ben bezig = I'm busy with something
+terwijl | | | | conj | while | time | |
+duidelijk | | | | adj | clear | adjectives | |
+meteen | | | | adv | immediately; right away | time | |
+tijdens | | | | prep | during | time | |
+daarna | | | | adv | after that; afterwards | time | |
+liever | | | | adv | rather | grammar | | ik drink liever thee = I'd rather have tea
+vanaf | | | | prep | from (starting at) | time | | vanaf maandag = from Monday on
+minder | | | | adv | less; fewer | grammar | |
+opnieuw | | | | adv | again (from the start) | time | |
+ongeveer | | | | adv | about; roughly | grammar | | | roughly
+meestal | | | | adv | usually; mostly | time | |
+helaas | | | | adv | unfortunately | talk | |
+binnenkort | | | | adv | soon | time | | | in the coming days or weeks
+vroeger | | | | adv | in the past; used to | time | | vroeger woonde ik in Rome = I used to live in Rome
+vooral | | | | adv | especially; mainly | grammar | |
+trouwens | | | | adv | by the way | talk | |
+inderdaad | | | | adv | indeed | talk | | | agreeing
+zo'n | | | | pron | such a | grammar | | zo'n mooi huis = such a nice house
+allebei | | | | pron | both | pronouns | |
+elke | | | | pron | every; each | grammar | | elk before het-words: elk jaar
+hoelang | | | | q | how long (time) | questions | | hoelang duurt het? = how long does it take?
+vertellen | | | | verb | to tell | verbs | vertel;vertelt;vertellen;vertelde |
+zorgen | | | | verb | to take care (of); to make sure | verbs | zorg;zorgt;zorgen;zorgde | zorgen voor = to take care of; zich zorgen maken = to worry
+halen | | | | verb | to fetch; to go and get; to catch (a train) | verbs | haal;haalt;halen;haalde |
+brengen | | | | verb | to bring; to take (somewhere) | verbs | breng;brengt;brengen;bracht |
+geloven | | | | verb | to believe | verbs | geloof;gelooft;geloven;geloofde |
+proberen | | | | verb | to try | verbs | probeer;probeert;proberen;probeerde |
+vergeten | | | | verb | to forget | verbs | vergeet;vergeten;vergat |
+gebeuren | | | | verb | to happen | verbs | gebeurt;gebeuren;gebeurde | wat is er gebeurd? = what happened?
+pakken | | | | verb | to take; to grab | verbs | pak;pakt;pakken;pakte |
+vallen | | | | verb | to fall | verbs | val;valt;vallen;viel |
+zetten | | | | verb | to put (standing); to make (coffee, tea) | verbs | zet;zetten;zette | koffie zetten = to make coffee
+leggen | | | | verb | to put (lying down); to lay | verbs | leg;legt;leggen;legde |
+veranderen | | | | verb | to change | verbs | verander;verandert;veranderen;veranderde |
+ontmoeten | | | | verb | to meet | verbs | ontmoet;ontmoeten;ontmoette |
+noemen | | | | verb | to call; to name | verbs | noem;noemt;noemen;noemde |
+voelen | | | | verb | to feel | verbs | voel;voelt;voelen;voelde | ik voel me goed = I feel good
+trouwen | | | | verb | to marry; to get married | verbs | trouw;trouwt;trouwen;trouwde |
+winnen | | | | verb | to win | verbs | win;wint;winnen;won |
+verliezen | | | | verb | to lose | verbs | verlies;verliest;verliezen;verloor |
+sturen | | | | verb | to send | verbs | stuur;stuurt;sturen;stuurde |
+lijken | | | | verb | to seem; to look like | verbs | lijk;lijkt;lijken;leek | het lijkt me leuk = I think it would be nice
+vertrekken | | | | verb | to depart; to leave | verbs | vertrek;vertrekt;vertrekken;vertrok |
+verkopen | | | | verb | to sell | verbs | verkoop;verkoopt;verkopen;verkocht |
+missen | | | | verb | to miss | verbs | mis;mist;missen;miste |
+dragen | | | | verb | to carry; to wear | verbs | draag;draagt;dragen;droeg |
+herinneren | | | | verb | to remember; to remind | verbs | herinner;herinnert;herinneren;herinnerde | ik herinner me = I remember
+delen | | | | verb | to share; to divide | verbs | deel;deelt;delen;deelde |
+vliegen | | | | verb | to fly | verbs | vlieg;vliegt;vliegen;vloog |
+dansen | | | | verb | to dance | verbs | dans;danst;dansen;danste |
+lachen | | | | verb | to laugh | verbs | lach;lacht;lachen;lachte |
+huilen | | | | verb | to cry | verbs | huil;huilt;huilen;huilde |
+kiezen | | | | verb | to choose | verbs | kies;kiest;kiezen;koos |
+sluiten | | | | verb | to close | verbs | sluit;sluiten;sloot |
+openen | | | | verb | to open | verbs | opent;openen;opende | spoken more often: opendoen
+uitleggen | | | | verb | to explain | verbs | uitleggen;uitgelegd | separable: ik leg het uit = I'll explain it
+rennen | | | | verb | to run | verbs | ren;rent;rennen;rende |
+verdienen | | | | verb | to earn; to deserve | verbs | verdien;verdient;verdienen;verdiende |
+zingen | | | | verb | to sing | verbs | zing;zingt;zingen;zong |
+duren | | | | verb | to last; to take (time) | verbs | duurt;duren;duurde | hoelang duurt het? = how long does it take?
+hangen | | | | verb | to hang | verbs | hang;hangt;hangen;hing |
+gooien | | | | verb | to throw | verbs | gooi;gooit;gooien;gooide |
+bouwen | | | | verb | to build | verbs | bouw;bouwt;bouwen;bouwde |
+hopen | | | | verb | to hope | verbs | hoop;hoopt;hopen;hoopte |
+vieren | | | | verb | to celebrate | verbs | viert;vieren;vierde |
+passen | | | | verb | to fit; to try on | verbs | past;passen;paste |
+regenen | | | | verb | to rain | verbs | regent;regenen;regende | het regent = it's raining
+zwemmen | | | | verb | to swim | verbs | zwem;zwemt;zwemmen;zwom |
+wassen | | | | verb | to wash | verbs | wast;wassen;waste |
+schoonmaken | | | | verb | to clean | verbs | schoonmaken;schoongemaakt | separable: ik maak het schoon
+sporten | | | | verb | to exercise; to do sports | verbs | sport;sporten;sportte |
+bestellen | | | | verb | to order | verbs | bestel;bestelt;bestellen;bestelde |
+pinnen | | | | verb | to pay by card | shopping | pin;pint;pinnen;pinde | kan ik pinnen? = can I pay by card?
+afspreken | | | | verb | to arrange to meet; to agree | verbs | afspreken;afgesproken | separable: we spreken af om acht uur
+opstaan | | | | verb | to get up | verbs | opstaan;opgestaan | separable: ik sta om zeven uur op
+aankomen | | | | verb | to arrive | verbs | aankomen;aangekomen | separable: de trein komt om tien uur aan
+snappen | | | | verb | to understand; to get it | verbs | snap;snapt;snappen;snapte | spoken, informal for begrijpen | informal
+hand | | de | handen | noun | hand | body | |
+hoofd | | het | hoofden | noun | head | body | |
+oog | | het | ogen | noun | eye | body | |
+oor | | het | oren | noun | ear | body | |
+neus | | de | neuzen | noun | nose | body | |
+mond | | de | monden | noun | mouth | body | |
+arm | | de | armen | noun | arm | body | | also adjective: arm = poor
+been | | het | benen | noun | leg | body | |
+voet | | de | voeten | noun | foot | body | |
+buik | | de | buiken | noun | belly; stomach | body | |
+rug | | de | ruggen | noun | back (body) | body | |
+tand | | de | tanden | noun | tooth | body | |
+gezicht | | het | gezichten | noun | face | body | |
+hart | | het | harten | noun | heart | body | |
+gezin | | het | gezinnen | noun | family (parents and children) | people | | familie = the wider family
+oom | | de | ooms | noun | uncle | people | |
+tante | | de | tantes | noun | aunt | people | |
+baby | | de | baby's | noun | baby | people | |
+buurman | | de | buurmannen | noun | neighbour | people | | de buren = the neighbours; a female neighbour: de buurvrouw
+persoon | | de | personen | noun | person | people | |
+baas | | de | bazen | noun | boss | people | |
+leraar | | de | leraren | noun | teacher | people | | a female teacher: de lerares
+politie | | de | | noun | police | people | |
+wereld | | de | werelden | noun | world | places | |
+land | | het | landen | noun | country; land | places | |
+plek | | de | plekken | noun | place; spot | places | |
+buurt | | de | buurten | noun | neighbourhood | places | |
+kerk | | de | kerken | noun | church | places | |
+strand | | het | stranden | noun | beach | places | |
+bos | | het | bossen | noun | forest; woods | places | |
+zee | | de | zeeën | noun | sea | places | |
+markt | | de | markten | noun | market | places | |
+bakker | | de | bakkers | noun | baker; bakery | places | | naar de bakker = to the bakery
+apotheek | | de | apotheken | noun | pharmacy | places | |
+huisarts | | de | huisartsen | noun | GP; family doctor | places | | in the Netherlands you see your huisarts first
+gemeente | | de | gemeenten | noun | municipality; town hall | places | | plural also gemeentes; where you register your address
+bibliotheek | | de | bibliotheken | noun | library | places | |
+museum | | het | musea | noun | museum | places | | plural also museums
+zwembad | | het | zwembaden | noun | swimming pool | places | |
+tuin | | de | tuinen | noun | garden | home | |
+balkon | | het | balkons | noun | balcony | home | |
+plein | | het | pleinen | noun | square (in a town) | places | |
+brug | | de | bruggen | noun | bridge | places | |
+gracht | | de | grachten | noun | canal (in a city) | places | |
+hotel | | het | hotels | noun | hotel | places | |
+foto | | de | foto's | noun | photo | things | |
+kaart | | de | kaarten | noun | map; card | things | |
+kaartje | | het | kaartjes | noun | ticket | transport | |
+brief | | de | brieven | noun | letter | things | |
+computer | | de | computers | noun | computer | things | |
+krant | | de | kranten | noun | newspaper | things | |
+glas | | het | glazen | noun | glass | food | |
+fles | | de | flessen | noun | bottle | food | |
+doos | | de | dozen | noun | box | things | |
+bord | | het | borden | noun | plate; sign | food | |
+mes | | het | messen | noun | knife | food | |
+vork | | de | vorken | noun | fork | food | |
+lepel | | de | lepels | noun | spoon | food | |
+kopje | | het | kopjes | noun | cup | food | | een kopje koffie = a cup of coffee
+broek | | de | broeken | noun | trousers; pants | things | | one broek = one pair of trousers
+jas | | de | jassen | noun | coat; jacket | things | |
+jurk | | de | jurken | noun | dress | things | |
+schoen | | de | schoenen | noun | shoe | things | |
+trui | | de | truien | noun | sweater; jumper | things | |
+cadeau | | het | cadeaus | noun | present; gift | things | |
+licht | | | | noun/adj | light | things | | het licht = the light; licht = light (not dark, not heavy)
+muur | | de | muren | noun | wall | home | |
+trap | | de | trappen | noun | stairs | home | |
+lift | | de | liften | noun | lift; elevator | home | |
+dak | | het | daken | noun | roof | home | |
+boom | | de | bomen | noun | tree | places | |
+bloem | | de | bloemen | noun | flower | things | |
+film | | de | films | noun | film; movie | things | |
+nummer | | het | nummers | noun | number; song | things | |
+verhaal | | het | verhalen | noun | story | things | |
+manier | | de | manieren | noun | way; manner | grammar | |
+pijn | | de | pijnen | noun | pain | body | | ik heb pijn = it hurts
+taart | | de | taarten | noun | cake; pie | food | |
+boterham | | de | boterhammen | noun | slice of bread; sandwich | food | | the typical Dutch lunch
+broodje | | het | broodjes | noun | bread roll; sandwich | food | |
+soep | | de | soepen | noun | soup | food | |
+rijst | | de | | noun | rice | food | |
+kip | | de | kippen | noun | chicken | food | |
+suiker | | de | | noun | sugar | food | |
+zout | | het | | noun | salt | food | |
+banaan | | de | bananen | noun | banana | food | |
+sinaasappel | | de | sinaasappels | noun | orange (fruit) | food | | plural also sinaasappelen
+tomaat | | de | tomaten | noun | tomato | food | |
+sap | | het | sappen | noun | juice | food | |
+ijs | | het | | noun | ice; ice cream | food | |
+hagelslag | | de | | noun | chocolate sprinkles | food | | very Dutch: on bread for breakfast
+zon | | de | | noun | sun | weather | |
+regen | | de | | noun | rain | weather | |
+sneeuw | | de | | noun | snow | weather | |
+wind | | de | winden | noun | wind | weather | |
+zomer | | de | zomers | noun | summer | time | |
+winter | | de | winters | noun | winter | time | |
+lente | | de | lentes | noun | spring | time | |
+herfst | | de | herfsten | noun | autumn | time | |
+verjaardag | | de | verjaardagen | noun | birthday | time | |
+kwartier | | het | kwartieren | noun | quarter of an hour | time | | over een kwartier = in fifteen minutes
+kwart | | het | kwarten | noun | quarter | time | | kwart over drie = quarter past three
+baan | | de | banen | noun | job | people | |
+bedrijf | | het | bedrijven | noun | company | people | |
+prijs | | de | prijzen | noun | price; prize | shopping | |
+kassa | | de | kassa's | noun | checkout; till | shopping | |
+bon | | de | bonnen | noun | receipt | shopping | | spoken also: het bonnetje
+euro | | de | euro's | noun | euro | shopping | | tien euro (no -s after a number)
+vliegtuig | | het | vliegtuigen | noun | plane | transport | |
+boot | | de | boten | noun | boat | transport | |
+taxi | | de | taxi's | noun | taxi | transport | |
+metro | | de | metro's | noun | metro; underground | transport | |
+reis | | de | reizen | noun | trip; journey | transport | |
+vertraging | | de | vertragingen | noun | delay | transport | | you hear it a lot at the station
+perron | | het | perrons | noun | platform | transport | |
+halte | | de | haltes | noun | stop (bus, tram) | transport | | de bushalte = the bus stop
+gek | | | | adj | crazy; mad | adjectives | |
+geweldig | | | | adj | amazing; fantastic | adjectives | |
+bang | | | | adj | afraid; scared | adjectives | | bang voor = afraid of
+veilig | | | | adj | safe | adjectives | |
+vol | | | | adj | full | adjectives | |
+eerlijk | | | | adj | honest; fair | adjectives | |
+fout | | | | adj | wrong | adjectives | | de fout = the mistake
+stil | | | | adj | quiet; silent | adjectives | | | silent
+boos | | | | adj | angry | adjectives | |
+grappig | | | | adj | funny | adjectives | |
+normaal | | | | adj | normal | adjectives | |
+vreemd | | | | adj | strange; foreign | adjectives | |
+perfect | | | | adj | perfect | adjectives | |
+slim | | | | adj | smart; clever | adjectives | |
+lief | | | | adj | sweet; kind | adjectives | |
+bekend | | | | adj | well-known; familiar | adjectives | |
+raar | | | | adj | weird; odd | adjectives | |
+sterk | | | | adj | strong | adjectives | |
+gevaarlijk | | | | adj | dangerous | adjectives | |
+dom | | | | adj | stupid | adjectives | |
+zwaar | | | | adj | heavy; hard (difficult) | adjectives | |
+kapot | | | | adj | broken | adjectives | |
+hoog | | | | adj | high | adjectives | |
+laag | | | | adj | low | adjectives | |
+leeg | | | | adj | empty | adjectives | |
+heerlijk | | | | adj | delicious; lovely | adjectives | |
+donker | | | | adj | dark | adjectives | |
+knap | | | | adj | good-looking; skilful | adjectives | |
+gratis | | | | adj | free (no cost) | shopping | | vrij = free (not busy)
+schoon | | | | adj | clean | adjectives | |
+vies | | | | adj | dirty; disgusting | adjectives | |
+ver | | | | adj | far | adjectives | |
+dichtbij | | | | adv | close by; nearby | places | |
+interessant | | | | adj | interesting | adjectives | |
+hard | | | | adj | hard; loud; fast | adjectives | |
+zacht | | | | adj | soft; quiet (sound) | adjectives | |
+heet | | | | adj | hot | adjectives | | also: ik heet ... = my name is ... | very hot
+nat | | | | adj | wet | adjectives | |
+droog | | | | adj | dry | adjectives | |
+gezond | | | | adj | healthy | adjectives | |
+saai | | | | adj | boring | adjectives | |
+lelijk | | | | adj | ugly | adjectives | |
+dik | | | | adj | fat; thick | adjectives | |
+dun | | | | adj | thin | adjectives | |
+wakker | | | | adj | awake | adjectives | |
+verliefd | | | | adj | in love | adjectives | | verliefd op = in love with
+beter | | | | adj | better | adjectives | |
+bruin | | | | adj | brown | colours | |
+grijs | | | | adj | grey | colours | |
+oranje | | | | adj | orange | colours | | the Dutch national colour
+roze | | | | adj | pink | colours | |
+paars | | | | adj | purple | colours | |
+dertien | | | | num | thirteen | numbers | |
+veertien | | | | num | fourteen | numbers | |
+vijftien | | | | num | fifteen | numbers | |
+zestien | | | | num | sixteen | numbers | |
+zeventien | | | | num | seventeen | numbers | |
+achttien | | | | num | eighteen | numbers | |
+negentien | | | | num | nineteen | numbers | |
+dertig | | | | num | thirty | numbers | |
+veertig | | | | num | forty | numbers | |
+vijftig | | | | num | fifty | numbers | |
+eerste | | | | num | first | numbers | | de eerste keer = the first time | the first, second, ...
+ik heb honger | | | | phrase | I'm hungry | talk | |
+ik heb dorst | | | | phrase | I'm thirsty | talk | |
+wat is er? | | | | phrase | what's wrong?; what's up? | talk | |
+maak je geen zorgen | | | | phrase | don't worry | talk | |
+gefeliciteerd! | | | | phrase | congratulations!; happy birthday! | polite | | at a Dutch birthday you also congratulate the family
+beterschap! | | | | phrase | get well soon! | polite | |
+fijn weekend! | | | | phrase | have a nice weekend! | greetings | |
+veel plezier! | | | | phrase | have fun! | polite | |
+tot zo | | | | phrase | see you in a bit | greetings | |
+pas op! | | | | phrase | watch out!; be careful! | talk | |
+even kijken | | | | phrase | let me see | talk | |
+kan ik pinnen? | | | | phrase | can I pay by card? | shopping | |
+hoe laat is het? | | | | phrase | what time is it? | time | |
+ik ben het met je eens | | | | phrase | I agree with you | talk | |
+doe maar | | | | phrase | go ahead | talk | |
+welkom! | | | | phrase | welcome! | greetings | |
+ik ben verdwaald | | | | phrase | I'm lost | talk | |
+nog een keer | | | | phrase | once more; one more time | talk | | kunt u dat nog een keer zeggen? = could you say that again?

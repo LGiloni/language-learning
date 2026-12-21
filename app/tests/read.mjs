@@ -50,14 +50,6 @@ check((await page.locator('.sheet-in').textContent()).includes('Comes next'), 's
 await page.click('[data-act=sheet-close]')
 check(await page.locator('[data-sheet]').isHidden(), 'sheet closes')
 
-// a word not in the app pack yet (batch 2 or the texts' glossary): meaning, no study button
-const x = page.locator('.w.x').first()
-const xw = await x.textContent()
-await x.click()
-sheet = await page.locator('.sheet-in').textContent()
-check(sheet.length > xw.length + 3 && (await page.locator('[data-act=queue]').count()) === 0, `word outside the pack ("${xw}") shows a meaning, no study button`)
-await page.click('[data-act=sheet-close]')
-
 // tap a sentence: English shows; tap again: hides
 await page.locator('.sent >> nth=1 >> .entoggle').click()
 check(await page.locator('.sent >> nth=1 >> .en').count() === 1, 'EN shows the English of one sentence')
@@ -93,6 +85,13 @@ const cls = await page.locator('.w', { hasText: /^wilt$/ }).first().getAttribute
 check(cls.includes(' k'), 'studied word shown as known')
 await page.goto(URL + '#/read')
 check(!(await page.locator('[data-cov=cafe]').textContent()).startsWith('0%'), 'cafe coverage above 0%')
+
+// a word not in the app pack (the texts' own glossary): meaning, no study button
+await page.goto(URL + '#/read/story-5')
+await page.waitForSelector('.w.x')
+await page.locator('.w', { hasText: /^Koningsdag$/ }).first().click()
+sheet = await page.locator('.sheet-in').textContent()
+check(sheet.includes("King's Day") && (await page.locator('[data-act=queue]').count()) === 0, 'glossary word "Koningsdag" shows its meaning, no study button')
 
 check(errors.length === 0, `no page errors ${errors.join(' | ')}`)
 await browser.close()

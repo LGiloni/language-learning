@@ -18,11 +18,13 @@ COLS = ['dutch', 'hint', 'article', 'plural', 'pos', 'english', 'theme', 'forms'
 def norm(s):
     return ' '.join(re.findall(r"[a-zà-ÿ0-9']+", s.lower().replace('één', 'een')))
 
-rows = []
+rows, batch = [], 1
 for line in open(src, encoding='utf-8'):
+    m = re.match(r'# --- batch (\d+)', line)
+    if m: batch = int(m.group(1))       # later batches come after the earlier ones in the study order
     if not line.strip() or line.startswith('#'): continue
     f = [x.strip() for x in line.rstrip('\n').split('|')]
-    rows.append(dict(zip(COLS, f + [''] * (len(COLS) - len(f)))))
+    rows.append({**dict(zip(COLS, f + [''] * (len(COLS) - len(f)))), 'batch': batch})
 
 rank = {}
 for i, line in enumerate(open(root/'data/raw/opensubs/nl_50k.txt', encoding='utf-8')):
@@ -89,7 +91,7 @@ flags = []
 outrows = []
 for r in rows:
     r['freq_rank'] = freq(r)
-for r in sorted(rows, key=lambda r: r['freq_rank']):
+for r in sorted(rows, key=lambda r: (r['batch'], r['freq_rank'])):
     key = next((k for k in (f"{r['dutch']}#{r['hint']}", r['dutch']) if k in own), None)
     if key:
         used_own.add(key); s = (0, 'own', own[key][0], own[key][1])

@@ -15,7 +15,7 @@ entry_of = {}                                            # normalised word -> ap
 for e in app_pack:
     entry_of.setdefault(norm(e['word']), e['id'])
 gloss = {}                                               # key -> {word, article, en, batch}
-for line in open(root/'data/work/batch2_draft.txt', encoding='utf-8'):
+for line in (open(root/'data/work/batch2_draft.txt', encoding='utf-8') if (root/'data/work/batch2_draft.txt').exists() else []):  # a next batch, if one is waiting
     if not line.strip() or line.startswith('#'): continue
     f = [x.strip() for x in line.split('|')]
     k = norm(f[0])

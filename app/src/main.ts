@@ -101,7 +101,7 @@ function renderHome(): void {
     <section class="panel stats">
       <div><b>${started}</b><span>words started</span></div>
       <div><b>${known}</b><span>words learned</span></div>
-      <div><b>${entries.length}</b><span>in the A1 pack</span></div>
+      <div><b>${entries.length}</b><span>words in the pack</span></div>
     </section>
   </main>${nav('home')}`
 }
@@ -311,7 +311,7 @@ function renderWords(): void {
   const f = (id: WordFilter, label: string) => `<button class="chip ${wordFilter === id ? 'on' : ''}" data-filter="${id}">${label}</button>`
   app.innerHTML = `
   <main class="page">
-    <header class="top"><h1>Words</h1><p class="sub">A1 pack · ${entries.length} words</p></header>
+    <header class="top"><h1>Words</h1><p class="sub">Our pack: A1 and early A2 · ${entries.length} words</p></header>
     <input class="search" type="search" placeholder="Search Dutch or English" value="${esc(wordSearch)}" data-search>
     <div class="chips">${f('all', 'All')}${f('new', 'New')}${f('learning', 'Learning')}${f('known', 'Known')}${f('paused', 'Paused')}${f('leech', 'Leeches')}${f('flagged', `Reported (${Object.keys(progress.flags ?? {}).length})`)}</div>
     ${wordFilter === 'flagged' && Object.keys(progress.flags ?? {}).length ? '<button class="btn" data-act="copyflags">Copy the list, to send to Claude</button>' : ''}
