@@ -1,0 +1,492 @@
+import './style.css'
+import pack from './data/a1.json'
+import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
+import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
+import { initSpeech, speak, voiceName } from './speech'
+import { initScheduler, newCard, previewDue, review, State } from './srs'
+import { day, defaultSettings, load, reset, restore, save, STEPS_RE } from './store'
+import type { Entry, Progress, Settings, StoredCard } from './types'
+
+const entries = (pack as Entry[]).slice().sort((a, b) => a.order - b.order)
+const byId = new Map(entries.map((e) => [e.id, e]))
+let progress: Progress = load()
+const app = document.querySelector<HTMLDivElement>('#app')!
+
+// ---------- helpers ----------
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+const POS: Record<string, string> = {
+  noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', prep: 'preposition',
+  conj: 'conjunction', num: 'number', art: 'article', phrase: 'phrase', interj: 'interjection', q: 'question word',
+}
+const dutch = (e: Entry) => (e.article ? `${e.article} ${e.word}` : e.word)
+const dutchHtml = (e: Entry) =>
+  e.article ? `<span class="art art-${e.article}">${e.article}</span> ${esc(e.word)}` : esc(e.word)
+const say = (text: string) => speak(text, progress.settings.slowVoice)
+const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>`
+const speakBtn = (text: string, label = 'Play') =>
+  `<button class="speak" data-say="${esc(text)}" aria-label="${label}">${SPEAKER}</button>`
+
+type Tab = 'home' | 'words' | 'settings'
+function nav(active: Tab): string {
+  const t = (id: Tab, href: string, label: string) => `<a href="${href}" class="${active === id ? 'on' : ''}">${label}</a>`
+  return `<nav class="tabs">${t('home', '#/', 'Home')}${t('words', '#/words', 'Words')}${t('settings', '#/settings', 'Settings')}</nav>`
+}
+
+function toast(msg: string): void {
+  const el = document.createElement('div')
+  el.className = 'toast'
+  el.textContent = msg
+  document.body.append(el)
+  setTimeout(() => el.remove(), 3500)
+}
+
+/** Settings that change the scheduler or the clock take effect right away. */
+async function applySettings(): Promise<void> {
+  setDayStart(progress.settings.dayStartHour)
+  await initScheduler(progress.settings)
+}
+
+// ---------- home ----------
+function renderHome(): void {
+  const t = now()
+  const today = computeToday(progress, entries, t)
+  const dueCount = today.reviews.length + today.learningNow.length
+  const newCount = today.newWords.length + today.reverseNew.length
+  const total = dueCount + newCount
+  const fc = forecast(progress, t)
+  const max = Math.max(5, ...fc.map((f) => f.count))
+  const cards = Object.values(progress.cards).filter((c) => c.fsrs.state !== State.New)
+  const started = new Set(cards.map((c) => c.entryId)).size
+  const known = cards.filter((c) => c.dir === 'nl-en' && c.fsrs.state === State.Review).length
+  const d = day(progress, dayKey(t))
+  const dateStr = t.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  app.innerHTML = `
+  <main class="page">
+    <header class="top"><h1>Vandaag</h1><p class="sub">${dateStr} · Dutch</p></header>
+    <section class="panel hero">
+      <div class="big-count"><span class="num" data-test="total">${total}</span><span class="lbl">to study</span></div>
+      <p class="split"><span class="c-review">${dueCount} review${dueCount === 1 ? '' : 's'}</span> · <span class="c-new">${newCount} new</span> · ${d.reviews + d.newSeen + d.reverseSeen} done today</p>
+      ${total > 0
+        ? `<button class="btn primary" data-act="study">Study</button>`
+        : `<p class="done-msg">All done for today. Nice work!</p>`}
+      <div class="row">
+        <button class="btn" data-act="quick" ${dueCount ? '' : 'disabled'}>Quick ${progress.settings.quickMinutes} min</button>
+        <button class="btn" data-act="more">+5 new words</button>
+      </div>
+      ${today.reduced ? `<p class="hint">Fewer new words today: you have ${today.backlog} reviews waiting. They come first.</p>` : ''}
+      ${today.learningLater.length && !total ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(today.learningLater[0])}.</p>` : ''}
+    </section>
+    <section class="panel">
+      <h2>Next 7 days</h2>
+      <div class="bars">${fc.map((f) => `
+        <div class="bar"><span class="n">${f.count || ''}</span><i style="height:${Math.round((f.count / max) * 100)}%"></i>
+        <span class="d">${f.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span></div>`).join('')}
+      </div>
+      <p class="hint">Reviews already planned. New words you learn today add to these.</p>
+    </section>
+    <section class="panel stats">
+      <div><b>${started}</b><span>words started</span></div>
+      <div><b>${known}</b><span>words learned</span></div>
+      <div><b>${entries.length}</b><span>in the A1 pack</span></div>
+    </section>
+  </main>${nav('home')}`
+}
+
+function formatWhen(c: StoredCard): string {
+  return `in ${formatInterval(new Date(c.fsrs.dueAt).getTime() - now().getTime())}`
+}
+
+// ---------- study ----------
+interface Session {
+  mode: Mode
+  answered: number
+  startedAt: number
+  current: Next
+  revealed: boolean
+  shownAt: number
+  undo: string | null
+  undoNext: Next
+}
+let session: Session | null = null
+
+function startSession(mode: Mode): void {
+  session = { mode, answered: 0, startedAt: now().getTime(), current: null, revealed: false, shownAt: 0, undo: null, undoNext: null }
+  nextCard()
+}
+
+function nextCard(): void {
+  const s = session!
+  const t = now()
+  if (s.mode === 'quick' && t.getTime() - s.startedAt >= progress.settings.quickMinutes * 60e3)
+    return renderDone(`Your ${progress.settings.quickMinutes} minutes are done.`)
+  s.current = pickNext(progress, computeToday(progress, entries, t, s.mode), s.answered, t)
+  s.revealed = false
+  s.shownAt = t.getTime()
+  if (!s.current) return renderDone()
+  renderCard()
+  const { entry, dir } = currentInfo()
+  if (progress.settings.autoplay && dir === 'nl-en') say(dutch(entry))
+}
+
+function currentInfo(): { entry: Entry; dir: 'nl-en' | 'en-nl'; card: StoredCard | null } {
+  const c = session!.current!
+  if (c.kind === 'new') return { entry: c.entry, dir: 'nl-en', card: progress.cards[`${c.entry.id}|nl-en`] ?? null }
+  return { entry: byId.get(c.card.entryId)!, dir: c.card.dir, card: c.card }
+}
+
+function renderCard(): void {
+  const s = session!
+  const t = now()
+  const today = computeToday(progress, entries, t, s.mode)
+  const { entry: e, dir, card } = currentInfo()
+  const isNew = !card || card.fsrs.state === State.New
+  const fsrs = card ? card.fsrs : newCard(t)
+  const dues = previewDue(fsrs, t)
+  const labels = ['Again', 'Hard', 'Good', 'Easy']
+  const pos = POS[e.pos] ?? e.pos
+  const front = dir === 'nl-en'
+    ? `<div class="word">${dutchHtml(e)}</div>${speakBtn(dutch(e))}`
+    : `<div class="word en">${esc(e.en)}</div><p class="ask">${e.pos === 'noun' ? 'In Dutch, with de or het?' : 'In Dutch?'}</p>`
+  const back = `
+    <div class="answer">
+      ${dir === 'en-nl' ? `<div class="word small">${dutchHtml(e)} ${speakBtn(dutch(e))}</div>` : `<div class="meaning">${esc(e.en)}</div>`}
+      ${e.plural ? `<p class="meta">plural: <b>${esc(e.plural)}</b></p>` : ''}
+      ${e.exNl ? `<div class="example"><p class="ex-nl">${esc(e.exNl)} ${speakBtn(e.exNl, 'Play sentence')}</p><p class="ex-en">${esc(e.exEn)}</p></div>` : ''}
+      ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}
+    </div>`
+  app.innerHTML = `
+  <main class="page study">
+    <header class="study-top">
+      <button class="close" data-act="home" aria-label="Stop">✕</button>
+      <div class="counts"><span class="c-new" title="new">${today.newWords.length + today.reverseNew.length}</span>
+        <span class="c-learn" title="learning">${today.learningNow.length + today.learningLater.length}</span>
+        <span class="c-review" title="reviews">${today.reviews.length}</span></div>
+      <button class="undo" data-act="undo" ${s.undo ? '' : 'disabled'}>Undo</button>
+    </header>
+    <section class="flash ${s.revealed ? 'revealed' : ''}" data-act="${s.revealed ? '' : 'reveal'}">
+      <div class="tags">${isNew ? '<span class="tag new">new</span>' : ''}${card?.leech ? '<span class="tag leech">leech</span>' : ''}${dir === 'en-nl' ? '<span class="tag">English → Dutch</span>' : ''}<span class="tag">${pos}</span></div>
+      <div class="front">${front}</div>
+      ${s.revealed ? back : '<p class="tap">Tap to show the answer</p>'}
+    </section>
+    <footer class="grades">
+      ${s.revealed
+        ? labels.map((l, i) => `<button class="grade g${i + 1}" data-grade="${i + 1}"><b>${l}</b><span>${formatInterval(dues[i] - t.getTime())}</span></button>`).join('')
+        : `<button class="btn primary wide" data-act="reveal">Show answer</button>`}
+    </footer>
+  </main>`
+}
+
+function reveal(): void {
+  const s = session!
+  if (!s.current || s.revealed) return
+  s.revealed = true
+  renderCard()
+  const { entry, dir } = currentInfo()
+  if (progress.settings.autoplay && dir === 'en-nl') say(dutch(entry))
+}
+
+function answer(grade: number): void {
+  const s = session!
+  if (!s.current || !s.revealed) return
+  const t = now()
+  const st = progress.settings
+  s.undo = JSON.stringify(progress)
+  s.undoNext = s.current
+  const { entry, dir } = currentInfo()
+  const key = `${entry.id}|${dir}`
+  const card: StoredCard = progress.cards[key] ?? { key, entryId: entry.id, dir, fsrs: newCard(t) }
+  const before = card.fsrs.state
+  card.fsrs = review(card.fsrs, grade, t)
+  progress.cards[key] = card
+  const d = day(progress, dayKey(t))
+  if (before === State.New) dir === 'nl-en' ? d.newSeen++ : d.reverseSeen++
+  else if (before === State.Review) d.reviews++
+  // leech: a word you keep forgetting (like Anki: at the threshold, then every half threshold)
+  const lapses = Number(card.fsrs.lapses ?? 0)
+  const T = st.leechThreshold
+  if (before === State.Review && grade === 1 && lapses >= T && (lapses - T) % Math.max(1, Math.ceil(T / 2)) === 0) {
+    card.leech = true
+    if (st.leechAction === 'suspend') card.suspended = true
+    toast(`"${dutch(entry)}" is a leech: forgotten ${lapses} times.${card.suspended ? ' It is paused; find it under Words.' : ''}`)
+  }
+  // learned a word (first time it reaches the review stage): its English to Dutch card starts tomorrow
+  const revKey = `${entry.id}|en-nl`
+  if (dir === 'nl-en' && card.fsrs.state === State.Review && !progress.cards[revKey]) {
+    progress.cards[revKey] = { key: revKey, entryId: entry.id, dir: 'en-nl', fsrs: newCard(t), availableFrom: endOfDay(t).getTime() }
+  }
+  progress.log.push({ t: t.getTime(), key, grade, before, ms: t.getTime() - s.shownAt })
+  save(progress)
+  s.answered++
+  nextCard()
+}
+
+function undo(): void {
+  const s = session
+  if (!s?.undo) return
+  progress = JSON.parse(s.undo)
+  save(progress)
+  s.current = s.undoNext
+  s.undo = null
+  s.answered = Math.max(0, s.answered - 1)
+  s.revealed = true
+  // the card object must come from the restored progress
+  if (s.current?.kind === 'card') s.current = { kind: 'card', card: progress.cards[s.current.card.key] }
+  renderCard()
+}
+
+function renderDone(msg = 'All done for now!'): void {
+  const t = now()
+  const today = computeToday(progress, entries, t)
+  const later = today.learningLater[0]
+  const left = today.reviews.length + today.newWords.length + today.reverseNew.length + today.learningNow.length
+  app.innerHTML = `
+  <main class="page">
+    <section class="panel hero done">
+      <h1>${msg}</h1>
+      <p>${session?.answered ?? 0} cards this session.</p>
+      ${later ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(later)}.</p>` : ''}
+      ${left ? `<button class="btn primary" data-act="study">Keep going (${left} left)</button>` : ''}
+      <div class="row">
+        <button class="btn" data-act="more-study">+5 new words</button>
+        <button class="btn" data-act="home">Home</button>
+      </div>
+    </section>
+  </main>`
+  session = null
+}
+
+// ---------- words ----------
+type WordFilter = 'all' | 'new' | 'learning' | 'known' | 'paused' | 'leech'
+let wordFilter: WordFilter = 'all'
+let wordSearch = ''
+
+function wordStatus(e: Entry): { label: WordFilter; card?: StoredCard } {
+  const c = progress.cards[`${e.id}|nl-en`]
+  if (!c) return { label: 'new' }
+  if (c.suspended) return { label: 'paused', card: c }
+  if (c.fsrs.state === State.New) return { label: 'new', card: c }
+  if (c.fsrs.state === State.Review) return { label: 'known', card: c }
+  return { label: 'learning', card: c }
+}
+
+function wordRows(): string {
+  const q = wordSearch.trim().toLowerCase()
+  const rows = entries.filter((e) => {
+    const s = wordStatus(e)
+    if (wordFilter === 'leech' ? !s.card?.leech : wordFilter !== 'all' && s.label !== wordFilter) return false
+    return !q || e.word.toLowerCase().includes(q) || e.en.toLowerCase().includes(q)
+  })
+  if (!rows.length) return '<p class="hint">No words here.</p>'
+  return rows.map((e) => {
+    const s = wordStatus(e)
+    const due = s.card && s.card.fsrs.state !== State.New && !s.card.suspended ? ` · next ${formatWhen(s.card)}` : ''
+    return `<div class="wrow">
+      <div class="wtext"><b>${dutchHtml(e)}</b><span>${esc(e.en)}</span></div>
+      <span class="pill p-${s.label}">${s.label}${s.card?.leech ? ' · leech' : ''}${due}</span>
+      <button class="btn small" data-pause="${e.id}">${s.label === 'paused' ? 'Resume' : 'Pause'}</button>
+    </div>`
+  }).join('')
+}
+
+function renderWords(): void {
+  const f = (id: WordFilter, label: string) => `<button class="chip ${wordFilter === id ? 'on' : ''}" data-filter="${id}">${label}</button>`
+  app.innerHTML = `
+  <main class="page">
+    <header class="top"><h1>Words</h1><p class="sub">A1 pack · ${entries.length} words</p></header>
+    <input class="search" type="search" placeholder="Search Dutch or English" value="${esc(wordSearch)}" data-search>
+    <div class="chips">${f('all', 'All')}${f('new', 'New')}${f('learning', 'Learning')}${f('known', 'Known')}${f('paused', 'Paused')}${f('leech', 'Leeches')}</div>
+    <p class="hint">Pause a word you already know or don't want to study. It stops coming back until you resume it.</p>
+    <section class="panel wlist" data-wlist>${wordRows()}</section>
+  </main>${nav('words')}`
+}
+
+function togglePause(id: string): void {
+  const t = now()
+  const keys = [`${id}|nl-en`, `${id}|en-nl`]
+  const fwd = progress.cards[keys[0]]
+  const pause = !fwd?.suspended
+  if (!fwd) progress.cards[keys[0]] = { key: keys[0], entryId: id, dir: 'nl-en', fsrs: newCard(t) }
+  for (const k of keys) if (progress.cards[k]) progress.cards[k].suspended = pause
+  save(progress)
+  document.querySelector('[data-wlist]')!.innerHTML = wordRows()
+}
+
+// ---------- settings ----------
+type Key = keyof Settings
+function chips(name: Key, values: (number | string)[], label: (v: any) => string = String): string {
+  const cur = progress.settings[name]
+  return `<div class="chips">${values.map((v) => `<button class="chip ${v === cur ? 'on' : ''}" data-set="${name}" data-val="${v}">${label(v)}</button>`).join('')}</div>`
+}
+function toggle(name: Key, title: string, sub: string): string {
+  return `<label class="toggle"><span><b>${title}</b><small>${sub}</small></span>
+    <input type="checkbox" data-toggle="${name}" ${progress.settings[name] ? 'checked' : ''}><i></i></label>`
+}
+function stepsInput(name: Key, title: string, sub: string): string {
+  return `<label class="field"><span><b>${title}</b><small>${sub}</small></span>
+    <input type="text" data-steps="${name}" value="${esc(String(progress.settings[name]))}" inputmode="text" autocomplete="off"></label>`
+}
+const item = (title: string, sub: string, body: string) => `<div class="item"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}${body}</div>`
+const section = (title: string, body: string, open = false) =>
+  `<details class="panel sect" ${open ? 'open' : ''}><summary><h2>${title}</h2></summary><div class="sect-body">${body}</div></details>`
+
+function renderSettings(): void {
+  const v = voiceName()
+  const pct = (x: number) => `${Math.round(x * 100)}%`
+  const days = (x: number) => (x >= 36500 ? 'No limit' : x >= 365 ? `${x / 365} y` : `${Math.round(x / 30)} mo`)
+  app.innerHTML = `
+  <main class="page">
+    <header class="top"><h1>Settings</h1></header>
+    ${section('Daily limits', `
+      ${item('New words a day', 'Each new word brings a few reviews over the next weeks. 10 a day is a good start.', chips('newPerDay', [5, 10, 15, 20, 30, 50]))}
+      ${item('Reviews a day at most', '', chips('maxReviews', [50, 100, 200, 500, 0], (x) => (x ? String(x) : 'No limit')))}
+      ${toggle('newIgnoreReviewLimit', 'New words ignore the review limit', 'Off: new words stop when the review limit is reached')}`, true)}
+    ${section('New cards', `
+      ${stepsInput('learningSteps', 'Learning steps', 'When a new word comes back on the same day, e.g. "1m 10m". After the last step FSRS plans the days. Keep steps under a day.')}
+      ${item('Order of new words', '', chips('newOrder', ['pack', 'random'], (x) => (x === 'pack' ? 'Most useful first' : 'Random')))}
+      ${toggle('reverse', 'English → Dutch cards', 'Once you know a word, also practise it the other way')}
+      ${toggle('reverseShareLimit', 'They count as new words', 'On: English → Dutch cards use the same daily limit. Off: up to the same number again.')}`)}
+    ${section('Lapses (forgotten words)', `
+      ${stepsInput('relearningSteps', 'Relearning steps', 'When a forgotten word comes back on the same day, e.g. "10m".')}
+      ${item('Leech threshold', 'A word you forgot this many times is marked as a leech.', chips('leechThreshold', [4, 6, 8, 10, 12]))}
+      ${item('Leech action', '', chips('leechAction', ['tag', 'suspend'], (x) => (x === 'tag' ? 'Mark only' : 'Mark and pause')))}`)}
+    ${section('Display order', `
+      ${item('New and review cards', '', chips('newReviewOrder', ['mix', 'after', 'before'], (x) => ({ mix: 'Mixed', after: 'New after reviews', before: 'New first' })[x as string]!))}
+      ${item('Review order', '"Most at risk" shows the words you are closest to forgetting first.', chips('reviewSort', ['risk', 'due', 'random'], (x) => ({ risk: 'Most at risk first', due: 'Due date', random: 'Random' })[x as string]!))}
+      ${toggle('burySiblings', 'Bury siblings', 'Do not show both directions of a word on the same day')}`)}
+    ${section('FSRS (memory model)', `
+      ${item('Desired retention', 'How sure you want to be of remembering a word when it comes back. Higher means more reviews: 90% is the usual choice.', chips('desiredRetention', [0.8, 0.85, 0.9, 0.95], pct))}
+      ${item('Maximum interval', 'The longest gap between two reviews.', chips('maxInterval', [180, 365, 1825, 36500], days))}`)}
+    ${section('Busy days', `
+      ${toggle('autoReduceNew', 'Fewer new words after missed days', 'With more than 50 reviews waiting: half the new words; more than 100: none, until you catch up')}
+      ${item('Quick session', 'Only the cards you are most likely to forget.', chips('quickMinutes', [5, 10, 15], (x) => `${x} min`))}
+      ${item('New day starts at', 'Late-night study still counts for the day before.', chips('dayStartHour', [0, 2, 4, 6], (x) => `${String(x).padStart(2, '0')}:00`))}`)}
+    ${section('Audio', `
+      ${toggle('autoplay', 'Play audio automatically', 'Say the Dutch word when a card appears')}
+      ${toggle('slowVoice', 'Slow voice', 'Speak more slowly')}
+      <p class="hint">Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}</p>
+      <button class="btn" data-say="Hallo! Hoe gaat het met je?">Test the voice</button>`)}
+    ${section('Backup', `
+      <p class="hint">Your progress is saved on this device only. Download a backup now and then, and to move to a new phone.</p>
+      <button class="btn" data-act="export">Download backup</button>
+      <label class="btn file">Restore from backup<input type="file" accept="application/json,.json" data-import hidden></label>
+      <button class="btn" data-act="defaults">Reset settings to default</button>
+      <button class="btn danger" data-act="reset">Delete all progress</button>`)}
+  </main>${nav('settings')}`
+}
+
+function exportBackup(): void {
+  const blob = new Blob([JSON.stringify(progress)], { type: 'application/json' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = `language-learning-dutch-${dayKey(now())}.json`
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+
+// ---------- routing and events ----------
+function route(): void {
+  const h = location.hash || '#/'
+  session = null
+  if (h.startsWith('#/settings')) return renderSettings()
+  if (h.startsWith('#/words')) return renderWords()
+  renderHome()
+}
+
+app.addEventListener('click', async (ev) => {
+  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-set],[data-filter],[data-pause]')
+  if (!el) return
+  if (el.dataset.say !== undefined) { ev.stopPropagation(); say(el.dataset.say); return }
+  if (el.dataset.grade) return answer(Number(el.dataset.grade))
+  if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; return renderWords() }
+  if (el.dataset.pause) return togglePause(el.dataset.pause)
+  if (el.dataset.set) {
+    const k = el.dataset.set as Key
+    const raw = el.dataset.val!
+    ;(progress.settings as any)[k] = typeof defaultSettings[k] === 'number' ? Number(raw) : raw
+    save(progress)
+    await applySettings()
+    const open = [...document.querySelectorAll('details.sect')].map((d) => (d as HTMLDetailsElement).open)
+    renderSettings()
+    document.querySelectorAll('details.sect').forEach((d, i) => ((d as HTMLDetailsElement).open = open[i]))
+    return
+  }
+  const t = now()
+  switch (el.dataset.act) {
+    case 'home': session = null; location.hash = '#/'; return renderHome()
+    case 'study': return startSession('normal')
+    case 'quick': return startSession('quick')
+    case 'reveal': return reveal()
+    case 'undo': return undo()
+    case 'more':
+    case 'more-study':
+      day(progress, dayKey(t)).extraNew += 5
+      save(progress)
+      return el.dataset.act === 'more' ? renderHome() : startSession('normal')
+    case 'export': return exportBackup()
+    case 'defaults':
+      if (confirm('Reset all settings to their defaults? Your progress stays.')) {
+        progress.settings = { ...defaultSettings }
+        save(progress)
+        await applySettings()
+        renderSettings()
+      }
+      return
+    case 'reset':
+      if (confirm('Delete all progress on this device? This cannot be undone.')) {
+        progress = reset()
+        await applySettings()
+        renderSettings()
+      }
+      return
+  }
+})
+
+app.addEventListener('change', async (ev) => {
+  const el = ev.target as HTMLInputElement
+  if (el.dataset.toggle) {
+    ;(progress.settings as any)[el.dataset.toggle] = el.checked
+    save(progress)
+  } else if (el.dataset.steps) {
+    if (!STEPS_RE.test(el.value)) {
+      el.classList.add('bad')
+      toast('Steps look like "1m 10m": numbers with m (minutes), h (hours) or d (days).')
+      return
+    }
+    el.classList.remove('bad')
+    ;(progress.settings as any)[el.dataset.steps] = el.value.trim().replace(/\s+/g, ' ')
+    save(progress)
+    await applySettings()
+    toast('Saved')
+  } else if (el.dataset.import !== undefined && el.files?.[0]) {
+    const text = await el.files[0].text()
+    if (!confirm('Replace the progress on this device with this backup?')) return
+    const p = restore(text)
+    if (!p) { toast('That file is not a backup from this app.'); return }
+    progress = p
+    await applySettings()
+    toast('Backup restored')
+    renderSettings()
+  }
+})
+
+app.addEventListener('input', (ev) => {
+  const el = ev.target as HTMLInputElement
+  if (el.dataset.search !== undefined) {
+    wordSearch = el.value
+    document.querySelector('[data-wlist]')!.innerHTML = wordRows()
+  }
+})
+
+document.addEventListener('keydown', (ev) => {
+  if (!session?.current) return
+  if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); reveal() }
+  else if (['1', '2', '3', '4'].includes(ev.key)) answer(Number(ev.key))
+  else if (ev.key === 'z' && (ev.ctrlKey || ev.metaKey)) undo()
+})
+
+window.addEventListener('hashchange', route)
+
+applySettings().then(() => {
+  initSpeech()
+  route()
+})

@@ -1,0 +1,241 @@
+# key (dutch, or dutch#hint) | example_nl | example_en
+ik | Ik ben moe. | I'm tired.
+je | Heb je tijd? | Do you have time?
+het#pronoun | Het is koud. | It's cold.
+het#article | Het kind slaapt. | The child is sleeping.
+de#article | De trein is laat. | The train is late.
+dat | Dat is mijn fiets. | That's my bike.
+zijn#to be | Hij is mijn broer. | He's my brother.
+een#article | Ik heb een hond. | I have a dog.
+één | Eén koffie, alstublieft. | One coffee, please.
+niet | Ik ben niet moe. | I'm not tired.
+en | Ik heb een broer en een zus. | I have a brother and a sister.
+van | Dit is de fiets van mijn broer. | This is my brother's bike.
+wat | Wat is dat? | What is that?
+we | We wonen in Utrecht. | We live in Utrecht.
+in | Ik woon in Amsterdam. | I live in Amsterdam.
+ze | Ze is mijn collega. | She's my colleague.
+hij | Hij werkt in een winkel. | He works in a shop.
+te | Het is te duur. | It's too expensive.
+zijn#his | Dat is zijn auto. | That's his car.
+op | Het boek ligt op de tafel. | The book is on the table.
+er | Er is een probleem. | There is a problem.
+met | Ik ga met de trein. | I'm going by train.
+die | Die man is mijn vader. | That man is my father.
+hebben | Heb je een fiets? | Do you have a bike?
+als | Als je wilt, kom ik morgen. | If you want, I'll come tomorrow.
+om | Ik ben om zes uur thuis. | I'll be home at six.
+dit | Dit is lekker. | This is tasty.
+mijn | Dit is mijn vriend. | This is my friend.
+aan | Ik denk aan jou. | I'm thinking of you.
+u | Kunt u mij helpen? | Can you help me?
+dan | Eerst koffie, dan werken. | First coffee, then work.
+naar | Ik ga naar de supermarkt. | I'm going to the supermarket.
+hier | Ik woon hier. | I live here.
+zo | Ik kom zo. | I'll be there in a moment.
+jij | Kom jij ook? | Are you coming too?
+kunnen | Kun je me helpen? | Can you help me?
+geen | Ik heb geen auto. | I don't have a car.
+hem | Ik ken hem niet. | I don't know him.
+wel | Ik drink geen koffie, maar wel thee. | I don't drink coffee, but I do drink tea.
+willen | Ik wil een koffie. | I want a coffee.
+haar | Ik zie haar morgen. | I'll see her tomorrow.
+hoe | Hoe laat is het? | What time is it?
+nu | Ik ben nu thuis. | I'm at home now.
+waar is ...? | Waar is het toilet? | Where is the toilet?
+waar | Waar werk je? | Where do you work?
+over | Het boek gaat over Amsterdam. | The book is about Amsterdam.
+ook | Ik wil ook een koffie. | I want a coffee too.
+ook niet | Ik ook niet. | Me neither.
+uit | Kom je uit Duitsland? | Are you from Germany?
+zullen | Zal ik je helpen? | Shall I help you?
+gaan | Ik ga naar huis. | I'm going home.
+of | Wil je koffie of thee? | Do you want coffee or tea?
+mij | Geef het aan mij. | Give it to me.
+bij | Ik woon bij mijn ouders. | I live with my parents.
+al | Ik ben al klaar. | I'm already done.
+ons | Dit is ons huis. | This is our house.
+iets | Ik wil iets eten. | I want to eat something.
+daar | Daar is het station. | There's the station.
+jullie | Waar wonen jullie? | Where do you (all) live?
+ik kom uit ... | Ik kom uit Engeland. | I'm from England.
+komen | Hij komt morgen. | He's coming tomorrow.
+deze | Ik neem deze. | I'll take this one.
+laat | Het is al laat. | It's already late.
+dus | Ik ben ziek, dus ik blijf thuis. | I'm ill, so I'm staying home.
+jou | Dit is voor jou. | This is for you.
+denken | Ik denk het niet. | I don't think so.
+wie | Wie is dat? | Who is that?
+echt | Echt waar? | Really?
+door | We lopen door het park. | We're walking through the park.
+alleen | Ik woon alleen. | I live alone.
+toch | Je komt toch ook? | You're coming too, right?
+zien | Zie je de bus? | Do you see the bus?
+man | De man drinkt koffie. | The man is drinking coffee.
+misschien | Misschien kom ik morgen. | Maybe I'll come tomorrow.
+nooit | Ik drink nooit koffie. | I never drink coffee.
+zeggen | Wat zeg je? | What are you saying?
+oké | Oké, tot morgen! | Okay, see you tomorrow!
+niets | Ik zie niets. | I can't see anything.
+even | Wacht even. | Wait a moment.
+tot | De winkel is open tot zes uur. | The shop is open until six.
+worden | Het wordt koud. | It's getting cold.
+tijd | Ik heb geen tijd. | I don't have time.
+weer#again | Hij is weer te laat. | He's late again.
+leven | Mijn opa leeft nog. | My grandpa is still alive.
+twee | Ik heb twee broers. | I have two brothers.
+tegen | Wat zei hij tegen je? | What did he say to you?
+maken | Ik maak het ontbijt. | I'm making breakfast.
+uw | Is dit uw tas? | Is this your bag?
+zitten | Mag ik hier zitten? | May I sit here?
+kijken | Kijk, daar is de trein! | Look, there's the train!
+heel | Het is heel lekker. | It's very tasty.
+wij | Wij komen uit Spanje. | We're from Spain.
+mag ik ...? | Mag ik een koffie? | Can I have a coffee?
+mogen | Hier mag je niet fietsen. | You're not allowed to cycle here.
+jaar | Het jaar is bijna voorbij. | The year is almost over.
+hun | Dat is hun huis. | That's their house.
+dag!#greeting | Dag! Tot morgen! | Bye! See you tomorrow!
+dag#day | Ik werk de hele dag. | I work all day.
+jouw | Is dit jouw fiets? | Is this your bike?
+huis | Het huis is oud. | The house is old.
+vader | De vader van Tom is dokter. | Tom's father is a doctor.
+zij | Zij woont in Den Haag. | She lives in The Hague.
+dank u wel | Dank u wel, meneer. | Thank you, sir.
+bedankt | Bedankt voor de koffie! | Thanks for the coffee!
+erg | Het is erg koud. | It's very cold.
+het spijt me | Het spijt me, ik ben te laat. | I'm sorry, I'm late.
+werken | Ik werk thuis. | I work from home.
+niemand | Niemand is thuis. | Nobody is home.
+vinden | Ik vind het leuk. | I like it.
+staan | Waar staat je fiets? | Where is your bike (parked)?
+uur | Het is drie uur. | It's three o'clock.
+klaar | Ben je klaar? | Are you ready?
+nemen | Ik neem een koffie. | I'll have a coffee.
+leuk | Het feest was leuk. | The party was fun.
+natuurlijk | Natuurlijk kom ik! | Of course I'm coming!
+lang | Hij is lang. | He's tall.
+ik wil graag ... | Ik wil graag een koffie. | I'd like a coffee.
+graag | Ik drink graag thee. | I like drinking tea.
+drie | Ik heb drie kinderen. | I have three children.
+maakt niet uit | Koffie of thee? Maakt niet uit. | Coffee or tea? It doesn't matter.
+alsjeblieft | Alsjeblieft, je koffie. | Here you are, your coffee.
+krijgen | Wat krijgt u? | What can I get you?
+hallo | Hallo, ik ben Sam. | Hello, I'm Sam.
+idee | Het is een goed idee. | It's a good idea.
+achter | De fiets staat achter het huis. | The bike is behind the house.
+naam | Wat is je naam? | What's your name?
+luisteren | Ik luister naar muziek. | I'm listening to music.
+snel | Hij fietst snel. | He cycles fast.
+vragen | Mag ik iets vragen? | Can I ask something?
+meneer | Goedemorgen, meneer! | Good morning, sir!
+een beetje | Ik ben een beetje moe. | I'm a bit tired.
+vraag | De vraag is moeilijk. | The question is difficult.
+samen | We eten samen. | We're eating together.
+eten#food | Het eten is lekker. | The food is good.
+eten#to eat | We eten om zes uur. | We eat at six o'clock.
+vandaag | Vandaag is het mooi weer. | The weather is nice today.
+thuis | Ben je thuis? | Are you home?
+tot morgen | Doei, tot morgen! | Bye, see you tomorrow!
+geen probleem | Geen probleem, ik help je graag. | No problem, I'm happy to help.
+bijna | Ik ben bijna klaar. | I'm almost done.
+vroeg | Het is nog vroeg. | It's still early.
+stoppen | De bus stopt hier. | The bus stops here.
+open | De winkel is open. | The shop is open.
+blij | Ik ben blij dat je er bent. | I'm glad you're here.
+zoeken | Ik zoek mijn sleutel. | I'm looking for my key.
+ding | Wat is dat ding? | What is that thing?
+prima | Het gaat prima. | I'm doing fine.
+slecht | Het weer is slecht. | The weather is bad.
+broer | Mijn broer is twintig. | My brother is twenty.
+hoeveel | Hoeveel kinderen heb je? | How many children do you have?
+kamer | De kamer is klein. | The room is small.
+spreken | Spreek je Nederlands? | Do you speak Dutch?
+ik heet ... | Ik heet Anna. | My name is Anna.
+heten | Hoe heet de straat? | What's the street called?
+gebruiken | Mag ik je telefoon gebruiken? | Can I use your phone?
+liggen | Ik lig in bed. | I'm lying in bed.
+welke | Welke dag is het vandaag? | What day is it today?
+later | Ik bel je later. | I'll call you later.
+vrij | Ik ben morgen vrij. | I'm off tomorrow.
+dat klopt | Ja, dat klopt. | Yes, that's right.
+dochter | De dochter van Anna is ziek. | Anna's daughter is ill.
+water | Het water is koud. | The water is cold.
+beginnen | De les begint om negen uur. | The lesson starts at nine.
+groot | Het huis is groot. | The house is big.
+spelen | De kinderen spelen in het park. | The children are playing in the park.
+mevrouw | Dank u wel, mevrouw. | Thank you, madam.
+druk | Ik heb het druk. | I'm busy.
+lopen | Ik loop naar huis. | I'm walking home.
+gelukkig | Ze is gelukkig. | She is happy.
+ouders | Mijn ouders wonen in Spanje. | My parents live in Spain.
+leren | Ik leer Nederlands. | I'm learning Dutch.
+alstublieft | Een koffie, alstublieft. | A coffee, please.
+vaak | Ik ben vaak moe. | I'm often tired.
+oud | Hoe oud ben je? | How old are you?
+drinken | Wat wil je drinken? | What would you like to drink?
+dicht | De winkel is dicht. | The shop is closed.
+betalen | Ik betaal de koffie. | I'll pay for the coffee.
+tot straks | Oké, tot straks! | Okay, see you later!
+straks | Ik doe het straks. | I'll do it later.
+nieuw | Mijn fiets is nieuw. | My bike is new.
+leuk je te ontmoeten | Leuk je te ontmoeten. | Nice to meet you.
+gisteren | Gisteren was ik ziek. | Yesterday I was ill.
+antwoorden | Hij antwoordt niet. | He's not answering.
+mens | Hij is een aardig mens. | He's a nice person.
+half | Het is half drie. | It's half past two.
+weinig | Ik heb weinig tijd. | I have little time.
+tot ziens | Tot ziens, en bedankt! | Goodbye, and thanks!
+wonen | Ik woon in Utrecht. | I live in Utrecht.
+succes! | Succes morgen! | Good luck tomorrow!
+afspraak | Ik heb een afspraak bij de dokter. | I have an appointment with the doctor.
+lezen | Ik lees een boek. | I'm reading a book.
+naast | Ik woon naast de supermarkt. | I live next to the supermarket.
+jammer | Wat jammer! | What a pity!
+schrijven | Hoe schrijf je dat? | How do you spell that?
+kosten | Het kost tien euro. | It costs ten euros.
+warm | Het is warm vandaag. | It's warm today.
+links | De bank is links. | The bank is on the left.
+collega | Mijn collega is aardig. | My colleague is nice.
+rekening | Ik betaal de rekening. | I'll pay the bill.
+opa | Mijn opa is oud. | My grandpa is old.
+zwart | Ik drink mijn koffie zwart. | I drink my coffee black.
+fijne dag! | Dank je, fijne dag! | Thanks, have a nice day!
+rechts | Ga hier rechts. | Turn right here.
+bier | Het bier is koud. | The beer is cold.
+welterusten | Welterusten, tot morgen! | Good night, see you tomorrow!
+langzaam | Kunt u langzaam praten? | Can you speak slowly?
+vis | De vis is lekker. | The fish is good.
+minuut | De trein komt over een minuut. | The train arrives in a minute.
+een momentje | Een momentje, alstublieft. | One moment, please.
+twintig | Ik ben twintig jaar. | I'm twenty years old.
+vrijdag | Op vrijdag werk ik niet. | I don't work on Fridays.
+zaterdag | Zaterdag is er een feest. | There's a party on Saturday.
+taal | Nederlands is een moeilijke taal. | Dutch is a difficult language.
+zondag | Op zondag zijn veel winkels dicht. | On Sundays many shops are closed.
+maandag | Tot maandag! | See you on Monday!
+centrum | Ik woon in het centrum. | I live in the city centre.
+middag | Ik ben in de middag thuis. | I'm home in the afternoon.
+fietsen | Ik fiets naar mijn werk. | I cycle to work.
+dinsdag | Dinsdag heb ik les. | I have class on Tuesday.
+donderdag | Donderdag ben ik vrij. | I'm off on Thursday.
+nul | Mijn nummer begint met nul zes. | My number starts with zero six.
+boodschappen | Ik doe de boodschappen. | I'm doing the grocery shopping.
+woensdag | Woensdag heb ik een afspraak. | I have an appointment on Wednesday.
+goedemiddag | Goedemiddag, mevrouw! | Good afternoon, madam!
+appel | De appel is rood. | The apple is red.
+eet smakelijk | Het eten is klaar. Eet smakelijk! | Dinner is ready. Enjoy your meal!
+weer#weather | Hoe is het weer? | What's the weather like?
+geven | Ik geef het boek aan Tom. | I'm giving the book to Tom.
+doen | Wat doe je? | What are you doing?
+wanneer | Wanneer kom je? | When are you coming?
+nacht | Hij werkt in de nacht. | He works at night.
+kantoor | Het kantoor is dicht. | The office is closed.
+oma | Mijn oma kookt lekker. | My grandma is a good cook.
+vlees | Ik eet geen vlees. | I don't eat meat.
+dorp | Het dorp is klein. | The village is small.
+blauw | Mijn fiets is blauw. | My bike is blue.
+café | We gaan naar het café. | We're going to the pub.
+geel | Het is geel. | It's yellow.
+groente | Ik eet veel groente. | I eat a lot of vegetables.
+aardappel | We eten vis met aardappelen. | We're having fish with potatoes.

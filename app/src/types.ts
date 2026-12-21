@@ -1,0 +1,88 @@
+export interface Entry {
+  id: string
+  order: number
+  word: string
+  hint: string
+  article: string
+  plural: string
+  pos: string
+  en: string
+  theme: string
+  note: string
+  exNl: string
+  exEn: string
+}
+
+export type Dir = 'nl-en' | 'en-nl'
+
+/** FSRS card as stored in JSON (dates as ISO strings). */
+export interface FsrsJson {
+  [k: string]: unknown
+  state: number
+  dueAt: string
+  lastReviewAt: string | null
+}
+
+export interface StoredCard {
+  key: string // `${entryId}|${dir}`
+  entryId: string
+  dir: Dir
+  fsrs: FsrsJson
+  /** reverse cards only start the day after their word is learned */
+  availableFrom?: number
+  suspended?: boolean
+  leech?: boolean
+}
+
+export interface Settings {
+  // daily limits
+  newPerDay: number
+  maxReviews: number // 0 = no limit
+  newIgnoreReviewLimit: boolean
+  // new cards
+  learningSteps: string // e.g. '1m 10m'
+  newOrder: 'pack' | 'random'
+  reverse: boolean
+  reverseShareLimit: boolean // English to Dutch cards count towards new words a day
+  // lapses
+  relearningSteps: string
+  leechThreshold: number
+  leechAction: 'tag' | 'suspend'
+  // display order
+  newReviewOrder: 'mix' | 'after' | 'before'
+  reviewSort: 'risk' | 'due' | 'random'
+  burySiblings: boolean
+  // FSRS
+  desiredRetention: number
+  maxInterval: number // days
+  // busy days
+  autoReduceNew: boolean
+  quickMinutes: number
+  dayStartHour: number
+  // audio
+  autoplay: boolean
+  slowVoice: boolean
+}
+
+export interface DayStats {
+  newSeen: number
+  reverseSeen: number
+  reviews: number
+  extraNew: number
+}
+
+export interface LogItem {
+  t: number
+  key: string
+  grade: number
+  before: number // FSRS state before the answer
+  ms: number
+}
+
+export interface Progress {
+  version: 1
+  cards: Record<string, StoredCard>
+  days: Record<string, DayStats>
+  log: LogItem[]
+  settings: Settings
+}

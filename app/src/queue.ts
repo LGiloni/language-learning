@@ -1,0 +1,146 @@
+// Which card comes next. Defaults:
+// - learning cards that are due come first (the short steps, e.g. 1 and 10 minutes)
+// - then reviews, the ones you are most likely to forget first, up to the daily review cap
+// - a new word after every few reviews, up to the daily new-word limit
+// - after missed days (a big backlog) fewer new words, so the pile shrinks
+// Most of this can be changed in Settings.
+import { dayKey, endOfDay, startOfDay } from './clock'
+import { recall, State } from './srs'
+import { day } from './store'
+import type { Entry, Progress, StoredCard } from './types'
+
+export type Mode = 'normal' | 'quick'
+const LEARN_AHEAD_MS = 20 * 60e3
+const NEW_EVERY = 4 // 'mix': one new card after every 4 answers, while reviews are waiting
+
+export interface Today {
+  learningNow: StoredCard[]
+  learningLater: StoredCard[]
+  reviews: StoredCard[]
+  newWords: Entry[]
+  reverseNew: StoredCard[]
+  backlog: number
+  newLimit: number
+  reduced: boolean
+}
+
+const due = (c: StoredCard) => new Date(c.fsrs.dueAt).getTime()
+
+/** Small stable hash, for a random order that stays the same between reloads. */
+export function hash(s: string): number {
+  let h = 2166136261
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
+  return h >>> 0
+}
+
+export function newLimitFor(p: Progress, backlog: number, extra: number): { limit: number; reduced: boolean } {
+  const base = p.settings.newPerDay
+  let limit = base
+  if (p.settings.autoReduceNew) {
+    if (backlog > 100) limit = 0
+    else if (backlog > 50) limit = Math.floor(base / 2)
+  }
+  return { limit: limit + extra, reduced: limit < base }
+}
+
+export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mode = 'normal'): Today {
+  const st = p.settings
+  const t = now.getTime()
+  const eod = endOfDay(now).getTime()
+  const dk = dayKey(now)
+  const d = day(p, dk)
+
+  // bury siblings: a word answered today in one direction waits until tomorrow in the other
+  const sod = startOfDay(now).getTime()
+  const answeredToday = new Set<string>()
+  if (st.burySiblings) for (let i = p.log.length - 1; i >= 0 && p.log[i].t >= sod; i--) answeredToday.add(p.log[i].key)
+  const buried = (c: StoredCard) =>
+    st.burySiblings && answeredToday.has(`${c.entryId}|${c.dir === 'nl-en' ? 'en-nl' : 'nl-en'}`)
+
+  const learningNow: StoredCard[] = [], learningLater: StoredCard[] = [], reviewDue: StoredCard[] = [], reversePool: StoredCard[] = []
+  for (const c of Object.values(p.cards)) {
+    if (c.suspended) continue
+    if (c.dir === 'en-nl' && !st.reverse) continue
+    const s = c.fsrs.state
+    if (s === State.New) {
+      if (c.dir === 'en-nl' && (c.availableFrom ?? 0) <= t && !buried(c)) reversePool.push(c)
+    } else if (s === State.Learning || s === State.Relearning) {
+      if (due(c) <= t) learningNow.push(c)
+      else if (due(c) < eod) learningLater.push(c)
+    } else if (due(c) < eod && !buried(c)) reviewDue.push(c)
+  }
+  learningNow.sort((a, b) => due(a) - due(b))
+  learningLater.sort((a, b) => due(a) - due(b))
+  if (st.reviewSort === 'risk') {
+    const risk = new Map(reviewDue.map((c) => [c.key, recall(c.fsrs, now)]))
+    reviewDue.sort((a, b) => risk.get(a.key)! - risk.get(b.key)!)
+  } else if (st.reviewSort === 'due') reviewDue.sort((a, b) => due(a) - due(b))
+  else reviewDue.sort((a, b) => hash(a.key + dk) - hash(b.key + dk))
+  const reviewRoom = st.maxReviews > 0 ? Math.max(0, st.maxReviews - d.reviews) : Infinity
+  const reviews = reviewDue.slice(0, reviewRoom)
+
+  const { limit, reduced } = newLimitFor(p, reviewDue.length, d.extraNew)
+  let newWords: Entry[] = [], reverseNew: StoredCard[] = []
+  if (mode === 'normal') {
+    let newRoom = Math.max(0, limit - d.newSeen - (st.reverseShareLimit ? d.reverseSeen : 0))
+    // like Anki: unless switched off, new cards also stop when the review limit is reached
+    if (!st.newIgnoreReviewLimit && st.maxReviews > 0) newRoom = Math.min(newRoom, Math.max(0, reviewRoom - reviews.length))
+    // a word is new until its Dutch to English card was answered once (a paused word is left out)
+    const started = new Set(Object.values(p.cards).filter((c) => c.dir === 'nl-en' && (c.fsrs.state !== State.New || c.suspended)).map((c) => c.entryId))
+    let pool = entries.filter((e) => !started.has(e.id))
+    if (st.newOrder === 'random') pool = pool.sort((a, b) => hash(a.id) - hash(b.id))
+    newWords = pool.slice(0, newRoom)
+    const order = new Map(entries.map((e) => [e.id, e.order]))
+    reversePool.sort((a, b) => order.get(a.entryId)! - order.get(b.entryId)!)
+    const revRoom = st.reverseShareLimit ? newRoom : Math.max(0, st.newPerDay + d.extraNew - d.reverseSeen)
+    reverseNew = reversePool.slice(0, revRoom)
+  }
+  return { learningNow, learningLater, reviews, newWords, reverseNew, backlog: reviewDue.length, newLimit: limit, reduced }
+}
+
+export type Next =
+  | { kind: 'card'; card: StoredCard }
+  | { kind: 'new'; entry: Entry }
+  | null
+
+/** answered = cards answered so far in this session, to spread new cards between reviews. */
+export function pickNext(p: Progress, today: Today, answered: number, now: Date): Next {
+  if (today.learningNow.length) return { kind: 'card', card: today.learningNow[0] }
+  const order = p.settings.newReviewOrder
+  const hasNew = today.newWords.length + today.reverseNew.length > 0
+  const hasRev = today.reviews.length > 0
+  let takeNew = false
+  if (hasNew) {
+    if (order === 'before' || !hasRev) takeNew = true
+    else if (order === 'mix') takeNew = answered % NEW_EVERY === NEW_EVERY - 1
+  }
+  if (!takeNew && hasRev) return { kind: 'card', card: today.reviews[0] }
+  if (hasNew) {
+    // with no limit sharing, alternate between fresh words and English to Dutch cards
+    const preferReverse = today.reverseNew.length && (answered % 2 === 1 || !today.newWords.length)
+    if (preferReverse) return { kind: 'card', card: today.reverseNew[0] }
+    return { kind: 'new', entry: today.newWords[0] }
+  }
+  const soon = today.learningLater[0]
+  if (soon && due(soon) - now.getTime() <= LEARN_AHEAD_MS) return { kind: 'card', card: soon }
+  return null
+}
+
+/** Reviews due on each of the next n days (from tomorrow), for the forecast. */
+export function forecast(p: Progress, now: Date, n = 7): { key: string; date: Date; count: number }[] {
+  const out: { key: string; date: Date; count: number }[] = []
+  let start = endOfDay(now)
+  for (let i = 0; i < n; i++) {
+    const date = new Date(start.getTime() + 2 * 3600e3) // safely inside the day
+    out.push({ key: dayKey(date), date, count: 0 })
+    start = endOfDay(date)
+  }
+  const idx = new Map(out.map((o, i) => [o.key, i]))
+  for (const c of Object.values(p.cards)) {
+    if (c.fsrs.state === State.New || c.suspended) continue
+    if (c.dir === 'en-nl' && !p.settings.reverse) continue
+    const i = idx.get(dayKey(new Date(c.fsrs.dueAt)))
+    if (i !== undefined) out[i].count++
+  }
+  return out
+}

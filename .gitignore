@@ -1,0 +1,6 @@
+data/raw/
+data/work/tatoeba_nl_en.tsv
+app/node_modules/
+app/dist/
+CLAUDE.local.md
+app/tests/*.png
