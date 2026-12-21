@@ -22,7 +22,7 @@ await page.goto(URL + '#/read')
 await page.reload()
 const rows = await page.locator('.trow').count()
 check(rows === 22, `text list shows ${rows} texts`)
-check((await page.locator('h2.group').allTextContents()).join('|') === 'Short texts|Story: Daniel in Zwolle', 'texts grouped: short texts, then the story')
+check((await page.locator('h2.group').allTextContents()).join('|') === 'Your books|Short texts|Story: Daniel in Zwolle', 'groups: your books, short texts, the story')
 check((await page.locator('.trow .pill').first().textContent()).includes('0% known'), 'new user knows 0%')
 await page.screenshot({ path: `${out}/read-list.png` })
 

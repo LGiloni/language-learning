@@ -5,6 +5,7 @@ import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
 import { initSpeech, recordedCount, speak, voiceName } from './speech'
 import { micBtn as mic, openPractice, practiceOpen } from './pronounce'
+import { type Book, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, putMeta, readBookFile, saveBook, setPack } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
 import { day, defaultSettings, load, reset, restore, save, STEPS_RE } from './store'
 import type { Entry, Progress, Settings, StoredCard } from './types'
@@ -338,23 +339,33 @@ const TEXTS = (textsData as unknown as { texts: Text[] }).texts
 const GLOSS = (textsData as unknown as { gloss: Record<string, Gloss> }).gloss
 let readShowEn = false
 const readOpen = new Set<number>()
+let curSents: Sentence[] = [] // the sentences on screen, for the EN button
+setPack(entries)
 
 const isStarted = (id: string) => { const c = progress.cards[`${id}|nl-en`]; return !!c && c.fsrs.state !== State.New }
-/** A linked word: 'e:<id>' is a card in the app pack, 'g:<key>' a meaning from the next batch or the texts. */
+/** A linked word: 'e:<id>' a card in the app pack, 'g:<key>' a meaning from the next batch or the texts,
+ * 'd:<n>' the Wiktionary dictionary (books), 'n:<word>' no meaning found. batch: 1 pack, 2 next batch, 0 texts, 3 dictionary, 4 none. */
 function wordInfo(ref: string): { word: string; article: string; en: string; entry?: Entry; batch: number } {
   if (ref.startsWith('e:')) { const e = byId.get(ref.slice(2))!; return { word: e.word, article: e.article, en: e.en, entry: e, batch: 1 } }
+  if (ref.startsWith('d:')) { const [word, article, en] = dictLemma(Number(ref.slice(2))); return { word, article, en, batch: 3 } }
+  if (ref.startsWith('n:')) return { word: ref.slice(2), article: '', en: '', batch: 4 }
   return GLOSS[ref.slice(2)]
 }
-function coverage(t: Text): { known: number; total: number } {
+function coverage(t: { s: Sentence[] }): { known: number; total: number } {
   let known = 0, total = 0
-  for (const s of t.s) for (const [, , r] of s.w) { total++; if (r.startsWith('e:') && isStarted(r.slice(2))) known++ }
+  for (const s of t.s) for (const [, , r] of s.w) { if (r.startsWith('n:')) continue; total++; if (r.startsWith('e:') && isStarted(r.slice(2))) known++ }
   return { known, total }
 }
+const pct = (c: { known: number; total: number }) => `${Math.round((100 * c.known) / Math.max(1, c.total))}% known`
 
 function renderReadList(): void {
   app.innerHTML = `
   <main class="page">
     <header class="top"><h1>Read</h1><p class="sub">Short texts with the words you learn</p></header>
+    <h2 class="group">Your books</h2>
+    <section class="panel tlist" data-books><p class="hint">…</p></section>
+    <label class="btn file">Import a book (.epub or .txt)<input type="file" accept=".epub,.txt,application/epub+zip,text/plain" data-book-file hidden></label>
+    <p class="hint">Books stay on this phone only. Meanings of words outside your pack come from Wiktionary, automatically, so some can be rough. Copy-protected books (DRM) can't be opened.</p>
     <p class="hint">Tap a word for its meaning, EN for the English of a sentence, ${SPEAKER.replace('<svg', '<svg class="inline"')} to hear it, the mic to practise saying it. Underlined words are in your pack but not studied yet.</p>
     ${[...new Set(TEXTS.map((t) => t.group))].map((g) => `<h2 class="group">${esc(g)}</h2>
     <section class="panel tlist">${TEXTS.filter((t) => t.group === g).map((t) => {
@@ -363,25 +374,76 @@ function renderReadList(): void {
         <span class="pill" data-cov="${t.id}">${Math.round((100 * c.known) / Math.max(1, c.total))}% known</span></a>`
     }).join('')}</section>`).join('')}
   </main>${nav('read')}`
+  listBooks().then((bs) => {
+    const el = document.querySelector('[data-books]')
+    if (el) el.innerHTML = bs.length ? bs.map((b) => `<a class="trow" href="#/book/${b.id}"><span class="ttext"><b>${esc(b.title)}</b><span>${esc(b.author ? b.author + ' · ' : '')}${b.chapters.length} chapters · ${b.sentences} sentences</span></span></a>`).join('')
+      : '<p class="hint">No books yet.</p>'
+  }).catch(() => {})
+}
+
+// ---------- books ----------
+let bookCache: { book: Book; sents: Sentence[][] } | null = null
+async function openBook(id: string): Promise<typeof bookCache> {
+  if (bookCache?.book.id === id) return bookCache
+  const [book] = await Promise.all([getBook(id), loadDict()])
+  if (!book) return null
+  const names = bookNames(book)
+  bookCache = { book, sents: book.chapters.map((c) => c.s.map((nl) => ({ nl, en: '', w: linkSentence(nl, names) }))) }
+  return bookCache
+}
+
+async function renderBook(id: string): Promise<void> {
+  app.innerHTML = `<main class="page"><p class="hint">Opening the book…</p></main>${nav('read')}`
+  const [bc, meta] = await Promise.all([openBook(id), getMeta(id)])
+  if (!bc || !meta) { location.hash = '#/read'; return }
+  const { book, sents } = bc
+  const all = coverage({ s: sents.flat() })
+  app.innerHTML = `
+  <main class="page">
+    <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(book.title)}</b><span></span></header>
+    <p class="sub">${esc(book.author)}${book.author ? ' · ' : ''}${pct(all)} of the words</p>
+    ${meta.last !== undefined ? `<a class="btn primary" href="#/book/${id}/${meta.last}">Continue: ${esc(book.chapters[meta.last].title)}</a>` : ''}
+    <section class="panel tlist">${book.chapters.map((c, i) => `<a class="trow" href="#/book/${id}/${i}"><span class="ttext"><b>${esc(c.title)}</b><span>${c.s.length} sentences</span></span>
+      <span class="pill">${pct(coverage({ s: sents[i] }))}</span></a>`).join('')}</section>
+    <button class="btn danger" data-act="book-del" data-id="${id}">Delete this book</button>
+  </main>${nav('read')}`
+}
+
+async function renderChapter(id: string, n: number): Promise<void> {
+  const [bc, meta] = await Promise.all([openBook(id), getMeta(id)])
+  if (!bc || !meta || !bc.book.chapters[n]) { location.hash = `#/book/${id}`; return }
+  curSents = bc.sents[n]
+  meta.last = n
+  putMeta(meta).catch(() => {})
+  const last = bc.book.chapters.length - 1
+  app.innerHTML = `
+  <main class="page reader">
+    <header class="study-top"><a class="close" href="#/book/${id}" aria-label="Back">←</a><b>${esc(bc.book.chapters[n].title)}</b><span class="hint">${n + 1}/${last + 1}</span></header>
+    <section class="panel text" data-text="book">${curSents.map(sentenceHtml).join('')}</section>
+    <div class="row">${n > 0 ? `<a class="btn" href="#/book/${id}/${n - 1}">← Previous</a>` : ''}${n < last ? `<a class="btn primary" href="#/book/${id}/${n + 1}">Next chapter →</a>` : ''}</div>
+    <div class="sheet" data-sheet hidden></div>
+  </main>${nav('read')}`
+  scrollTo(0, 0)
 }
 
 function sentenceHtml(s: Sentence, i: number): string {
   let html = '', pos = 0
   for (const [a, b, r] of s.w) {
-    const cls = r.startsWith('g:') ? 'x' : isStarted(r.slice(2)) ? 'k' : 'u'
+    const cls = !r.startsWith('e:') ? 'x' : isStarted(r.slice(2)) ? 'k' : 'u'
     html += esc(s.nl.slice(pos, a)) + `<span class="w ${cls}" data-w="${esc(r)}" data-form="${esc(s.nl.slice(a, b))}">${esc(s.nl.slice(a, b))}</span>`
     pos = b
   }
   html += esc(s.nl.slice(pos))
   const showEn = readShowEn || readOpen.has(i)
   return `<div class="sent" data-sent="${i}"><p class="nl">${html}</p>
-    <span class="sbtns"><button class="entoggle ${showEn ? 'on' : ''}" aria-label="English">EN</button>${speakBtn(s.nl, 'Play sentence')}${micBtn(s.nl)}</span>
-    ${showEn ? `<p class="en">${esc(s.en)}</p>` : ''}</div>`
+    <span class="sbtns">${s.en ? `<button class="entoggle ${showEn ? 'on' : ''}" aria-label="English">EN</button>` : ''}${speakBtn(s.nl, 'Play sentence')}${micBtn(s.nl)}</span>
+    ${showEn && s.en ? `<p class="en">${esc(s.en)}</p>` : ''}</div>`
 }
 
 function renderText(id: string): void {
   const t = TEXTS.find((x) => x.id === id)
   if (!t) { location.hash = '#/read'; return }
+  curSents = t.s
   app.innerHTML = `
   <main class="page reader">
     <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(t.title)}</b>
@@ -404,12 +466,13 @@ function showWord(ref: string, form: string): void {
     else if (progress.queued?.includes(w.entry.id)) status = '<p class="hint">Comes next when you study.</p>'
     else status = `<button class="btn primary" data-act="queue" data-id="${w.entry.id}">Study this word next</button>`
   } else if (w.batch === 2) status = '<p class="hint">Coming in the next word batch.</p>'
+  else if (w.batch >= 3) status = `<p class="hint">${w.batch === 3 ? 'Automatic meaning from Wiktionary. ' : ''}<a href="https://en.wiktionary.org/wiki/${encodeURIComponent(w.word)}#Dutch" target="_blank" rel="noopener">Look it up on Wiktionary</a></p>`
   const isForm = form.toLowerCase() !== w.word.toLowerCase() && !w.word.includes(' ')
   sheet.innerHTML = `<div class="sheet-in">
     <button class="close" data-act="sheet-close" aria-label="Close">✕</button>
     <div class="word small">${head} ${speakBtn(full)}${micBtn(full)}</div>
     ${isForm ? `<p class="hint"><i>${esc(form)}</i> is a form of <b>${esc(w.word)}</b></p>` : ''}
-    <p class="meaning">${esc(w.en)}</p>
+    <p class="meaning">${w.en ? esc(w.en) : '<span class="hint">No meaning found</span>'}</p>
     ${w.entry?.plural ? `<p class="meta">plural: <b>${esc(w.entry.plural)}</b></p>` : ''}
     ${status}
   </div>`
@@ -514,6 +577,8 @@ function route(): void {
   if (h.startsWith('#/settings')) return renderSettings()
   if (h.startsWith('#/words')) return renderWords()
   if (h.startsWith('#/read/')) { readOpen.clear(); return renderText(decodeURIComponent(h.slice(7))) }
+  const bm = h.match(/^#\/book\/([^/]+)(?:\/(\d+))?/)
+  if (bm) { readOpen.clear(); void (bm[2] === undefined ? renderBook(bm[1]) : renderChapter(bm[1], Number(bm[2]))); return }
   if (h.startsWith('#/read')) return renderReadList()
   renderHome()
 }
@@ -525,8 +590,7 @@ app.addEventListener('click', async (ev) => {
   if (el.dataset.sent !== undefined) { // tap a sentence: show or hide its English
     const i = Number(el.dataset.sent)
     readOpen.has(i) ? readOpen.delete(i) : readOpen.add(i)
-    const t = TEXTS.find((x) => x.id === document.querySelector<HTMLElement>('[data-text]')!.dataset.text)!
-    el.outerHTML = sentenceHtml(t.s[i], i)
+    if (curSents[i]?.en) el.outerHTML = sentenceHtml(curSents[i], i)
     return
   }
   if (el.dataset.say !== undefined) { ev.stopPropagation(); say(el.dataset.say); return }
@@ -564,6 +628,9 @@ app.addEventListener('click', async (ev) => {
       readOpen.clear()
       return renderText(document.querySelector<HTMLElement>('[data-text]')!.dataset.text!)
     }
+    case 'book-del':
+      if (confirm('Delete this book from this phone?')) { await deleteBook(el.dataset.id!); bookCache = null; location.hash = '#/read' }
+      return
     case 'sheet-close': document.querySelector<HTMLElement>('[data-sheet]')!.hidden = true; return
     case 'queue': {
       const id = el.dataset.id!
@@ -625,6 +692,17 @@ app.addEventListener('change', async (ev) => {
     save(progress)
     await applySettings()
     toast('Saved')
+  } else if (el.dataset.bookFile !== undefined && el.files?.[0]) {
+    const file = el.files[0]
+    toast(`Opening ${file.name}…`)
+    try {
+      const book = await readBookFile(file)
+      await saveBook(book)
+      toast(`Imported "${book.title}": ${book.chapters.length} chapters`)
+      location.hash = `#/book/${book.id}`
+    } catch (e) {
+      toast(`Could not open this book: ${(e as Error).message}`)
+    }
   } else if (el.dataset.import !== undefined && el.files?.[0]) {
     const text = await el.files[0].text()
     if (!confirm('Replace the progress on this device with this backup?')) return
