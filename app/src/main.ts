@@ -69,9 +69,9 @@ function renderHome(): void {
       ${total > 0
         ? `<button class="btn primary" data-act="study">Study</button>`
         : `<p class="done-msg">All done for today. Nice work!</p>`}
-      <button class="btn" data-act="quick" ${dueCount ? '' : 'disabled'}>Quick ${progress.settings.quickMinutes} min</button>
-      <div class="more"><span>Extra new words today</span>
-        <div class="row">${[5, 10, 20].map((n) => `<button class="btn" data-act="more" data-n="${n}">+${n}</button>`).join('')}</div>
+      <div class="row">
+        <button class="btn" data-act="quick" ${dueCount ? '' : 'disabled'}>Quick ${progress.settings.quickMinutes} min</button>
+        <button class="btn" data-act="more" data-n="10">+10 new words</button>
       </div>
       ${today.reduced ? `<p class="hint">Fewer new words today: you have ${today.backlog} reviews waiting. They come first.</p>` : ''}
       ${today.learningLater.length && !total ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(today.learningLater[0])}.</p>` : ''}
@@ -248,7 +248,7 @@ function renderDone(msg = 'All done for now!'): void {
       ${later ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(later)}.</p>` : ''}
       ${left ? `<button class="btn primary" data-act="study">Keep going (${left} left)</button>` : ''}
       <div class="row">
-        <button class="btn" data-act="more-study">+5 new words</button>
+        <button class="btn" data-act="more-study" data-n="10">+10 new words</button>
         <button class="btn" data-act="home">Home</button>
       </div>
     </section>
@@ -351,7 +351,7 @@ function renderSettings(): void {
   <main class="page">
     <header class="top"><h1>Settings</h1></header>
     ${section('Daily limits', `
-      ${item('New words a day', 'Each new word brings a few reviews over the next weeks. 10 a day is a good start. On a free day, use "+5 new words" on the home screen.', slider('newPerDay', range(1, 50)))}
+      ${item('New words a day', 'Each new word brings a few reviews over the next weeks. 10 a day is a good start. On a free day, use "+10 new words" on the home screen.', slider('newPerDay', range(1, 50)))}
       ${item('Reviews a day at most', '', slider('maxReviews', [10, ...range(25, 200, 25), 0], (x) => (x ? String(x) : 'No limit')))}
       ${toggle('newIgnoreReviewLimit', 'New words ignore the review limit', 'Off: new words stop when the review limit is reached')}`, true)}
     ${section('New cards', `
@@ -434,7 +434,7 @@ app.addEventListener('click', async (ev) => {
     case 'undo': return undo()
     case 'more':
     case 'more-study':
-      day(progress, dayKey(t)).extraNew += Number(el.dataset.n ?? 5)
+      day(progress, dayKey(t)).extraNew += Number(el.dataset.n ?? 10)
       save(progress)
       return el.dataset.act === 'more' ? renderHome() : startSession('normal')
     case 'export': return exportBackup()

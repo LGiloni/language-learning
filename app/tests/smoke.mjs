@@ -50,8 +50,8 @@ check(rev.length === 10 && rev.every((c) => c.availableFrom > Date.now()), '10 E
 
 await page.click('[data-act=home]')
 check(await total() === 0, 'home: nothing left today')
-await page.click('[data-act=more][data-n="5"]')
-check(await total() === 5, '+5 new words adds 5 for today')
+await page.click('[data-act=more]')
+check(await total() === 10, '+10 new words adds 10 for today')
 
 // tomorrow: 10 reverse cards + 10 new words
 await setOffset(1 * DAY)
