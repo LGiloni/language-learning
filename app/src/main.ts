@@ -2,7 +2,7 @@ import './style.css'
 import pack from './data/a1.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
-import { initSpeech, speak, voiceName } from './speech'
+import { initSpeech, recordedCount, speak, voiceName } from './speech'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
 import { day, defaultSettings, load, reset, restore, save, STEPS_RE } from './store'
 import type { Entry, Progress, Settings, StoredCard } from './types'
@@ -388,8 +388,8 @@ function renderSettings(): void {
     ${section('Audio', `
       ${toggle('autoplay', 'Play audio automatically', 'Say the Dutch word when a card appears')}
       ${toggle('slowVoice', 'Slow voice', 'Speak more slowly')}
-      <p class="hint">Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}</p>
-      <button class="btn" data-say="Hallo! Hoe gaat het met je?">Test the voice</button>`)}
+      <p class="hint" data-test="voice">${recordedCount() ? `Voice: recorded Dutch voice for all ${recordedCount()} words and sentences, also offline.` : `Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}`}</p>
+      <button class="btn" data-say="Hoe gaat het met je?">Test the voice</button>`)}
     ${section('Backup', `
       <p class="hint">Your progress is saved on this device only. Download a backup now and then, and to move to a new phone.</p>
       <button class="btn" data-act="export">Download backup</button>
@@ -538,6 +538,6 @@ document.addEventListener('keydown', (ev) => {
 window.addEventListener('hashchange', route)
 
 applySettings().then(() => {
-  initSpeech()
   route()
+  initSpeech().then(() => { if (location.hash.startsWith('#/settings')) route() }) // show the recorded voice once loaded
 })

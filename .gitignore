@@ -5,3 +5,4 @@ app/dist/
 CLAUDE.local.md
 app/tests/*.png
 data/work/wiktionary/
+.azure_key
