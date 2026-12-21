@@ -69,9 +69,9 @@ function renderHome(): void {
       ${total > 0
         ? `<button class="btn primary" data-act="study">Study</button>`
         : `<p class="done-msg">All done for today. Nice work!</p>`}
-      <div class="row">
-        <button class="btn" data-act="quick" ${dueCount ? '' : 'disabled'}>Quick ${progress.settings.quickMinutes} min</button>
-        <button class="btn" data-act="more">+5 new words</button>
+      <button class="btn" data-act="quick" ${dueCount ? '' : 'disabled'}>Quick ${progress.settings.quickMinutes} min</button>
+      <div class="more"><span>Extra new words today</span>
+        <div class="row">${[5, 10, 20].map((n) => `<button class="btn" data-act="more" data-n="${n}">+${n}</button>`).join('')}</div>
       </div>
       ${today.reduced ? `<p class="hint">Fewer new words today: you have ${today.backlog} reviews waiting. They come first.</p>` : ''}
       ${today.learningLater.length && !total ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(today.learningLater[0])}.</p>` : ''}
@@ -434,7 +434,7 @@ app.addEventListener('click', async (ev) => {
     case 'undo': return undo()
     case 'more':
     case 'more-study':
-      day(progress, dayKey(t)).extraNew += 5
+      day(progress, dayKey(t)).extraNew += Number(el.dataset.n ?? 5)
       save(progress)
       return el.dataset.act === 'more' ? renderHome() : startSession('normal')
     case 'export': return exportBackup()

@@ -156,3 +156,5 @@ h1, h2 { margin: 0; }
 .report { align-self: center; border: 0; background: none; color: var(--muted); font-size: 0.85rem; padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; }
 .flagtxt { color: var(--again) !important; font-size: 0.85rem; }
 .linkbtn { border: 0; background: none; color: var(--muted); text-decoration: underline; font-size: 0.8rem; padding: 0 4px; }
+.more { display: flex; flex-direction: column; gap: 6px; }
+.more > span { font-size: 0.85rem; color: var(--muted); }
