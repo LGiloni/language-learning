@@ -348,7 +348,7 @@ function renderSettings(): void {
     <header class="top"><h1>Settings</h1></header>
     ${section('Daily limits', `
       ${item('New words a day', 'Each new word brings a few reviews over the next weeks. 10 a day is a good start. On a free day, use "+5 new words" on the home screen.', slider('newPerDay', range(1, 50)))}
-      ${item('Reviews a day at most', '', slider('maxReviews', [...range(25, 1000, 25), 0], (x) => (x ? String(x) : 'No limit')))}
+      ${item('Reviews a day at most', '', slider('maxReviews', [10, ...range(25, 200, 25), 0], (x) => (x ? String(x) : 'No limit')))}
       ${toggle('newIgnoreReviewLimit', 'New words ignore the review limit', 'Off: new words stop when the review limit is reached')}`, true)}
     ${section('New cards', `
       ${stepsInput('learningSteps', 'Learning steps', 'When a new word comes back on the same day, e.g. "1m 10m". After the last step FSRS plans the days. Keep steps under a day.')}
