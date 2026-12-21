@@ -333,7 +333,7 @@ function togglePause(id: string): void {
 // ---------- reading ----------
 interface Gloss { word: string; article: string; en: string; batch: number }
 interface Sentence { nl: string; en: string; w: [number, number, string][] }
-interface Text { id: string; title: string; en: string; s: Sentence[] }
+interface Text { id: string; title: string; en: string; group: string; s: Sentence[] }
 const TEXTS = (textsData as unknown as { texts: Text[] }).texts
 const GLOSS = (textsData as unknown as { gloss: Record<string, Gloss> }).gloss
 let readShowEn = false
@@ -355,12 +355,13 @@ function renderReadList(): void {
   app.innerHTML = `
   <main class="page">
     <header class="top"><h1>Read</h1><p class="sub">Short texts with the words you learn</p></header>
-    <p class="hint">Tap a word for its meaning, EN for the English of a sentence, ${SPEAKER.replace('<svg', '<svg class="inline"')} to hear it. Underlined words are in your pack but not studied yet.</p>
-    <section class="panel tlist">${TEXTS.map((t) => {
+    <p class="hint">Tap a word for its meaning, EN for the English of a sentence, ${SPEAKER.replace('<svg', '<svg class="inline"')} to hear it, the mic to practise saying it. Underlined words are in your pack but not studied yet.</p>
+    ${[...new Set(TEXTS.map((t) => t.group))].map((g) => `<h2 class="group">${esc(g)}</h2>
+    <section class="panel tlist">${TEXTS.filter((t) => t.group === g).map((t) => {
       const c = coverage(t)
       return `<a class="trow" href="#/read/${t.id}"><span class="ttext"><b>${esc(t.title)}</b><span>${esc(t.en)} · ${t.s.length} sentences</span></span>
         <span class="pill" data-cov="${t.id}">${Math.round((100 * c.known) / Math.max(1, c.total))}% known</span></a>`
-    }).join('')}</section>
+    }).join('')}</section>`).join('')}
   </main>${nav('read')}`
 }
 

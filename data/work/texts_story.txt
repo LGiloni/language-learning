@@ -1,0 +1,102 @@
+# A story in chapters, A1. Same format as texts_a1.txt; "@ group name" puts the texts below it in a group.
+# Add a chapter when the pack grows: use mostly pack words, add the rest to the glossary.
+
+@ Story: Daniel in Zwolle
+! Daniel, Daniels, Noor, Pim, Zwolle, Canada, Nederland
+
+## story-1 | Een nieuw huis | A new house
+Daniel komt uit Canada. Hij woont nu in Zwolle. | Daniel is from Canada. He lives in Zwolle now.
+Zijn huis is klein, maar het is mooi. | His house is small, but it is nice.
+Hij heeft een kamer, een keuken en een kleine tuin. | He has a room, a kitchen and a small garden.
+Op maandag staat er een vrouw voor de deur. | On Monday there is a woman at the door.
+"Hallo, ik ben Noor. Ik woon naast je." | "Hello, I'm Noor. I live next door."
+"Hoi Noor, ik ben Daniel. Leuk je te ontmoeten!" | "Hi Noor, I'm Daniel. Nice to meet you!"
+Noor heeft een kat. De kat heet Pim. | Noor has a cat. The cat is called Pim.
+"Spreek je Nederlands?" vraagt Noor. | "Do you speak Dutch?" Noor asks.
+"Een beetje. Ik leer het nu." | "A little. I'm learning it now."
+"Goed zo! Ik help je graag." | "Well done! I'm happy to help you."
+
+## story-2 | Naar de markt | To the market
+Op zaterdag gaan Daniel en Noor naar de markt. | On Saturday Daniel and Noor go to the market.
+Het is druk en het ruikt lekker. | It is busy and it smells good.
+Er is kaas, vis, fruit en brood. | There is cheese, fish, fruit and bread.
+Daniel wil kaas kopen, maar hij weet niet wat hij moet zeggen. | Daniel wants to buy cheese, but he doesn't know what to say.
+"Zeg maar: ik wil graag een stuk jonge kaas," zegt Noor. | "Just say: I'd like a piece of young cheese," says Noor.
+Daniel zegt het. De man lacht en geeft hem een stukje om te proeven. | Daniel says it. The man laughs and gives him a little piece to taste.
+"Lekker!" zegt Daniel. "Hoeveel kost het?" | "Tasty!" says Daniel. "How much is it?"
+"Vijf euro, alstublieft." | "Five euros, please."
+Daarna kopen ze nog appels en bloemen. | After that they also buy apples and flowers.
+De bloemen zijn voor Noor. Ze is blij. | The flowers are for Noor. She is happy.
+
+## story-3 | Een fiets | A bike
+Daniel heeft nog geen fiets. Hij loopt overal naartoe. | Daniel doesn't have a bike yet. He walks everywhere.
+"In Nederland heb je een fiets nodig," zegt Noor. | "In the Netherlands you need a bike," says Noor.
+Ze gaan samen naar een fietsenwinkel. | They go to a bike shop together.
+Er staan veel fietsen: nieuwe en oude, grote en kleine. | There are lots of bikes: new and old, big and small.
+Een nieuwe fiets is te duur. | A new bike is too expensive.
+Daniel koopt een oude, zwarte fiets voor honderd euro. | Daniel buys an old black bike for a hundred euros.
+Hij koopt ook een goed slot. | He also buys a good lock.
+"Twee sloten zijn nog beter," zegt de verkoper. | "Two locks are even better," says the salesman.
+De eerste keer fietsen is een beetje eng, want het is druk op straat. | Cycling the first time is a bit scary, because the street is busy.
+Maar na een week fietst Daniel elke dag naar zijn werk. | But after a week Daniel cycles to work every day.
+
+## story-4 | Pim is weg | Pim is gone
+Op een avond belt Noor aan. Ze kijkt verdrietig. | One evening Noor rings the bell. She looks sad.
+"Pim is weg! Heb jij hem gezien?" | "Pim is gone! Have you seen him?"
+"Nee, sorry. Ik help je zoeken." | "No, sorry. I'll help you look."
+Ze zoeken in de tuin, op straat en in het park. | They search in the garden, on the street and in the park.
+Het is donker en het begint te regenen. | It is dark and it starts to rain.
+"Pim! Pim!" roept Noor. | "Pim! Pim!" Noor calls.
+Dan hoort Daniel iets in zijn keuken. | Then Daniel hears something in his kitchen.
+Pim zit onder de tafel en eet een stukje kaas. | Pim is sitting under the table, eating a little piece of cheese.
+Noor lacht. "Hij vindt jouw huis leuker dan het mijne!" | Noor laughs. "He likes your house better than mine!"
+"Of hij vindt mijn kaas lekker," zegt Daniel. | "Or he likes my cheese," says Daniel.
+
+## story-5 | Koningsdag | King's Day
+Het is 27 april: Koningsdag. | It is 27 April: King's Day.
+Iedereen draagt oranje kleren. | Everyone wears orange clothes.
+Noor geeft Daniel een oranje hoed. | Noor gives Daniel an orange hat.
+"Nu ben je een echte Nederlander!" zegt ze. | "Now you're a real Dutchman!" she says.
+Op straat verkopen mensen oude spullen. | People sell old things on the street.
+Daniel koopt een boek in het Nederlands voor één euro. | Daniel buys a book in Dutch for one euro.
+Het is een kinderboek, met veel plaatjes. | It's a children's book, with lots of pictures.
+"Dat kan ik lezen!" zegt hij trots. | "I can read that!" he says proudly.
+'s Avonds is er muziek op het plein. | In the evening there is music on the square.
+Ze dansen en zingen tot laat. | They dance and sing until late.
+
+## story-6 | Een echt gesprek | A real conversation
+Daniel woont nu drie maanden in Zwolle. | Daniel has lived in Zwolle for three months now.
+Bij de bakker zegt hij: "Goedemorgen! Twee broodjes, alstublieft." | At the bakery he says: "Good morning! Two rolls, please."
+De bakker antwoordt in het Nederlands, niet in het Engels. | The baker answers in Dutch, not in English.
+Daniel begrijpt alles. | Daniel understands everything.
+Hij praat even met de bakker over het weer. | He chats with the baker for a moment about the weather.
+Thuis vertelt hij het aan Noor. | At home he tells Noor about it.
+"Ik heb een heel gesprek in het Nederlands gehad!" | "I had a whole conversation in Dutch!"
+"Wat goed! Ik ben trots op je," zegt Noor. | "Great! I'm proud of you," says Noor.
+Pim komt binnen en gaat op Daniels schoot zitten. | Pim comes in and sits on Daniel's lap.
+"Zie je? Pim is ook trots," lacht Noor. | "See? Pim is proud too," Noor laughs.
+
+# glossary for the story
+~ april | | April
+~ Koningsdag | | King's Day (27 April, the king's birthday: orange clothes, street markets)
+~ eng | | scary
+~ fietsenwinkel | de | bike shop
+~ gesprek | het | conversation
+~ hoed | de | hat
+~ kinderboek | het | children's book
+~ kleren | | clothes
+~ naartoe | | to (there); overal naartoe = everywhere (going)
+~ nodig | | needed (nodig hebben = to need)
+~ plaatje | het | picture
+~ proeven | | to taste
+~ roepen | | to call; to shout
+~ schoot | de | lap
+~ spullen | | things; stuff
+~ stuk | het | piece
+~ stukje | het | little piece
+~ trots | | proud (trots op = proud of)
+~ verdrietig | | sad
+~ verkoper | de | salesman; seller
+> jonge | jong
+> sloten | slot
+~ het mijne | | mine

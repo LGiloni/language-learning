@@ -206,3 +206,4 @@ svg.inline { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.15e
 .perr { margin: 0; color: var(--again); font-size: 0.9rem; }
 .btn.rec { border-color: var(--again); color: var(--again); background: color-mix(in srgb, var(--again) 10%, transparent); }
 .hint.small { font-size: 0.8rem; }
+.group { font-size: 1rem; margin: 6px 4px -4px; color: var(--muted); }

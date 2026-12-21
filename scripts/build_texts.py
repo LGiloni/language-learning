@@ -1,6 +1,6 @@
 """Build the reading texts for the app: every word linked to its card or to a short meaning.
 Reads data/work/texts_*.txt (format at the top of texts_a1.txt), writes app/src/data/texts.json:
-  {texts: [{id, title, en, s: [{nl, en, w: [[start, end, ref]]}]}], gloss: {key: {word, article, en, batch}}}
+  {texts: [{id, title, en, group, s: [{nl, en, w: [[start, end, ref]]}]}], gloss: {key: {word, article, en, batch}}}
 ref is 'e:<entry id>' for a card in the app pack, 'g:<key>' for a meaning in gloss (batch 2 words and the
 texts' own glossary). Phrases from the packs ('tot zo', 'pas op') are linked as a whole.
 Prints every word that has no meaning yet, so nothing in a text is left unexplained.
@@ -21,12 +21,15 @@ for line in open(root/'data/work/batch2_draft.txt', encoding='utf-8'):
     k = norm(f[0])
     if k not in entry_of: gloss[k] = {'word': f[0], 'article': f[2], 'en': f[5], 'batch': 2}
 
-texts, cur, names, alias = [], None, set(), {}
+texts, cur, names, alias, group = [], None, set(), {}, 'Short texts'
 for path in sorted((root/'data/work').glob('texts_*.txt')):
+    group = 'Short texts'
     for line in open(path, encoding='utf-8'):
         line = line.rstrip('\n')
         if not line.strip() or line.startswith('# '): continue
-        if line.startswith('! '):                 # names: plain text, never looked up
+        if line.startswith('@ '):                 # a group of texts, e.g. a story in chapters
+            group = line[2:].strip()
+        elif line.startswith('! '):                 # names: plain text, never looked up
             names.update(norm(x) for x in line[2:].split(','))
         elif line.startswith('> '):               # a form that means a pack card: '> hou van | houden van'
             a, b = [norm(x) for x in line[2:].split('|')]
@@ -36,7 +39,7 @@ for path in sorted((root/'data/work').glob('texts_*.txt')):
             gloss.setdefault(norm(w), {'word': w, 'article': art, 'en': en, 'batch': 0})
         elif line.startswith('## '):
             tid, title, en = [x.strip() for x in line[3:].split('|')]
-            cur = {'id': tid, 'title': title, 'en': en, 's': []}; texts.append(cur)
+            cur = {'id': tid, 'title': title, 'en': en, 'group': group, 's': []}; texts.append(cur)
         else:
             nl, en = [x.strip() for x in line.split(' | ')]
             cur['s'].append({'nl': nl, 'en': en})
