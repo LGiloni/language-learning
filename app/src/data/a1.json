@@ -10,6 +10,7 @@
 "en": "I",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Ik ben moe.",
 "exEn": "I'm tired."
 },
@@ -24,6 +25,7 @@
 "en": "you; your",
 "theme": "pronouns",
 "note": "informal; unstressed",
+"cue": "informal, unstressed",
 "exNl": "Heb je tijd?",
 "exEn": "Do you have time?"
 },
@@ -38,6 +40,7 @@
 "en": "the (for het-words); it",
 "theme": "grammar",
 "note": "het huis = the house; het is koud = it's cold",
+"cue": "",
 "exNl": "Het weer is mooi, het is warm.",
 "exEn": "The weather is nice, it's warm."
 },
@@ -52,6 +55,7 @@
 "en": "the",
 "theme": "grammar",
 "note": "for de-words and all plurals",
+"cue": "",
 "exNl": "De trein is laat.",
 "exEn": "The train is late."
 },
@@ -66,6 +70,7 @@
 "en": "that",
 "theme": "pronouns",
 "note": "with het-words; also 'that' joining sentences",
+"cue": "with het-words",
 "exNl": "Dat is mijn fiets.",
 "exEn": "That's my bike."
 },
@@ -80,6 +85,7 @@
 "en": "to be; his",
 "theme": "verbs",
 "note": "to be: ik ben, jij bent, hij is. his: zijn auto = his car",
+"cue": "",
 "exNl": "Hij is bij zijn moeder.",
 "exEn": "He's at his mother's."
 },
@@ -94,6 +100,7 @@
 "en": "a; an",
 "theme": "grammar",
 "note": "één (with accents) = one",
+"cue": "",
 "exNl": "Ik heb een hond.",
 "exEn": "I have a dog."
 },
@@ -108,6 +115,7 @@
 "en": "one",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Eén koffie, alstublieft.",
 "exEn": "One coffee, please."
 },
@@ -122,6 +130,7 @@
 "en": "not",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik ben niet moe.",
 "exEn": "I'm not tired."
 },
@@ -136,6 +145,7 @@
 "en": "I don't know",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik weet het niet.",
 "exEn": "I don't know."
 },
@@ -150,6 +160,7 @@
 "en": "and",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik heb een broer en een zus.",
 "exEn": "I have a brother and a sister."
 },
@@ -164,6 +175,7 @@
 "en": "of; from",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Dit is de fiets van mijn broer.",
 "exEn": "This is my brother's bike."
 },
@@ -178,6 +190,7 @@
 "en": "what",
 "theme": "questions",
 "note": "",
+"cue": "",
 "exNl": "Wat is dat?",
 "exEn": "What is that?"
 },
@@ -192,6 +205,7 @@
 "en": "we",
 "theme": "pronouns",
 "note": "unstressed",
+"cue": "unstressed",
 "exNl": "We wonen in Utrecht.",
 "exEn": "We live in Utrecht."
 },
@@ -206,6 +220,7 @@
 "en": "in",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik woon in Amsterdam.",
 "exEn": "I live in Amsterdam."
 },
@@ -220,6 +235,7 @@
 "en": "where is ...?",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Waar is het toilet?",
 "exEn": "Where is the toilet?"
 },
@@ -234,6 +250,7 @@
 "en": "she; they; them",
 "theme": "pronouns",
 "note": "unstressed",
+"cue": "unstressed",
 "exNl": "Ze is mijn collega.",
 "exEn": "She's my colleague."
 },
@@ -248,6 +265,7 @@
 "en": "he",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Hij werkt in een winkel.",
 "exEn": "He works in a shop."
 },
@@ -262,6 +280,7 @@
 "en": "too",
 "theme": "grammar",
 "note": "te duur = too expensive; also 'to' before a verb",
+"cue": "too much, too big",
 "exNl": "Het is te duur.",
 "exEn": "It's too expensive."
 },
@@ -276,6 +295,7 @@
 "en": "how are you?",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Hoe gaat het met je?",
 "exEn": "How are you doing?"
 },
@@ -290,6 +310,7 @@
 "en": "on; at",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Het boek ligt op de tafel.",
 "exEn": "The book is on the table."
 },
@@ -304,6 +325,7 @@
 "en": "I'm from ...",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik kom uit Engeland.",
 "exEn": "I'm from England."
 },
@@ -318,6 +340,7 @@
 "en": "but",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Maar ik wil niet.",
 "exEn": "But I don't want to."
 },
@@ -332,6 +355,7 @@
 "en": "there",
 "theme": "pronouns",
 "note": "er is = there is",
+"cue": "there is, there are",
 "exNl": "Er is een probleem.",
 "exEn": "There is a problem."
 },
@@ -346,6 +370,7 @@
 "en": "fine, and you?",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Met mij gaat het goed en met jou?",
 "exEn": "I'm fine, and you?"
 },
@@ -360,6 +385,7 @@
 "en": "with",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik ga met de trein.",
 "exEn": "I'm going by train."
 },
@@ -374,6 +400,7 @@
 "en": "for; in front of; before",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik heb iets voor je.",
 "exEn": "I've got something for you."
 },
@@ -388,6 +415,7 @@
 "en": "that; those; who",
 "theme": "pronouns",
 "note": "with de-words and plurals",
+"cue": "with de-words and plurals",
 "exNl": "Die man is mijn vader.",
 "exEn": "That man is my father."
 },
@@ -402,6 +430,7 @@
 "en": "to have",
 "theme": "verbs",
 "note": "ik heb, jij hebt, hij heeft",
+"cue": "",
 "exNl": "Heb je een fiets?",
 "exEn": "Do you have a bike?"
 },
@@ -416,6 +445,7 @@
 "en": "okay",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Oké, tot morgen!",
 "exEn": "Okay, see you tomorrow!"
 },
@@ -430,6 +460,7 @@
 "en": "if; when; as",
 "theme": "grammar",
 "note": "",
+"cue": "not a question",
 "exNl": "Als je wilt, kom ik morgen.",
 "exEn": "If you want, I'll come tomorrow."
 },
@@ -444,6 +475,7 @@
 "en": "at (time); around",
 "theme": "grammar",
 "note": "om drie uur = at three o'clock",
+"cue": "",
 "exNl": "Ik ben om zes uur thuis.",
 "exEn": "I'll be home at six."
 },
@@ -458,6 +490,7 @@
 "en": "this",
 "theme": "pronouns",
 "note": "with het-words",
+"cue": "with het-words",
 "exNl": "Dit is lekker.",
 "exEn": "This is tasty."
 },
@@ -472,6 +505,7 @@
 "en": "my",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Dit is mijn vriend.",
 "exEn": "This is my friend."
 },
@@ -486,6 +520,7 @@
 "en": "on; at; to",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik denk aan jou.",
 "exEn": "I'm thinking of you."
 },
@@ -500,6 +535,7 @@
 "en": "you",
 "theme": "pronouns",
 "note": "formal; also object",
+"cue": "formal",
 "exNl": "Kunt u mij helpen?",
 "exEn": "Can you help me?"
 },
@@ -514,6 +550,7 @@
 "en": "then; than",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Eerst koffie, dan werken.",
 "exEn": "First coffee, then work."
 },
@@ -528,6 +565,7 @@
 "en": "may I have ...?; can I ...?",
 "theme": "shopping",
 "note": "",
+"cue": "",
 "exNl": "Mag ik een koffie?",
 "exEn": "Can I have a coffee?"
 },
@@ -542,26 +580,13 @@
 "en": "to",
 "theme": "grammar",
 "note": "ik ga naar huis = I'm going home",
+"cue": "",
 "exNl": "Ik ga naar de supermarkt.",
 "exEn": "I'm going to the supermarket."
 },
 {
-"id": "dag-greeting",
-"order": 40,
-"word": "dag!",
-"hint": "greeting",
-"article": "",
-"plural": "",
-"pos": "phrase",
-"en": "hello; bye",
-"theme": "greetings",
-"note": "said when arriving or leaving",
-"exNl": "Dag! Tot morgen!",
-"exEn": "Bye! See you tomorrow!"
-},
-{
 "id": "weten",
-"order": 41,
+"order": 40,
 "word": "weten",
 "hint": "",
 "article": "",
@@ -570,12 +595,13 @@
 "en": "to know (a fact)",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Dat weet ik.",
 "exEn": "I know that."
 },
 {
 "id": "hier",
-"order": 42,
+"order": 41,
 "word": "hier",
 "hint": "",
 "article": "",
@@ -584,12 +610,13 @@
 "en": "here",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik woon hier.",
 "exEn": "I live here."
 },
 {
 "id": "zo",
-"order": 43,
+"order": 42,
 "word": "zo",
 "hint": "",
 "article": "",
@@ -598,12 +625,13 @@
 "en": "so; like this; in a moment",
 "theme": "grammar",
 "note": "",
+"cue": "like this",
 "exNl": "Ik kom zo.",
 "exEn": "I'll be there in a moment."
 },
 {
 "id": "jij",
-"order": 44,
+"order": 43,
 "word": "jij",
 "hint": "",
 "article": "",
@@ -612,12 +640,13 @@
 "en": "you",
 "theme": "pronouns",
 "note": "informal; stressed form of je",
+"cue": "informal, stressed",
 "exNl": "Kom jij ook?",
 "exEn": "Are you coming too?"
 },
 {
 "id": "dank-je-wel",
-"order": 45,
+"order": 44,
 "word": "dank je wel",
 "hint": "",
 "article": "",
@@ -626,12 +655,13 @@
 "en": "thank you",
 "theme": "polite",
 "note": "informal",
+"cue": "informal",
 "exNl": "Dank je wel!",
 "exEn": "Thank you!"
 },
 {
 "id": "dank-u-wel",
-"order": 46,
+"order": 45,
 "word": "dank u wel",
 "hint": "",
 "article": "",
@@ -640,12 +670,13 @@
 "en": "thank you",
 "theme": "polite",
 "note": "formal",
+"cue": "formal",
 "exNl": "Dank u wel, meneer.",
 "exEn": "Thank you, sir."
 },
 {
 "id": "kunnen",
-"order": 47,
+"order": 46,
 "word": "kunnen",
 "hint": "",
 "article": "",
@@ -654,12 +685,13 @@
 "en": "can; to be able to",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Kun je me helpen?",
 "exEn": "Can you help me?"
 },
 {
 "id": "bedankt",
-"order": 48,
+"order": 47,
 "word": "bedankt",
 "hint": "",
 "article": "",
@@ -668,12 +700,13 @@
 "en": "thanks",
 "theme": "polite",
 "note": "",
+"cue": "",
 "exNl": "Bedankt voor de koffie!",
 "exEn": "Thanks for the coffee!"
 },
 {
 "id": "geen",
-"order": 49,
+"order": 48,
 "word": "geen",
 "hint": "",
 "article": "",
@@ -682,12 +715,13 @@
 "en": "no; not a",
 "theme": "grammar",
 "note": "geen + noun: ik heb geen auto",
+"cue": "not a, before a noun",
 "exNl": "Ik heb geen auto.",
 "exEn": "I don't have a car."
 },
 {
 "id": "nog",
-"order": 50,
+"order": 49,
 "word": "nog",
 "hint": "",
 "article": "",
@@ -696,12 +730,13 @@
 "en": "still; yet; more",
 "theme": "grammar",
 "note": "nog een koffie = another coffee",
+"cue": "still, yet, one more",
 "exNl": "Ik weet het nog niet.",
 "exEn": "I don't know yet."
 },
 {
 "id": "het-spijt-me",
-"order": 51,
+"order": 50,
 "word": "het spijt me",
 "hint": "",
 "article": "",
@@ -710,12 +745,13 @@
 "en": "I'm sorry",
 "theme": "polite",
 "note": "",
+"cue": "",
 "exNl": "Het spijt me, ik ben te laat.",
 "exEn": "I'm sorry, I'm late."
 },
 {
 "id": "ja",
-"order": 52,
+"order": 51,
 "word": "ja",
 "hint": "",
 "article": "",
@@ -724,12 +760,13 @@
 "en": "yes",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ja, ik weet het.",
 "exEn": "Yes, I know."
 },
 {
 "id": "hem",
-"order": 53,
+"order": 52,
 "word": "hem",
 "hint": "",
 "article": "",
@@ -738,12 +775,13 @@
 "en": "him",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Ik ken hem niet.",
 "exEn": "I don't know him."
 },
 {
 "id": "wel",
-"order": 54,
+"order": 53,
 "word": "wel",
 "hint": "",
 "article": "",
@@ -752,12 +790,13 @@
 "en": "indeed; certainly",
 "theme": "grammar",
 "note": "the opposite of niet, adds stress",
+"cue": "",
 "exNl": "Ik drink geen koffie, maar wel thee.",
 "exEn": "I don't drink coffee, but I do drink tea."
 },
 {
 "id": "moeten",
-"order": 55,
+"order": 54,
 "word": "moeten",
 "hint": "",
 "article": "",
@@ -766,12 +805,13 @@
 "en": "must; to have to",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Het is laat. Ik moet gaan.",
 "exEn": "It's late. I should go."
 },
 {
 "id": "sorry",
-"order": 56,
+"order": 55,
 "word": "sorry",
 "hint": "",
 "article": "",
@@ -780,12 +820,13 @@
 "en": "sorry",
 "theme": "polite",
 "note": "",
+"cue": "",
 "exNl": "Sorry, ik weet het niet.",
 "exEn": "I'm sorry, I don't know."
 },
 {
 "id": "willen",
-"order": 57,
+"order": 56,
 "word": "willen",
 "hint": "",
 "article": "",
@@ -794,12 +835,13 @@
 "en": "to want",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik wil een koffie.",
 "exEn": "I want a coffee."
 },
 {
 "id": "goed",
-"order": 58,
+"order": 57,
 "word": "goed",
 "hint": "",
 "article": "",
@@ -808,12 +850,13 @@
 "en": "good; well; right",
 "theme": "adjectives",
 "note": "",
+"cue": "good, well",
 "exNl": "Het is goed.",
 "exEn": "It's OK."
 },
 {
 "id": "haar",
-"order": 59,
+"order": 58,
 "word": "haar",
 "hint": "",
 "article": "",
@@ -822,12 +865,13 @@
 "en": "her",
 "theme": "pronouns",
 "note": "also: hair (het haar)",
+"cue": "",
 "exNl": "Ik zie haar morgen.",
 "exEn": "I'll see her tomorrow."
 },
 {
 "id": "graag-gedaan",
-"order": 60,
+"order": 59,
 "word": "graag gedaan",
 "hint": "",
 "article": "",
@@ -836,12 +880,13 @@
 "en": "you're welcome",
 "theme": "polite",
 "note": "",
+"cue": "",
 "exNl": "\"Dank je.\" \"Graag gedaan.\"",
 "exEn": "\"Thank you.\" \"My pleasure.\""
 },
 {
 "id": "nee",
-"order": 61,
+"order": 60,
 "word": "nee",
 "hint": "",
 "article": "",
@@ -850,12 +895,13 @@
 "en": "no",
 "theme": "talk",
 "note": "",
+"cue": "the answer",
 "exNl": "Nee, ik weet het niet.",
 "exEn": "No, I don't know."
 },
 {
 "id": "ik-wil-graag",
-"order": 62,
+"order": 61,
 "word": "ik wil graag ...",
 "hint": "",
 "article": "",
@@ -864,12 +910,13 @@
 "en": "I would like ...",
 "theme": "shopping",
 "note": "polite way to order or ask",
+"cue": "",
 "exNl": "Ik wil graag een koffie.",
 "exEn": "I'd like a coffee."
 },
 {
 "id": "hoe",
-"order": 63,
+"order": 62,
 "word": "hoe",
 "hint": "",
 "article": "",
@@ -878,12 +925,13 @@
 "en": "how",
 "theme": "questions",
 "note": "",
+"cue": "",
 "exNl": "Hoe laat is het?",
 "exEn": "What time is it?"
 },
 {
 "id": "alsjeblieft",
-"order": 64,
+"order": 63,
 "word": "alsjeblieft",
 "hint": "",
 "article": "",
@@ -892,12 +940,13 @@
 "en": "please; here you are",
 "theme": "polite",
 "note": "informal",
+"cue": "informal",
 "exNl": "Alsjeblieft, je koffie.",
 "exEn": "Here you are, your coffee."
 },
 {
 "id": "maakt-niet-uit",
-"order": 65,
+"order": 64,
 "word": "maakt niet uit",
 "hint": "",
 "article": "",
@@ -906,12 +955,13 @@
 "en": "it doesn't matter",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Koffie of thee? Maakt niet uit.",
 "exEn": "Coffee or tea? It doesn't matter."
 },
 {
 "id": "nu",
-"order": 66,
+"order": 65,
 "word": "nu",
 "hint": "",
 "article": "",
@@ -920,12 +970,13 @@
 "en": "now",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik ben nu thuis.",
 "exEn": "I'm at home now."
 },
 {
 "id": "waar",
-"order": 67,
+"order": 66,
 "word": "waar",
 "hint": "",
 "article": "",
@@ -934,12 +985,13 @@
 "en": "where",
 "theme": "questions",
 "note": "",
+"cue": "",
 "exNl": "Waar werk je?",
 "exEn": "Where do you work?"
 },
 {
 "id": "hallo",
-"order": 68,
+"order": 67,
 "word": "hallo",
 "hint": "",
 "article": "",
@@ -948,12 +1000,13 @@
 "en": "hello",
 "theme": "greetings",
 "note": "",
+"cue": "",
 "exNl": "Hallo, ik ben Sam.",
 "exEn": "Hello, I'm Sam."
 },
 {
 "id": "over",
-"order": 69,
+"order": 68,
 "word": "over",
 "hint": "",
 "article": "",
@@ -962,12 +1015,13 @@
 "en": "about; over",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Het boek gaat over Amsterdam.",
 "exEn": "The book is about Amsterdam."
 },
 {
 "id": "geen-idee",
-"order": 70,
+"order": 69,
 "word": "geen idee",
 "hint": "",
 "article": "",
@@ -976,12 +1030,13 @@
 "en": "no idea",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik heb geen idee wat dat is.",
 "exEn": "I have no idea what that is."
 },
 {
 "id": "ook",
-"order": 71,
+"order": 70,
 "word": "ook",
 "hint": "",
 "article": "",
@@ -990,12 +1045,13 @@
 "en": "also; too",
 "theme": "grammar",
 "note": "",
+"cue": "also, me too",
 "exNl": "Ik wil ook een koffie.",
 "exEn": "I want a coffee too."
 },
 {
 "id": "ook-niet",
-"order": 72,
+"order": 71,
 "word": "ook niet",
 "hint": "",
 "article": "",
@@ -1004,12 +1060,13 @@
 "en": "not either; neither",
 "theme": "grammar",
 "note": "ik ook niet = me neither",
+"cue": "",
 "exNl": "Ik ook niet.",
 "exEn": "Me neither."
 },
 {
 "id": "doen",
-"order": 73,
+"order": 72,
 "word": "doen",
 "hint": "",
 "article": "",
@@ -1018,12 +1075,13 @@
 "en": "to do",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Wat doe je?",
 "exEn": "What are you doing?"
 },
 {
 "id": "uit",
-"order": 74,
+"order": 73,
 "word": "uit",
 "hint": "",
 "article": "",
@@ -1032,12 +1090,13 @@
 "en": "out of; from",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Kom je uit Duitsland?",
 "exEn": "Are you from Germany?"
 },
 {
 "id": "zullen",
-"order": 75,
+"order": 74,
 "word": "zullen",
 "hint": "",
 "article": "",
@@ -1046,12 +1105,13 @@
 "en": "shall; will",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Zal ik je helpen?",
 "exEn": "Shall I help you?"
 },
 {
 "id": "gaan",
-"order": 76,
+"order": 75,
 "word": "gaan",
 "hint": "",
 "article": "",
@@ -1060,12 +1120,13 @@
 "en": "to go",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik ga naar huis.",
 "exEn": "I'm going home."
 },
 {
 "id": "of",
-"order": 77,
+"order": 76,
 "word": "of",
 "hint": "",
 "article": "",
@@ -1074,12 +1135,13 @@
 "en": "or; whether",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Wil je koffie of thee?",
 "exEn": "Do you want coffee or tea?"
 },
 {
 "id": "mij",
-"order": 78,
+"order": 77,
 "word": "mij",
 "hint": "",
 "article": "",
@@ -1088,12 +1150,13 @@
 "en": "me",
 "theme": "pronouns",
 "note": "unstressed: me",
+"cue": "",
 "exNl": "Geef het aan mij.",
 "exEn": "Give it to me."
 },
 {
 "id": "bij",
-"order": 79,
+"order": 78,
 "word": "bij",
 "hint": "",
 "article": "",
@@ -1102,12 +1165,13 @@
 "en": "at; near; with",
 "theme": "grammar",
 "note": "bij mij = at my place",
+"cue": "",
 "exNl": "Ik woon bij mijn ouders.",
 "exEn": "I live with my parents."
 },
 {
 "id": "al",
-"order": 80,
+"order": 79,
 "word": "al",
 "hint": "",
 "article": "",
@@ -1116,12 +1180,13 @@
 "en": "already",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik ben al klaar.",
 "exEn": "I'm already done."
 },
 {
 "id": "ons",
-"order": 81,
+"order": 80,
 "word": "ons",
 "hint": "",
 "article": "",
@@ -1130,12 +1195,13 @@
 "en": "us; our",
 "theme": "pronouns",
 "note": "onze before de-words",
+"cue": "",
 "exNl": "Dit is ons huis.",
 "exEn": "This is our house."
 },
 {
 "id": "iets",
-"order": 82,
+"order": 81,
 "word": "iets",
 "hint": "",
 "article": "",
@@ -1144,12 +1210,13 @@
 "en": "something",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Ik wil iets eten.",
 "exEn": "I want to eat something."
 },
 {
 "id": "daar",
-"order": 83,
+"order": 82,
 "word": "daar",
 "hint": "",
 "article": "",
@@ -1158,12 +1225,13 @@
 "en": "there",
 "theme": "places",
 "note": "",
+"cue": "that place",
 "exNl": "Daar is het station.",
 "exEn": "There's the station."
 },
 {
 "id": "jullie",
-"order": 84,
+"order": 83,
 "word": "jullie",
 "hint": "",
 "article": "",
@@ -1172,12 +1240,13 @@
 "en": "you (plural); your (plural)",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Waar wonen jullie?",
 "exEn": "Where do you (all) live?"
 },
 {
 "id": "tot-morgen",
-"order": 85,
+"order": 84,
 "word": "tot morgen",
 "hint": "",
 "article": "",
@@ -1186,12 +1255,13 @@
 "en": "see you tomorrow",
 "theme": "greetings",
 "note": "",
+"cue": "",
 "exNl": "Doei, tot morgen!",
 "exEn": "Bye, see you tomorrow!"
 },
 {
 "id": "geen-probleem",
-"order": 86,
+"order": 85,
 "word": "geen probleem",
 "hint": "",
 "article": "",
@@ -1200,12 +1270,13 @@
 "en": "no problem",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Geen probleem, ik help je graag.",
 "exEn": "No problem, I'm happy to help."
 },
 {
 "id": "komen",
-"order": 87,
+"order": 86,
 "word": "komen",
 "hint": "",
 "article": "",
@@ -1214,12 +1285,13 @@
 "en": "to come",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Hij komt morgen.",
 "exEn": "He's coming tomorrow."
 },
 {
 "id": "waarom",
-"order": 88,
+"order": 87,
 "word": "waarom",
 "hint": "",
 "article": "",
@@ -1228,12 +1300,13 @@
 "en": "why",
 "theme": "questions",
 "note": "",
+"cue": "",
 "exNl": "Ik weet niet waarom.",
 "exEn": "I don't know why."
 },
 {
 "id": "meer",
-"order": 89,
+"order": 88,
 "word": "meer",
 "hint": "",
 "article": "",
@@ -1242,12 +1315,13 @@
 "en": "more",
 "theme": "grammar",
 "note": "",
+"cue": "a larger amount",
 "exNl": "Ik wil het niet meer.",
 "exEn": "I don't want it anymore."
 },
 {
 "id": "ik-begrijp-het-niet",
-"order": 90,
+"order": 89,
 "word": "ik begrijp het niet",
 "hint": "",
 "article": "",
@@ -1256,12 +1330,13 @@
 "en": "I don't understand",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik begrijp het niet.",
 "exEn": "I do not understand."
 },
 {
 "id": "deze",
-"order": 91,
+"order": 90,
 "word": "deze",
 "hint": "",
 "article": "",
@@ -1270,12 +1345,13 @@
 "en": "this; these",
 "theme": "pronouns",
 "note": "with de-words and plurals",
+"cue": "with de-words and plurals",
 "exNl": "Ik neem deze.",
 "exEn": "I'll take this one."
 },
 {
 "id": "laat",
-"order": 92,
+"order": 91,
 "word": "laat",
 "hint": "",
 "article": "",
@@ -1284,12 +1360,13 @@
 "en": "late",
 "theme": "adjectives",
 "note": "hoe laat is het? = what time is it?",
+"cue": "",
 "exNl": "Het is al laat.",
 "exEn": "It's already late."
 },
 {
 "id": "dus",
-"order": 93,
+"order": 92,
 "word": "dus",
 "hint": "",
 "article": "",
@@ -1298,12 +1375,13 @@
 "en": "so",
 "theme": "grammar",
 "note": "",
+"cue": "therefore",
 "exNl": "Ik ben ziek, dus ik blijf thuis.",
 "exEn": "I'm ill, so I'm staying home."
 },
 {
 "id": "jou",
-"order": 94,
+"order": 93,
 "word": "jou",
 "hint": "",
 "article": "",
@@ -1312,12 +1390,13 @@
 "en": "you (object)",
 "theme": "pronouns",
 "note": "informal",
+"cue": "",
 "exNl": "Dit is voor jou.",
 "exEn": "This is for you."
 },
 {
 "id": "denken",
-"order": 95,
+"order": 94,
 "word": "denken",
 "hint": "",
 "article": "",
@@ -1326,12 +1405,13 @@
 "en": "to think",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik denk het niet.",
 "exEn": "I don't think so."
 },
 {
 "id": "wie",
-"order": 96,
+"order": 95,
 "word": "wie",
 "hint": "",
 "article": "",
@@ -1340,12 +1420,13 @@
 "en": "who",
 "theme": "questions",
 "note": "",
+"cue": "question: who?",
 "exNl": "Wie is dat?",
 "exEn": "Who is that?"
 },
 {
 "id": "alles",
-"order": 97,
+"order": 96,
 "word": "alles",
 "hint": "",
 "article": "",
@@ -1354,12 +1435,13 @@
 "en": "everything",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Dat is alles wat ik weet.",
 "exEn": "That's all I know."
 },
 {
 "id": "echt",
-"order": 98,
+"order": 97,
 "word": "echt",
 "hint": "",
 "article": "",
@@ -1368,12 +1450,13 @@
 "en": "really; real",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Echt waar?",
 "exEn": "Really?"
 },
 {
 "id": "prima",
-"order": 99,
+"order": 98,
 "word": "prima",
 "hint": "",
 "article": "",
@@ -1382,12 +1465,13 @@
 "en": "fine; great",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Het gaat prima.",
 "exEn": "I'm doing fine."
 },
 {
 "id": "door",
-"order": 100,
+"order": 99,
 "word": "door",
 "hint": "",
 "article": "",
@@ -1396,12 +1480,13 @@
 "en": "through; by",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "We lopen door het park.",
 "exEn": "We're walking through the park."
 },
 {
 "id": "alleen",
-"order": 101,
+"order": 100,
 "word": "alleen",
 "hint": "",
 "article": "",
@@ -1410,12 +1495,13 @@
 "en": "alone; only",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik woon alleen.",
 "exEn": "I live alone."
 },
 {
 "id": "wat-betekent",
-"order": 102,
+"order": 101,
 "word": "wat betekent ...?",
 "hint": "",
 "article": "",
@@ -1424,12 +1510,13 @@
 "en": "what does ... mean?",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Wat betekent dat?",
 "exEn": "What does this mean?"
 },
 {
 "id": "toch",
-"order": 103,
+"order": 102,
 "word": "toch",
 "hint": "",
 "article": "",
@@ -1438,12 +1525,13 @@
 "en": "still; anyway; right?",
 "theme": "grammar",
 "note": "very common in speech: je komt toch? = you're coming, right?",
+"cue": "anyway; right? at the end",
 "exNl": "Je komt toch ook?",
 "exEn": "You're coming too, right?"
 },
 {
 "id": "ik-heet",
-"order": 104,
+"order": 103,
 "word": "ik heet ...",
 "hint": "",
 "article": "",
@@ -1452,12 +1540,13 @@
 "en": "my name is ...",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik heet Anna.",
 "exEn": "My name is Anna."
 },
 {
 "id": "hoe-heet-je",
-"order": 105,
+"order": 104,
 "word": "hoe heet je?",
 "hint": "",
 "article": "",
@@ -1466,12 +1555,13 @@
 "en": "what's your name?",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Hoe heet je?",
 "exEn": "What is your name?"
 },
 {
 "id": "zien",
-"order": 106,
+"order": 105,
 "word": "zien",
 "hint": "",
 "article": "",
@@ -1480,12 +1570,13 @@
 "en": "to see",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Zie je de bus?",
 "exEn": "Do you see the bus?"
 },
 {
 "id": "man",
-"order": 107,
+"order": 106,
 "word": "man",
 "hint": "",
 "article": "de",
@@ -1494,12 +1585,13 @@
 "en": "man; husband",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "De man drinkt koffie.",
 "exEn": "The man is drinking coffee."
 },
 {
 "id": "dat-klopt",
-"order": 108,
+"order": 107,
 "word": "dat klopt",
 "hint": "",
 "article": "",
@@ -1508,12 +1600,13 @@
 "en": "that's right",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ja, dat klopt.",
 "exEn": "Yes, that's right."
 },
 {
 "id": "misschien",
-"order": 109,
+"order": 108,
 "word": "misschien",
 "hint": "",
 "article": "",
@@ -1522,12 +1615,13 @@
 "en": "maybe",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Misschien kom ik morgen.",
 "exEn": "Maybe I'll come tomorrow."
 },
 {
 "id": "nooit",
-"order": 110,
+"order": 109,
 "word": "nooit",
 "hint": "",
 "article": "",
@@ -1536,12 +1630,13 @@
 "en": "never",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik drink nooit koffie.",
 "exEn": "I never drink coffee."
 },
 {
 "id": "zeggen",
-"order": 111,
+"order": 110,
 "word": "zeggen",
 "hint": "",
 "article": "",
@@ -1550,12 +1645,13 @@
 "en": "to say",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Wat zeg je?",
 "exEn": "What are you saying?"
 },
 {
 "id": "niets",
-"order": 112,
+"order": 111,
 "word": "niets",
 "hint": "",
 "article": "",
@@ -1564,12 +1660,13 @@
 "en": "nothing",
 "theme": "pronouns",
 "note": "spoken also: niks",
+"cue": "",
 "exNl": "Ik zie niets.",
 "exEn": "I can't see anything."
 },
 {
 "id": "hoi",
-"order": 113,
+"order": 112,
 "word": "hoi",
 "hint": "",
 "article": "",
@@ -1578,12 +1675,13 @@
 "en": "hi",
 "theme": "greetings",
 "note": "informal",
+"cue": "",
 "exNl": "Hoi, hoe gaat het?",
 "exEn": "Hello, how are you?"
 },
 {
 "id": "veel",
-"order": 114,
+"order": 113,
 "word": "veel",
 "hint": "",
 "article": "",
@@ -1592,12 +1690,13 @@
 "en": "a lot; many; much",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik heb niet veel.",
 "exEn": "I don't have much."
 },
 {
 "id": "even",
-"order": 115,
+"order": 114,
 "word": "even",
 "hint": "",
 "article": "",
@@ -1606,12 +1705,13 @@
 "en": "just; for a moment",
 "theme": "grammar",
 "note": "softens a request: mag ik even ...?",
+"cue": "",
 "exNl": "Wacht even.",
 "exEn": "Wait a moment."
 },
 {
 "id": "gewoon",
-"order": 116,
+"order": 115,
 "word": "gewoon",
 "hint": "",
 "article": "",
@@ -1620,12 +1720,13 @@
 "en": "just; simply; normal",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik weet het gewoon niet.",
 "exEn": "I simply don't know."
 },
 {
 "id": "nodig-hebben",
-"order": 117,
+"order": 116,
 "word": "nodig hebben",
 "hint": "",
 "article": "",
@@ -1634,12 +1735,13 @@
 "en": "to need",
 "theme": "verbs",
 "note": "ik heb een pen nodig = I need a pen",
+"cue": "",
 "exNl": "Ik heb je nodig.",
 "exEn": "I need you."
 },
 {
 "id": "tot",
-"order": 118,
+"order": 117,
 "word": "tot",
 "hint": "",
 "article": "",
@@ -1648,12 +1750,13 @@
 "en": "until",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "De winkel is open tot zes uur.",
 "exEn": "The shop is open until six."
 },
 {
 "id": "worden",
-"order": 119,
+"order": 118,
 "word": "worden",
 "hint": "",
 "article": "",
@@ -1662,12 +1765,13 @@
 "en": "to become",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Het wordt koud.",
 "exEn": "It's getting cold."
 },
 {
 "id": "tijd",
-"order": 120,
+"order": 119,
 "word": "tijd",
 "hint": "",
 "article": "de",
@@ -1676,40 +1780,28 @@
 "en": "time",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik heb geen tijd.",
 "exEn": "I don't have time."
 },
 {
-"id": "weer-again",
-"order": 121,
+"id": "weer",
+"order": 120,
 "word": "weer",
-"hint": "again",
+"hint": "",
 "article": "",
 "plural": "",
-"pos": "adv",
-"en": "again",
+"pos": "adv/noun",
+"en": "again; weather",
 "theme": "time",
-"note": "het weer = the weather",
-"exNl": "Hij is weer te laat.",
-"exEn": "He's late again."
-},
-{
-"id": "weer-weather",
-"order": 122,
-"word": "weer",
-"hint": "weather",
-"article": "het",
-"plural": "",
-"pos": "noun",
-"en": "weather",
-"theme": "time",
-"note": "weer (adverb) = again",
-"exNl": "Hoe is het weer?",
-"exEn": "What's the weather like?"
+"note": "again: hij is weer te laat. weather: het weer (always het)",
+"cue": "",
+"exNl": "Het weer is weer slecht.",
+"exEn": "The weather is bad again."
 },
 {
 "id": "leven",
-"order": 123,
+"order": 121,
 "word": "leven",
 "hint": "",
 "article": "",
@@ -1718,12 +1810,13 @@
 "en": "to live (be alive)",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Mijn opa leeft nog.",
 "exEn": "My grandpa is still alive."
 },
 {
 "id": "twee",
-"order": 124,
+"order": 122,
 "word": "twee",
 "hint": "",
 "article": "",
@@ -1732,12 +1825,13 @@
 "en": "two",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Ik heb twee broers.",
 "exEn": "I have two brothers."
 },
 {
 "id": "tegen",
-"order": 125,
+"order": 123,
 "word": "tegen",
 "hint": "",
 "article": "",
@@ -1746,12 +1840,13 @@
 "en": "against; to",
 "theme": "grammar",
 "note": "tegen iemand zeggen = to say to someone",
+"cue": "",
 "exNl": "Wat zei hij tegen je?",
 "exEn": "What did he say to you?"
 },
 {
 "id": "maken",
-"order": 126,
+"order": 124,
 "word": "maken",
 "hint": "",
 "article": "",
@@ -1760,12 +1855,13 @@
 "en": "to make",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik maak het ontbijt.",
 "exEn": "I'm making breakfast."
 },
 {
 "id": "alstublieft",
-"order": 127,
+"order": 125,
 "word": "alstublieft",
 "hint": "",
 "article": "",
@@ -1774,12 +1870,13 @@
 "en": "please; here you are",
 "theme": "polite",
 "note": "formal",
+"cue": "formal",
 "exNl": "Een koffie, alstublieft.",
 "exEn": "A coffee, please."
 },
 {
 "id": "uw",
-"order": 128,
+"order": 126,
 "word": "uw",
 "hint": "",
 "article": "",
@@ -1788,12 +1885,13 @@
 "en": "your",
 "theme": "pronouns",
 "note": "formal",
+"cue": "formal",
 "exNl": "Is dit uw tas?",
 "exEn": "Is this your bag?"
 },
 {
 "id": "omdat",
-"order": 129,
+"order": 127,
 "word": "omdat",
 "hint": "",
 "article": "",
@@ -1802,12 +1900,13 @@
 "en": "because",
 "theme": "grammar",
 "note": "verb goes to the end after omdat",
+"cue": "",
 "exNl": "Ik doe het omdat ik het wil.",
 "exEn": "I do it because I want to."
 },
 {
 "id": "zitten",
-"order": 130,
+"order": 128,
 "word": "zitten",
 "hint": "",
 "article": "",
@@ -1816,12 +1915,13 @@
 "en": "to sit",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Mag ik hier zitten?",
 "exEn": "May I sit here?"
 },
 {
 "id": "houden-van",
-"order": 131,
+"order": 129,
 "word": "houden van",
 "hint": "",
 "article": "",
@@ -1830,12 +1930,13 @@
 "en": "to love; to like",
 "theme": "verbs",
 "note": "ik hou van jou = I love you",
+"cue": "",
 "exNl": "Ik hou van je.",
 "exEn": "I love you."
 },
 {
 "id": "kijken",
-"order": 132,
+"order": 130,
 "word": "kijken",
 "hint": "",
 "article": "",
@@ -1844,12 +1945,13 @@
 "en": "to look; to watch",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Kijk, daar is de trein!",
 "exEn": "Look, there's the train!"
 },
 {
 "id": "heel",
-"order": 133,
+"order": 131,
 "word": "heel",
 "hint": "",
 "article": "",
@@ -1858,12 +1960,13 @@
 "en": "very",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Het is heel lekker.",
 "exEn": "It's very tasty."
 },
 {
 "id": "wij",
-"order": 134,
+"order": 132,
 "word": "wij",
 "hint": "",
 "article": "",
@@ -1872,12 +1975,13 @@
 "en": "we",
 "theme": "pronouns",
 "note": "stressed form of we",
+"cue": "stressed",
 "exNl": "Wij komen uit Spanje.",
 "exEn": "We're from Spain."
 },
 {
 "id": "altijd",
-"order": 135,
+"order": 133,
 "word": "altijd",
 "hint": "",
 "article": "",
@@ -1886,12 +1990,13 @@
 "en": "always",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik heb altijd tijd voor je.",
 "exEn": "I always have time for you."
 },
 {
 "id": "mogen",
-"order": 136,
+"order": 134,
 "word": "mogen",
 "hint": "",
 "article": "",
@@ -1900,12 +2005,13 @@
 "en": "may; to be allowed to",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Hier mag je niet fietsen.",
 "exEn": "You're not allowed to cycle here."
 },
 {
 "id": "jaar",
-"order": 137,
+"order": 135,
 "word": "jaar",
 "hint": "",
 "article": "het",
@@ -1914,12 +2020,13 @@
 "en": "year",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Het jaar is bijna voorbij.",
 "exEn": "The year is almost over."
 },
 {
 "id": "hun",
-"order": 138,
+"order": 136,
 "word": "hun",
 "hint": "",
 "article": "",
@@ -1928,12 +2035,13 @@
 "en": "their; them",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Dat is hun huis.",
 "exEn": "That's their house."
 },
 {
 "id": "tot-straks",
-"order": 139,
+"order": 137,
 "word": "tot straks",
 "hint": "",
 "article": "",
@@ -1942,12 +2050,13 @@
 "en": "see you later",
 "theme": "greetings",
 "note": "later today",
+"cue": "",
 "exNl": "Oké, tot straks!",
 "exEn": "Okay, see you later!"
 },
 {
 "id": "ik-heb-zin-in",
-"order": 140,
+"order": 138,
 "word": "ik heb zin in ...",
 "hint": "",
 "article": "",
@@ -1956,12 +2065,28 @@
 "en": "I feel like ...; I'm looking forward to ...",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik heb zin in een drankje.",
 "exEn": "I feel like having a drink."
 },
 {
+"id": "dag",
+"order": 139,
+"word": "dag",
+"hint": "",
+"article": "",
+"plural": "",
+"pos": "noun/phrase",
+"en": "day; hello; bye",
+"theme": "time",
+"note": "day: de dag (plural dagen). dag! = hello or bye, said when arriving or leaving",
+"cue": "",
+"exNl": "Dag, tot morgen! Fijne dag!",
+"exEn": "Bye, see you tomorrow! Have a nice day!"
+},
+{
 "id": "waar-kom-je-vandaan",
-"order": 141,
+"order": 140,
 "word": "waar kom je vandaan?",
 "hint": "",
 "article": "",
@@ -1970,26 +2095,13 @@
 "en": "where are you from?",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Waar kom je vandaan?",
 "exEn": "Where do you come from?"
 },
 {
-"id": "dag-day",
-"order": 142,
-"word": "dag",
-"hint": "day",
-"article": "de",
-"plural": "dagen",
-"pos": "noun",
-"en": "day",
-"theme": "time",
-"note": "",
-"exNl": "Ik werk de hele dag.",
-"exEn": "I work all day."
-},
-{
 "id": "leuk-je-te-ontmoeten",
-"order": 143,
+"order": 141,
 "word": "leuk je te ontmoeten",
 "hint": "",
 "article": "",
@@ -1998,12 +2110,13 @@
 "en": "nice to meet you",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Leuk je te ontmoeten.",
 "exEn": "Nice to meet you."
 },
 {
 "id": "jouw",
-"order": 144,
+"order": 142,
 "word": "jouw",
 "hint": "",
 "article": "",
@@ -2012,12 +2125,13 @@
 "en": "your",
 "theme": "pronouns",
 "note": "informal; unstressed: je",
+"cue": "informal, stressed",
 "exNl": "Is dit jouw fiets?",
 "exEn": "Is this your bike?"
 },
 {
 "id": "huis",
-"order": 145,
+"order": 143,
 "word": "huis",
 "hint": "",
 "article": "het",
@@ -2026,12 +2140,13 @@
 "en": "house; home",
 "theme": "places",
 "note": "naar huis = (going) home",
+"cue": "",
 "exNl": "Het huis is oud.",
 "exEn": "The house is old."
 },
 {
 "id": "vader",
-"order": 146,
+"order": 144,
 "word": "vader",
 "hint": "",
 "article": "de",
@@ -2040,12 +2155,13 @@
 "en": "father",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "De vader van Tom is dokter.",
 "exEn": "Tom's father is a doctor."
 },
 {
 "id": "wachten",
-"order": 147,
+"order": 145,
 "word": "wachten",
 "hint": "",
 "article": "",
@@ -2054,12 +2170,13 @@
 "en": "to wait",
 "theme": "verbs",
 "note": "wachten op = to wait for",
+"cue": "",
 "exNl": "Ik wacht op je.",
 "exEn": "I'm waiting for you."
 },
 {
 "id": "vrouw",
-"order": 148,
+"order": 146,
 "word": "vrouw",
 "hint": "",
 "article": "de",
@@ -2068,12 +2185,13 @@
 "en": "woman; wife",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Waar is de vrouw?",
 "exEn": "Where is the woman?"
 },
 {
 "id": "zij",
-"order": 149,
+"order": 147,
 "word": "zij",
 "hint": "",
 "article": "",
@@ -2082,12 +2200,13 @@
 "en": "she; they",
 "theme": "pronouns",
 "note": "stressed form of ze",
+"cue": "stressed",
 "exNl": "Zij woont in Den Haag.",
 "exEn": "She lives in The Hague."
 },
 {
 "id": "geven",
-"order": 150,
+"order": 148,
 "word": "geven",
 "hint": "",
 "article": "",
@@ -2096,12 +2215,13 @@
 "en": "to give",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik geef het boek aan Tom.",
 "exEn": "I'm giving the book to Tom."
 },
 {
 "id": "pardon",
-"order": 151,
+"order": 149,
 "word": "pardon",
 "hint": "",
 "article": "",
@@ -2110,12 +2230,13 @@
 "en": "excuse me; pardon?",
 "theme": "polite",
 "note": "",
+"cue": "",
 "exNl": "Pardon, ik heb een vraag.",
 "exEn": "Excuse me, I have a question."
 },
 {
 "id": "erg",
-"order": 152,
+"order": 150,
 "word": "erg",
 "hint": "",
 "article": "",
@@ -2124,12 +2245,13 @@
 "en": "very; really",
 "theme": "grammar",
 "note": "also: bad (dat is erg)",
+"cue": "",
 "exNl": "Het is erg koud.",
 "exEn": "It's very cold."
 },
 {
 "id": "praten",
-"order": 153,
+"order": 151,
 "word": "praten",
 "hint": "",
 "article": "",
@@ -2138,12 +2260,13 @@
 "en": "to talk",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik wil niet met je praten.",
 "exEn": "I don't want to talk to you."
 },
 {
 "id": "geld",
-"order": 154,
+"order": 152,
 "word": "geld",
 "hint": "",
 "article": "het",
@@ -2152,12 +2275,13 @@
 "en": "money",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "Heb je het geld?",
 "exEn": "Have you got the money?"
 },
 {
 "id": "werk",
-"order": 155,
+"order": 153,
 "word": "werk",
 "hint": "",
 "article": "het",
@@ -2166,12 +2290,13 @@
 "en": "work; job",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik moet naar het werk.",
 "exEn": "I need to go to work."
 },
 {
 "id": "werken",
-"order": 156,
+"order": 154,
 "word": "werken",
 "hint": "",
 "article": "",
@@ -2180,12 +2305,13 @@
 "en": "to work",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik werk thuis.",
 "exEn": "I work from home."
 },
 {
 "id": "iedereen",
-"order": 157,
+"order": 155,
 "word": "iedereen",
 "hint": "",
 "article": "",
@@ -2194,12 +2320,13 @@
 "en": "everyone",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Ik denk dat iedereen dat weet.",
 "exEn": "I think that everybody knows."
 },
 {
 "id": "moeder",
-"order": 158,
+"order": 156,
 "word": "moeder",
 "hint": "",
 "article": "de",
@@ -2208,12 +2335,13 @@
 "en": "mother",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Wie is de moeder van Tom?",
 "exEn": "Who's Tom's mother?"
 },
 {
 "id": "niemand",
-"order": 159,
+"order": 157,
 "word": "niemand",
 "hint": "",
 "article": "",
@@ -2222,12 +2350,13 @@
 "en": "nobody",
 "theme": "pronouns",
 "note": "",
+"cue": "",
 "exNl": "Niemand is thuis.",
 "exEn": "Nobody is home."
 },
 {
 "id": "vinden",
-"order": 160,
+"order": 158,
 "word": "vinden",
 "hint": "",
 "article": "",
@@ -2236,12 +2365,13 @@
 "en": "to find; to think (opinion)",
 "theme": "verbs",
 "note": "ik vind het leuk = I like it",
+"cue": "",
 "exNl": "Ik vind het leuk.",
 "exEn": "I like it."
 },
 {
 "id": "staan",
-"order": 161,
+"order": 159,
 "word": "staan",
 "hint": "",
 "article": "",
@@ -2250,12 +2380,13 @@
 "en": "to stand",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Waar staat je fiets?",
 "exEn": "Where is your bike (parked)?"
 },
 {
 "id": "na",
-"order": 162,
+"order": 160,
 "word": "na",
 "hint": "",
 "article": "",
@@ -2264,12 +2395,13 @@
 "en": "after",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Zie ik je na het werk?",
 "exEn": "Can I see you after work?"
 },
 {
 "id": "helpen",
-"order": 163,
+"order": 161,
 "word": "helpen",
 "hint": "",
 "article": "",
@@ -2278,12 +2410,13 @@
 "en": "to help",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Wil je dat ik je help?",
 "exEn": "Do you want me to help you?"
 },
 {
 "id": "tot-ziens",
-"order": 164,
+"order": 162,
 "word": "tot ziens",
 "hint": "",
 "article": "",
@@ -2292,12 +2425,13 @@
 "en": "goodbye",
 "theme": "greetings",
 "note": "",
+"cue": "",
 "exNl": "Tot ziens, en bedankt!",
 "exEn": "Goodbye, and thanks!"
 },
 {
 "id": "succes",
-"order": 165,
+"order": 163,
 "word": "succes!",
 "hint": "",
 "article": "",
@@ -2306,12 +2440,13 @@
 "en": "good luck!",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Succes morgen!",
 "exEn": "Good luck tomorrow!"
 },
 {
 "id": "uur",
-"order": 166,
+"order": 164,
 "word": "uur",
 "hint": "",
 "article": "het",
@@ -2320,12 +2455,13 @@
 "en": "hour; o'clock",
 "theme": "time",
 "note": "drie uur = three o'clock",
+"cue": "",
 "exNl": "Het is drie uur.",
 "exEn": "It's three o'clock."
 },
 {
 "id": "klaar",
-"order": 167,
+"order": 165,
 "word": "klaar",
 "hint": "",
 "article": "",
@@ -2334,12 +2470,13 @@
 "en": "ready; finished",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ben je klaar?",
 "exEn": "Are you ready?"
 },
 {
 "id": "nemen",
-"order": 168,
+"order": 166,
 "word": "nemen",
 "hint": "",
 "article": "",
@@ -2348,12 +2485,13 @@
 "en": "to take",
 "theme": "verbs",
 "note": "ik neem een koffie = I'll have a coffee",
+"cue": "",
 "exNl": "Ik neem een koffie.",
 "exEn": "I'll have a coffee."
 },
 {
 "id": "leuk",
-"order": 169,
+"order": 167,
 "word": "leuk",
 "hint": "",
 "article": "",
@@ -2362,12 +2500,13 @@
 "en": "nice; fun",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Het feest was leuk.",
 "exEn": "The party was fun."
 },
 {
 "id": "natuurlijk",
-"order": 170,
+"order": 168,
 "word": "natuurlijk",
 "hint": "",
 "article": "",
@@ -2376,12 +2515,13 @@
 "en": "of course",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Natuurlijk kom ik!",
 "exEn": "Of course I'm coming!"
 },
 {
 "id": "lang",
-"order": 171,
+"order": 169,
 "word": "lang",
 "hint": "",
 "article": "",
@@ -2390,12 +2530,13 @@
 "en": "long; tall",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Hij is lang.",
 "exEn": "He's tall."
 },
 {
 "id": "graag",
-"order": 172,
+"order": 170,
 "word": "graag",
 "hint": "",
 "article": "",
@@ -2404,12 +2545,13 @@
 "en": "gladly; with pleasure",
 "theme": "grammar",
 "note": "ik drink graag koffie = I like drinking coffee",
+"cue": "",
 "exNl": "Ik drink graag thee.",
 "exEn": "I like drinking tea."
 },
 {
 "id": "jammer",
-"order": 173,
+"order": 171,
 "word": "jammer",
 "hint": "",
 "article": "",
@@ -2418,12 +2560,13 @@
 "en": "what a pity; too bad",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Wat jammer!",
 "exEn": "What a pity!"
 },
 {
 "id": "drie",
-"order": 174,
+"order": 172,
 "word": "drie",
 "hint": "",
 "article": "",
@@ -2432,12 +2575,13 @@
 "en": "three",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Ik heb drie kinderen.",
 "exEn": "I have three children."
 },
 {
 "id": "goedemorgen",
-"order": 175,
+"order": 173,
 "word": "goedemorgen",
 "hint": "",
 "article": "",
@@ -2446,12 +2590,13 @@
 "en": "good morning",
 "theme": "greetings",
 "note": "",
+"cue": "",
 "exNl": "Goedemorgen. Hoe gaat het met je?",
 "exEn": "Good morning. How are you?"
 },
 {
 "id": "krijgen",
-"order": 176,
+"order": 174,
 "word": "krijgen",
 "hint": "",
 "article": "",
@@ -2460,12 +2605,13 @@
 "en": "to get; to receive",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik krijg morgen een nieuwe fiets.",
 "exEn": "I'm getting a new bike tomorrow."
 },
 {
 "id": "zonder",
-"order": 177,
+"order": 175,
 "word": "zonder",
 "hint": "",
 "article": "",
@@ -2474,12 +2620,13 @@
 "en": "without",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Wil je dat ik zonder je ga?",
 "exEn": "Do you want me to go without you?"
 },
 {
 "id": "idee",
-"order": 178,
+"order": 176,
 "word": "idee",
 "hint": "",
 "article": "het",
@@ -2488,12 +2635,13 @@
 "en": "idea",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Het is een goed idee.",
 "exEn": "It's a good idea."
 },
 {
 "id": "achter",
-"order": 179,
+"order": 177,
 "word": "achter",
 "hint": "",
 "article": "",
@@ -2502,12 +2650,13 @@
 "en": "behind",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "De fiets staat achter het huis.",
 "exEn": "The bike is behind the house."
 },
 {
 "id": "blijven",
-"order": 180,
+"order": 178,
 "word": "blijven",
 "hint": "",
 "article": "",
@@ -2516,12 +2665,13 @@
 "en": "to stay",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik wil dat je blijft.",
 "exEn": "I want you to stay."
 },
 {
 "id": "mooi",
-"order": 181,
+"order": 179,
 "word": "mooi",
 "hint": "",
 "article": "",
@@ -2530,12 +2680,13 @@
 "en": "beautiful; nice",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Het is mooi.",
 "exEn": "It's beautiful."
 },
 {
 "id": "onder",
-"order": 182,
+"order": 180,
 "word": "onder",
 "hint": "",
 "article": "",
@@ -2544,12 +2695,13 @@
 "en": "under",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Wat is er onder je bed?",
 "exEn": "What's under your bed?"
 },
 {
 "id": "naam",
-"order": 183,
+"order": 181,
 "word": "naam",
 "hint": "",
 "article": "de",
@@ -2558,12 +2710,13 @@
 "en": "name",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Wat is je naam?",
 "exEn": "What's your name?"
 },
 {
 "id": "auto",
-"order": 184,
+"order": 182,
 "word": "auto",
 "hint": "",
 "article": "de",
@@ -2572,12 +2725,13 @@
 "en": "car",
 "theme": "transport",
 "note": "",
+"cue": "",
 "exNl": "Ik ben in de auto.",
 "exEn": "I'm in the car."
 },
 {
 "id": "luisteren",
-"order": 185,
+"order": 183,
 "word": "luisteren",
 "hint": "",
 "article": "",
@@ -2586,12 +2740,13 @@
 "en": "to listen",
 "theme": "verbs",
 "note": "luisteren naar = to listen to",
+"cue": "",
 "exNl": "Ik luister naar muziek.",
 "exEn": "I'm listening to music."
 },
 {
 "id": "snel",
-"order": 186,
+"order": 184,
 "word": "snel",
 "hint": "",
 "article": "",
@@ -2600,12 +2755,13 @@
 "en": "fast; quick",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Hij fietst snel.",
 "exEn": "He cycles fast."
 },
 {
 "id": "vragen",
-"order": 187,
+"order": 185,
 "word": "vragen",
 "hint": "",
 "article": "",
@@ -2614,12 +2770,13 @@
 "en": "to ask",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Mag ik iets vragen?",
 "exEn": "Can I ask something?"
 },
 {
 "id": "wanneer",
-"order": 188,
+"order": 186,
 "word": "wanneer",
 "hint": "",
 "article": "",
@@ -2628,12 +2785,13 @@
 "en": "when",
 "theme": "questions",
 "note": "",
+"cue": "question: when?",
 "exNl": "Wanneer kom je?",
 "exEn": "When are you coming?"
 },
 {
 "id": "want",
-"order": 189,
+"order": 187,
 "word": "want",
 "hint": "",
 "article": "",
@@ -2642,12 +2800,13 @@
 "en": "because",
 "theme": "grammar",
 "note": "normal word order after want",
+"cue": "",
 "exNl": "Ik weet het niet, want ik was er niet.",
 "exEn": "I don't know because I wasn't there."
 },
 {
 "id": "meneer",
-"order": 190,
+"order": 188,
 "word": "meneer",
 "hint": "",
 "article": "",
@@ -2656,12 +2815,13 @@
 "en": "sir; Mr",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Goedemorgen, meneer!",
 "exEn": "Good morning, sir!"
 },
 {
 "id": "vriend",
-"order": 191,
+"order": 189,
 "word": "vriend",
 "hint": "",
 "article": "de",
@@ -2670,12 +2830,13 @@
 "en": "friend; boyfriend",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Hij is de vriend van een vriend.",
 "exEn": "He's a friend of a friend."
 },
 {
 "id": "hoeveel-kost-het",
-"order": 192,
+"order": 190,
 "word": "hoeveel kost het?",
 "hint": "",
 "article": "",
@@ -2684,12 +2845,13 @@
 "en": "how much is it?",
 "theme": "shopping",
 "note": "",
+"cue": "",
 "exNl": "Hoeveel kost het?",
 "exEn": "How much is it?"
 },
 {
 "id": "een-beetje",
-"order": 193,
+"order": 191,
 "word": "een beetje",
 "hint": "",
 "article": "",
@@ -2698,12 +2860,13 @@
 "en": "a little; a bit",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik ben een beetje moe.",
 "exEn": "I'm a bit tired."
 },
 {
 "id": "vraag",
-"order": 194,
+"order": 192,
 "word": "vraag",
 "hint": "",
 "article": "de",
@@ -2712,12 +2875,13 @@
 "en": "question",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "De vraag is moeilijk.",
 "exEn": "The question is difficult."
 },
 {
 "id": "samen",
-"order": 195,
+"order": 193,
 "word": "samen",
 "hint": "",
 "article": "",
@@ -2726,40 +2890,28 @@
 "en": "together",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "We eten samen.",
 "exEn": "We're eating together."
 },
 {
-"id": "eten-food",
-"order": 196,
+"id": "eten",
+"order": 194,
 "word": "eten",
-"hint": "food",
-"article": "het",
-"plural": "",
-"pos": "noun",
-"en": "food",
-"theme": "food",
-"note": "eten (verb) = to eat",
-"exNl": "Het eten is lekker.",
-"exEn": "The food is good."
-},
-{
-"id": "eten-to-eat",
-"order": 197,
-"word": "eten",
-"hint": "to eat",
+"hint": "",
 "article": "",
 "plural": "",
-"pos": "verb",
-"en": "to eat",
-"theme": "verbs",
-"note": "",
-"exNl": "We eten om zes uur.",
-"exEn": "We eat at six o'clock."
+"pos": "verb/noun",
+"en": "to eat; food",
+"theme": "food",
+"note": "to eat: ik eet, wij eten, ik at. food: het eten (always het)",
+"cue": "",
+"exNl": "Het eten is klaar, we gaan eten!",
+"exEn": "The food is ready, let's eat!"
 },
 {
 "id": "horen",
-"order": 198,
+"order": 195,
 "word": "horen",
 "hint": "",
 "article": "",
@@ -2768,12 +2920,13 @@
 "en": "to hear",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik hoor je.",
 "exEn": "I hear you."
 },
 {
 "id": "jongen",
-"order": 199,
+"order": 196,
 "word": "jongen",
 "hint": "",
 "article": "de",
@@ -2782,12 +2935,13 @@
 "en": "boy",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Ik zie de jongen.",
 "exEn": "I see the boy."
 },
 {
 "id": "vandaag",
-"order": 200,
+"order": 197,
 "word": "vandaag",
 "hint": "",
 "article": "",
@@ -2796,12 +2950,13 @@
 "en": "today",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Vandaag is het mooi weer.",
 "exEn": "The weather is nice today."
 },
 {
 "id": "thuis",
-"order": 201,
+"order": 198,
 "word": "thuis",
 "hint": "",
 "article": "",
@@ -2810,12 +2965,13 @@
 "en": "at home",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ben je thuis?",
 "exEn": "Are you home?"
 },
 {
 "id": "kennen",
-"order": 202,
+"order": 199,
 "word": "kennen",
 "hint": "",
 "article": "",
@@ -2824,12 +2980,13 @@
 "en": "to know (a person, a place)",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik ken je niet.",
 "exEn": "I don't know you."
 },
 {
 "id": "zoon",
-"order": 203,
+"order": 200,
 "word": "zoon",
 "hint": "",
 "article": "de",
@@ -2838,12 +2995,13 @@
 "en": "son",
 "theme": "people",
 "note": "plural also zoons",
+"cue": "",
 "exNl": "Ik ben de zoon van Mary.",
 "exEn": "I'm Mary's son."
 },
 {
 "id": "morgen-tomorrow",
-"order": 204,
+"order": 201,
 "word": "morgen",
 "hint": "tomorrow",
 "article": "",
@@ -2852,12 +3010,13 @@
 "en": "tomorrow",
 "theme": "time",
 "note": "de morgen = the morning",
+"cue": "",
 "exNl": "Ik zie je morgen.",
 "exEn": "I'll see you tomorrow."
 },
 {
 "id": "meisje",
-"order": 205,
+"order": 202,
 "word": "meisje",
 "hint": "",
 "article": "het",
@@ -2866,12 +3025,13 @@
 "en": "girl",
 "theme": "people",
 "note": "words ending in -je are always het",
+"cue": "",
 "exNl": "Ik zie het meisje.",
 "exEn": "I see the girl."
 },
 {
 "id": "probleem",
-"order": 206,
+"order": 203,
 "word": "probleem",
 "hint": "",
 "article": "het",
@@ -2880,12 +3040,13 @@
 "en": "problem",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Wat is het probleem?",
 "exEn": "What is the problem?"
 },
 {
 "id": "familie",
-"order": 207,
+"order": 204,
 "word": "familie",
 "hint": "",
 "article": "de",
@@ -2894,12 +3055,13 @@
 "en": "family; relatives",
 "theme": "people",
 "note": "het gezin = the household (parents and kids)",
+"cue": "",
 "exNl": "Hoe gaat het met de familie?",
 "exEn": "How is the family?"
 },
 {
 "id": "de-rekening-alstublieft",
-"order": 208,
+"order": 205,
 "word": "de rekening, alstublieft",
 "hint": "",
 "article": "",
@@ -2908,12 +3070,13 @@
 "en": "the bill, please",
 "theme": "shopping",
 "note": "",
+"cue": "",
 "exNl": "Mag ik de rekening, alstublieft?",
 "exEn": "Can I have the bill, please?"
 },
 {
 "id": "bijna",
-"order": 209,
+"order": 206,
 "word": "bijna",
 "hint": "",
 "article": "",
@@ -2922,12 +3085,13 @@
 "en": "almost",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik ben bijna klaar.",
 "exEn": "I'm almost done."
 },
 {
 "id": "eigenlijk",
-"order": 210,
+"order": 207,
 "word": "eigenlijk",
 "hint": "",
 "article": "",
@@ -2936,12 +3100,13 @@
 "en": "actually",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Eigenlijk weet ik het niet.",
 "exEn": "I actually don't know."
 },
 {
 "id": "kind",
-"order": 211,
+"order": 208,
 "word": "kind",
 "hint": "",
 "article": "het",
@@ -2950,12 +3115,13 @@
 "en": "child",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Het kind is aan het slapen.",
 "exEn": "The child is sleeping."
 },
 {
 "id": "begrijpen",
-"order": 212,
+"order": 209,
 "word": "begrijpen",
 "hint": "",
 "article": "",
@@ -2964,12 +3130,13 @@
 "en": "to understand",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik begrijp het.",
 "exEn": "I understand."
 },
 {
 "id": "vroeg",
-"order": 213,
+"order": 210,
 "word": "vroeg",
 "hint": "",
 "article": "",
@@ -2978,12 +3145,13 @@
 "en": "early",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Het is nog vroeg.",
 "exEn": "It's still early."
 },
 {
 "id": "stoppen",
-"order": 214,
+"order": 211,
 "word": "stoppen",
 "hint": "",
 "article": "",
@@ -2992,12 +3160,13 @@
 "en": "to stop",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "De bus stopt hier.",
 "exEn": "The bus stops here."
 },
 {
 "id": "fijne-dag",
-"order": 215,
+"order": 212,
 "word": "fijne dag!",
 "hint": "",
 "article": "",
@@ -3006,12 +3175,13 @@
 "en": "have a nice day!",
 "theme": "greetings",
 "note": "",
+"cue": "",
 "exNl": "Dank je, fijne dag!",
 "exEn": "Thanks, have a nice day!"
 },
 {
 "id": "rustig",
-"order": 216,
+"order": 213,
 "word": "rustig",
 "hint": "",
 "article": "",
@@ -3020,12 +3190,13 @@
 "en": "quiet; calm",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik ben rustig.",
 "exEn": "I am calm."
 },
 {
 "id": "soms",
-"order": 217,
+"order": 214,
 "word": "soms",
 "hint": "",
 "article": "",
@@ -3034,12 +3205,13 @@
 "en": "sometimes",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Soms doe ik dat.",
 "exEn": "I do that sometimes."
 },
 {
 "id": "open",
-"order": 218,
+"order": 215,
 "word": "open",
 "hint": "",
 "article": "",
@@ -3048,12 +3220,13 @@
 "en": "open",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "De winkel is open.",
 "exEn": "The shop is open."
 },
 {
 "id": "blij",
-"order": 219,
+"order": 216,
 "word": "blij",
 "hint": "",
 "article": "",
@@ -3062,12 +3235,13 @@
 "en": "happy; glad",
 "theme": "adjectives",
 "note": "happy right now; gelukkig = happy in life",
+"cue": "right now",
 "exNl": "Ik ben blij dat je er bent.",
 "exEn": "I'm glad you're here."
 },
 {
 "id": "zoeken",
-"order": 220,
+"order": 217,
 "word": "zoeken",
 "hint": "",
 "article": "",
@@ -3076,12 +3250,13 @@
 "en": "to look for",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik zoek mijn sleutel.",
 "exEn": "I'm looking for my key."
 },
 {
 "id": "bellen",
-"order": 221,
+"order": 218,
 "word": "bellen",
 "hint": "",
 "article": "",
@@ -3090,12 +3265,13 @@
 "en": "to call (phone)",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik bel je voor ik kom.",
 "exEn": "I'll give you a call before I come."
 },
 {
 "id": "ding",
-"order": 222,
+"order": 219,
 "word": "ding",
 "hint": "",
 "article": "het",
@@ -3104,12 +3280,13 @@
 "en": "thing",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "Wat is dat ding?",
 "exEn": "What is that thing?"
 },
 {
 "id": "tussen",
-"order": 223,
+"order": 220,
 "word": "tussen",
 "hint": "",
 "article": "",
@@ -3118,12 +3295,13 @@
 "en": "between",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Wat is het verschil tussen dit en dat?",
 "exEn": "What's the difference between this and that?"
 },
 {
 "id": "goedenavond",
-"order": 224,
+"order": 221,
 "word": "goedenavond",
 "hint": "",
 "article": "",
@@ -3132,12 +3310,13 @@
 "en": "good evening",
 "theme": "greetings",
 "note": "",
+"cue": "",
 "exNl": "Goedenavond! Hoe gaat het?",
 "exEn": "Good evening! How are you?"
 },
 {
 "id": "vijf",
-"order": 225,
+"order": 222,
 "word": "vijf",
 "hint": "",
 "article": "",
@@ -3146,12 +3325,13 @@
 "en": "five",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Het is vijf voor twee.",
 "exEn": "It's five till two."
 },
 {
 "id": "welterusten",
-"order": 226,
+"order": 223,
 "word": "welterusten",
 "hint": "",
 "article": "",
@@ -3160,12 +3340,13 @@
 "en": "good night; sleep well",
 "theme": "greetings",
 "note": "only when someone goes to bed",
+"cue": "",
 "exNl": "Welterusten, tot morgen!",
 "exEn": "Good night, see you tomorrow!"
 },
 {
 "id": "stad",
-"order": 227,
+"order": 224,
 "word": "stad",
 "hint": "",
 "article": "de",
@@ -3174,12 +3355,13 @@
 "en": "city; town",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik ben in de stad.",
 "exEn": "I'm in the city."
 },
 {
 "id": "slecht",
-"order": 228,
+"order": 225,
 "word": "slecht",
 "hint": "",
 "article": "",
@@ -3188,12 +3370,13 @@
 "en": "bad",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Het weer is slecht.",
 "exEn": "The weather is bad."
 },
 {
 "id": "school",
-"order": 229,
+"order": 226,
 "word": "school",
 "hint": "",
 "article": "de",
@@ -3202,12 +3385,13 @@
 "en": "school",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Waar is de school?",
 "exEn": "Where is the school?"
 },
 {
 "id": "broer",
-"order": 230,
+"order": 227,
 "word": "broer",
 "hint": "",
 "article": "de",
@@ -3216,12 +3400,13 @@
 "en": "brother",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Mijn broer is twintig.",
 "exEn": "My brother is twenty."
 },
 {
 "id": "hoeveel",
-"order": 231,
+"order": 228,
 "word": "hoeveel",
 "hint": "",
 "article": "",
@@ -3230,12 +3415,13 @@
 "en": "how much; how many",
 "theme": "questions",
 "note": "",
+"cue": "",
 "exNl": "Hoeveel kinderen heb je?",
 "exEn": "How many children do you have?"
 },
 {
 "id": "kamer",
-"order": 232,
+"order": 229,
 "word": "kamer",
 "hint": "",
 "article": "de",
@@ -3244,12 +3430,13 @@
 "en": "room",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "De kamer is klein.",
 "exEn": "The room is small."
 },
 {
 "id": "spreken",
-"order": 233,
+"order": 230,
 "word": "spreken",
 "hint": "",
 "article": "",
@@ -3258,12 +3445,13 @@
 "en": "to speak",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Spreek je Nederlands?",
 "exEn": "Do you speak Dutch?"
 },
 {
 "id": "heten",
-"order": 234,
+"order": 231,
 "word": "heten",
 "hint": "",
 "article": "",
@@ -3272,12 +3460,13 @@
 "en": "to be called",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Hoe heet de straat?",
 "exEn": "What's the street called?"
 },
 {
 "id": "vier",
-"order": 235,
+"order": 232,
 "word": "vier",
 "hint": "",
 "article": "",
@@ -3286,12 +3475,13 @@
 "en": "four",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Het is vier uur.",
 "exEn": "It's four o'clock."
 },
 {
 "id": "gebruiken",
-"order": 236,
+"order": 233,
 "word": "gebruiken",
 "hint": "",
 "article": "",
@@ -3300,12 +3490,13 @@
 "en": "to use",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Mag ik je telefoon gebruiken?",
 "exEn": "Can I use your phone?"
 },
 {
 "id": "liggen",
-"order": 237,
+"order": 234,
 "word": "liggen",
 "hint": "",
 "article": "",
@@ -3314,12 +3505,13 @@
 "en": "to lie (down)",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik lig in bed.",
 "exEn": "I'm lying in bed."
 },
 {
 "id": "welke",
-"order": 238,
+"order": 235,
 "word": "welke",
 "hint": "",
 "article": "",
@@ -3328,12 +3520,13 @@
 "en": "which",
 "theme": "questions",
 "note": "welk before het-words",
+"cue": "",
 "exNl": "Welke dag is het vandaag?",
 "exEn": "What day is it today?"
 },
 {
 "id": "dokter",
-"order": 239,
+"order": 236,
 "word": "dokter",
 "hint": "",
 "article": "de",
@@ -3342,12 +3535,13 @@
 "en": "doctor",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Ik wil dat je naar de dokter gaat.",
 "exEn": "I want you to go to the doctor."
 },
 {
 "id": "spreekt-u-engels",
-"order": 240,
+"order": 237,
 "word": "spreekt u Engels?",
 "hint": "",
 "article": "",
@@ -3356,12 +3550,13 @@
 "en": "do you speak English?",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Spreekt u Engels?",
 "exEn": "Can you speak English?"
 },
 {
 "id": "een-momentje",
-"order": 241,
+"order": 238,
 "word": "een momentje",
 "hint": "",
 "article": "",
@@ -3370,12 +3565,13 @@
 "en": "just a moment",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Een momentje, alstublieft.",
 "exEn": "One moment, please."
 },
 {
 "id": "later",
-"order": 242,
+"order": 239,
 "word": "later",
 "hint": "",
 "article": "",
@@ -3384,12 +3580,13 @@
 "en": "later",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik bel je later.",
 "exEn": "I'll call you later."
 },
 {
 "id": "vrij",
-"order": 243,
+"order": 240,
 "word": "vrij",
 "hint": "",
 "article": "",
@@ -3398,12 +3595,13 @@
 "en": "free; off (not working)",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik ben morgen vrij.",
 "exEn": "I'm off tomorrow."
 },
 {
 "id": "dochter",
-"order": 244,
+"order": 241,
 "word": "dochter",
 "hint": "",
 "article": "de",
@@ -3412,12 +3610,13 @@
 "en": "daughter",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "De dochter van Anna is ziek.",
 "exEn": "Anna's daughter is ill."
 },
 {
 "id": "water",
-"order": 245,
+"order": 242,
 "word": "water",
 "hint": "",
 "article": "het",
@@ -3426,12 +3625,13 @@
 "en": "water",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Het water is koud.",
 "exEn": "The water is cold."
 },
 {
 "id": "week",
-"order": 246,
+"order": 243,
 "word": "week",
 "hint": "",
 "article": "de",
@@ -3440,12 +3640,13 @@
 "en": "week",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "De week is voorbij.",
 "exEn": "The week is over."
 },
 {
 "id": "beginnen",
-"order": 247,
+"order": 244,
 "word": "beginnen",
 "hint": "",
 "article": "",
@@ -3454,12 +3655,13 @@
 "en": "to begin; to start",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "De les begint om negen uur.",
 "exEn": "The lesson starts at nine."
 },
 {
 "id": "deur",
-"order": 248,
+"order": 245,
 "word": "deur",
 "hint": "",
 "article": "de",
@@ -3468,12 +3670,13 @@
 "en": "door",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "Ik laat de deur niet open.",
 "exEn": "I'm not leaving the door open."
 },
 {
 "id": "groot",
-"order": 249,
+"order": 246,
 "word": "groot",
 "hint": "",
 "article": "",
@@ -3482,12 +3685,13 @@
 "en": "big; tall",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Het huis is groot.",
 "exEn": "The house is big."
 },
 {
 "id": "moeilijk",
-"order": 250,
+"order": 247,
 "word": "moeilijk",
 "hint": "",
 "article": "",
@@ -3496,12 +3700,13 @@
 "en": "difficult",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik weet dat het moeilijk is.",
 "exEn": "I know it's hard."
 },
 {
 "id": "spelen",
-"order": 251,
+"order": 248,
 "word": "spelen",
 "hint": "",
 "article": "",
@@ -3510,12 +3715,13 @@
 "en": "to play",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "De kinderen spelen in het park.",
 "exEn": "The children are playing in the park."
 },
 {
 "id": "mevrouw",
-"order": 252,
+"order": 249,
 "word": "mevrouw",
 "hint": "",
 "article": "",
@@ -3524,12 +3730,13 @@
 "en": "madam; Mrs; Ms",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Dank u wel, mevrouw.",
 "exEn": "Thank you, madam."
 },
 {
 "id": "druk",
-"order": 253,
+"order": 250,
 "word": "druk",
 "hint": "",
 "article": "",
@@ -3538,12 +3745,13 @@
 "en": "busy",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik heb het druk.",
 "exEn": "I'm busy."
 },
 {
 "id": "lekker",
-"order": 254,
+"order": 251,
 "word": "lekker",
 "hint": "",
 "article": "",
@@ -3552,12 +3760,13 @@
 "en": "tasty; nice; comfortable",
 "theme": "adjectives",
 "note": "used for food and for anything pleasant",
+"cue": "",
 "exNl": "Het is lekker!",
 "exEn": "It's delicious!"
 },
 {
 "id": "nacht",
-"order": 255,
+"order": 252,
 "word": "nacht",
 "hint": "",
 "article": "de",
@@ -3566,12 +3775,13 @@
 "en": "night",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "De nacht was kort.",
 "exEn": "The night was short."
 },
 {
 "id": "bed",
-"order": 256,
+"order": 253,
 "word": "bed",
 "hint": "",
 "article": "het",
@@ -3580,12 +3790,13 @@
 "en": "bed",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "Het bed is nog niet gemaakt.",
 "exEn": "The bed has not been made up yet."
 },
 {
 "id": "lopen",
-"order": 257,
+"order": 254,
 "word": "lopen",
 "hint": "",
 "article": "",
@@ -3594,12 +3805,13 @@
 "en": "to walk",
 "theme": "verbs",
 "note": "to run = rennen",
+"cue": "",
 "exNl": "Ik loop naar huis.",
 "exEn": "I'm walking home."
 },
 {
 "id": "gelukkig",
-"order": 258,
+"order": 255,
 "word": "gelukkig",
 "hint": "",
 "article": "",
@@ -3608,12 +3820,13 @@
 "en": "happy; luckily",
 "theme": "adjectives",
 "note": "happy in life; blij = happy right now",
+"cue": "in life",
 "exNl": "Ze is gelukkig.",
 "exEn": "She is happy."
 },
 {
 "id": "avond",
-"order": 259,
+"order": 256,
 "word": "avond",
 "hint": "",
 "article": "de",
@@ -3622,12 +3835,13 @@
 "en": "evening",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik heb haar laat in de avond ontmoet.",
 "exEn": "I met her late in the evening."
 },
 {
 "id": "tien",
-"order": 260,
+"order": 257,
 "word": "tien",
 "hint": "",
 "article": "",
@@ -3636,12 +3850,13 @@
 "en": "ten",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Het is tien over één.",
 "exEn": "It's ten past one."
 },
 {
 "id": "zes",
-"order": 261,
+"order": 258,
 "word": "zes",
 "hint": "",
 "article": "",
@@ -3650,12 +3865,13 @@
 "en": "six",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Het is zes uur.",
 "exEn": "It's six o'clock."
 },
 {
 "id": "vriendin",
-"order": 262,
+"order": 259,
 "word": "vriendin",
 "hint": "",
 "article": "de",
@@ -3664,12 +3880,13 @@
 "en": "friend (female); girlfriend",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Wie is de vriendin van Tom?",
 "exEn": "Who is Tom's girlfriend?"
 },
 {
 "id": "klein",
-"order": 263,
+"order": 260,
 "word": "klein",
 "hint": "",
 "article": "",
@@ -3678,12 +3895,13 @@
 "en": "small; little",
 "theme": "adjectives",
 "note": "",
+"cue": "size",
 "exNl": "Het is te klein.",
 "exEn": "It's too small."
 },
 {
 "id": "ouders",
-"order": 264,
+"order": 261,
 "word": "ouders",
 "hint": "",
 "article": "de",
@@ -3692,12 +3910,13 @@
 "en": "parents",
 "theme": "people",
 "note": "plural of ouder",
+"cue": "",
 "exNl": "Mijn ouders wonen in Spanje.",
 "exEn": "My parents live in Spain."
 },
 {
 "id": "leren",
-"order": 265,
+"order": 262,
 "word": "leren",
 "hint": "",
 "article": "",
@@ -3706,12 +3925,13 @@
 "en": "to learn; to teach",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik leer Nederlands.",
 "exEn": "I'm learning Dutch."
 },
 {
 "id": "telefoon",
-"order": 266,
+"order": 263,
 "word": "telefoon",
 "hint": "",
 "article": "de",
@@ -3720,12 +3940,13 @@
 "en": "phone",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "Ik ben nu aan de telefoon.",
 "exEn": "I'm on the phone right now."
 },
 {
 "id": "slapen",
-"order": 267,
+"order": 264,
 "word": "slapen",
 "hint": "",
 "article": "",
@@ -3734,12 +3955,13 @@
 "en": "to sleep",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik kan niet slapen.",
 "exEn": "I can't sleep."
 },
 {
 "id": "vaak",
-"order": 268,
+"order": 265,
 "word": "vaak",
 "hint": "",
 "article": "",
@@ -3748,12 +3970,13 @@
 "en": "often",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik ben vaak moe.",
 "exEn": "I'm often tired."
 },
 {
 "id": "belangrijk",
-"order": 269,
+"order": 266,
 "word": "belangrijk",
 "hint": "",
 "article": "",
@@ -3762,12 +3985,13 @@
 "en": "important",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik weet dat het belangrijk is.",
 "exEn": "I know it's important."
 },
 {
 "id": "oud",
-"order": 270,
+"order": 267,
 "word": "oud",
 "hint": "",
 "article": "",
@@ -3776,12 +4000,13 @@
 "en": "old",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Hoe oud ben je?",
 "exEn": "How old are you?"
 },
 {
 "id": "drinken",
-"order": 271,
+"order": 268,
 "word": "drinken",
 "hint": "",
 "article": "",
@@ -3790,12 +4015,13 @@
 "en": "to drink",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Wat wil je drinken?",
 "exEn": "What would you like to drink?"
 },
 {
 "id": "dicht",
-"order": 272,
+"order": 269,
 "word": "dicht",
 "hint": "",
 "article": "",
@@ -3804,12 +4030,13 @@
 "en": "closed; shut",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "De winkel is dicht.",
 "exEn": "The shop is closed."
 },
 {
 "id": "betalen",
-"order": 273,
+"order": 270,
 "word": "betalen",
 "hint": "",
 "article": "",
@@ -3818,12 +4045,13 @@
 "en": "to pay",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik betaal de koffie.",
 "exEn": "I'll pay for the coffee."
 },
 {
 "id": "kantoor",
-"order": 274,
+"order": 271,
 "word": "kantoor",
 "hint": "",
 "article": "het",
@@ -3832,12 +4060,13 @@
 "en": "office",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Het kantoor is dicht.",
 "exEn": "The office is closed."
 },
 {
 "id": "proost",
-"order": 275,
+"order": 272,
 "word": "proost",
 "hint": "",
 "article": "",
@@ -3846,12 +4075,13 @@
 "en": "cheers",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Proost op een lang en gelukkig leven!",
 "exEn": "Here's to a long and happy life!"
 },
 {
 "id": "aardig",
-"order": 276,
+"order": 273,
 "word": "aardig",
 "hint": "",
 "article": "",
@@ -3860,12 +4090,13 @@
 "en": "kind; friendly",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Wat aardig van je.",
 "exEn": "How nice of you."
 },
 {
 "id": "straks",
-"order": 277,
+"order": 274,
 "word": "straks",
 "hint": "",
 "article": "",
@@ -3874,12 +4105,13 @@
 "en": "later; soon",
 "theme": "time",
 "note": "",
+"cue": "soon, later today",
 "exNl": "Ik doe het straks.",
 "exEn": "I'll do it later."
 },
 {
 "id": "doei",
-"order": 278,
+"order": 275,
 "word": "doei",
 "hint": "",
 "article": "",
@@ -3888,12 +4120,13 @@
 "en": "bye",
 "theme": "greetings",
 "note": "informal",
+"cue": "informal",
 "exNl": "Ik moet nu gaan. Doei!",
 "exEn": "I have to go now. Bye!"
 },
 {
 "id": "zus",
-"order": 279,
+"order": 276,
 "word": "zus",
 "hint": "",
 "article": "de",
@@ -3902,12 +4135,13 @@
 "en": "sister",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Zij is de zus van Tom.",
 "exEn": "She's Tom's sister."
 },
 {
 "id": "nieuw",
-"order": 280,
+"order": 277,
 "word": "nieuw",
 "hint": "",
 "article": "",
@@ -3916,12 +4150,13 @@
 "en": "new",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Mijn fiets is nieuw.",
 "exEn": "My bike is new."
 },
 {
 "id": "gisteren",
-"order": 281,
+"order": 278,
 "word": "gisteren",
 "hint": "",
 "article": "",
@@ -3930,12 +4165,13 @@
 "en": "yesterday",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Gisteren was ik ziek.",
 "exEn": "Yesterday I was ill."
 },
 {
 "id": "antwoord",
-"order": 282,
+"order": 279,
 "word": "antwoord",
 "hint": "",
 "article": "het",
@@ -3944,12 +4180,13 @@
 "en": "answer",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik weet niet wat het antwoord is.",
 "exEn": "I don't know what the answer is."
 },
 {
 "id": "antwoorden",
-"order": 283,
+"order": 280,
 "word": "antwoorden",
 "hint": "",
 "article": "",
@@ -3958,12 +4195,13 @@
 "en": "to answer",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Hij antwoordt niet.",
 "exEn": "He's not answering."
 },
 {
 "id": "boek",
-"order": 284,
+"order": 281,
 "word": "boek",
 "hint": "",
 "article": "het",
@@ -3972,12 +4210,13 @@
 "en": "book",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "Ik zal je het boek geven.",
 "exEn": "I'm going to give you the book."
 },
 {
 "id": "ziekenhuis",
-"order": 285,
+"order": 282,
 "word": "ziekenhuis",
 "hint": "",
 "article": "het",
@@ -3986,12 +4225,13 @@
 "en": "hospital",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik was in het ziekenhuis.",
 "exEn": "I was at the hospital."
 },
 {
 "id": "hond",
-"order": 286,
+"order": 283,
 "word": "hond",
 "hint": "",
 "article": "de",
@@ -4000,12 +4240,13 @@
 "en": "dog",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "Ik hou van de hond.",
 "exEn": "I like the dog."
 },
 {
 "id": "rijden",
-"order": 287,
+"order": 284,
 "word": "rijden",
 "hint": "",
 "article": "",
@@ -4014,12 +4255,13 @@
 "en": "to drive; to ride",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik kan niet rijden.",
 "exEn": "I can't drive."
 },
 {
 "id": "mens",
-"order": 288,
+"order": 285,
 "word": "mens",
 "hint": "",
 "article": "de",
@@ -4028,12 +4270,13 @@
 "en": "person; human",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Hij is een aardig mens.",
 "exEn": "He's a nice person."
 },
 {
 "id": "kopen",
-"order": 289,
+"order": 286,
 "word": "kopen",
 "hint": "",
 "article": "",
@@ -4042,12 +4285,13 @@
 "en": "to buy",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik kan dat niet voor je kopen.",
 "exEn": "I can't buy that for you."
 },
 {
 "id": "koffie",
-"order": 290,
+"order": 287,
 "word": "koffie",
 "hint": "",
 "article": "de",
@@ -4056,12 +4300,13 @@
 "en": "coffee",
 "theme": "food",
 "note": "twee koffies = two coffees",
+"cue": "",
 "exNl": "Maar de koffie is niet goed.",
 "exEn": "But the coffee's not good."
 },
 {
 "id": "ziek",
-"order": 291,
+"order": 288,
 "word": "ziek",
 "hint": "",
 "article": "",
@@ -4070,12 +4315,13 @@
 "en": "ill; sick",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik denk dat ze ziek is.",
 "exEn": "I think she is sick."
 },
 {
 "id": "acht",
-"order": 292,
+"order": 289,
 "word": "acht",
 "hint": "",
 "article": "",
@@ -4084,12 +4330,13 @@
 "en": "eight",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Hij is acht.",
 "exEn": "He is eight."
 },
 {
 "id": "zeven",
-"order": 293,
+"order": 290,
 "word": "zeven",
 "hint": "",
 "article": "",
@@ -4098,12 +4345,13 @@
 "en": "seven",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Het is zeven uur.",
 "exEn": "It's seven o'clock."
 },
 {
 "id": "half",
-"order": 294,
+"order": 291,
 "word": "half",
 "hint": "",
 "article": "",
@@ -4112,12 +4360,13 @@
 "en": "half",
 "theme": "numbers",
 "note": "half drie = half past two (!)",
+"cue": "",
 "exNl": "Het is half drie.",
 "exEn": "It's half past two."
 },
 {
 "id": "weinig",
-"order": 295,
+"order": 292,
 "word": "weinig",
 "hint": "",
 "article": "",
@@ -4126,12 +4375,13 @@
 "en": "little; few",
 "theme": "grammar",
 "note": "",
+"cue": "not much, few",
 "exNl": "Ik heb weinig tijd.",
 "exEn": "I have little time."
 },
 {
 "id": "makkelijk",
-"order": 296,
+"order": 293,
 "word": "makkelijk",
 "hint": "",
 "article": "",
@@ -4140,12 +4390,13 @@
 "en": "easy",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik weet dat het niet makkelijk is.",
 "exEn": "I know this isn't easy."
 },
 {
 "id": "maand",
-"order": 297,
+"order": 294,
 "word": "maand",
 "hint": "",
 "article": "de",
@@ -4154,12 +4405,13 @@
 "en": "month",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik krijg aan het einde van de maand betaald.",
 "exEn": "I get paid at the end of the month."
 },
 {
 "id": "feest",
-"order": 298,
+"order": 295,
 "word": "feest",
 "hint": "",
 "article": "het",
@@ -4168,12 +4420,13 @@
 "en": "party",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ga je naar het feest?",
 "exEn": "Are you going to the party?"
 },
 {
 "id": "wonen",
-"order": 299,
+"order": 296,
 "word": "wonen",
 "hint": "",
 "article": "",
@@ -4182,12 +4435,13 @@
 "en": "to live (somewhere)",
 "theme": "verbs",
 "note": "ik woon in Utrecht",
+"cue": "",
 "exNl": "Ik woon in Utrecht.",
 "exEn": "I live in Utrecht."
 },
 {
 "id": "muziek",
-"order": 300,
+"order": 297,
 "word": "muziek",
 "hint": "",
 "article": "de",
@@ -4196,12 +4450,13 @@
 "en": "music",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "De muziek is te hard.",
 "exEn": "The music is too loud."
 },
 {
 "id": "afspraak",
-"order": 301,
+"order": 298,
 "word": "afspraak",
 "hint": "",
 "article": "de",
@@ -4210,12 +4465,13 @@
 "en": "appointment; agreement",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik heb een afspraak bij de dokter.",
 "exEn": "I have an appointment with the doctor."
 },
 {
 "id": "lezen",
-"order": 302,
+"order": 299,
 "word": "lezen",
 "hint": "",
 "article": "",
@@ -4224,12 +4480,13 @@
 "en": "to read",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik lees een boek.",
 "exEn": "I'm reading a book."
 },
 {
 "id": "naast",
-"order": 303,
+"order": 300,
 "word": "naast",
 "hint": "",
 "article": "",
@@ -4238,12 +4495,13 @@
 "en": "next to",
 "theme": "grammar",
 "note": "",
+"cue": "",
 "exNl": "Ik woon naast de supermarkt.",
 "exEn": "I live next to the supermarket."
 },
 {
 "id": "bank",
-"order": 304,
+"order": 301,
 "word": "bank",
 "hint": "",
 "article": "de",
@@ -4252,12 +4510,13 @@
 "en": "bank; sofa",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik moet naar de bank.",
 "exEn": "I have to go to the bank."
 },
 {
 "id": "straat",
-"order": 305,
+"order": 302,
 "word": "straat",
 "hint": "",
 "article": "de",
@@ -4266,12 +4525,13 @@
 "en": "street",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Het is aan de overkant van de straat.",
 "exEn": "It's across the street."
 },
 {
 "id": "jong",
-"order": 306,
+"order": 303,
 "word": "jong",
 "hint": "",
 "article": "",
@@ -4280,12 +4540,13 @@
 "en": "young",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik ben niet jong.",
 "exEn": "I'm not young."
 },
 {
 "id": "schrijven",
-"order": 307,
+"order": 304,
 "word": "schrijven",
 "hint": "",
 "article": "",
@@ -4294,12 +4555,13 @@
 "en": "to write",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Hoe schrijf je dat?",
 "exEn": "How do you spell that?"
 },
 {
 "id": "goedemiddag",
-"order": 308,
+"order": 305,
 "word": "goedemiddag",
 "hint": "",
 "article": "",
@@ -4308,12 +4570,13 @@
 "en": "good afternoon",
 "theme": "greetings",
 "note": "",
+"cue": "",
 "exNl": "Goedemiddag, mevrouw!",
 "exEn": "Good afternoon, madam!"
 },
 {
 "id": "moe",
-"order": 309,
+"order": 306,
 "word": "moe",
 "hint": "",
 "article": "",
@@ -4322,12 +4585,13 @@
 "en": "tired",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "\"Ik ben niet moe.\" \"Ik ook niet.\"",
 "exEn": "\"I am not tired.\" \"Neither am I.\""
 },
 {
 "id": "tafel",
-"order": 310,
+"order": 307,
 "word": "tafel",
 "hint": "",
 "article": "de",
@@ -4336,12 +4600,13 @@
 "en": "table",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "Waar is de tafel?",
 "exEn": "Where's the table?"
 },
 {
 "id": "oma",
-"order": 311,
+"order": 308,
 "word": "oma",
 "hint": "",
 "article": "de",
@@ -4350,12 +4615,13 @@
 "en": "grandma",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Mijn oma kookt lekker.",
 "exEn": "My grandma is a good cook."
 },
 {
 "id": "koud",
-"order": 312,
+"order": 309,
 "word": "koud",
 "hint": "",
 "article": "",
@@ -4364,12 +4630,13 @@
 "en": "cold",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Ik weet dat het koud is.",
 "exEn": "I know it's cold."
 },
 {
 "id": "sleutel",
-"order": 313,
+"order": 310,
 "word": "sleutel",
 "hint": "",
 "article": "de",
@@ -4378,12 +4645,13 @@
 "en": "key",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "Ik heb de sleutel niet.",
 "exEn": "I don't have the key."
 },
 {
 "id": "negen",
-"order": 314,
+"order": 311,
 "word": "negen",
 "hint": "",
 "article": "",
@@ -4392,12 +4660,13 @@
 "en": "nine",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Hij zei: \"Het is negen uur.\"",
 "exEn": "He said, \"It's nine o'clock.\""
 },
 {
 "id": "kunt-u-dat-herhalen",
-"order": 315,
+"order": 312,
 "word": "kunt u dat herhalen?",
 "hint": "",
 "article": "",
@@ -4406,12 +4675,13 @@
 "en": "can you repeat that?",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Kunt u dat herhalen?",
 "exEn": "Could you say that again?"
 },
 {
 "id": "kosten",
-"order": 316,
+"order": 313,
 "word": "kosten",
 "hint": "",
 "article": "",
@@ -4420,12 +4690,13 @@
 "en": "to cost",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Het kost tien euro.",
 "exEn": "It costs ten euros."
 },
 {
 "id": "adres",
-"order": 317,
+"order": 314,
 "word": "adres",
 "hint": "",
 "article": "het",
@@ -4434,12 +4705,13 @@
 "en": "address",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik heb nu het adres niet.",
 "exEn": "I don't have the address now."
 },
 {
 "id": "les",
-"order": 318,
+"order": 315,
 "word": "les",
 "hint": "",
 "article": "de",
@@ -4448,12 +4720,13 @@
 "en": "lesson; class",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Wanneer ga je naar de les?",
 "exEn": "When do you go to class?"
 },
 {
 "id": "winkel",
-"order": 319,
+"order": 316,
 "word": "winkel",
 "hint": "",
 "article": "de",
@@ -4462,12 +4735,13 @@
 "en": "shop",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik ga naar de winkel.",
 "exEn": "I am going to the shop."
 },
 {
 "id": "warm",
-"order": 320,
+"order": 317,
 "word": "warm",
 "hint": "",
 "article": "",
@@ -4476,12 +4750,13 @@
 "en": "warm; hot",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Het is warm vandaag.",
 "exEn": "It's warm today."
 },
 {
 "id": "park",
-"order": 321,
+"order": 318,
 "word": "park",
 "hint": "",
 "article": "het",
@@ -4490,12 +4765,13 @@
 "en": "park",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik ben in het park.",
 "exEn": "I'm in the park."
 },
 {
 "id": "kort",
-"order": 322,
+"order": 319,
 "word": "kort",
 "hint": "",
 "article": "",
@@ -4504,12 +4780,13 @@
 "en": "short",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Het is kort.",
 "exEn": "It's short."
 },
 {
 "id": "bus",
-"order": 323,
+"order": 320,
 "word": "bus",
 "hint": "",
 "article": "de",
@@ -4518,12 +4795,13 @@
 "en": "bus",
 "theme": "transport",
 "note": "",
+"cue": "",
 "exNl": "Ik zat voor in de bus.",
 "exEn": "I sat in the front of the bus."
 },
 {
 "id": "raam",
-"order": 324,
+"order": 321,
 "word": "raam",
 "hint": "",
 "article": "het",
@@ -4532,12 +4810,13 @@
 "en": "window",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "Ik zat bij het raam.",
 "exEn": "I sat by the window."
 },
 {
 "id": "wijn",
-"order": 325,
+"order": 322,
 "word": "wijn",
 "hint": "",
 "article": "de",
@@ -4546,12 +4825,13 @@
 "en": "wine",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Is de wijn goed?",
 "exEn": "Is the wine good?"
 },
 {
 "id": "weekend",
-"order": 326,
+"order": 323,
 "word": "weekend",
 "hint": "",
 "article": "het",
@@ -4560,12 +4840,13 @@
 "en": "weekend",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik zie je in het weekend!",
 "exEn": "See you this weekend!"
 },
 {
 "id": "tas",
-"order": 327,
+"order": 324,
 "word": "tas",
 "hint": "",
 "article": "de",
@@ -4574,12 +4855,13 @@
 "en": "bag",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "De tas was niet van mij.",
 "exEn": "The bag wasn't mine."
 },
 {
 "id": "thee",
-"order": 328,
+"order": 325,
 "word": "thee",
 "hint": "",
 "article": "de",
@@ -4588,12 +4870,13 @@
 "en": "tea",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "De thee is te koud.",
 "exEn": "The tea's too cold."
 },
 {
 "id": "links",
-"order": 329,
+"order": 326,
 "word": "links",
 "hint": "",
 "article": "",
@@ -4602,12 +4885,13 @@
 "en": "left; on the left",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "De bank is links.",
 "exEn": "The bank is on the left."
 },
 {
 "id": "collega",
-"order": 330,
+"order": 327,
 "word": "collega",
 "hint": "",
 "article": "de",
@@ -4616,12 +4900,13 @@
 "en": "colleague",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Mijn collega is aardig.",
 "exEn": "My colleague is nice."
 },
 {
 "id": "rekening",
-"order": 331,
+"order": 328,
 "word": "rekening",
 "hint": "",
 "article": "de",
@@ -4630,12 +4915,13 @@
 "en": "bill; account",
 "theme": "shopping",
 "note": "",
+"cue": "",
 "exNl": "Ik betaal de rekening.",
 "exEn": "I'll pay the bill."
 },
 {
 "id": "trein",
-"order": 332,
+"order": 329,
 "word": "trein",
 "hint": "",
 "article": "de",
@@ -4644,12 +4930,13 @@
 "en": "train",
 "theme": "transport",
 "note": "",
+"cue": "",
 "exNl": "Ik wacht op de trein.",
 "exEn": "I'm waiting for the train."
 },
 {
 "id": "opa",
-"order": 333,
+"order": 330,
 "word": "opa",
 "hint": "",
 "article": "de",
@@ -4658,12 +4945,13 @@
 "en": "grandpa",
 "theme": "people",
 "note": "",
+"cue": "",
 "exNl": "Mijn opa is oud.",
 "exEn": "My grandpa is old."
 },
 {
 "id": "vlees",
-"order": 334,
+"order": 331,
 "word": "vlees",
 "hint": "",
 "article": "het",
@@ -4672,12 +4960,13 @@
 "en": "meat",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Ik eet geen vlees.",
 "exEn": "I don't eat meat."
 },
 {
 "id": "ochtend",
-"order": 335,
+"order": 332,
 "word": "ochtend",
 "hint": "",
 "article": "de",
@@ -4686,12 +4975,13 @@
 "en": "morning",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik heb een examen in de ochtend.",
 "exEn": "I've got an exam in the morning."
 },
 {
 "id": "keuken",
-"order": 336,
+"order": 333,
 "word": "keuken",
 "hint": "",
 "article": "de",
@@ -4700,12 +4990,13 @@
 "en": "kitchen",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "Het is in de keuken.",
 "exEn": "It is in the kitchen."
 },
 {
 "id": "kat",
-"order": 337,
+"order": 334,
 "word": "kat",
 "hint": "",
 "article": "de",
@@ -4714,12 +5005,13 @@
 "en": "cat",
 "theme": "things",
 "note": "",
+"cue": "",
 "exNl": "De kat is in het huis.",
 "exEn": "The cat is in the house."
 },
 {
 "id": "zwart",
-"order": 338,
+"order": 335,
 "word": "zwart",
 "hint": "",
 "article": "",
@@ -4728,12 +5020,13 @@
 "en": "black",
 "theme": "colours",
 "note": "",
+"cue": "",
 "exNl": "Ik drink mijn koffie zwart.",
 "exEn": "I drink my coffee black."
 },
 {
 "id": "stoel",
-"order": 339,
+"order": 336,
 "word": "stoel",
 "hint": "",
 "article": "de",
@@ -4742,12 +5035,13 @@
 "en": "chair",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "Je mag op de stoel zitten.",
 "exEn": "You may sit down in the chair."
 },
 {
 "id": "rechts",
-"order": 340,
+"order": 337,
 "word": "rechts",
 "hint": "",
 "article": "",
@@ -4756,12 +5050,13 @@
 "en": "right; on the right",
 "theme": "places",
 "note": "",
+"cue": "direction",
 "exNl": "Ga hier naar rechts.",
 "exEn": "Turn right here."
 },
 {
 "id": "lunch",
-"order": 341,
+"order": 338,
 "word": "lunch",
 "hint": "",
 "article": "de",
@@ -4770,12 +5065,13 @@
 "en": "lunch",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Ik zie je bij de lunch.",
 "exEn": "I'll see you at lunch."
 },
 {
 "id": "dorp",
-"order": 342,
+"order": 339,
 "word": "dorp",
 "hint": "",
 "article": "het",
@@ -4784,12 +5080,13 @@
 "en": "village",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Het dorp is klein.",
 "exEn": "The village is small."
 },
 {
 "id": "bier",
-"order": 343,
+"order": 340,
 "word": "bier",
 "hint": "",
 "article": "het",
@@ -4798,12 +5095,13 @@
 "en": "beer",
 "theme": "food",
 "note": "twee biertjes = two beers",
+"cue": "",
 "exNl": "Het bier is koud.",
 "exEn": "The beer is cold."
 },
 {
 "id": "restaurant",
-"order": 344,
+"order": 341,
 "word": "restaurant",
 "hint": "",
 "article": "het",
@@ -4812,12 +5110,13 @@
 "en": "restaurant",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik ben in het restaurant.",
 "exEn": "I'm at the restaurant."
 },
 {
 "id": "vakantie",
-"order": 345,
+"order": 342,
 "word": "vakantie",
 "hint": "",
 "article": "de",
@@ -4826,12 +5125,13 @@
 "en": "holiday; vacation",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik werk niet tijdens de vakantie.",
 "exEn": "I don't work during the holidays."
 },
 {
 "id": "langzaam",
-"order": 346,
+"order": 343,
 "word": "langzaam",
 "hint": "",
 "article": "",
@@ -4840,12 +5140,13 @@
 "en": "slow",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "De bus rijdt langzaam.",
 "exEn": "The bus is going slowly."
 },
 {
 "id": "vis",
-"order": 347,
+"order": 344,
 "word": "vis",
 "hint": "",
 "article": "de",
@@ -4854,12 +5155,13 @@
 "en": "fish",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "De vis is lekker.",
 "exEn": "The fish is good."
 },
 {
 "id": "rood",
-"order": 348,
+"order": 345,
 "word": "rood",
 "hint": "",
 "article": "",
@@ -4868,12 +5170,13 @@
 "en": "red",
 "theme": "colours",
 "note": "",
+"cue": "",
 "exNl": "Het is rood.",
 "exEn": "It's red."
 },
 {
 "id": "ontbijt",
-"order": 349,
+"order": 346,
 "word": "ontbijt",
 "hint": "",
 "article": "het",
@@ -4882,12 +5185,13 @@
 "en": "breakfast",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Wat wil je voor het ontbijt?",
 "exEn": "What do you want for breakfast?"
 },
 {
 "id": "twaalf",
-"order": 350,
+"order": 347,
 "word": "twaalf",
 "hint": "",
 "article": "",
@@ -4896,12 +5200,13 @@
 "en": "twelve",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Ik ben twaalf jaar.",
 "exEn": "I'm twelve years old."
 },
 {
 "id": "minuut",
-"order": 351,
+"order": 348,
 "word": "minuut",
 "hint": "",
 "article": "de",
@@ -4910,12 +5215,13 @@
 "en": "minute",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "De trein komt over een minuut.",
 "exEn": "The train arrives in a minute."
 },
 {
 "id": "engels",
-"order": 352,
+"order": 349,
 "word": "Engels",
 "hint": "",
 "article": "het",
@@ -4924,12 +5230,13 @@
 "en": "English (language)",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Hoe zeg je dat in het Engels?",
 "exEn": "How do you say that in English?"
 },
 {
 "id": "eet-smakelijk",
-"order": 353,
+"order": 350,
 "word": "eet smakelijk",
 "hint": "",
 "article": "",
@@ -4938,12 +5245,13 @@
 "en": "enjoy your meal",
 "theme": "food",
 "note": "said before eating",
+"cue": "",
 "exNl": "Het eten is klaar. Eet smakelijk!",
 "exEn": "Dinner is ready. Enjoy your meal!"
 },
 {
 "id": "honderd",
-"order": 354,
+"order": 351,
 "word": "honderd",
 "hint": "",
 "article": "",
@@ -4952,12 +5260,13 @@
 "en": "hundred",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Ik heb dat honderd keer gedaan.",
 "exEn": "I've done that a hundred times."
 },
 {
 "id": "twintig",
-"order": 355,
+"order": 352,
 "word": "twintig",
 "hint": "",
 "article": "",
@@ -4966,12 +5275,13 @@
 "en": "twenty",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Ik ben twintig jaar.",
 "exEn": "I'm twenty years old."
 },
 {
 "id": "toilet",
-"order": 356,
+"order": 353,
 "word": "toilet",
 "hint": "",
 "article": "het",
@@ -4980,12 +5290,13 @@
 "en": "toilet",
 "theme": "home",
 "note": "spoken also: de wc",
+"cue": "",
 "exNl": "Hij is op het toilet.",
 "exEn": "He is in the bathroom."
 },
 {
 "id": "duizend",
-"order": 357,
+"order": 354,
 "word": "duizend",
 "hint": "",
 "article": "",
@@ -4994,12 +5305,13 @@
 "en": "thousand",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Ik heb nog duizend dingen te doen.",
 "exEn": "I still have a thousand things to do."
 },
 {
 "id": "vrijdag",
-"order": 358,
+"order": 355,
 "word": "vrijdag",
 "hint": "",
 "article": "de",
@@ -5008,12 +5320,13 @@
 "en": "Friday",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Op vrijdag werk ik niet.",
 "exEn": "I don't work on Fridays."
 },
 {
 "id": "duur",
-"order": 359,
+"order": 356,
 "word": "duur",
 "hint": "",
 "article": "",
@@ -5022,12 +5335,13 @@
 "en": "expensive",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Is dat te duur voor je?",
 "exEn": "Is that too expensive for you?"
 },
 {
 "id": "melk",
-"order": 360,
+"order": 357,
 "word": "melk",
 "hint": "",
 "article": "de",
@@ -5036,12 +5350,13 @@
 "en": "milk",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "De melk is op.",
 "exEn": "We're out of milk."
 },
 {
 "id": "koken",
-"order": 361,
+"order": 358,
 "word": "koken",
 "hint": "",
 "article": "",
@@ -5050,12 +5365,13 @@
 "en": "to cook",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik ben aan het koken.",
 "exEn": "I am cooking now."
 },
 {
 "id": "station",
-"order": 362,
+"order": 359,
 "word": "station",
 "hint": "",
 "article": "het",
@@ -5064,12 +5380,13 @@
 "en": "station",
 "theme": "transport",
 "note": "",
+"cue": "",
 "exNl": "Is dat het station?",
 "exEn": "Is that the station?"
 },
 {
 "id": "slaapkamer",
-"order": 363,
+"order": 360,
 "word": "slaapkamer",
 "hint": "",
 "article": "de",
@@ -5078,12 +5395,13 @@
 "en": "bedroom",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "Ik hoorde een geluid in de slaapkamer.",
 "exEn": "I heard a noise in the bedroom."
 },
 {
 "id": "wit",
-"order": 364,
+"order": 361,
 "word": "wit",
 "hint": "",
 "article": "",
@@ -5092,12 +5410,13 @@
 "en": "white",
 "theme": "colours",
 "note": "",
+"cue": "",
 "exNl": "Is het wit?",
 "exEn": "Is it white?"
 },
 {
 "id": "zaterdag",
-"order": 365,
+"order": 362,
 "word": "zaterdag",
 "hint": "",
 "article": "de",
@@ -5106,12 +5425,13 @@
 "en": "Saturday",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Zaterdag is er een feest.",
 "exEn": "There's a party on Saturday."
 },
 {
 "id": "elf",
-"order": 366,
+"order": 363,
 "word": "elf",
 "hint": "",
 "article": "",
@@ -5120,12 +5440,13 @@
 "en": "eleven",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Het is elf uur en hij komt niet.",
 "exEn": "It's eleven and he's not coming."
 },
 {
 "id": "blauw",
-"order": 367,
+"order": 364,
 "word": "blauw",
 "hint": "",
 "article": "",
@@ -5134,12 +5455,13 @@
 "en": "blue",
 "theme": "colours",
 "note": "",
+"cue": "",
 "exNl": "Mijn fiets is blauw.",
 "exEn": "My bike is blue."
 },
 {
 "id": "taal",
-"order": 368,
+"order": 365,
 "word": "taal",
 "hint": "",
 "article": "de",
@@ -5148,12 +5470,13 @@
 "en": "language",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Nederlands is een moeilijke taal.",
 "exEn": "Dutch is a difficult language."
 },
 {
 "id": "badkamer",
-"order": 369,
+"order": 366,
 "word": "badkamer",
 "hint": "",
 "article": "de",
@@ -5162,12 +5485,13 @@
 "en": "bathroom",
 "theme": "home",
 "note": "",
+"cue": "",
 "exNl": "Wie is dat in de badkamer?",
 "exEn": "Who is that in the bathroom?"
 },
 {
 "id": "zondag",
-"order": 370,
+"order": 367,
 "word": "zondag",
 "hint": "",
 "article": "de",
@@ -5176,12 +5500,13 @@
 "en": "Sunday",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Op zondag zijn veel winkels dicht.",
 "exEn": "On Sundays many shops are closed."
 },
 {
 "id": "maandag",
-"order": 371,
+"order": 368,
 "word": "maandag",
 "hint": "",
 "article": "de",
@@ -5190,12 +5515,13 @@
 "en": "Monday",
 "theme": "time",
 "note": "no capital letter in Dutch",
+"cue": "",
 "exNl": "Tot maandag!",
 "exEn": "See you on Monday!"
 },
 {
 "id": "studeren",
-"order": 372,
+"order": 369,
 "word": "studeren",
 "hint": "",
 "article": "",
@@ -5204,12 +5530,13 @@
 "en": "to study",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ben je aan het studeren?",
 "exEn": "Are you studying?"
 },
 {
 "id": "brood",
-"order": 373,
+"order": 370,
 "word": "brood",
 "hint": "",
 "article": "het",
@@ -5218,12 +5545,13 @@
 "en": "bread",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Ik kan het brood niet vinden.",
 "exEn": "I can't find the bread."
 },
 {
 "id": "vliegveld",
-"order": 374,
+"order": 371,
 "word": "vliegveld",
 "hint": "",
 "article": "het",
@@ -5232,12 +5560,13 @@
 "en": "airport",
 "theme": "transport",
 "note": "",
+"cue": "",
 "exNl": "Ik ben nu op het vliegveld.",
 "exEn": "I'm at the airport now."
 },
 {
 "id": "centrum",
-"order": 375,
+"order": 372,
 "word": "centrum",
 "hint": "",
 "article": "het",
@@ -5246,12 +5575,13 @@
 "en": "centre; city centre",
 "theme": "places",
 "note": "plural also centrums",
+"cue": "",
 "exNl": "Ik woon in het centrum.",
 "exEn": "I live in the city centre."
 },
 {
 "id": "kaas",
-"order": 376,
+"order": 373,
 "word": "kaas",
 "hint": "",
 "article": "de",
@@ -5260,12 +5590,13 @@
 "en": "cheese",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Waar is de kaas?",
 "exEn": "Where is the cheese?"
 },
 {
 "id": "groen",
-"order": 377,
+"order": 374,
 "word": "groen",
 "hint": "",
 "article": "",
@@ -5274,12 +5605,13 @@
 "en": "green",
 "theme": "colours",
 "note": "",
+"cue": "",
 "exNl": "Het is groen.",
 "exEn": "It's green."
 },
 {
 "id": "middag",
-"order": 378,
+"order": 375,
 "word": "middag",
 "hint": "",
 "article": "de",
@@ -5288,12 +5620,13 @@
 "en": "afternoon",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Ik ben de hele middag thuis.",
 "exEn": "I'm home all afternoon."
 },
 {
 "id": "gezellig",
-"order": 379,
+"order": 376,
 "word": "gezellig",
 "hint": "",
 "article": "",
@@ -5302,12 +5635,13 @@
 "en": "cosy; fun; nice (company)",
 "theme": "adjectives",
 "note": "a very Dutch word: a warm, sociable atmosphere",
+"cue": "",
 "exNl": "Het is hier gezellig.",
 "exEn": "It's cozy in here."
 },
 {
 "id": "fiets",
-"order": 380,
+"order": 377,
 "word": "fiets",
 "hint": "",
 "article": "de",
@@ -5316,12 +5650,13 @@
 "en": "bike",
 "theme": "transport",
 "note": "",
+"cue": "",
 "exNl": "Ik ga met de fiets naar het werk.",
 "exEn": "I bike to work."
 },
 {
 "id": "fietsen",
-"order": 381,
+"order": 378,
 "word": "fietsen",
 "hint": "",
 "article": "",
@@ -5330,12 +5665,13 @@
 "en": "to cycle",
 "theme": "verbs",
 "note": "",
+"cue": "",
 "exNl": "Ik fiets naar mijn werk.",
 "exEn": "I cycle to work."
 },
 {
 "id": "dinsdag",
-"order": 382,
+"order": 379,
 "word": "dinsdag",
 "hint": "",
 "article": "de",
@@ -5344,12 +5680,13 @@
 "en": "Tuesday",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Dinsdag heb ik les.",
 "exEn": "I have class on Tuesday."
 },
 {
 "id": "donderdag",
-"order": 383,
+"order": 380,
 "word": "donderdag",
 "hint": "",
 "article": "de",
@@ -5358,12 +5695,13 @@
 "en": "Thursday",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Donderdag ben ik vrij.",
 "exEn": "I'm off on Thursday."
 },
 {
 "id": "cafe",
-"order": 384,
+"order": 381,
 "word": "café",
 "hint": "",
 "article": "het",
@@ -5372,12 +5710,13 @@
 "en": "café; pub",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "We gaan naar het café.",
 "exEn": "We're going to the pub."
 },
 {
 "id": "nul",
-"order": 385,
+"order": 382,
 "word": "nul",
 "hint": "",
 "article": "",
@@ -5386,12 +5725,13 @@
 "en": "zero",
 "theme": "numbers",
 "note": "",
+"cue": "",
 "exNl": "Mijn nummer begint met nul zes.",
 "exEn": "My number starts with zero six."
 },
 {
 "id": "ei",
-"order": 386,
+"order": 383,
 "word": "ei",
 "hint": "",
 "article": "het",
@@ -5400,12 +5740,13 @@
 "en": "egg",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Het ei is hard.",
 "exEn": "The egg is hard."
 },
 {
 "id": "boodschappen",
-"order": 387,
+"order": 384,
 "word": "boodschappen",
 "hint": "",
 "article": "de",
@@ -5414,12 +5755,13 @@
 "en": "groceries; shopping",
 "theme": "shopping",
 "note": "plural only: boodschappen doen = to do the grocery shopping",
+"cue": "",
 "exNl": "Ik doe de boodschappen.",
 "exEn": "I'm doing the grocery shopping."
 },
 {
 "id": "goedkoop",
-"order": 388,
+"order": 385,
 "word": "goedkoop",
 "hint": "",
 "article": "",
@@ -5428,12 +5770,13 @@
 "en": "cheap",
 "theme": "adjectives",
 "note": "",
+"cue": "",
 "exNl": "Het is heel goedkoop.",
 "exEn": "It's very cheap."
 },
 {
 "id": "woensdag",
-"order": 389,
+"order": 386,
 "word": "woensdag",
 "hint": "",
 "article": "de",
@@ -5442,12 +5785,13 @@
 "en": "Wednesday",
 "theme": "time",
 "note": "",
+"cue": "",
 "exNl": "Woensdag heb ik een afspraak.",
 "exEn": "I have an appointment on Wednesday."
 },
 {
 "id": "ik-spreek-een-beetje-nederlands",
-"order": 390,
+"order": 387,
 "word": "ik spreek een beetje Nederlands",
 "hint": "",
 "article": "",
@@ -5456,12 +5800,13 @@
 "en": "I speak a little Dutch",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik spreek een beetje Nederlands.",
 "exEn": "I speak a bit of Dutch."
 },
 {
 "id": "fruit",
-"order": 391,
+"order": 388,
 "word": "fruit",
 "hint": "",
 "article": "het",
@@ -5470,12 +5815,13 @@
 "en": "fruit",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Bedankt voor het fruit.",
 "exEn": "Thanks for the fruit."
 },
 {
 "id": "telefoonnummer",
-"order": 392,
+"order": 389,
 "word": "telefoonnummer",
 "hint": "",
 "article": "het",
@@ -5484,12 +5830,13 @@
 "en": "phone number",
 "theme": "talk",
 "note": "",
+"cue": "",
 "exNl": "Ik heb het telefoonnummer opgeschreven.",
 "exEn": "I made a note of the telephone number."
 },
 {
 "id": "appel",
-"order": 393,
+"order": 390,
 "word": "appel",
 "hint": "",
 "article": "de",
@@ -5498,12 +5845,13 @@
 "en": "apple",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "De appel is rood.",
 "exEn": "The apple is red."
 },
 {
 "id": "avondeten",
-"order": 394,
+"order": 391,
 "word": "avondeten",
 "hint": "",
 "article": "het",
@@ -5512,12 +5860,13 @@
 "en": "dinner",
 "theme": "food",
 "note": "",
+"cue": "",
 "exNl": "Wat wil je voor het avondeten?",
 "exEn": "What would you like for supper?"
 },
 {
 "id": "geel",
-"order": 395,
+"order": 392,
 "word": "geel",
 "hint": "",
 "article": "",
@@ -5526,12 +5875,13 @@
 "en": "yellow",
 "theme": "colours",
 "note": "",
+"cue": "",
 "exNl": "Het is geel.",
 "exEn": "It's yellow."
 },
 {
 "id": "supermarkt",
-"order": 396,
+"order": 393,
 "word": "supermarkt",
 "hint": "",
 "article": "de",
@@ -5540,12 +5890,13 @@
 "en": "supermarket",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ik ben naar de supermarkt geweest.",
 "exEn": "I've been to the supermarket."
 },
 {
 "id": "rechtdoor",
-"order": 397,
+"order": 394,
 "word": "rechtdoor",
 "hint": "",
 "article": "",
@@ -5554,12 +5905,13 @@
 "en": "straight on",
 "theme": "places",
 "note": "",
+"cue": "",
 "exNl": "Ga rechtdoor tot je bij de kerk bent.",
 "exEn": "Go straight ahead until you reach the church."
 },
 {
 "id": "groente",
-"order": 398,
+"order": 395,
 "word": "groente",
 "hint": "",
 "article": "de",
@@ -5568,12 +5920,13 @@
 "en": "vegetable; vegetables",
 "theme": "food",
 "note": "often used for vegetables in general; plural also groentes",
+"cue": "",
 "exNl": "Ik eet veel groente.",
 "exEn": "I eat a lot of vegetables."
 },
 {
 "id": "aardappel",
-"order": 399,
+"order": 396,
 "word": "aardappel",
 "hint": "",
 "article": "de",
@@ -5582,12 +5935,13 @@
 "en": "potato",
 "theme": "food",
 "note": "plural also aardappels",
+"cue": "",
 "exNl": "We eten vis met aardappelen.",
 "exEn": "We're having fish with potatoes."
 },
 {
 "id": "nederlands",
-"order": 400,
+"order": 397,
 "word": "Nederlands",
 "hint": "",
 "article": "het",
@@ -5596,12 +5950,13 @@
 "en": "Dutch (language)",
 "theme": "talk",
 "note": "also adjective: Nederlands (Dutch)",
+"cue": "",
 "exNl": "Hoe zeg je dat in het Nederlands?",
 "exEn": "How do you say that in Dutch?"
 },
 {
 "id": "tram",
-"order": 401,
+"order": 398,
 "word": "tram",
 "hint": "",
 "article": "de",
@@ -5610,6 +5965,7 @@
 "en": "tram",
 "theme": "transport",
 "note": "",
+"cue": "",
 "exNl": "Ga je met de fiets of met de tram?",
 "exEn": "Are you going by bicycle or tram?"
 }

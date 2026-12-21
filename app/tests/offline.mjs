@@ -24,12 +24,12 @@ check(p.settings.desiredRetention === 0.95 && p.settings.newPerDay === 12 && p.s
 // merged words: progress on 'het-article' and 'zijn-his' moves to 'het' and 'zijn'
 const card = (id, reps) => ({ key: `${id}|nl-en`, entryId: id, dir: 'nl-en', fsrs: { stability: 3, stabilityFast: 3, difficulty: 5, state: 2, scheduleStatus: 'review', dueAt: new Date(Date.now() + 86400e3).toISOString(), lastReviewAt: new Date().toISOString(), cardId: id, reps, lapses: 0, scheduledDays: 1, learningStep: 0 } })
 await page.evaluate((cs) => { const p = JSON.parse(localStorage.getItem('dutch.progress.v1')); for (const c of cs) p.cards[c.key] = c; localStorage.setItem('dutch.progress.v1', JSON.stringify(p)) },
-  [card('het-article', 2), card('het-pronoun', 5), card('zijn-his', 1)])
+  [card('het-article', 2), card('het-pronoun', 5), card('zijn-his', 1), card('weer-weather', 3), card('dag-day', 2)])
 await page.goto(URL)
 await page.reload()
 await page.click('[data-act=study]')
 p = await prog()
-check(p.cards['het|nl-en']?.fsrs.reps === 5 && p.cards['zijn|nl-en']?.entryId === 'zijn' && !p.cards['het-article|nl-en'] && !p.cards['zijn-his|nl-en'], 'old het/zijn cards merged, most practised one kept')
+check(p.cards['het|nl-en']?.fsrs.reps === 5 && p.cards['zijn|nl-en']?.entryId === 'zijn' && !p.cards['het-article|nl-en'] && !p.cards['zijn-his|nl-en'] && p.cards['weer|nl-en'] && p.cards['dag|nl-en'] && !p.cards['dag-day|nl-en'], 'old het/zijn/weer/dag cards merged, most practised one kept')
 
 // report a mistake
 page.once('dialog', (d) => d.accept('example sounds odd'))
@@ -60,6 +60,18 @@ await page.screenshot({ path: `${out}/o3-offline.png` })
 await ctx.setOffline(false)
 const man = await page.evaluate(async () => (await fetch(document.querySelector('link[rel=manifest]').href)).json())
 check(man.icons?.length >= 2 && man.display === 'standalone', 'install manifest with icons')
+
+// English->Dutch card: a cue tells same-English words apart, the back lists the others
+await page.evaluate((c) => { localStorage.setItem('dutch.progress.v1', JSON.stringify({ version: 1, settingsVersion: 2, cards: { [c.key]: c }, days: {}, log: [], settings: {} })) },
+  { ...card('u', 3), key: 'u|en-nl', dir: 'en-nl', fsrs: { ...card('u', 3).fsrs, dueAt: new Date(Date.now() - 86400e3).toISOString(), lastReviewAt: new Date(Date.now() - 3 * 86400e3).toISOString() } })
+await page.goto(URL)
+await page.reload()
+await page.click('[data-act=study]')
+check((await page.textContent('.cue'))?.includes('formal'), 'English->Dutch card for "u" shows the cue (formal)')
+await page.click('[data-act=reveal]')
+const others = await page.textContent('.others')
+check(others.includes('jij') && others.includes('je'), `back lists other words for "you": ${others}`)
+await page.screenshot({ path: `${out}/o4-cue.png` })
 
 check(errors.length === 0, `no page errors ${errors.join(' | ')}`)
 await browser.close()

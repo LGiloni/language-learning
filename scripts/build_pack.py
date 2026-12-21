@@ -13,7 +13,7 @@ for line in open(ownf, encoding='utf-8'):
         k, nl_, en_ = [x.strip() for x in line.split('|')]
         own[k] = (nl_, en_)
 used_own = set()
-COLS = ['dutch', 'hint', 'article', 'plural', 'pos', 'english', 'theme', 'forms', 'note']
+COLS = ['dutch', 'hint', 'article', 'plural', 'pos', 'english', 'theme', 'forms', 'note', 'cue']
 
 def norm(s):
     return ' '.join(re.findall(r"[a-zà-ÿ0-9']+", s.lower().replace('één', 'een')))
@@ -104,10 +104,23 @@ for r in sorted(rows, key=lambda r: r['freq_rank']):
                     'example_source': ('own' if s[1] == 'own' else f'tatoeba:{s[1]}') if s else '', 'nt2lex_level': lvl, 'dehet_check': check})
 out.parent.mkdir(exist_ok=True)
 fields = ['order', 'dutch', 'hint', 'article', 'plural', 'pos', 'english', 'theme', 'note',
-          'example_nl', 'example_en', 'example_source', 'freq_rank', 'nt2lex_level', 'dehet_check', 'forms', 'your_comment']
+          'example_nl', 'example_en', 'example_source', 'freq_rank', 'nt2lex_level', 'dehet_check', 'forms', 'cue', 'your_comment']
 with open(out, 'w', encoding='utf-8-sig', newline='') as f:
     w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore'); w.writeheader()
     for i, r in enumerate(outrows, 1): w.writerow({**r, 'order': i})
 print('unused own examples:', sorted(set(own) - used_own))
 print(len(outrows), 'entries;', sum(1 for r in outrows if not r['example_nl']), 'without example')
+# One card per Dutch word: the same spelling twice (also 'dag!' vs 'dag') must be merged into one entry.
+spell = collections.defaultdict(list)
+for r in outrows: spell[re.sub(r"[^\w' ]", '', r['dutch'].lower()).strip()].append(r['dutch'] + (f" ({r['hint']})" if r['hint'] else ''))
+dups = {k: v for k, v in spell.items() if len(v) > 1}
+print('SAME WORD TWICE, merge into one card:', dups) if dups else print('same word twice: none')
+# English->Dutch side: words sharing an English meaning need different cues, unless they are true synonyms
+# (the app lists the other words on the back of the card).
+mean = collections.defaultdict(list)
+for r in outrows:
+    for m in r['english'].split(';'): mean[m.strip().lower()].append(r)
+same = [f"{m}: " + ', '.join(f"{r['dutch']}" + (f" [{r['cue']}]" if r['cue'] else '') for r in rs)
+        for m, rs in mean.items() if len(rs) > 1 and len({r['cue'] for r in rs}) < len(rs)]
+print('same English, not told apart by a cue (fine for true synonyms):', *same, sep='\n  ')
 print('de/het flags:', *flags, sep='\n  ') if flags else print('de/het: no conflicts')

@@ -36,6 +36,8 @@ function fresh(): Progress {
 /** Words merged into one entry (old id -> new id). Their progress moves to the new id. */
 const MERGED: Record<string, string> = {
   'het-article': 'het', 'het-pronoun': 'het', 'zijn-to-be': 'zijn', 'zijn-his': 'zijn',
+  'weer-again': 'weer', 'weer-weather': 'weer', 'eten-food': 'eten', 'eten-to-eat': 'eten',
+  'dag-greeting': 'dag', 'dag-day': 'dag',
 }
 
 function mergeIds(p: Progress): void {

@@ -9,6 +9,8 @@ export interface Entry {
   en: string
   theme: string
   note: string
+  /** shown on English->Dutch cards to tell apart words with the same English (e.g. 'formal') */
+  cue?: string
   exNl: string
   exEn: string
 }

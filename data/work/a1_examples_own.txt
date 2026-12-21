@@ -79,7 +79,6 @@ even | Wacht even. | Wait a moment.
 tot | De winkel is open tot zes uur. | The shop is open until six.
 worden | Het wordt koud. | It's getting cold.
 tijd | Ik heb geen tijd. | I don't have time.
-weer#again | Hij is weer te laat. | He's late again.
 leven | Mijn opa leeft nog. | My grandpa is still alive.
 twee | Ik heb twee broers. | I have two brothers.
 tegen | Wat zei hij tegen je? | What did he say to you?
@@ -93,8 +92,7 @@ mag ik ...? | Mag ik een koffie? | Can I have a coffee?
 mogen | Hier mag je niet fietsen. | You're not allowed to cycle here.
 jaar | Het jaar is bijna voorbij. | The year is almost over.
 hun | Dat is hun huis. | That's their house.
-dag!#greeting | Dag! Tot morgen! | Bye! See you tomorrow!
-dag#day | Ik werk de hele dag. | I work all day.
+dag | Dag, tot morgen! Fijne dag! | Bye, see you tomorrow! Have a nice day!
 jouw | Is dit jouw fiets? | Is this your bike?
 huis | Het huis is oud. | The house is old.
 vader | De vader van Tom is dokter. | Tom's father is a doctor.
@@ -130,8 +128,6 @@ meneer | Goedemorgen, meneer! | Good morning, sir!
 een beetje | Ik ben een beetje moe. | I'm a bit tired.
 vraag | De vraag is moeilijk. | The question is difficult.
 samen | We eten samen. | We're eating together.
-eten#food | Het eten is lekker. | The food is good.
-eten#to eat | We eten om zes uur. | We eat at six o'clock.
 vandaag | Vandaag is het mooi weer. | The weather is nice today.
 thuis | Ben je thuis? | Are you home?
 tot morgen | Doei, tot morgen! | Bye, see you tomorrow!
@@ -223,7 +219,6 @@ woensdag | Woensdag heb ik een afspraak. | I have an appointment on Wednesday.
 goedemiddag | Goedemiddag, mevrouw! | Good afternoon, madam!
 appel | De appel is rood. | The apple is red.
 eet smakelijk | Het eten is klaar. Eet smakelijk! | Dinner is ready. Enjoy your meal!
-weer#weather | Hoe is het weer? | What's the weather like?
 geven | Ik geef het boek aan Tom. | I'm giving the book to Tom.
 doen | Wat doe je? | What are you doing?
 wanneer | Wanneer kom je? | When are you coming?
@@ -238,3 +233,5 @@ geel | Het is geel. | It's yellow.
 groente | Ik eet veel groente. | I eat a lot of vegetables.
 aardappel | We eten vis met aardappelen. | We're having fish with potatoes.
 goedenavond | Goedenavond! Hoe gaat het? | Good evening! How are you?
+weer | Het weer is weer slecht. | The weather is bad again.
+eten | Het eten is klaar, we gaan eten! | The food is ready, let's eat!

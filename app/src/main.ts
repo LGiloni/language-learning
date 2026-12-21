@@ -18,6 +18,16 @@ const POS: Record<string, string> = {
   noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', prep: 'preposition',
   conj: 'conjunction', num: 'number', art: 'article', phrase: 'phrase', interj: 'interjection', q: 'question word',
 }
+/** Other words that share an English meaning with e, so an English->Dutch answer can be checked. */
+const meanings = (e: Entry) => e.en.split(';').map((m) => m.trim().toLowerCase())
+function othersHtml(e: Entry): string {
+  const lines = meanings(e).map((m) => {
+    const ws = entries.filter((o) => o.id !== e.id && meanings(o).includes(m)).map((o) => dutch(o) + (o.cue ? ` (${o.cue})` : ''))
+    return ws.length ? `<p class="others">Other words for <i>${esc(m)}</i>: ${esc(ws.join(', '))}</p>` : ''
+  })
+  return lines.join('')
+}
+
 const dutch = (e: Entry) => (e.article ? `${e.article} ${e.word}` : e.word)
 const dutchHtml = (e: Entry) =>
   e.article ? `<span class="art art-${e.article}">${e.article}</span> ${esc(e.word)}` : esc(e.word)
@@ -146,13 +156,14 @@ function renderCard(): void {
   const pos = e.pos.split('/').map((x) => POS[x] ?? x).join(' · ')
   const front = dir === 'nl-en'
     ? `<div class="word">${dutchHtml(e)}</div>${speakBtn(dutch(e))}`
-    : `<div class="word en">${esc(e.en)}</div><p class="ask">${e.pos === 'noun' ? 'In Dutch, with de or het?' : 'In Dutch?'}</p>`
+    : `<div class="word en">${esc(e.en)}</div>${e.cue ? `<p class="cue">(${esc(e.cue)})</p>` : ''}<p class="ask">${e.pos === 'noun' ? 'In Dutch, with de or het?' : 'In Dutch?'}</p>`
   const back = `
     <div class="answer">
       ${dir === 'en-nl' ? `<div class="word small">${dutchHtml(e)} ${speakBtn(dutch(e))}</div>` : `<div class="meaning">${esc(e.en)}</div>`}
       ${e.plural ? `<p class="meta">plural: <b>${esc(e.plural)}</b></p>` : ''}
       ${e.exNl ? `<div class="example"><p class="ex-nl">${esc(e.exNl)} ${speakBtn(e.exNl, 'Play sentence')}</p><p class="ex-en">${esc(e.exEn)}</p></div>` : ''}
       ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}
+      ${dir === 'en-nl' ? othersHtml(e) : ''}
       <button class="report" data-act="flag">${progress.flags?.[e.id] ? '⚑ Reported: ' + esc(progress.flags[e.id]) : '⚑ Report a mistake'}</button>
     </div>`
   app.innerHTML = `

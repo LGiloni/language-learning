@@ -12,7 +12,7 @@ for r in csv.DictReader(open(src, encoding='utf-8-sig')):
     seen.add(sid)
     entries.append({'id': sid, 'order': int(r['order']), 'word': r['dutch'], 'hint': r['hint'],
                     'article': r['article'], 'plural': r['plural'], 'pos': r['pos'], 'en': r['english'],
-                    'theme': r['theme'], 'note': r['note'], 'exNl': r['example_nl'], 'exEn': r['example_en']})
+                    'theme': r['theme'], 'note': r['note'], 'cue': r.get('cue', ''), 'exNl': r['example_nl'], 'exEn': r['example_en']})
 out.parent.mkdir(parents=True, exist_ok=True)
 json.dump(entries, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(len(entries), 'entries ->', out)
