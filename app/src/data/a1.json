@@ -28,36 +28,22 @@
 "exEn": "Do you have time?"
 },
 {
-"id": "het-pronoun",
+"id": "het",
 "order": 3,
 "word": "het",
-"hint": "pronoun",
+"hint": "",
 "article": "",
 "plural": "",
-"pos": "pron",
-"en": "it",
-"theme": "pronouns",
-"note": "",
-"exNl": "Het is koud.",
-"exEn": "It's cold."
-},
-{
-"id": "het-article",
-"order": 4,
-"word": "het",
-"hint": "article",
-"article": "",
-"plural": "",
-"pos": "art",
-"en": "the",
+"pos": "art/pron",
+"en": "the (for het-words); it",
 "theme": "grammar",
-"note": "for het-words",
-"exNl": "Het kind slaapt.",
-"exEn": "The child is sleeping."
+"note": "het huis = the house; het is koud = it's cold",
+"exNl": "Het weer is mooi, het is warm.",
+"exEn": "The weather is nice, it's warm."
 },
 {
 "id": "de-article",
-"order": 5,
+"order": 4,
 "word": "de",
 "hint": "article",
 "article": "",
@@ -71,7 +57,7 @@
 },
 {
 "id": "dat",
-"order": 6,
+"order": 5,
 "word": "dat",
 "hint": "",
 "article": "",
@@ -84,22 +70,22 @@
 "exEn": "That's my bike."
 },
 {
-"id": "zijn-to-be",
-"order": 7,
+"id": "zijn",
+"order": 6,
 "word": "zijn",
-"hint": "to be",
+"hint": "",
 "article": "",
 "plural": "",
-"pos": "verb",
-"en": "to be",
+"pos": "verb/pron",
+"en": "to be; his",
 "theme": "verbs",
-"note": "ik ben, jij bent, hij is",
-"exNl": "Hij is mijn broer.",
-"exEn": "He's my brother."
+"note": "to be: ik ben, jij bent, hij is. his: zijn auto = his car",
+"exNl": "Hij is bij zijn moeder.",
+"exEn": "He's at his mother's."
 },
 {
 "id": "een-article",
-"order": 8,
+"order": 7,
 "word": "een",
 "hint": "article",
 "article": "",
@@ -113,7 +99,7 @@
 },
 {
 "id": "een",
-"order": 9,
+"order": 8,
 "word": "één",
 "hint": "",
 "article": "",
@@ -127,7 +113,7 @@
 },
 {
 "id": "niet",
-"order": 10,
+"order": 9,
 "word": "niet",
 "hint": "",
 "article": "",
@@ -141,7 +127,7 @@
 },
 {
 "id": "ik-weet-het-niet",
-"order": 11,
+"order": 10,
 "word": "ik weet het niet",
 "hint": "",
 "article": "",
@@ -155,7 +141,7 @@
 },
 {
 "id": "en",
-"order": 12,
+"order": 11,
 "word": "en",
 "hint": "",
 "article": "",
@@ -169,7 +155,7 @@
 },
 {
 "id": "van",
-"order": 13,
+"order": 12,
 "word": "van",
 "hint": "",
 "article": "",
@@ -183,7 +169,7 @@
 },
 {
 "id": "wat",
-"order": 14,
+"order": 13,
 "word": "wat",
 "hint": "",
 "article": "",
@@ -197,7 +183,7 @@
 },
 {
 "id": "we",
-"order": 15,
+"order": 14,
 "word": "we",
 "hint": "",
 "article": "",
@@ -211,7 +197,7 @@
 },
 {
 "id": "in",
-"order": 16,
+"order": 15,
 "word": "in",
 "hint": "",
 "article": "",
@@ -225,7 +211,7 @@
 },
 {
 "id": "waar-is",
-"order": 17,
+"order": 16,
 "word": "waar is ...?",
 "hint": "",
 "article": "",
@@ -239,7 +225,7 @@
 },
 {
 "id": "ze",
-"order": 18,
+"order": 17,
 "word": "ze",
 "hint": "",
 "article": "",
@@ -253,7 +239,7 @@
 },
 {
 "id": "hij",
-"order": 19,
+"order": 18,
 "word": "hij",
 "hint": "",
 "article": "",
@@ -267,7 +253,7 @@
 },
 {
 "id": "te",
-"order": 20,
+"order": 19,
 "word": "te",
 "hint": "",
 "article": "",
@@ -280,22 +266,8 @@
 "exEn": "It's too expensive."
 },
 {
-"id": "zijn-his",
-"order": 21,
-"word": "zijn",
-"hint": "his",
-"article": "",
-"plural": "",
-"pos": "pron",
-"en": "his",
-"theme": "pronouns",
-"note": "",
-"exNl": "Dat is zijn auto.",
-"exEn": "That's his car."
-},
-{
 "id": "hoe-gaat-het",
-"order": 22,
+"order": 20,
 "word": "hoe gaat het?",
 "hint": "",
 "article": "",
@@ -309,7 +281,7 @@
 },
 {
 "id": "op",
-"order": 23,
+"order": 21,
 "word": "op",
 "hint": "",
 "article": "",
@@ -323,7 +295,7 @@
 },
 {
 "id": "ik-kom-uit",
-"order": 24,
+"order": 22,
 "word": "ik kom uit ...",
 "hint": "",
 "article": "",
@@ -337,7 +309,7 @@
 },
 {
 "id": "maar",
-"order": 25,
+"order": 23,
 "word": "maar",
 "hint": "",
 "article": "",
@@ -351,7 +323,7 @@
 },
 {
 "id": "er",
-"order": 26,
+"order": 24,
 "word": "er",
 "hint": "",
 "article": "",
@@ -365,7 +337,7 @@
 },
 {
 "id": "goed-en-met-jou",
-"order": 27,
+"order": 25,
 "word": "goed, en met jou?",
 "hint": "",
 "article": "",
@@ -379,7 +351,7 @@
 },
 {
 "id": "met",
-"order": 28,
+"order": 26,
 "word": "met",
 "hint": "",
 "article": "",
@@ -393,7 +365,7 @@
 },
 {
 "id": "voor",
-"order": 29,
+"order": 27,
 "word": "voor",
 "hint": "",
 "article": "",
@@ -407,7 +379,7 @@
 },
 {
 "id": "die",
-"order": 30,
+"order": 28,
 "word": "die",
 "hint": "",
 "article": "",
@@ -421,7 +393,7 @@
 },
 {
 "id": "hebben",
-"order": 31,
+"order": 29,
 "word": "hebben",
 "hint": "",
 "article": "",
@@ -435,7 +407,7 @@
 },
 {
 "id": "oke",
-"order": 32,
+"order": 30,
 "word": "oké",
 "hint": "",
 "article": "",
@@ -449,7 +421,7 @@
 },
 {
 "id": "als",
-"order": 33,
+"order": 31,
 "word": "als",
 "hint": "",
 "article": "",
@@ -463,7 +435,7 @@
 },
 {
 "id": "om",
-"order": 34,
+"order": 32,
 "word": "om",
 "hint": "",
 "article": "",
@@ -477,7 +449,7 @@
 },
 {
 "id": "dit",
-"order": 35,
+"order": 33,
 "word": "dit",
 "hint": "",
 "article": "",
@@ -491,7 +463,7 @@
 },
 {
 "id": "mijn",
-"order": 36,
+"order": 34,
 "word": "mijn",
 "hint": "",
 "article": "",
@@ -505,7 +477,7 @@
 },
 {
 "id": "aan",
-"order": 37,
+"order": 35,
 "word": "aan",
 "hint": "",
 "article": "",
@@ -519,7 +491,7 @@
 },
 {
 "id": "u",
-"order": 38,
+"order": 36,
 "word": "u",
 "hint": "",
 "article": "",
@@ -533,7 +505,7 @@
 },
 {
 "id": "dan",
-"order": 39,
+"order": 37,
 "word": "dan",
 "hint": "",
 "article": "",
@@ -547,7 +519,7 @@
 },
 {
 "id": "mag-ik",
-"order": 40,
+"order": 38,
 "word": "mag ik ...?",
 "hint": "",
 "article": "",
@@ -561,7 +533,7 @@
 },
 {
 "id": "naar",
-"order": 41,
+"order": 39,
 "word": "naar",
 "hint": "",
 "article": "",
@@ -575,7 +547,7 @@
 },
 {
 "id": "dag-greeting",
-"order": 42,
+"order": 40,
 "word": "dag!",
 "hint": "greeting",
 "article": "",
@@ -589,7 +561,7 @@
 },
 {
 "id": "weten",
-"order": 43,
+"order": 41,
 "word": "weten",
 "hint": "",
 "article": "",
@@ -603,7 +575,7 @@
 },
 {
 "id": "hier",
-"order": 44,
+"order": 42,
 "word": "hier",
 "hint": "",
 "article": "",
@@ -617,7 +589,7 @@
 },
 {
 "id": "zo",
-"order": 45,
+"order": 43,
 "word": "zo",
 "hint": "",
 "article": "",
@@ -631,7 +603,7 @@
 },
 {
 "id": "jij",
-"order": 46,
+"order": 44,
 "word": "jij",
 "hint": "",
 "article": "",
@@ -645,7 +617,7 @@
 },
 {
 "id": "dank-je-wel",
-"order": 47,
+"order": 45,
 "word": "dank je wel",
 "hint": "",
 "article": "",
@@ -659,7 +631,7 @@
 },
 {
 "id": "dank-u-wel",
-"order": 48,
+"order": 46,
 "word": "dank u wel",
 "hint": "",
 "article": "",
@@ -673,7 +645,7 @@
 },
 {
 "id": "kunnen",
-"order": 49,
+"order": 47,
 "word": "kunnen",
 "hint": "",
 "article": "",
@@ -687,7 +659,7 @@
 },
 {
 "id": "bedankt",
-"order": 50,
+"order": 48,
 "word": "bedankt",
 "hint": "",
 "article": "",
@@ -701,7 +673,7 @@
 },
 {
 "id": "geen",
-"order": 51,
+"order": 49,
 "word": "geen",
 "hint": "",
 "article": "",
@@ -715,7 +687,7 @@
 },
 {
 "id": "nog",
-"order": 52,
+"order": 50,
 "word": "nog",
 "hint": "",
 "article": "",
@@ -729,7 +701,7 @@
 },
 {
 "id": "het-spijt-me",
-"order": 53,
+"order": 51,
 "word": "het spijt me",
 "hint": "",
 "article": "",
@@ -743,7 +715,7 @@
 },
 {
 "id": "ja",
-"order": 54,
+"order": 52,
 "word": "ja",
 "hint": "",
 "article": "",
@@ -757,7 +729,7 @@
 },
 {
 "id": "hem",
-"order": 55,
+"order": 53,
 "word": "hem",
 "hint": "",
 "article": "",
@@ -771,7 +743,7 @@
 },
 {
 "id": "wel",
-"order": 56,
+"order": 54,
 "word": "wel",
 "hint": "",
 "article": "",
@@ -785,7 +757,7 @@
 },
 {
 "id": "moeten",
-"order": 57,
+"order": 55,
 "word": "moeten",
 "hint": "",
 "article": "",
@@ -799,7 +771,7 @@
 },
 {
 "id": "sorry",
-"order": 58,
+"order": 56,
 "word": "sorry",
 "hint": "",
 "article": "",
@@ -813,7 +785,7 @@
 },
 {
 "id": "willen",
-"order": 59,
+"order": 57,
 "word": "willen",
 "hint": "",
 "article": "",
@@ -827,7 +799,7 @@
 },
 {
 "id": "goed",
-"order": 60,
+"order": 58,
 "word": "goed",
 "hint": "",
 "article": "",
@@ -841,7 +813,7 @@
 },
 {
 "id": "haar",
-"order": 61,
+"order": 59,
 "word": "haar",
 "hint": "",
 "article": "",
@@ -855,7 +827,7 @@
 },
 {
 "id": "graag-gedaan",
-"order": 62,
+"order": 60,
 "word": "graag gedaan",
 "hint": "",
 "article": "",
@@ -869,7 +841,7 @@
 },
 {
 "id": "nee",
-"order": 63,
+"order": 61,
 "word": "nee",
 "hint": "",
 "article": "",
@@ -883,7 +855,7 @@
 },
 {
 "id": "ik-wil-graag",
-"order": 64,
+"order": 62,
 "word": "ik wil graag ...",
 "hint": "",
 "article": "",
@@ -897,7 +869,7 @@
 },
 {
 "id": "hoe",
-"order": 65,
+"order": 63,
 "word": "hoe",
 "hint": "",
 "article": "",
@@ -911,7 +883,7 @@
 },
 {
 "id": "alsjeblieft",
-"order": 66,
+"order": 64,
 "word": "alsjeblieft",
 "hint": "",
 "article": "",
@@ -925,7 +897,7 @@
 },
 {
 "id": "maakt-niet-uit",
-"order": 67,
+"order": 65,
 "word": "maakt niet uit",
 "hint": "",
 "article": "",
@@ -939,7 +911,7 @@
 },
 {
 "id": "nu",
-"order": 68,
+"order": 66,
 "word": "nu",
 "hint": "",
 "article": "",
@@ -953,7 +925,7 @@
 },
 {
 "id": "waar",
-"order": 69,
+"order": 67,
 "word": "waar",
 "hint": "",
 "article": "",
@@ -967,7 +939,7 @@
 },
 {
 "id": "hallo",
-"order": 70,
+"order": 68,
 "word": "hallo",
 "hint": "",
 "article": "",
@@ -981,7 +953,7 @@
 },
 {
 "id": "over",
-"order": 71,
+"order": 69,
 "word": "over",
 "hint": "",
 "article": "",
@@ -995,7 +967,7 @@
 },
 {
 "id": "geen-idee",
-"order": 72,
+"order": 70,
 "word": "geen idee",
 "hint": "",
 "article": "",
@@ -1009,7 +981,7 @@
 },
 {
 "id": "ook",
-"order": 73,
+"order": 71,
 "word": "ook",
 "hint": "",
 "article": "",
@@ -1023,7 +995,7 @@
 },
 {
 "id": "ook-niet",
-"order": 74,
+"order": 72,
 "word": "ook niet",
 "hint": "",
 "article": "",
@@ -1037,7 +1009,7 @@
 },
 {
 "id": "doen",
-"order": 75,
+"order": 73,
 "word": "doen",
 "hint": "",
 "article": "",
@@ -1051,7 +1023,7 @@
 },
 {
 "id": "uit",
-"order": 76,
+"order": 74,
 "word": "uit",
 "hint": "",
 "article": "",
@@ -1065,7 +1037,7 @@
 },
 {
 "id": "zullen",
-"order": 77,
+"order": 75,
 "word": "zullen",
 "hint": "",
 "article": "",
@@ -1079,7 +1051,7 @@
 },
 {
 "id": "gaan",
-"order": 78,
+"order": 76,
 "word": "gaan",
 "hint": "",
 "article": "",
@@ -1093,7 +1065,7 @@
 },
 {
 "id": "of",
-"order": 79,
+"order": 77,
 "word": "of",
 "hint": "",
 "article": "",
@@ -1107,7 +1079,7 @@
 },
 {
 "id": "mij",
-"order": 80,
+"order": 78,
 "word": "mij",
 "hint": "",
 "article": "",
@@ -1121,7 +1093,7 @@
 },
 {
 "id": "bij",
-"order": 81,
+"order": 79,
 "word": "bij",
 "hint": "",
 "article": "",
@@ -1135,7 +1107,7 @@
 },
 {
 "id": "al",
-"order": 82,
+"order": 80,
 "word": "al",
 "hint": "",
 "article": "",
@@ -1149,7 +1121,7 @@
 },
 {
 "id": "ons",
-"order": 83,
+"order": 81,
 "word": "ons",
 "hint": "",
 "article": "",
@@ -1163,7 +1135,7 @@
 },
 {
 "id": "iets",
-"order": 84,
+"order": 82,
 "word": "iets",
 "hint": "",
 "article": "",
@@ -1177,7 +1149,7 @@
 },
 {
 "id": "daar",
-"order": 85,
+"order": 83,
 "word": "daar",
 "hint": "",
 "article": "",
@@ -1191,7 +1163,7 @@
 },
 {
 "id": "jullie",
-"order": 86,
+"order": 84,
 "word": "jullie",
 "hint": "",
 "article": "",
@@ -1205,7 +1177,7 @@
 },
 {
 "id": "tot-morgen",
-"order": 87,
+"order": 85,
 "word": "tot morgen",
 "hint": "",
 "article": "",
@@ -1219,7 +1191,7 @@
 },
 {
 "id": "geen-probleem",
-"order": 88,
+"order": 86,
 "word": "geen probleem",
 "hint": "",
 "article": "",
@@ -1233,7 +1205,7 @@
 },
 {
 "id": "komen",
-"order": 89,
+"order": 87,
 "word": "komen",
 "hint": "",
 "article": "",
@@ -1247,7 +1219,7 @@
 },
 {
 "id": "waarom",
-"order": 90,
+"order": 88,
 "word": "waarom",
 "hint": "",
 "article": "",
@@ -1261,7 +1233,7 @@
 },
 {
 "id": "meer",
-"order": 91,
+"order": 89,
 "word": "meer",
 "hint": "",
 "article": "",
@@ -1275,7 +1247,7 @@
 },
 {
 "id": "ik-begrijp-het-niet",
-"order": 92,
+"order": 90,
 "word": "ik begrijp het niet",
 "hint": "",
 "article": "",
@@ -1289,7 +1261,7 @@
 },
 {
 "id": "deze",
-"order": 93,
+"order": 91,
 "word": "deze",
 "hint": "",
 "article": "",
@@ -1303,7 +1275,7 @@
 },
 {
 "id": "laat",
-"order": 94,
+"order": 92,
 "word": "laat",
 "hint": "",
 "article": "",
@@ -1317,7 +1289,7 @@
 },
 {
 "id": "dus",
-"order": 95,
+"order": 93,
 "word": "dus",
 "hint": "",
 "article": "",
@@ -1331,7 +1303,7 @@
 },
 {
 "id": "jou",
-"order": 96,
+"order": 94,
 "word": "jou",
 "hint": "",
 "article": "",
@@ -1345,7 +1317,7 @@
 },
 {
 "id": "denken",
-"order": 97,
+"order": 95,
 "word": "denken",
 "hint": "",
 "article": "",
@@ -1359,7 +1331,7 @@
 },
 {
 "id": "wie",
-"order": 98,
+"order": 96,
 "word": "wie",
 "hint": "",
 "article": "",
@@ -1373,7 +1345,7 @@
 },
 {
 "id": "alles",
-"order": 99,
+"order": 97,
 "word": "alles",
 "hint": "",
 "article": "",
@@ -1387,7 +1359,7 @@
 },
 {
 "id": "echt",
-"order": 100,
+"order": 98,
 "word": "echt",
 "hint": "",
 "article": "",
@@ -1401,7 +1373,7 @@
 },
 {
 "id": "prima",
-"order": 101,
+"order": 99,
 "word": "prima",
 "hint": "",
 "article": "",
@@ -1415,7 +1387,7 @@
 },
 {
 "id": "door",
-"order": 102,
+"order": 100,
 "word": "door",
 "hint": "",
 "article": "",
@@ -1429,7 +1401,7 @@
 },
 {
 "id": "alleen",
-"order": 103,
+"order": 101,
 "word": "alleen",
 "hint": "",
 "article": "",
@@ -1443,7 +1415,7 @@
 },
 {
 "id": "wat-betekent",
-"order": 104,
+"order": 102,
 "word": "wat betekent ...?",
 "hint": "",
 "article": "",
@@ -1457,7 +1429,7 @@
 },
 {
 "id": "toch",
-"order": 105,
+"order": 103,
 "word": "toch",
 "hint": "",
 "article": "",
@@ -1471,7 +1443,7 @@
 },
 {
 "id": "ik-heet",
-"order": 106,
+"order": 104,
 "word": "ik heet ...",
 "hint": "",
 "article": "",
@@ -1485,7 +1457,7 @@
 },
 {
 "id": "hoe-heet-je",
-"order": 107,
+"order": 105,
 "word": "hoe heet je?",
 "hint": "",
 "article": "",
@@ -1499,7 +1471,7 @@
 },
 {
 "id": "zien",
-"order": 108,
+"order": 106,
 "word": "zien",
 "hint": "",
 "article": "",
@@ -1513,7 +1485,7 @@
 },
 {
 "id": "man",
-"order": 109,
+"order": 107,
 "word": "man",
 "hint": "",
 "article": "de",
@@ -1527,7 +1499,7 @@
 },
 {
 "id": "dat-klopt",
-"order": 110,
+"order": 108,
 "word": "dat klopt",
 "hint": "",
 "article": "",
@@ -1541,7 +1513,7 @@
 },
 {
 "id": "misschien",
-"order": 111,
+"order": 109,
 "word": "misschien",
 "hint": "",
 "article": "",
@@ -1555,7 +1527,7 @@
 },
 {
 "id": "nooit",
-"order": 112,
+"order": 110,
 "word": "nooit",
 "hint": "",
 "article": "",
@@ -1569,7 +1541,7 @@
 },
 {
 "id": "zeggen",
-"order": 113,
+"order": 111,
 "word": "zeggen",
 "hint": "",
 "article": "",
@@ -1583,7 +1555,7 @@
 },
 {
 "id": "niets",
-"order": 114,
+"order": 112,
 "word": "niets",
 "hint": "",
 "article": "",
@@ -1597,7 +1569,7 @@
 },
 {
 "id": "hoi",
-"order": 115,
+"order": 113,
 "word": "hoi",
 "hint": "",
 "article": "",
@@ -1611,7 +1583,7 @@
 },
 {
 "id": "veel",
-"order": 116,
+"order": 114,
 "word": "veel",
 "hint": "",
 "article": "",
@@ -1625,7 +1597,7 @@
 },
 {
 "id": "even",
-"order": 117,
+"order": 115,
 "word": "even",
 "hint": "",
 "article": "",
@@ -1639,7 +1611,7 @@
 },
 {
 "id": "gewoon",
-"order": 118,
+"order": 116,
 "word": "gewoon",
 "hint": "",
 "article": "",
@@ -1653,7 +1625,7 @@
 },
 {
 "id": "nodig-hebben",
-"order": 119,
+"order": 117,
 "word": "nodig hebben",
 "hint": "",
 "article": "",
@@ -1667,7 +1639,7 @@
 },
 {
 "id": "tot",
-"order": 120,
+"order": 118,
 "word": "tot",
 "hint": "",
 "article": "",
@@ -1681,7 +1653,7 @@
 },
 {
 "id": "worden",
-"order": 121,
+"order": 119,
 "word": "worden",
 "hint": "",
 "article": "",
@@ -1695,7 +1667,7 @@
 },
 {
 "id": "tijd",
-"order": 122,
+"order": 120,
 "word": "tijd",
 "hint": "",
 "article": "de",
@@ -1709,7 +1681,7 @@
 },
 {
 "id": "weer-again",
-"order": 123,
+"order": 121,
 "word": "weer",
 "hint": "again",
 "article": "",
@@ -1723,7 +1695,7 @@
 },
 {
 "id": "weer-weather",
-"order": 124,
+"order": 122,
 "word": "weer",
 "hint": "weather",
 "article": "het",
@@ -1737,7 +1709,7 @@
 },
 {
 "id": "leven",
-"order": 125,
+"order": 123,
 "word": "leven",
 "hint": "",
 "article": "",
@@ -1751,7 +1723,7 @@
 },
 {
 "id": "twee",
-"order": 126,
+"order": 124,
 "word": "twee",
 "hint": "",
 "article": "",
@@ -1765,7 +1737,7 @@
 },
 {
 "id": "tegen",
-"order": 127,
+"order": 125,
 "word": "tegen",
 "hint": "",
 "article": "",
@@ -1779,7 +1751,7 @@
 },
 {
 "id": "maken",
-"order": 128,
+"order": 126,
 "word": "maken",
 "hint": "",
 "article": "",
@@ -1793,7 +1765,7 @@
 },
 {
 "id": "alstublieft",
-"order": 129,
+"order": 127,
 "word": "alstublieft",
 "hint": "",
 "article": "",
@@ -1807,7 +1779,7 @@
 },
 {
 "id": "uw",
-"order": 130,
+"order": 128,
 "word": "uw",
 "hint": "",
 "article": "",
@@ -1821,7 +1793,7 @@
 },
 {
 "id": "omdat",
-"order": 131,
+"order": 129,
 "word": "omdat",
 "hint": "",
 "article": "",
@@ -1835,7 +1807,7 @@
 },
 {
 "id": "zitten",
-"order": 132,
+"order": 130,
 "word": "zitten",
 "hint": "",
 "article": "",
@@ -1849,7 +1821,7 @@
 },
 {
 "id": "houden-van",
-"order": 133,
+"order": 131,
 "word": "houden van",
 "hint": "",
 "article": "",
@@ -1863,7 +1835,7 @@
 },
 {
 "id": "kijken",
-"order": 134,
+"order": 132,
 "word": "kijken",
 "hint": "",
 "article": "",
@@ -1877,7 +1849,7 @@
 },
 {
 "id": "heel",
-"order": 135,
+"order": 133,
 "word": "heel",
 "hint": "",
 "article": "",
@@ -1891,7 +1863,7 @@
 },
 {
 "id": "wij",
-"order": 136,
+"order": 134,
 "word": "wij",
 "hint": "",
 "article": "",
@@ -1905,7 +1877,7 @@
 },
 {
 "id": "altijd",
-"order": 137,
+"order": 135,
 "word": "altijd",
 "hint": "",
 "article": "",
@@ -1919,7 +1891,7 @@
 },
 {
 "id": "mogen",
-"order": 138,
+"order": 136,
 "word": "mogen",
 "hint": "",
 "article": "",
@@ -1933,7 +1905,7 @@
 },
 {
 "id": "jaar",
-"order": 139,
+"order": 137,
 "word": "jaar",
 "hint": "",
 "article": "het",
@@ -1947,7 +1919,7 @@
 },
 {
 "id": "hun",
-"order": 140,
+"order": 138,
 "word": "hun",
 "hint": "",
 "article": "",
@@ -1961,7 +1933,7 @@
 },
 {
 "id": "tot-straks",
-"order": 141,
+"order": 139,
 "word": "tot straks",
 "hint": "",
 "article": "",
@@ -1975,7 +1947,7 @@
 },
 {
 "id": "ik-heb-zin-in",
-"order": 142,
+"order": 140,
 "word": "ik heb zin in ...",
 "hint": "",
 "article": "",
@@ -1989,7 +1961,7 @@
 },
 {
 "id": "waar-kom-je-vandaan",
-"order": 143,
+"order": 141,
 "word": "waar kom je vandaan?",
 "hint": "",
 "article": "",
@@ -2003,7 +1975,7 @@
 },
 {
 "id": "dag-day",
-"order": 144,
+"order": 142,
 "word": "dag",
 "hint": "day",
 "article": "de",
@@ -2017,7 +1989,7 @@
 },
 {
 "id": "leuk-je-te-ontmoeten",
-"order": 145,
+"order": 143,
 "word": "leuk je te ontmoeten",
 "hint": "",
 "article": "",
@@ -2031,7 +2003,7 @@
 },
 {
 "id": "jouw",
-"order": 146,
+"order": 144,
 "word": "jouw",
 "hint": "",
 "article": "",
@@ -2045,7 +2017,7 @@
 },
 {
 "id": "huis",
-"order": 147,
+"order": 145,
 "word": "huis",
 "hint": "",
 "article": "het",
@@ -2059,7 +2031,7 @@
 },
 {
 "id": "vader",
-"order": 148,
+"order": 146,
 "word": "vader",
 "hint": "",
 "article": "de",
@@ -2073,7 +2045,7 @@
 },
 {
 "id": "wachten",
-"order": 149,
+"order": 147,
 "word": "wachten",
 "hint": "",
 "article": "",
@@ -2087,7 +2059,7 @@
 },
 {
 "id": "vrouw",
-"order": 150,
+"order": 148,
 "word": "vrouw",
 "hint": "",
 "article": "de",
@@ -2101,7 +2073,7 @@
 },
 {
 "id": "zij",
-"order": 151,
+"order": 149,
 "word": "zij",
 "hint": "",
 "article": "",
@@ -2115,7 +2087,7 @@
 },
 {
 "id": "geven",
-"order": 152,
+"order": 150,
 "word": "geven",
 "hint": "",
 "article": "",
@@ -2129,7 +2101,7 @@
 },
 {
 "id": "pardon",
-"order": 153,
+"order": 151,
 "word": "pardon",
 "hint": "",
 "article": "",
@@ -2143,7 +2115,7 @@
 },
 {
 "id": "erg",
-"order": 154,
+"order": 152,
 "word": "erg",
 "hint": "",
 "article": "",
@@ -2157,7 +2129,7 @@
 },
 {
 "id": "praten",
-"order": 155,
+"order": 153,
 "word": "praten",
 "hint": "",
 "article": "",
@@ -2171,7 +2143,7 @@
 },
 {
 "id": "geld",
-"order": 156,
+"order": 154,
 "word": "geld",
 "hint": "",
 "article": "het",
@@ -2185,7 +2157,7 @@
 },
 {
 "id": "werk",
-"order": 157,
+"order": 155,
 "word": "werk",
 "hint": "",
 "article": "het",
@@ -2199,7 +2171,7 @@
 },
 {
 "id": "werken",
-"order": 158,
+"order": 156,
 "word": "werken",
 "hint": "",
 "article": "",
@@ -2213,7 +2185,7 @@
 },
 {
 "id": "iedereen",
-"order": 159,
+"order": 157,
 "word": "iedereen",
 "hint": "",
 "article": "",
@@ -2227,7 +2199,7 @@
 },
 {
 "id": "moeder",
-"order": 160,
+"order": 158,
 "word": "moeder",
 "hint": "",
 "article": "de",
@@ -2241,7 +2213,7 @@
 },
 {
 "id": "niemand",
-"order": 161,
+"order": 159,
 "word": "niemand",
 "hint": "",
 "article": "",
@@ -2255,7 +2227,7 @@
 },
 {
 "id": "vinden",
-"order": 162,
+"order": 160,
 "word": "vinden",
 "hint": "",
 "article": "",
@@ -2269,7 +2241,7 @@
 },
 {
 "id": "staan",
-"order": 163,
+"order": 161,
 "word": "staan",
 "hint": "",
 "article": "",
@@ -2283,7 +2255,7 @@
 },
 {
 "id": "na",
-"order": 164,
+"order": 162,
 "word": "na",
 "hint": "",
 "article": "",
@@ -2297,7 +2269,7 @@
 },
 {
 "id": "helpen",
-"order": 165,
+"order": 163,
 "word": "helpen",
 "hint": "",
 "article": "",
@@ -2311,7 +2283,7 @@
 },
 {
 "id": "tot-ziens",
-"order": 166,
+"order": 164,
 "word": "tot ziens",
 "hint": "",
 "article": "",
@@ -2325,7 +2297,7 @@
 },
 {
 "id": "succes",
-"order": 167,
+"order": 165,
 "word": "succes!",
 "hint": "",
 "article": "",
@@ -2339,7 +2311,7 @@
 },
 {
 "id": "uur",
-"order": 168,
+"order": 166,
 "word": "uur",
 "hint": "",
 "article": "het",
@@ -2353,7 +2325,7 @@
 },
 {
 "id": "klaar",
-"order": 169,
+"order": 167,
 "word": "klaar",
 "hint": "",
 "article": "",
@@ -2367,7 +2339,7 @@
 },
 {
 "id": "nemen",
-"order": 170,
+"order": 168,
 "word": "nemen",
 "hint": "",
 "article": "",
@@ -2381,7 +2353,7 @@
 },
 {
 "id": "leuk",
-"order": 171,
+"order": 169,
 "word": "leuk",
 "hint": "",
 "article": "",
@@ -2395,7 +2367,7 @@
 },
 {
 "id": "natuurlijk",
-"order": 172,
+"order": 170,
 "word": "natuurlijk",
 "hint": "",
 "article": "",
@@ -2409,7 +2381,7 @@
 },
 {
 "id": "lang",
-"order": 173,
+"order": 171,
 "word": "lang",
 "hint": "",
 "article": "",
@@ -2423,7 +2395,7 @@
 },
 {
 "id": "graag",
-"order": 174,
+"order": 172,
 "word": "graag",
 "hint": "",
 "article": "",
@@ -2437,7 +2409,7 @@
 },
 {
 "id": "jammer",
-"order": 175,
+"order": 173,
 "word": "jammer",
 "hint": "",
 "article": "",
@@ -2451,7 +2423,7 @@
 },
 {
 "id": "drie",
-"order": 176,
+"order": 174,
 "word": "drie",
 "hint": "",
 "article": "",
@@ -2465,7 +2437,7 @@
 },
 {
 "id": "goedemorgen",
-"order": 177,
+"order": 175,
 "word": "goedemorgen",
 "hint": "",
 "article": "",
@@ -2479,7 +2451,7 @@
 },
 {
 "id": "krijgen",
-"order": 178,
+"order": 176,
 "word": "krijgen",
 "hint": "",
 "article": "",
@@ -2493,7 +2465,7 @@
 },
 {
 "id": "zonder",
-"order": 179,
+"order": 177,
 "word": "zonder",
 "hint": "",
 "article": "",
@@ -2507,7 +2479,7 @@
 },
 {
 "id": "idee",
-"order": 180,
+"order": 178,
 "word": "idee",
 "hint": "",
 "article": "het",
@@ -2521,7 +2493,7 @@
 },
 {
 "id": "achter",
-"order": 181,
+"order": 179,
 "word": "achter",
 "hint": "",
 "article": "",
@@ -2535,7 +2507,7 @@
 },
 {
 "id": "blijven",
-"order": 182,
+"order": 180,
 "word": "blijven",
 "hint": "",
 "article": "",
@@ -2549,7 +2521,7 @@
 },
 {
 "id": "mooi",
-"order": 183,
+"order": 181,
 "word": "mooi",
 "hint": "",
 "article": "",
@@ -2563,7 +2535,7 @@
 },
 {
 "id": "onder",
-"order": 184,
+"order": 182,
 "word": "onder",
 "hint": "",
 "article": "",
@@ -2577,7 +2549,7 @@
 },
 {
 "id": "naam",
-"order": 185,
+"order": 183,
 "word": "naam",
 "hint": "",
 "article": "de",
@@ -2591,7 +2563,7 @@
 },
 {
 "id": "auto",
-"order": 186,
+"order": 184,
 "word": "auto",
 "hint": "",
 "article": "de",
@@ -2605,7 +2577,7 @@
 },
 {
 "id": "luisteren",
-"order": 187,
+"order": 185,
 "word": "luisteren",
 "hint": "",
 "article": "",
@@ -2619,7 +2591,7 @@
 },
 {
 "id": "snel",
-"order": 188,
+"order": 186,
 "word": "snel",
 "hint": "",
 "article": "",
@@ -2633,7 +2605,7 @@
 },
 {
 "id": "vragen",
-"order": 189,
+"order": 187,
 "word": "vragen",
 "hint": "",
 "article": "",
@@ -2647,7 +2619,7 @@
 },
 {
 "id": "wanneer",
-"order": 190,
+"order": 188,
 "word": "wanneer",
 "hint": "",
 "article": "",
@@ -2661,7 +2633,7 @@
 },
 {
 "id": "want",
-"order": 191,
+"order": 189,
 "word": "want",
 "hint": "",
 "article": "",
@@ -2675,7 +2647,7 @@
 },
 {
 "id": "meneer",
-"order": 192,
+"order": 190,
 "word": "meneer",
 "hint": "",
 "article": "",
@@ -2689,7 +2661,7 @@
 },
 {
 "id": "vriend",
-"order": 193,
+"order": 191,
 "word": "vriend",
 "hint": "",
 "article": "de",
@@ -2703,7 +2675,7 @@
 },
 {
 "id": "hoeveel-kost-het",
-"order": 194,
+"order": 192,
 "word": "hoeveel kost het?",
 "hint": "",
 "article": "",
@@ -2717,7 +2689,7 @@
 },
 {
 "id": "een-beetje",
-"order": 195,
+"order": 193,
 "word": "een beetje",
 "hint": "",
 "article": "",
@@ -2731,7 +2703,7 @@
 },
 {
 "id": "vraag",
-"order": 196,
+"order": 194,
 "word": "vraag",
 "hint": "",
 "article": "de",
@@ -2745,7 +2717,7 @@
 },
 {
 "id": "samen",
-"order": 197,
+"order": 195,
 "word": "samen",
 "hint": "",
 "article": "",
@@ -2759,7 +2731,7 @@
 },
 {
 "id": "eten-food",
-"order": 198,
+"order": 196,
 "word": "eten",
 "hint": "food",
 "article": "het",
@@ -2773,7 +2745,7 @@
 },
 {
 "id": "eten-to-eat",
-"order": 199,
+"order": 197,
 "word": "eten",
 "hint": "to eat",
 "article": "",
@@ -2787,7 +2759,7 @@
 },
 {
 "id": "horen",
-"order": 200,
+"order": 198,
 "word": "horen",
 "hint": "",
 "article": "",
@@ -2801,7 +2773,7 @@
 },
 {
 "id": "jongen",
-"order": 201,
+"order": 199,
 "word": "jongen",
 "hint": "",
 "article": "de",
@@ -2815,7 +2787,7 @@
 },
 {
 "id": "vandaag",
-"order": 202,
+"order": 200,
 "word": "vandaag",
 "hint": "",
 "article": "",
@@ -2829,7 +2801,7 @@
 },
 {
 "id": "thuis",
-"order": 203,
+"order": 201,
 "word": "thuis",
 "hint": "",
 "article": "",
@@ -2843,7 +2815,7 @@
 },
 {
 "id": "kennen",
-"order": 204,
+"order": 202,
 "word": "kennen",
 "hint": "",
 "article": "",
@@ -2857,7 +2829,7 @@
 },
 {
 "id": "zoon",
-"order": 205,
+"order": 203,
 "word": "zoon",
 "hint": "",
 "article": "de",
@@ -2871,7 +2843,7 @@
 },
 {
 "id": "morgen-tomorrow",
-"order": 206,
+"order": 204,
 "word": "morgen",
 "hint": "tomorrow",
 "article": "",
@@ -2885,7 +2857,7 @@
 },
 {
 "id": "meisje",
-"order": 207,
+"order": 205,
 "word": "meisje",
 "hint": "",
 "article": "het",
@@ -2899,7 +2871,7 @@
 },
 {
 "id": "probleem",
-"order": 208,
+"order": 206,
 "word": "probleem",
 "hint": "",
 "article": "het",
@@ -2913,7 +2885,7 @@
 },
 {
 "id": "familie",
-"order": 209,
+"order": 207,
 "word": "familie",
 "hint": "",
 "article": "de",
@@ -2927,7 +2899,7 @@
 },
 {
 "id": "de-rekening-alstublieft",
-"order": 210,
+"order": 208,
 "word": "de rekening, alstublieft",
 "hint": "",
 "article": "",
@@ -2941,7 +2913,7 @@
 },
 {
 "id": "bijna",
-"order": 211,
+"order": 209,
 "word": "bijna",
 "hint": "",
 "article": "",
@@ -2955,7 +2927,7 @@
 },
 {
 "id": "eigenlijk",
-"order": 212,
+"order": 210,
 "word": "eigenlijk",
 "hint": "",
 "article": "",
@@ -2969,7 +2941,7 @@
 },
 {
 "id": "kind",
-"order": 213,
+"order": 211,
 "word": "kind",
 "hint": "",
 "article": "het",
@@ -2983,7 +2955,7 @@
 },
 {
 "id": "begrijpen",
-"order": 214,
+"order": 212,
 "word": "begrijpen",
 "hint": "",
 "article": "",
@@ -2997,7 +2969,7 @@
 },
 {
 "id": "vroeg",
-"order": 215,
+"order": 213,
 "word": "vroeg",
 "hint": "",
 "article": "",
@@ -3011,7 +2983,7 @@
 },
 {
 "id": "stoppen",
-"order": 216,
+"order": 214,
 "word": "stoppen",
 "hint": "",
 "article": "",
@@ -3025,7 +2997,7 @@
 },
 {
 "id": "fijne-dag",
-"order": 217,
+"order": 215,
 "word": "fijne dag!",
 "hint": "",
 "article": "",
@@ -3039,7 +3011,7 @@
 },
 {
 "id": "rustig",
-"order": 218,
+"order": 216,
 "word": "rustig",
 "hint": "",
 "article": "",
@@ -3053,7 +3025,7 @@
 },
 {
 "id": "soms",
-"order": 219,
+"order": 217,
 "word": "soms",
 "hint": "",
 "article": "",
@@ -3067,7 +3039,7 @@
 },
 {
 "id": "open",
-"order": 220,
+"order": 218,
 "word": "open",
 "hint": "",
 "article": "",
@@ -3081,7 +3053,7 @@
 },
 {
 "id": "blij",
-"order": 221,
+"order": 219,
 "word": "blij",
 "hint": "",
 "article": "",
@@ -3095,7 +3067,7 @@
 },
 {
 "id": "zoeken",
-"order": 222,
+"order": 220,
 "word": "zoeken",
 "hint": "",
 "article": "",
@@ -3109,7 +3081,7 @@
 },
 {
 "id": "bellen",
-"order": 223,
+"order": 221,
 "word": "bellen",
 "hint": "",
 "article": "",
@@ -3123,7 +3095,7 @@
 },
 {
 "id": "ding",
-"order": 224,
+"order": 222,
 "word": "ding",
 "hint": "",
 "article": "het",
@@ -3137,7 +3109,7 @@
 },
 {
 "id": "tussen",
-"order": 225,
+"order": 223,
 "word": "tussen",
 "hint": "",
 "article": "",
@@ -3151,7 +3123,7 @@
 },
 {
 "id": "goedenavond",
-"order": 226,
+"order": 224,
 "word": "goedenavond",
 "hint": "",
 "article": "",
@@ -3165,7 +3137,7 @@
 },
 {
 "id": "vijf",
-"order": 227,
+"order": 225,
 "word": "vijf",
 "hint": "",
 "article": "",
@@ -3179,7 +3151,7 @@
 },
 {
 "id": "welterusten",
-"order": 228,
+"order": 226,
 "word": "welterusten",
 "hint": "",
 "article": "",
@@ -3193,7 +3165,7 @@
 },
 {
 "id": "stad",
-"order": 229,
+"order": 227,
 "word": "stad",
 "hint": "",
 "article": "de",
@@ -3207,7 +3179,7 @@
 },
 {
 "id": "slecht",
-"order": 230,
+"order": 228,
 "word": "slecht",
 "hint": "",
 "article": "",
@@ -3221,7 +3193,7 @@
 },
 {
 "id": "school",
-"order": 231,
+"order": 229,
 "word": "school",
 "hint": "",
 "article": "de",
@@ -3235,7 +3207,7 @@
 },
 {
 "id": "broer",
-"order": 232,
+"order": 230,
 "word": "broer",
 "hint": "",
 "article": "de",
@@ -3249,7 +3221,7 @@
 },
 {
 "id": "hoeveel",
-"order": 233,
+"order": 231,
 "word": "hoeveel",
 "hint": "",
 "article": "",
@@ -3263,7 +3235,7 @@
 },
 {
 "id": "kamer",
-"order": 234,
+"order": 232,
 "word": "kamer",
 "hint": "",
 "article": "de",
@@ -3277,7 +3249,7 @@
 },
 {
 "id": "spreken",
-"order": 235,
+"order": 233,
 "word": "spreken",
 "hint": "",
 "article": "",
@@ -3291,7 +3263,7 @@
 },
 {
 "id": "heten",
-"order": 236,
+"order": 234,
 "word": "heten",
 "hint": "",
 "article": "",
@@ -3305,7 +3277,7 @@
 },
 {
 "id": "vier",
-"order": 237,
+"order": 235,
 "word": "vier",
 "hint": "",
 "article": "",
@@ -3319,7 +3291,7 @@
 },
 {
 "id": "gebruiken",
-"order": 238,
+"order": 236,
 "word": "gebruiken",
 "hint": "",
 "article": "",
@@ -3333,7 +3305,7 @@
 },
 {
 "id": "liggen",
-"order": 239,
+"order": 237,
 "word": "liggen",
 "hint": "",
 "article": "",
@@ -3347,7 +3319,7 @@
 },
 {
 "id": "welke",
-"order": 240,
+"order": 238,
 "word": "welke",
 "hint": "",
 "article": "",
@@ -3361,7 +3333,7 @@
 },
 {
 "id": "dokter",
-"order": 241,
+"order": 239,
 "word": "dokter",
 "hint": "",
 "article": "de",
@@ -3375,7 +3347,7 @@
 },
 {
 "id": "spreekt-u-engels",
-"order": 242,
+"order": 240,
 "word": "spreekt u Engels?",
 "hint": "",
 "article": "",
@@ -3389,7 +3361,7 @@
 },
 {
 "id": "een-momentje",
-"order": 243,
+"order": 241,
 "word": "een momentje",
 "hint": "",
 "article": "",
@@ -3403,7 +3375,7 @@
 },
 {
 "id": "later",
-"order": 244,
+"order": 242,
 "word": "later",
 "hint": "",
 "article": "",
@@ -3417,7 +3389,7 @@
 },
 {
 "id": "vrij",
-"order": 245,
+"order": 243,
 "word": "vrij",
 "hint": "",
 "article": "",
@@ -3431,7 +3403,7 @@
 },
 {
 "id": "dochter",
-"order": 246,
+"order": 244,
 "word": "dochter",
 "hint": "",
 "article": "de",
@@ -3445,7 +3417,7 @@
 },
 {
 "id": "water",
-"order": 247,
+"order": 245,
 "word": "water",
 "hint": "",
 "article": "het",
@@ -3459,7 +3431,7 @@
 },
 {
 "id": "week",
-"order": 248,
+"order": 246,
 "word": "week",
 "hint": "",
 "article": "de",
@@ -3473,7 +3445,7 @@
 },
 {
 "id": "beginnen",
-"order": 249,
+"order": 247,
 "word": "beginnen",
 "hint": "",
 "article": "",
@@ -3487,7 +3459,7 @@
 },
 {
 "id": "deur",
-"order": 250,
+"order": 248,
 "word": "deur",
 "hint": "",
 "article": "de",
@@ -3501,7 +3473,7 @@
 },
 {
 "id": "groot",
-"order": 251,
+"order": 249,
 "word": "groot",
 "hint": "",
 "article": "",
@@ -3515,7 +3487,7 @@
 },
 {
 "id": "moeilijk",
-"order": 252,
+"order": 250,
 "word": "moeilijk",
 "hint": "",
 "article": "",
@@ -3529,7 +3501,7 @@
 },
 {
 "id": "spelen",
-"order": 253,
+"order": 251,
 "word": "spelen",
 "hint": "",
 "article": "",
@@ -3543,7 +3515,7 @@
 },
 {
 "id": "mevrouw",
-"order": 254,
+"order": 252,
 "word": "mevrouw",
 "hint": "",
 "article": "",
@@ -3557,7 +3529,7 @@
 },
 {
 "id": "druk",
-"order": 255,
+"order": 253,
 "word": "druk",
 "hint": "",
 "article": "",
@@ -3571,7 +3543,7 @@
 },
 {
 "id": "lekker",
-"order": 256,
+"order": 254,
 "word": "lekker",
 "hint": "",
 "article": "",
@@ -3585,7 +3557,7 @@
 },
 {
 "id": "nacht",
-"order": 257,
+"order": 255,
 "word": "nacht",
 "hint": "",
 "article": "de",
@@ -3599,7 +3571,7 @@
 },
 {
 "id": "bed",
-"order": 258,
+"order": 256,
 "word": "bed",
 "hint": "",
 "article": "het",
@@ -3613,7 +3585,7 @@
 },
 {
 "id": "lopen",
-"order": 259,
+"order": 257,
 "word": "lopen",
 "hint": "",
 "article": "",
@@ -3627,7 +3599,7 @@
 },
 {
 "id": "gelukkig",
-"order": 260,
+"order": 258,
 "word": "gelukkig",
 "hint": "",
 "article": "",
@@ -3641,7 +3613,7 @@
 },
 {
 "id": "avond",
-"order": 261,
+"order": 259,
 "word": "avond",
 "hint": "",
 "article": "de",
@@ -3655,7 +3627,7 @@
 },
 {
 "id": "tien",
-"order": 262,
+"order": 260,
 "word": "tien",
 "hint": "",
 "article": "",
@@ -3669,7 +3641,7 @@
 },
 {
 "id": "zes",
-"order": 263,
+"order": 261,
 "word": "zes",
 "hint": "",
 "article": "",
@@ -3683,7 +3655,7 @@
 },
 {
 "id": "vriendin",
-"order": 264,
+"order": 262,
 "word": "vriendin",
 "hint": "",
 "article": "de",
@@ -3697,7 +3669,7 @@
 },
 {
 "id": "klein",
-"order": 265,
+"order": 263,
 "word": "klein",
 "hint": "",
 "article": "",
@@ -3711,7 +3683,7 @@
 },
 {
 "id": "ouders",
-"order": 266,
+"order": 264,
 "word": "ouders",
 "hint": "",
 "article": "de",
@@ -3725,7 +3697,7 @@
 },
 {
 "id": "leren",
-"order": 267,
+"order": 265,
 "word": "leren",
 "hint": "",
 "article": "",
@@ -3739,7 +3711,7 @@
 },
 {
 "id": "telefoon",
-"order": 268,
+"order": 266,
 "word": "telefoon",
 "hint": "",
 "article": "de",
@@ -3753,7 +3725,7 @@
 },
 {
 "id": "slapen",
-"order": 269,
+"order": 267,
 "word": "slapen",
 "hint": "",
 "article": "",
@@ -3767,7 +3739,7 @@
 },
 {
 "id": "vaak",
-"order": 270,
+"order": 268,
 "word": "vaak",
 "hint": "",
 "article": "",
@@ -3781,7 +3753,7 @@
 },
 {
 "id": "belangrijk",
-"order": 271,
+"order": 269,
 "word": "belangrijk",
 "hint": "",
 "article": "",
@@ -3795,7 +3767,7 @@
 },
 {
 "id": "oud",
-"order": 272,
+"order": 270,
 "word": "oud",
 "hint": "",
 "article": "",
@@ -3809,7 +3781,7 @@
 },
 {
 "id": "drinken",
-"order": 273,
+"order": 271,
 "word": "drinken",
 "hint": "",
 "article": "",
@@ -3823,7 +3795,7 @@
 },
 {
 "id": "dicht",
-"order": 274,
+"order": 272,
 "word": "dicht",
 "hint": "",
 "article": "",
@@ -3837,7 +3809,7 @@
 },
 {
 "id": "betalen",
-"order": 275,
+"order": 273,
 "word": "betalen",
 "hint": "",
 "article": "",
@@ -3851,7 +3823,7 @@
 },
 {
 "id": "kantoor",
-"order": 276,
+"order": 274,
 "word": "kantoor",
 "hint": "",
 "article": "het",
@@ -3865,7 +3837,7 @@
 },
 {
 "id": "proost",
-"order": 277,
+"order": 275,
 "word": "proost",
 "hint": "",
 "article": "",
@@ -3879,7 +3851,7 @@
 },
 {
 "id": "aardig",
-"order": 278,
+"order": 276,
 "word": "aardig",
 "hint": "",
 "article": "",
@@ -3893,7 +3865,7 @@
 },
 {
 "id": "straks",
-"order": 279,
+"order": 277,
 "word": "straks",
 "hint": "",
 "article": "",
@@ -3907,7 +3879,7 @@
 },
 {
 "id": "doei",
-"order": 280,
+"order": 278,
 "word": "doei",
 "hint": "",
 "article": "",
@@ -3921,7 +3893,7 @@
 },
 {
 "id": "zus",
-"order": 281,
+"order": 279,
 "word": "zus",
 "hint": "",
 "article": "de",
@@ -3935,7 +3907,7 @@
 },
 {
 "id": "nieuw",
-"order": 282,
+"order": 280,
 "word": "nieuw",
 "hint": "",
 "article": "",
@@ -3949,7 +3921,7 @@
 },
 {
 "id": "gisteren",
-"order": 283,
+"order": 281,
 "word": "gisteren",
 "hint": "",
 "article": "",
@@ -3963,7 +3935,7 @@
 },
 {
 "id": "antwoord",
-"order": 284,
+"order": 282,
 "word": "antwoord",
 "hint": "",
 "article": "het",
@@ -3977,7 +3949,7 @@
 },
 {
 "id": "antwoorden",
-"order": 285,
+"order": 283,
 "word": "antwoorden",
 "hint": "",
 "article": "",
@@ -3991,7 +3963,7 @@
 },
 {
 "id": "boek",
-"order": 286,
+"order": 284,
 "word": "boek",
 "hint": "",
 "article": "het",
@@ -4005,7 +3977,7 @@
 },
 {
 "id": "ziekenhuis",
-"order": 287,
+"order": 285,
 "word": "ziekenhuis",
 "hint": "",
 "article": "het",
@@ -4019,7 +3991,7 @@
 },
 {
 "id": "hond",
-"order": 288,
+"order": 286,
 "word": "hond",
 "hint": "",
 "article": "de",
@@ -4033,7 +4005,7 @@
 },
 {
 "id": "rijden",
-"order": 289,
+"order": 287,
 "word": "rijden",
 "hint": "",
 "article": "",
@@ -4047,7 +4019,7 @@
 },
 {
 "id": "mens",
-"order": 290,
+"order": 288,
 "word": "mens",
 "hint": "",
 "article": "de",
@@ -4061,7 +4033,7 @@
 },
 {
 "id": "kopen",
-"order": 291,
+"order": 289,
 "word": "kopen",
 "hint": "",
 "article": "",
@@ -4075,7 +4047,7 @@
 },
 {
 "id": "koffie",
-"order": 292,
+"order": 290,
 "word": "koffie",
 "hint": "",
 "article": "de",
@@ -4089,7 +4061,7 @@
 },
 {
 "id": "ziek",
-"order": 293,
+"order": 291,
 "word": "ziek",
 "hint": "",
 "article": "",
@@ -4103,7 +4075,7 @@
 },
 {
 "id": "acht",
-"order": 294,
+"order": 292,
 "word": "acht",
 "hint": "",
 "article": "",
@@ -4117,7 +4089,7 @@
 },
 {
 "id": "zeven",
-"order": 295,
+"order": 293,
 "word": "zeven",
 "hint": "",
 "article": "",
@@ -4131,7 +4103,7 @@
 },
 {
 "id": "half",
-"order": 296,
+"order": 294,
 "word": "half",
 "hint": "",
 "article": "",
@@ -4145,7 +4117,7 @@
 },
 {
 "id": "weinig",
-"order": 297,
+"order": 295,
 "word": "weinig",
 "hint": "",
 "article": "",
@@ -4159,7 +4131,7 @@
 },
 {
 "id": "makkelijk",
-"order": 298,
+"order": 296,
 "word": "makkelijk",
 "hint": "",
 "article": "",
@@ -4173,7 +4145,7 @@
 },
 {
 "id": "maand",
-"order": 299,
+"order": 297,
 "word": "maand",
 "hint": "",
 "article": "de",
@@ -4187,7 +4159,7 @@
 },
 {
 "id": "feest",
-"order": 300,
+"order": 298,
 "word": "feest",
 "hint": "",
 "article": "het",
@@ -4201,7 +4173,7 @@
 },
 {
 "id": "wonen",
-"order": 301,
+"order": 299,
 "word": "wonen",
 "hint": "",
 "article": "",
@@ -4215,7 +4187,7 @@
 },
 {
 "id": "muziek",
-"order": 302,
+"order": 300,
 "word": "muziek",
 "hint": "",
 "article": "de",
@@ -4229,7 +4201,7 @@
 },
 {
 "id": "afspraak",
-"order": 303,
+"order": 301,
 "word": "afspraak",
 "hint": "",
 "article": "de",
@@ -4243,7 +4215,7 @@
 },
 {
 "id": "lezen",
-"order": 304,
+"order": 302,
 "word": "lezen",
 "hint": "",
 "article": "",
@@ -4257,7 +4229,7 @@
 },
 {
 "id": "naast",
-"order": 305,
+"order": 303,
 "word": "naast",
 "hint": "",
 "article": "",
@@ -4271,7 +4243,7 @@
 },
 {
 "id": "bank",
-"order": 306,
+"order": 304,
 "word": "bank",
 "hint": "",
 "article": "de",
@@ -4285,7 +4257,7 @@
 },
 {
 "id": "straat",
-"order": 307,
+"order": 305,
 "word": "straat",
 "hint": "",
 "article": "de",
@@ -4299,7 +4271,7 @@
 },
 {
 "id": "jong",
-"order": 308,
+"order": 306,
 "word": "jong",
 "hint": "",
 "article": "",
@@ -4313,7 +4285,7 @@
 },
 {
 "id": "schrijven",
-"order": 309,
+"order": 307,
 "word": "schrijven",
 "hint": "",
 "article": "",
@@ -4327,7 +4299,7 @@
 },
 {
 "id": "goedemiddag",
-"order": 310,
+"order": 308,
 "word": "goedemiddag",
 "hint": "",
 "article": "",
@@ -4341,7 +4313,7 @@
 },
 {
 "id": "moe",
-"order": 311,
+"order": 309,
 "word": "moe",
 "hint": "",
 "article": "",
@@ -4355,7 +4327,7 @@
 },
 {
 "id": "tafel",
-"order": 312,
+"order": 310,
 "word": "tafel",
 "hint": "",
 "article": "de",
@@ -4369,7 +4341,7 @@
 },
 {
 "id": "oma",
-"order": 313,
+"order": 311,
 "word": "oma",
 "hint": "",
 "article": "de",
@@ -4383,7 +4355,7 @@
 },
 {
 "id": "koud",
-"order": 314,
+"order": 312,
 "word": "koud",
 "hint": "",
 "article": "",
@@ -4397,7 +4369,7 @@
 },
 {
 "id": "sleutel",
-"order": 315,
+"order": 313,
 "word": "sleutel",
 "hint": "",
 "article": "de",
@@ -4411,7 +4383,7 @@
 },
 {
 "id": "negen",
-"order": 316,
+"order": 314,
 "word": "negen",
 "hint": "",
 "article": "",
@@ -4425,7 +4397,7 @@
 },
 {
 "id": "kunt-u-dat-herhalen",
-"order": 317,
+"order": 315,
 "word": "kunt u dat herhalen?",
 "hint": "",
 "article": "",
@@ -4439,7 +4411,7 @@
 },
 {
 "id": "kosten",
-"order": 318,
+"order": 316,
 "word": "kosten",
 "hint": "",
 "article": "",
@@ -4453,7 +4425,7 @@
 },
 {
 "id": "adres",
-"order": 319,
+"order": 317,
 "word": "adres",
 "hint": "",
 "article": "het",
@@ -4467,7 +4439,7 @@
 },
 {
 "id": "les",
-"order": 320,
+"order": 318,
 "word": "les",
 "hint": "",
 "article": "de",
@@ -4481,7 +4453,7 @@
 },
 {
 "id": "winkel",
-"order": 321,
+"order": 319,
 "word": "winkel",
 "hint": "",
 "article": "de",
@@ -4495,7 +4467,7 @@
 },
 {
 "id": "warm",
-"order": 322,
+"order": 320,
 "word": "warm",
 "hint": "",
 "article": "",
@@ -4509,7 +4481,7 @@
 },
 {
 "id": "park",
-"order": 323,
+"order": 321,
 "word": "park",
 "hint": "",
 "article": "het",
@@ -4523,7 +4495,7 @@
 },
 {
 "id": "kort",
-"order": 324,
+"order": 322,
 "word": "kort",
 "hint": "",
 "article": "",
@@ -4537,7 +4509,7 @@
 },
 {
 "id": "bus",
-"order": 325,
+"order": 323,
 "word": "bus",
 "hint": "",
 "article": "de",
@@ -4551,7 +4523,7 @@
 },
 {
 "id": "raam",
-"order": 326,
+"order": 324,
 "word": "raam",
 "hint": "",
 "article": "het",
@@ -4565,7 +4537,7 @@
 },
 {
 "id": "wijn",
-"order": 327,
+"order": 325,
 "word": "wijn",
 "hint": "",
 "article": "de",
@@ -4579,7 +4551,7 @@
 },
 {
 "id": "weekend",
-"order": 328,
+"order": 326,
 "word": "weekend",
 "hint": "",
 "article": "het",
@@ -4593,7 +4565,7 @@
 },
 {
 "id": "tas",
-"order": 329,
+"order": 327,
 "word": "tas",
 "hint": "",
 "article": "de",
@@ -4607,7 +4579,7 @@
 },
 {
 "id": "thee",
-"order": 330,
+"order": 328,
 "word": "thee",
 "hint": "",
 "article": "de",
@@ -4621,7 +4593,7 @@
 },
 {
 "id": "links",
-"order": 331,
+"order": 329,
 "word": "links",
 "hint": "",
 "article": "",
@@ -4635,7 +4607,7 @@
 },
 {
 "id": "collega",
-"order": 332,
+"order": 330,
 "word": "collega",
 "hint": "",
 "article": "de",
@@ -4649,7 +4621,7 @@
 },
 {
 "id": "rekening",
-"order": 333,
+"order": 331,
 "word": "rekening",
 "hint": "",
 "article": "de",
@@ -4663,7 +4635,7 @@
 },
 {
 "id": "trein",
-"order": 334,
+"order": 332,
 "word": "trein",
 "hint": "",
 "article": "de",
@@ -4677,7 +4649,7 @@
 },
 {
 "id": "opa",
-"order": 335,
+"order": 333,
 "word": "opa",
 "hint": "",
 "article": "de",
@@ -4691,7 +4663,7 @@
 },
 {
 "id": "vlees",
-"order": 336,
+"order": 334,
 "word": "vlees",
 "hint": "",
 "article": "het",
@@ -4705,7 +4677,7 @@
 },
 {
 "id": "ochtend",
-"order": 337,
+"order": 335,
 "word": "ochtend",
 "hint": "",
 "article": "de",
@@ -4719,7 +4691,7 @@
 },
 {
 "id": "keuken",
-"order": 338,
+"order": 336,
 "word": "keuken",
 "hint": "",
 "article": "de",
@@ -4733,7 +4705,7 @@
 },
 {
 "id": "kat",
-"order": 339,
+"order": 337,
 "word": "kat",
 "hint": "",
 "article": "de",
@@ -4747,7 +4719,7 @@
 },
 {
 "id": "zwart",
-"order": 340,
+"order": 338,
 "word": "zwart",
 "hint": "",
 "article": "",
@@ -4761,7 +4733,7 @@
 },
 {
 "id": "stoel",
-"order": 341,
+"order": 339,
 "word": "stoel",
 "hint": "",
 "article": "de",
@@ -4775,7 +4747,7 @@
 },
 {
 "id": "rechts",
-"order": 342,
+"order": 340,
 "word": "rechts",
 "hint": "",
 "article": "",
@@ -4789,7 +4761,7 @@
 },
 {
 "id": "lunch",
-"order": 343,
+"order": 341,
 "word": "lunch",
 "hint": "",
 "article": "de",
@@ -4803,7 +4775,7 @@
 },
 {
 "id": "dorp",
-"order": 344,
+"order": 342,
 "word": "dorp",
 "hint": "",
 "article": "het",
@@ -4817,7 +4789,7 @@
 },
 {
 "id": "bier",
-"order": 345,
+"order": 343,
 "word": "bier",
 "hint": "",
 "article": "het",
@@ -4831,7 +4803,7 @@
 },
 {
 "id": "restaurant",
-"order": 346,
+"order": 344,
 "word": "restaurant",
 "hint": "",
 "article": "het",
@@ -4845,7 +4817,7 @@
 },
 {
 "id": "vakantie",
-"order": 347,
+"order": 345,
 "word": "vakantie",
 "hint": "",
 "article": "de",
@@ -4859,7 +4831,7 @@
 },
 {
 "id": "langzaam",
-"order": 348,
+"order": 346,
 "word": "langzaam",
 "hint": "",
 "article": "",
@@ -4873,7 +4845,7 @@
 },
 {
 "id": "vis",
-"order": 349,
+"order": 347,
 "word": "vis",
 "hint": "",
 "article": "de",
@@ -4887,7 +4859,7 @@
 },
 {
 "id": "rood",
-"order": 350,
+"order": 348,
 "word": "rood",
 "hint": "",
 "article": "",
@@ -4901,7 +4873,7 @@
 },
 {
 "id": "ontbijt",
-"order": 351,
+"order": 349,
 "word": "ontbijt",
 "hint": "",
 "article": "het",
@@ -4915,7 +4887,7 @@
 },
 {
 "id": "twaalf",
-"order": 352,
+"order": 350,
 "word": "twaalf",
 "hint": "",
 "article": "",
@@ -4929,7 +4901,7 @@
 },
 {
 "id": "minuut",
-"order": 353,
+"order": 351,
 "word": "minuut",
 "hint": "",
 "article": "de",
@@ -4943,7 +4915,7 @@
 },
 {
 "id": "engels",
-"order": 354,
+"order": 352,
 "word": "Engels",
 "hint": "",
 "article": "het",
@@ -4957,7 +4929,7 @@
 },
 {
 "id": "eet-smakelijk",
-"order": 355,
+"order": 353,
 "word": "eet smakelijk",
 "hint": "",
 "article": "",
@@ -4971,7 +4943,7 @@
 },
 {
 "id": "honderd",
-"order": 356,
+"order": 354,
 "word": "honderd",
 "hint": "",
 "article": "",
@@ -4985,7 +4957,7 @@
 },
 {
 "id": "twintig",
-"order": 357,
+"order": 355,
 "word": "twintig",
 "hint": "",
 "article": "",
@@ -4999,7 +4971,7 @@
 },
 {
 "id": "toilet",
-"order": 358,
+"order": 356,
 "word": "toilet",
 "hint": "",
 "article": "het",
@@ -5013,7 +4985,7 @@
 },
 {
 "id": "duizend",
-"order": 359,
+"order": 357,
 "word": "duizend",
 "hint": "",
 "article": "",
@@ -5027,7 +4999,7 @@
 },
 {
 "id": "vrijdag",
-"order": 360,
+"order": 358,
 "word": "vrijdag",
 "hint": "",
 "article": "de",
@@ -5041,7 +5013,7 @@
 },
 {
 "id": "duur",
-"order": 361,
+"order": 359,
 "word": "duur",
 "hint": "",
 "article": "",
@@ -5055,7 +5027,7 @@
 },
 {
 "id": "melk",
-"order": 362,
+"order": 360,
 "word": "melk",
 "hint": "",
 "article": "de",
@@ -5069,7 +5041,7 @@
 },
 {
 "id": "koken",
-"order": 363,
+"order": 361,
 "word": "koken",
 "hint": "",
 "article": "",
@@ -5083,7 +5055,7 @@
 },
 {
 "id": "station",
-"order": 364,
+"order": 362,
 "word": "station",
 "hint": "",
 "article": "het",
@@ -5097,7 +5069,7 @@
 },
 {
 "id": "slaapkamer",
-"order": 365,
+"order": 363,
 "word": "slaapkamer",
 "hint": "",
 "article": "de",
@@ -5111,7 +5083,7 @@
 },
 {
 "id": "wit",
-"order": 366,
+"order": 364,
 "word": "wit",
 "hint": "",
 "article": "",
@@ -5125,7 +5097,7 @@
 },
 {
 "id": "zaterdag",
-"order": 367,
+"order": 365,
 "word": "zaterdag",
 "hint": "",
 "article": "de",
@@ -5139,7 +5111,7 @@
 },
 {
 "id": "elf",
-"order": 368,
+"order": 366,
 "word": "elf",
 "hint": "",
 "article": "",
@@ -5153,7 +5125,7 @@
 },
 {
 "id": "blauw",
-"order": 369,
+"order": 367,
 "word": "blauw",
 "hint": "",
 "article": "",
@@ -5167,7 +5139,7 @@
 },
 {
 "id": "taal",
-"order": 370,
+"order": 368,
 "word": "taal",
 "hint": "",
 "article": "de",
@@ -5181,7 +5153,7 @@
 },
 {
 "id": "badkamer",
-"order": 371,
+"order": 369,
 "word": "badkamer",
 "hint": "",
 "article": "de",
@@ -5195,7 +5167,7 @@
 },
 {
 "id": "zondag",
-"order": 372,
+"order": 370,
 "word": "zondag",
 "hint": "",
 "article": "de",
@@ -5209,7 +5181,7 @@
 },
 {
 "id": "maandag",
-"order": 373,
+"order": 371,
 "word": "maandag",
 "hint": "",
 "article": "de",
@@ -5223,7 +5195,7 @@
 },
 {
 "id": "studeren",
-"order": 374,
+"order": 372,
 "word": "studeren",
 "hint": "",
 "article": "",
@@ -5237,7 +5209,7 @@
 },
 {
 "id": "brood",
-"order": 375,
+"order": 373,
 "word": "brood",
 "hint": "",
 "article": "het",
@@ -5251,7 +5223,7 @@
 },
 {
 "id": "vliegveld",
-"order": 376,
+"order": 374,
 "word": "vliegveld",
 "hint": "",
 "article": "het",
@@ -5265,7 +5237,7 @@
 },
 {
 "id": "centrum",
-"order": 377,
+"order": 375,
 "word": "centrum",
 "hint": "",
 "article": "het",
@@ -5279,7 +5251,7 @@
 },
 {
 "id": "kaas",
-"order": 378,
+"order": 376,
 "word": "kaas",
 "hint": "",
 "article": "de",
@@ -5293,7 +5265,7 @@
 },
 {
 "id": "groen",
-"order": 379,
+"order": 377,
 "word": "groen",
 "hint": "",
 "article": "",
@@ -5307,7 +5279,7 @@
 },
 {
 "id": "middag",
-"order": 380,
+"order": 378,
 "word": "middag",
 "hint": "",
 "article": "de",
@@ -5321,7 +5293,7 @@
 },
 {
 "id": "gezellig",
-"order": 381,
+"order": 379,
 "word": "gezellig",
 "hint": "",
 "article": "",
@@ -5335,7 +5307,7 @@
 },
 {
 "id": "fiets",
-"order": 382,
+"order": 380,
 "word": "fiets",
 "hint": "",
 "article": "de",
@@ -5349,7 +5321,7 @@
 },
 {
 "id": "fietsen",
-"order": 383,
+"order": 381,
 "word": "fietsen",
 "hint": "",
 "article": "",
@@ -5363,7 +5335,7 @@
 },
 {
 "id": "dinsdag",
-"order": 384,
+"order": 382,
 "word": "dinsdag",
 "hint": "",
 "article": "de",
@@ -5377,7 +5349,7 @@
 },
 {
 "id": "donderdag",
-"order": 385,
+"order": 383,
 "word": "donderdag",
 "hint": "",
 "article": "de",
@@ -5391,7 +5363,7 @@
 },
 {
 "id": "cafe",
-"order": 386,
+"order": 384,
 "word": "café",
 "hint": "",
 "article": "het",
@@ -5405,7 +5377,7 @@
 },
 {
 "id": "nul",
-"order": 387,
+"order": 385,
 "word": "nul",
 "hint": "",
 "article": "",
@@ -5419,7 +5391,7 @@
 },
 {
 "id": "ei",
-"order": 388,
+"order": 386,
 "word": "ei",
 "hint": "",
 "article": "het",
@@ -5433,7 +5405,7 @@
 },
 {
 "id": "boodschappen",
-"order": 389,
+"order": 387,
 "word": "boodschappen",
 "hint": "",
 "article": "de",
@@ -5447,7 +5419,7 @@
 },
 {
 "id": "goedkoop",
-"order": 390,
+"order": 388,
 "word": "goedkoop",
 "hint": "",
 "article": "",
@@ -5461,7 +5433,7 @@
 },
 {
 "id": "woensdag",
-"order": 391,
+"order": 389,
 "word": "woensdag",
 "hint": "",
 "article": "de",
@@ -5475,7 +5447,7 @@
 },
 {
 "id": "ik-spreek-een-beetje-nederlands",
-"order": 392,
+"order": 390,
 "word": "ik spreek een beetje Nederlands",
 "hint": "",
 "article": "",
@@ -5489,7 +5461,7 @@
 },
 {
 "id": "fruit",
-"order": 393,
+"order": 391,
 "word": "fruit",
 "hint": "",
 "article": "het",
@@ -5503,7 +5475,7 @@
 },
 {
 "id": "telefoonnummer",
-"order": 394,
+"order": 392,
 "word": "telefoonnummer",
 "hint": "",
 "article": "het",
@@ -5517,7 +5489,7 @@
 },
 {
 "id": "appel",
-"order": 395,
+"order": 393,
 "word": "appel",
 "hint": "",
 "article": "de",
@@ -5531,7 +5503,7 @@
 },
 {
 "id": "avondeten",
-"order": 396,
+"order": 394,
 "word": "avondeten",
 "hint": "",
 "article": "het",
@@ -5545,7 +5517,7 @@
 },
 {
 "id": "geel",
-"order": 397,
+"order": 395,
 "word": "geel",
 "hint": "",
 "article": "",
@@ -5559,7 +5531,7 @@
 },
 {
 "id": "supermarkt",
-"order": 398,
+"order": 396,
 "word": "supermarkt",
 "hint": "",
 "article": "de",
@@ -5573,7 +5545,7 @@
 },
 {
 "id": "rechtdoor",
-"order": 399,
+"order": 397,
 "word": "rechtdoor",
 "hint": "",
 "article": "",
@@ -5587,7 +5559,7 @@
 },
 {
 "id": "groente",
-"order": 400,
+"order": 398,
 "word": "groente",
 "hint": "",
 "article": "de",
@@ -5601,7 +5573,7 @@
 },
 {
 "id": "aardappel",
-"order": 401,
+"order": 399,
 "word": "aardappel",
 "hint": "",
 "article": "de",
@@ -5615,7 +5587,7 @@
 },
 {
 "id": "nederlands",
-"order": 402,
+"order": 400,
 "word": "Nederlands",
 "hint": "",
 "article": "het",
@@ -5629,7 +5601,7 @@
 },
 {
 "id": "tram",
-"order": 403,
+"order": 401,
 "word": "tram",
 "hint": "",
 "article": "de",

@@ -60,7 +60,6 @@ u | | | | pron | you | pronouns | | formal; also object
 hij | | | | pron | he | pronouns | | 
 zij | | | | pron | she; they | pronouns | | stressed form of ze
 ze | | | | pron | she; they; them | pronouns | | unstressed
-het | pronoun | | | pron | it | pronouns | | 
 wij | | | | pron | we | pronouns | | stressed form of we
 we | | | | pron | we | pronouns | | unstressed
 jullie | | | | pron | you (plural); your (plural) | pronouns | | 
@@ -71,7 +70,6 @@ haar | | | | pron | her | pronouns | | also: hair (het haar)
 ons | | | | pron | us; our | pronouns | | onze before de-words
 mijn | | | | pron | my | pronouns | | 
 jouw | | | | pron | your | pronouns | | informal; unstressed: je
-zijn | his | | | pron | his | pronouns | | 
 uw | | | | pron | your | pronouns | | formal
 hun | | | | pron | their; them | pronouns | | 
 dit | | | | pron | this | pronouns | | with het-words
@@ -85,7 +83,7 @@ alles | | | | pron | everything | pronouns | |
 iedereen | | | | pron | everyone | pronouns | | 
 niemand | | | | pron | nobody | pronouns | | 
 de | article | | | art | the | grammar | | for de-words and all plurals
-het | article | | | art | the | grammar | | for het-words
+het | | | | art/pron | the (for het-words); it | grammar | | het huis = the house; het is koud = it's cold
 een | article | | | art | a; an | grammar | | één (with accents) = one
 wie | | | | q | who | questions | | 
 wat | | | | q | what | questions | | 
@@ -300,7 +298,7 @@ kat | | de | katten | noun | cat | things | |
 afspraak | | de | afspraken | noun | appointment; agreement | time | | 
 feest | | het | feesten | noun | party | time | | 
 vakantie | | de | vakanties | noun | holiday; vacation | time | | 
-zijn | to be | | | verb | to be | verbs | ben;bent;is;zijn;was;waren | ik ben, jij bent, hij is
+zijn | | | | verb/pron | to be; his | verbs | ben;bent;is;zijn;was;waren | to be: ik ben, jij bent, hij is. his: zijn auto = his car
 hebben | | | | verb | to have | verbs | heb;hebt;heeft;hebben;had;hadden | ik heb, jij hebt, hij heeft
 gaan | | | | verb | to go | verbs | ga;gaat;gaan;ging;gingen | 
 komen | | | | verb | to come | verbs | kom;komt;komen;kwam;kwamen | 

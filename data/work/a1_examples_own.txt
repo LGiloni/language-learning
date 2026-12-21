@@ -1,11 +1,10 @@
 # key (dutch, or dutch#hint) | example_nl | example_en
 ik | Ik ben moe. | I'm tired.
 je | Heb je tijd? | Do you have time?
-het#pronoun | Het is koud. | It's cold.
-het#article | Het kind slaapt. | The child is sleeping.
+het | Het weer is mooi, het is warm. | The weather is nice, it's warm.
 de#article | De trein is laat. | The train is late.
 dat | Dat is mijn fiets. | That's my bike.
-zijn#to be | Hij is mijn broer. | He's my brother.
+zijn | Hij is bij zijn moeder. | He's at his mother's.
 een#article | Ik heb een hond. | I have a dog.
 één | Eén koffie, alstublieft. | One coffee, please.
 niet | Ik ben niet moe. | I'm not tired.
@@ -17,7 +16,6 @@ in | Ik woon in Amsterdam. | I live in Amsterdam.
 ze | Ze is mijn collega. | She's my colleague.
 hij | Hij werkt in een winkel. | He works in a shop.
 te | Het is te duur. | It's too expensive.
-zijn#his | Dat is zijn auto. | That's his car.
 op | Het boek ligt op de tafel. | The book is on the table.
 er | Er is een probleem. | There is a problem.
 met | Ik ga met de trein. | I'm going by train.

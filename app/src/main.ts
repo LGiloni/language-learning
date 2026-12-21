@@ -143,7 +143,7 @@ function renderCard(): void {
   const fsrs = card ? card.fsrs : newCard(t)
   const dues = previewDue(fsrs, t)
   const labels = ['Again', 'Hard', 'Good', 'Easy']
-  const pos = POS[e.pos] ?? e.pos
+  const pos = e.pos.split('/').map((x) => POS[x] ?? x).join(' · ')
   const front = dir === 'nl-en'
     ? `<div class="word">${dutchHtml(e)}</div>${speakBtn(dutch(e))}`
     : `<div class="word en">${esc(e.en)}</div><p class="ask">${e.pos === 'noun' ? 'In Dutch, with de or het?' : 'In Dutch?'}</p>`

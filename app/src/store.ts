@@ -1,4 +1,4 @@
-import type { DayStats, Progress, Settings } from './types'
+import type { DayStats, Progress, Settings, StoredCard } from './types'
 
 const KEY = 'dutch.progress.v1'
 
@@ -33,10 +33,35 @@ function fresh(): Progress {
   return { version: 1, cards: {}, days: {}, log: [], settings: { ...defaultSettings }, settingsVersion: SETTINGS_VERSION, flags: {} }
 }
 
-/** One-time updates of saved settings when a default changes. */
+/** Words merged into one entry (old id -> new id). Their progress moves to the new id. */
+const MERGED: Record<string, string> = {
+  'het-article': 'het', 'het-pronoun': 'het', 'zijn-to-be': 'zijn', 'zijn-his': 'zijn',
+}
+
+function mergeIds(p: Progress): void {
+  const reps = (c: StoredCard) => Number(c.fsrs.reps ?? 0)
+  for (const [k, c] of Object.entries(p.cards)) {
+    const to = MERGED[c.entryId]
+    if (!to) continue
+    delete p.cards[k]
+    const key = `${to}|${c.dir}`
+    const old = p.cards[key]
+    if (!old || reps(c) > reps(old)) p.cards[key] = { ...c, key, entryId: to } // keep the more practised one
+  }
+  for (const l of p.log) {
+    const [id, dir] = l.key.split('|')
+    if (MERGED[id]) l.key = `${MERGED[id]}|${dir}`
+  }
+  for (const [id, msg] of Object.entries(p.flags ?? {})) {
+    if (MERGED[id]) { p.flags![MERGED[id]] ??= msg; delete p.flags![id] }
+  }
+}
+
+/** One-time updates of saved settings when a default changes, and moved word ids. */
 function migrate(p: Progress): Progress {
   p.settings = { ...defaultSettings, ...p.settings }
   p.flags ??= {}
+  mergeIds(p)
   if ((p.settingsVersion ?? 1) < 2) p.settings.desiredRetention = 0.95
   p.settingsVersion = SETTINGS_VERSION
   return p
@@ -46,7 +71,9 @@ export function load(): Progress {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return fresh()
-    return migrate(JSON.parse(raw) as Progress)
+    const p = migrate(JSON.parse(raw) as Progress)
+    save(p) // keep migrated ids even before the next answer
+    return p
   } catch {
     return fresh()
   }
