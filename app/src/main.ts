@@ -317,6 +317,16 @@ function chips(name: Key, values: (number | string)[], label: (v: any) => string
   const cur = progress.settings[name]
   return `<div class="chips">${values.map((v) => `<button class="chip ${v === cur ? 'on' : ''}" data-set="${name}" data-val="${v}">${label(v)}</button>`).join('')}</div>`
 }
+/** A slider over a list of allowed values; the label next to it updates while dragging. */
+function slider(name: Key, values: number[], label: (v: number) => string = String): string {
+  const cur = progress.settings[name] as number
+  let i = values.indexOf(cur)
+  if (i < 0) i = values.reduce((b, v, j) => (Math.abs(v - cur) < Math.abs(values[b] - cur) ? j : b), 0)
+  return `<div class="slider"><input type="range" min="0" max="${values.length - 1}" step="1" value="${i}"
+    data-slide="${name}" data-values='${JSON.stringify(values)}' data-labels='${esc(JSON.stringify(values.map(label)))}'>
+    <output>${label(values[i])}</output></div>`
+}
+const range = (a: number, b: number, step = 1) => Array.from({ length: Math.floor((b - a) / step) + 1 }, (_, i) => +(a + i * step).toFixed(2))
 function toggle(name: Key, title: string, sub: string): string {
   return `<label class="toggle"><span><b>${title}</b><small>${sub}</small></span>
     <input type="checkbox" data-toggle="${name}" ${progress.settings[name] ? 'checked' : ''}><i></i></label>`
@@ -332,13 +342,13 @@ const section = (title: string, body: string, open = false) =>
 function renderSettings(): void {
   const v = voiceName()
   const pct = (x: number) => `${Math.round(x * 100)}%`
-  const days = (x: number) => (x >= 36500 ? 'No limit' : x >= 365 ? `${x / 365} y` : `${Math.round(x / 30)} mo`)
+  const days = (x: number) => (x >= 36500 ? 'No limit' : x >= 365 ? `${+(x / 365).toFixed(1)} y` : `${Math.round(x / 30)} mo`)
   app.innerHTML = `
   <main class="page">
     <header class="top"><h1>Settings</h1></header>
     ${section('Daily limits', `
-      ${item('New words a day', 'Each new word brings a few reviews over the next weeks. 10 a day is a good start.', chips('newPerDay', [5, 10, 15, 20, 30, 50]))}
-      ${item('Reviews a day at most', '', chips('maxReviews', [50, 100, 200, 500, 0], (x) => (x ? String(x) : 'No limit')))}
+      ${item('New words a day', 'Each new word brings a few reviews over the next weeks. 10 a day is a good start. On a free day, use "+5 new words" on the home screen.', slider('newPerDay', range(1, 50)))}
+      ${item('Reviews a day at most', '', slider('maxReviews', [...range(25, 1000, 25), 0], (x) => (x ? String(x) : 'No limit')))}
       ${toggle('newIgnoreReviewLimit', 'New words ignore the review limit', 'Off: new words stop when the review limit is reached')}`, true)}
     ${section('New cards', `
       ${stepsInput('learningSteps', 'Learning steps', 'When a new word comes back on the same day, e.g. "1m 10m". After the last step FSRS plans the days. Keep steps under a day.')}
@@ -347,19 +357,19 @@ function renderSettings(): void {
       ${toggle('reverseShareLimit', 'They count as new words', 'On: English → Dutch cards use the same daily limit. Off: up to the same number again.')}`)}
     ${section('Lapses (forgotten words)', `
       ${stepsInput('relearningSteps', 'Relearning steps', 'When a forgotten word comes back on the same day, e.g. "10m".')}
-      ${item('Leech threshold', 'A word you forgot this many times is marked as a leech.', chips('leechThreshold', [4, 6, 8, 10, 12]))}
+      ${item('Leech threshold', 'A word you forgot this many times is marked as a leech.', slider('leechThreshold', range(3, 20)))}
       ${item('Leech action', '', chips('leechAction', ['tag', 'suspend'], (x) => (x === 'tag' ? 'Mark only' : 'Mark and pause')))}`)}
     ${section('Display order', `
       ${item('New and review cards', '', chips('newReviewOrder', ['mix', 'after', 'before'], (x) => ({ mix: 'Mixed', after: 'New after reviews', before: 'New first' })[x as string]!))}
       ${item('Review order', '"Most at risk" shows the words you are closest to forgetting first.', chips('reviewSort', ['risk', 'due', 'random'], (x) => ({ risk: 'Most at risk first', due: 'Due date', random: 'Random' })[x as string]!))}
       ${toggle('burySiblings', 'Bury siblings', 'Do not show both directions of a word on the same day')}`)}
     ${section('FSRS (memory model)', `
-      ${item('Desired retention', 'How sure you want to be of remembering a word when it comes back. Higher means more reviews: 90% is the usual choice.', chips('desiredRetention', [0.8, 0.85, 0.9, 0.95], pct))}
-      ${item('Maximum interval', 'The longest gap between two reviews.', chips('maxInterval', [180, 365, 1825, 36500], days))}`)}
+      ${item('Desired retention', 'How sure you want to be of remembering a word when it comes back. Higher means more reviews: 90% is the usual choice.', slider('desiredRetention', range(0.7, 0.97, 0.01), pct))}
+      ${item('Maximum interval', 'The longest gap between two reviews.', slider('maxInterval', [30, 60, 90, 180, 365, 730, 1095, 1825, 3650, 36500], days))}`)}
     ${section('Busy days', `
       ${toggle('autoReduceNew', 'Fewer new words after missed days', 'With more than 50 reviews waiting: half the new words; more than 100: none, until you catch up')}
-      ${item('Quick session', 'Only the cards you are most likely to forget.', chips('quickMinutes', [5, 10, 15], (x) => `${x} min`))}
-      ${item('New day starts at', 'Late-night study still counts for the day before.', chips('dayStartHour', [0, 2, 4, 6], (x) => `${String(x).padStart(2, '0')}:00`))}`)}
+      ${item('Quick session', 'Only the cards you are most likely to forget.', slider('quickMinutes', range(1, 30), (x) => `${x} min`))}
+      ${item('New day starts at', 'Late-night study still counts for the day before.', slider('dayStartHour', range(0, 12), (x) => `${String(x).padStart(2, '0')}:00`))}`)}
     ${section('Audio', `
       ${toggle('autoplay', 'Play audio automatically', 'Say the Dutch word when a card appears')}
       ${toggle('slowVoice', 'Slow voice', 'Speak more slowly')}
@@ -446,6 +456,10 @@ app.addEventListener('change', async (ev) => {
   if (el.dataset.toggle) {
     ;(progress.settings as any)[el.dataset.toggle] = el.checked
     save(progress)
+  } else if (el.dataset.slide) {
+    ;(progress.settings as any)[el.dataset.slide] = JSON.parse(el.dataset.values!)[Number(el.value)]
+    save(progress)
+    await applySettings()
   } else if (el.dataset.steps) {
     if (!STEPS_RE.test(el.value)) {
       el.classList.add('bad')
@@ -471,6 +485,10 @@ app.addEventListener('change', async (ev) => {
 
 app.addEventListener('input', (ev) => {
   const el = ev.target as HTMLInputElement
+  if (el.dataset.slide) {
+    el.nextElementSibling!.textContent = JSON.parse(el.dataset.labels!)[Number(el.value)]
+    return
+  }
   if (el.dataset.search !== undefined) {
     wordSearch = el.value
     document.querySelector('[data-wlist]')!.innerHTML = wordRows()

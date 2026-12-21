@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core'
 import { writeFileSync } from 'node:fs'
 const out = process.argv[2] || '.'
-const URL = 'http://localhost:4173/'
+const URL = process.env.APP_URL || 'http://localhost:4173/'
 const DAY = 86400e3
 const browser = await chromium.launch({ channel: 'msedge' })
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, acceptDownloads: true })

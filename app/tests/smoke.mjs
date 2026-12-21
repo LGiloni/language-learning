@@ -2,7 +2,7 @@
 // Usage: node tests/smoke.mjs <screenshot-dir>
 import { chromium } from 'playwright-core'
 const out = process.argv[2] || '.'
-const URL = 'http://localhost:4173/'
+const URL = process.env.APP_URL || 'http://localhost:4173/'
 const DAY = 86400e3
 const browser = await chromium.launch({ channel: 'msedge' })
 const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 })).newPage()
@@ -86,7 +86,13 @@ await page.screenshot({ path: `${out}/8-backlog.png` })
 // settings persist
 await page.click('.tabs >> text=Settings')
 await page.$$eval('details.sect', (ds) => ds.forEach((d) => (d.open = true)))
-await page.click('[data-set=newPerDay][data-val="5"]')
+await page.$eval('[data-slide=newPerDay]', (el) => {
+  el.value = String(JSON.parse(el.dataset.values).indexOf(5))
+  el.dispatchEvent(new Event('input', { bubbles: true }))
+  el.dispatchEvent(new Event('change', { bubbles: true }))
+})
+check((await page.textContent('.slider:has([data-slide=newPerDay]) output')) === '5', 'slider label shows 5')
+await page.waitForTimeout(200)
 await page.click('.toggle:has([data-toggle=autoplay])')
 await page.reload()
 p = await prog()
