@@ -89,6 +89,8 @@ export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mod
     const started = new Set(Object.values(p.cards).filter((c) => c.dir === 'nl-en' && (c.fsrs.state !== State.New || c.suspended)).map((c) => c.entryId))
     let pool = entries.filter((e) => !started.has(e.id))
     if (st.newOrder === 'random') pool = pool.sort((a, b) => hash(a.id) - hash(b.id))
+    const queued = (p.queued ?? []).filter((id) => !started.has(id))
+    if (queued.length) pool = [...queued.map((id) => pool.find((e) => e.id === id)!).filter(Boolean), ...pool.filter((e) => !queued.includes(e.id))]
     newWords = pool.slice(0, newRoom)
     const order = new Map(entries.map((e) => [e.id, e.order]))
     reversePool.sort((a, b) => order.get(a.entryId)! - order.get(b.entryId)!)

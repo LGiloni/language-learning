@@ -1,0 +1,247 @@
+# Reading texts, A1. Our own, written for the app.
+# A text: "## id | Dutch title | English title", then one sentence per line: "Dutch | English".
+# Glossary for words not in our packs: "~ word | article | meaning" (article may be empty).
+# Names (plain text): "! Name, Name". A form that means a pack card: "> form | pack word".
+# Build: python -I scripts/build_texts.py  (writes app/src/data/texts.json and reports words without a meaning)
+
+! Sam, Tom, Lisa, Anna, Eva, Mark, Leiden, Amsterdam, Rotterdam, Spanje, Nederland
+> hou van | houden van
+~ dank je | | thanks (informal)
+~ o | | oh
+~ zich | | himself; herself; themselves (zich voelen = to feel)
+~ 's ochtends | | in the morning
+~ 's middags | | in the afternoon
+~ 's avonds | | in the evening
+~ 's nachts | | at night
+~ verdwaald | | lost (ik ben verdwaald = I'm lost)
+~ weg | | gone; away
+~ ober | de | waiter
+~ ziekenhuis | het | hospital
+~ studeren | | to study
+~ spelletje | het | game
+~ automaat | de | (ticket) machine
+~ spoor | het | track; platform (number)
+~ zuchten | | to sigh
+~ eindelijk | | finally; at last
+~ lijstje | het | (shopping) list
+~ lunchen | | to have lunch
+~ vergadering | de | meeting
+~ schijnen | | to shine; to seem
+~ meenemen | | to take along; to bring
+~ vriezen | | to freeze
+~ schaatsen | | to skate
+~ Nederlander | de | Dutch person
+~ buikpijn | de | stomach ache
+~ koorts | de | fever
+~ ernstig | | serious
+~ rust | de | rest
+~ bericht | het | message
+~ jarig | | having a birthday (vandaag ben ik jarig = it's my birthday today)
+~ kring | de | circle
+~ woonkamer | de | living room
+~ feliciteren | | to congratulate
+~ appartement | het | apartment; flat
+~ buur | de | neighbour (de buren = the neighbours)
+~ regenjas | de | raincoat
+~ vorig | | last; previous (vorige week = last week)
+~ slot | het | lock (op slot = locked)
+~ gesneden | | sliced (from snijden, to cut)
+~ krentenbol | de | currant bun
+~ hoezo | | why?; how come?
+~ top | | great! (informal)
+~ snijden | | to cut
+~ pan | de | pan
+~ peper | de | pepper
+~ ruiken | | to smell
+~ opeten | | to eat up
+~ hen | | them (after a preposition)
+~ tweede | | second
+~ alle | | all (alle mensen = all people)
+~ tijd | de | time (op tijd = on time)
+
+## cafe | In het café | At the café
+Goedemiddag! Wat wilt u drinken? | Good afternoon! What would you like to drink?
+Ik wil graag een koffie, alstublieft. | I'd like a coffee, please.
+Met melk en suiker? | With milk and sugar?
+Alleen met melk, graag. | Just with milk, please.
+En wilt u ook iets eten? | And would you like something to eat as well?
+Ja, een broodje kaas. | Yes, a cheese sandwich.
+Prima. Een momentje. | Fine. Just a moment.
+Mag ik de rekening, alstublieft? | Can I have the bill, please?
+Dat is dan zeven euro vijftig. | That'll be seven euros fifty.
+Kan ik pinnen? | Can I pay by card?
+Natuurlijk. Alstublieft, uw bon. | Of course. Here you are, your receipt.
+Dank u wel. Fijne dag! | Thank you. Have a nice day!
+
+## meet | Kennismaken | Meeting someone
+Hoi! Ik ben Tom. Hoe heet jij? | Hi! I'm Tom. What's your name?
+Hoi Tom, ik heet Lisa. | Hi Tom, my name is Lisa.
+Leuk je te ontmoeten. Waar kom je vandaan? | Nice to meet you. Where are you from?
+Ik kom uit Spanje, maar ik woon nu in Rotterdam. | I'm from Spain, but I live in Rotterdam now.
+O, leuk! Wat doe je in Rotterdam? | Oh, nice! What do you do in Rotterdam?
+Ik werk in een ziekenhuis. En jij? | I work in a hospital. And you?
+Ik ben leraar. Spreek je Nederlands? | I'm a teacher. Do you speak Dutch?
+Een beetje. Ik leer het nu. | A little. I'm learning it now.
+Je spreekt het al goed! | You already speak it well!
+Dank je! Het is een moeilijke taal. | Thanks! It's a difficult language.
+
+## family | Mijn familie | My family
+Dit is mijn familie. | This is my family.
+Mijn vader heet Mark en mijn moeder heet Eva. | My father is called Mark and my mother is called Eva.
+Ik heb een broer en een zus. | I have a brother and a sister.
+Mijn broer is twintig en hij studeert in Leiden. | My brother is twenty and he studies in Leiden.
+Mijn zus is zeventien. Ze zit nog op school. | My sister is seventeen. She's still at school.
+Mijn opa en oma wonen in een klein dorp. | My grandpa and grandma live in a small village.
+Elke zondag eten we bij opa en oma. | Every Sunday we eat at grandpa and grandma's.
+Oma kookt altijd heel lekker. | Grandma always cooks really well.
+Na het eten spelen we samen een spelletje. | After dinner we play a game together.
+Ik hou van mijn familie. | I love my family.
+
+## station | Op het station | At the station
+Sam staat op het station. | Sam is at the station.
+Hij wil naar Amsterdam. | He wants to go to Amsterdam.
+Bij de automaat koopt hij een kaartje. | He buys a ticket at the machine.
+De trein vertrekt om tien over negen van spoor vijf. | The train leaves at ten past nine from platform five.
+Maar dan hoort hij: "De trein naar Amsterdam heeft tien minuten vertraging." | But then he hears: "The train to Amsterdam is ten minutes late."
+Sam zucht. Hij heeft om tien uur een afspraak. | Sam sighs. He has an appointment at ten.
+Hij belt zijn collega: "Sorry, ik kom een beetje later." | He calls his colleague: "Sorry, I'll be a bit late."
+"Geen probleem," zegt ze. "Tot straks!" | "No problem," she says. "See you later!"
+Om twintig over negen komt de trein eindelijk. | At twenty past nine the train finally comes.
+Sam vindt een plek bij het raam. | Sam finds a seat by the window.
+
+## shop | In de supermarkt | At the supermarket
+Eva doet de boodschappen. | Eva is doing the grocery shopping.
+Ze heeft een lijstje: brood, melk, kaas, appels en tomaten. | She has a list: bread, milk, cheese, apples and tomatoes.
+Het brood vindt ze meteen. | She finds the bread right away.
+Maar waar is de kaas? Ze zoekt overal. | But where is the cheese? She looks everywhere.
+Ze vraagt aan een man: "Pardon, waar is de kaas?" | She asks a man: "Excuse me, where is the cheese?"
+"Daar, links achter de melk," zegt hij. | "Over there, on the left behind the milk," he says.
+Bij de kassa betaalt ze. | She pays at the checkout.
+"Dat is dan twaalf euro dertig. Wilt u de bon?" | "That'll be twelve euros thirty. Would you like the receipt?"
+"Nee, dank u wel. Fijne dag!" | "No, thank you. Have a nice day!"
+
+## day | Een dag van Sam | A day in Sam's life
+Sam staat elke dag om zeven uur op. | Sam gets up at seven every day.
+Hij drinkt koffie en eet een boterham met hagelslag. | He drinks coffee and eats a slice of bread with chocolate sprinkles.
+Om acht uur fietst hij naar zijn werk. | At eight he cycles to work.
+Hij werkt op een kantoor in het centrum. | He works in an office in the city centre.
+Om twaalf uur luncht hij met zijn collega's. | At twelve he has lunch with his colleagues.
+'s Middags heeft hij veel vergaderingen. | In the afternoon he has a lot of meetings.
+Om vijf uur is hij klaar. | At five he's done.
+Thuis kookt hij en daarna kijkt hij een film. | At home he cooks, and after that he watches a film.
+Om elf uur gaat hij naar bed. | At eleven he goes to bed.
+Welterusten, Sam! | Good night, Sam!
+
+## weather | Het weer | The weather
+In Nederland verandert het weer vaak. | In the Netherlands the weather changes often.
+'s Ochtends schijnt de zon. | In the morning the sun is shining.
+'s Middags gaat het regenen. | In the afternoon it starts to rain.
+En 's avonds is er veel wind. | And in the evening there's a lot of wind.
+Neem altijd een jas mee! | Always take a coat with you!
+In de zomer is het soms warm, maar niet heel heet. | In summer it's sometimes warm, but not very hot.
+In de winter is het koud en donker. | In winter it's cold and dark.
+Sneeuw valt er niet vaak. | It doesn't snow often.
+Maar als het vriest, gaan veel mensen schaatsen. | But when it freezes, lots of people go skating.
+Nederlanders praten graag over het weer. | Dutch people like talking about the weather.
+
+## doctor | Bij de huisarts | At the GP
+Lisa voelt zich niet goed. | Lisa doesn't feel well.
+Ze heeft pijn in haar buik en ze is erg moe. | She has a stomach ache and she's very tired.
+Ze belt de huisarts en maakt een afspraak. | She calls the GP and makes an appointment.
+De dokter vraagt: "Wat kan ik voor u doen?" | The doctor asks: "What can I do for you?"
+"Ik heb al drie dagen buikpijn," zegt Lisa. | "I've had a stomach ache for three days," says Lisa.
+"Heeft u ook koorts?" | "Do you have a fever as well?"
+"Nee, ik denk het niet." | "No, I don't think so."
+De dokter kijkt en luistert. | The doctor looks and listens.
+"Het is niet ernstig. Drink veel water en neem rust." | "It's not serious. Drink lots of water and get some rest."
+"Dank u wel, dokter." "Beterschap!" | "Thank you, doctor." "Get well soon!"
+
+## weekend | Het weekend | The weekend
+Tom stuurt Lisa een bericht. | Tom sends Lisa a message.
+"Hoi! Wat ga je dit weekend doen?" | "Hi! What are you doing this weekend?"
+"Zaterdag moet ik werken, maar zondag ben ik vrij." | "On Saturday I have to work, but on Sunday I'm off."
+"Zullen we zondag afspreken? We kunnen naar het strand gaan." | "Shall we meet up on Sunday? We could go to the beach."
+"Goed idee! Hoe laat?" | "Good idea! What time?"
+"Om elf uur bij het station?" | "At eleven at the station?"
+"Prima. Ik neem brood en fruit mee." | "Great. I'll bring bread and fruit."
+"En ik neem iets te drinken mee." | "And I'll bring something to drink."
+"Leuk! Tot zondag!" | "Nice! See you on Sunday!"
+
+## birthday | Een verjaardag | A birthday
+Vandaag is Eva jarig. | Today is Eva's birthday.
+Ze wordt dertig. | She's turning thirty.
+Haar familie en vrienden komen 's middags. | Her family and friends come in the afternoon.
+Iedereen zit in een kring in de woonkamer. | Everyone sits in a circle in the living room.
+Iedereen zegt: "Gefeliciteerd!" | Everyone says: "Happy birthday!"
+Ze feliciteren ook haar ouders: "Gefeliciteerd met jullie dochter!" | They also congratulate her parents: "Congratulations on your daughter!"
+Er is koffie met taart. | There's coffee and cake.
+Eva krijgt veel cadeaus. | Eva gets a lot of presents.
+Later drinken ze wijn en bier. | Later they drink wine and beer.
+Het is een gezellige dag. | It's a lovely, cosy day.
+
+## home | Mijn nieuwe appartement | My new apartment
+Ik heb een nieuw appartement. | I have a new apartment.
+Het is niet groot, maar het is mooi. | It isn't big, but it's nice.
+Er is een woonkamer, een keuken, een slaapkamer en een badkamer. | There's a living room, a kitchen, a bedroom and a bathroom.
+De woonkamer heeft grote ramen. | The living room has big windows.
+Ik heb ook een klein balkon. | I also have a small balcony.
+Daar drink ik 's ochtends mijn koffie. | That's where I drink my coffee in the morning.
+De buren zijn aardig. | The neighbours are nice.
+Mijn buurman heeft een hond. | My neighbour has a dog.
+Het centrum is niet ver. | The centre isn't far.
+Ik ben er heel blij mee. | I'm very happy with it.
+
+## bike | Op de fiets | By bike
+In Nederland fietst bijna iedereen. | In the Netherlands almost everyone cycles.
+Er zijn meer fietsen dan mensen! | There are more bikes than people!
+Ik fiets elke dag naar mijn werk. | I cycle to work every day.
+Het is snel, gezond en goedkoop. | It's fast, healthy and cheap.
+Als het regent, draag ik een regenjas. | When it rains, I wear a raincoat.
+Pas op voor de tram en de auto's! | Watch out for the trams and the cars!
+Mijn fiets is oud, maar hij doet het nog. | My bike is old, but it still works.
+Vorige week was mijn fiets weg. | Last week my bike was gone.
+Gelukkig vond ik hem bij het station. | Luckily I found it at the station.
+Zet je fiets altijd op slot! | Always lock your bike!
+
+## bakery | Bij de bakker | At the bakery
+"Goedemorgen! Zegt u het maar." | "Good morning! What can I get you?"
+"Goedemorgen. Ik wil graag een bruin brood." | "Good morning. I'd like a brown loaf."
+"Wilt u het gesneden?" | "Would you like it sliced?"
+"Ja, graag. En vier krentenbollen." | "Yes, please. And four currant buns."
+"Anders nog iets?" | "Anything else?"
+"Nee, dat was het." | "No, that's all."
+"Dat is dan zes euro twintig." | "That'll be six euros twenty."
+"Alstublieft." "Dank u wel. Fijne dag!" | "Here you are." "Thank you. Have a nice day!"
+"U ook!" | "You too!"
+
+## message | Een berichtje | A text message
+"Hoi Sam, ben je thuis?" | "Hi Sam, are you home?"
+"Nee, ik ben nog op mijn werk. Hoezo?" | "No, I'm still at work. Why?"
+"Ik heb mijn sleutel vergeten." | "I forgot my key."
+"O nee! Ik ben om zes uur thuis." | "Oh no! I'll be home at six."
+"Oké, dan ga ik even naar het café." | "Okay, then I'll go to the café for a bit."
+"Goed idee. Ik bel je als ik er ben." | "Good idea. I'll call you when I'm there."
+"Top, dank je! Tot zo!" | "Great, thanks! See you soon!"
+
+## lost | Verdwaald | Lost
+Anna is in Amsterdam en ze is verdwaald. | Anna is in Amsterdam and she's lost.
+Alle grachten lijken op elkaar! | All the canals look alike!
+Ze vraagt aan een vrouw: "Pardon, waar is het station?" | She asks a woman: "Excuse me, where is the station?"
+"Ga hier rechtdoor en dan de tweede straat links." | "Go straight on here and then take the second street on the left."
+"Is het ver?" | "Is it far?"
+"Nee, ongeveer tien minuten lopen." | "No, about ten minutes on foot."
+"Dank u wel!" "Graag gedaan." | "Thank you!" "You're welcome."
+Na tien minuten ziet Anna het station. | After ten minutes Anna sees the station.
+Ze is op tijd voor de trein. | She's on time for the train.
+
+## cooking | Koken | Cooking
+Vanavond kook ik voor mijn vrienden. | Tonight I'm cooking for my friends.
+Ik maak soep, en daarna kip met rijst. | I'm making soup, and then chicken with rice.
+Eerst snijd ik de groente. | First I cut the vegetables.
+Dan doe ik alles in een grote pan. | Then I put everything in a big pan.
+Zout, peper... en even wachten. | Salt, pepper... and wait a bit.
+Om zeven uur komen mijn vrienden. | At seven my friends arrive.
+"Mmm, dat ruikt lekker!" | "Mmm, that smells good!"
+We gaan aan tafel. "Eet smakelijk!" | We sit down at the table. "Enjoy your meal!"
+De soep is heerlijk, maar de rijst is een beetje droog. | The soup is delicious, but the rice is a bit dry.
+Niemand zegt iets. Iedereen eet alles op! | Nobody says anything. Everyone eats it all up!

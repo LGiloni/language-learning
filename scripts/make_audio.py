@@ -34,6 +34,11 @@ texts = []
 for e in pack:
     texts.append(clean(f"{e['article']} {e['word']}" if e['article'] else e['word']))
     if e['exNl']: texts.append(clean(e['exNl']))
+reading = json.load(open(root/'app/src/data/texts.json', encoding='utf-8'))   # the Read tab
+for t in reading['texts']:
+    texts += [clean(x['nl']) for x in t['s']]
+for g in reading['gloss'].values():
+    texts.append(clean(f"{g['article']} {g['word']}" if g['article'] else g['word']))
 texts = sorted(set(t for t in texts if t))
 
 fname = lambda t: hashlib.sha1(f'{VOICE}|{t}'.encode()).hexdigest()[:16] + '.mp3'

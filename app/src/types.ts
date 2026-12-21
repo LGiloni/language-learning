@@ -91,4 +91,6 @@ export interface Progress {
   settingsVersion?: number
   /** words reported as wrong: entry id -> what is wrong */
   flags?: Record<string, string>
+  /** words picked in the reader with 'Study this word next': they come first among new words */
+  queued?: string[]
 }

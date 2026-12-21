@@ -1,5 +1,6 @@
 import './style.css'
 import pack from './data/a1.json'
+import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
 import { initSpeech, recordedCount, speak, voiceName } from './speech'
@@ -36,10 +37,10 @@ const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5
 const speakBtn = (text: string, label = 'Play') =>
   `<button class="speak" data-say="${esc(text)}" aria-label="${label}">${SPEAKER}</button>`
 
-type Tab = 'home' | 'words' | 'settings'
+type Tab = 'home' | 'read' | 'words' | 'settings'
 function nav(active: Tab): string {
   const t = (id: Tab, href: string, label: string) => `<a href="${href}" class="${active === id ? 'on' : ''}">${label}</a>`
-  return `<nav class="tabs">${t('home', '#/', 'Home')}${t('words', '#/words', 'Words')}${t('settings', '#/settings', 'Settings')}</nav>`
+  return `<nav class="tabs">${t('home', '#/', 'Home')}${t('read', '#/read', 'Read')}${t('words', '#/words', 'Words')}${t('settings', '#/settings', 'Settings')}</nav>`
 }
 
 function toast(msg: string): void {
@@ -227,6 +228,7 @@ function answer(grade: number): void {
     progress.cards[revKey] = { key: revKey, entryId: entry.id, dir: 'en-nl', fsrs: newCard(t), availableFrom: endOfDay(t).getTime() }
   }
   progress.log.push({ t: t.getTime(), key, grade, before, ms: t.getTime() - s.shownAt })
+  if (progress.queued?.includes(entry.id)) progress.queued = progress.queued.filter((x) => x !== entry.id)
   save(progress)
   s.answered++
   nextCard()
@@ -326,6 +328,99 @@ function togglePause(id: string): void {
   document.querySelector('[data-wlist]')!.innerHTML = wordRows()
 }
 
+// ---------- reading ----------
+interface Gloss { word: string; article: string; en: string; batch: number }
+interface Sentence { nl: string; en: string; w: [number, number, string][] }
+interface Text { id: string; title: string; en: string; s: Sentence[] }
+const TEXTS = (textsData as unknown as { texts: Text[] }).texts
+const GLOSS = (textsData as unknown as { gloss: Record<string, Gloss> }).gloss
+let readShowEn = false
+const readOpen = new Set<number>()
+
+const isStarted = (id: string) => { const c = progress.cards[`${id}|nl-en`]; return !!c && c.fsrs.state !== State.New }
+/** A linked word: 'e:<id>' is a card in the app pack, 'g:<key>' a meaning from the next batch or the texts. */
+function wordInfo(ref: string): { word: string; article: string; en: string; entry?: Entry; batch: number } {
+  if (ref.startsWith('e:')) { const e = byId.get(ref.slice(2))!; return { word: e.word, article: e.article, en: e.en, entry: e, batch: 1 } }
+  return GLOSS[ref.slice(2)]
+}
+function coverage(t: Text): { known: number; total: number } {
+  let known = 0, total = 0
+  for (const s of t.s) for (const [, , r] of s.w) { total++; if (r.startsWith('e:') && isStarted(r.slice(2))) known++ }
+  return { known, total }
+}
+
+function renderReadList(): void {
+  app.innerHTML = `
+  <main class="page">
+    <header class="top"><h1>Read</h1><p class="sub">Short texts with the words you learn</p></header>
+    <p class="hint">Tap a word for its meaning, EN for the English of a sentence, ${SPEAKER.replace('<svg', '<svg class="inline"')} to hear it. Underlined words are in your pack but not studied yet.</p>
+    <section class="panel tlist">${TEXTS.map((t) => {
+      const c = coverage(t)
+      return `<a class="trow" href="#/read/${t.id}"><span class="ttext"><b>${esc(t.title)}</b><span>${esc(t.en)} · ${t.s.length} sentences</span></span>
+        <span class="pill" data-cov="${t.id}">${Math.round((100 * c.known) / Math.max(1, c.total))}% known</span></a>`
+    }).join('')}</section>
+  </main>${nav('read')}`
+}
+
+function sentenceHtml(s: Sentence, i: number): string {
+  let html = '', pos = 0
+  for (const [a, b, r] of s.w) {
+    const cls = r.startsWith('g:') ? 'x' : isStarted(r.slice(2)) ? 'k' : 'u'
+    html += esc(s.nl.slice(pos, a)) + `<span class="w ${cls}" data-w="${esc(r)}" data-form="${esc(s.nl.slice(a, b))}">${esc(s.nl.slice(a, b))}</span>`
+    pos = b
+  }
+  html += esc(s.nl.slice(pos))
+  const showEn = readShowEn || readOpen.has(i)
+  return `<div class="sent" data-sent="${i}"><p class="nl">${html}</p>
+    <span class="sbtns"><button class="entoggle ${showEn ? 'on' : ''}" aria-label="English">EN</button>${speakBtn(s.nl, 'Play sentence')}</span>
+    ${showEn ? `<p class="en">${esc(s.en)}</p>` : ''}</div>`
+}
+
+function renderText(id: string): void {
+  const t = TEXTS.find((x) => x.id === id)
+  if (!t) { location.hash = '#/read'; return }
+  app.innerHTML = `
+  <main class="page reader">
+    <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(t.title)}</b>
+      <button class="undo ${readShowEn ? 'on' : ''}" data-act="read-en">English</button></header>
+    <section class="panel text" data-text="${t.id}">${t.s.map(sentenceHtml).join('')}</section>
+    <p class="hint">${esc(t.en)}. Tap any word for its meaning.</p>
+    <div class="sheet" data-sheet hidden></div>
+  </main>${nav('read')}`
+}
+
+function showWord(ref: string, form: string): void {
+  const w = wordInfo(ref)
+  const sheet = document.querySelector<HTMLElement>('[data-sheet]')!
+  const full = w.article ? `${w.article} ${w.word}` : w.word
+  const head = w.article ? `<span class="art art-${w.article}">${w.article}</span> ${esc(w.word)}` : esc(w.word)
+  let status = ''
+  if (w.entry) {
+    const st = wordStatus(w.entry)
+    if (st.label !== 'new') status = `<p class="hint">In your pack: <span class="p-${st.label}">${st.label}</span></p>`
+    else if (progress.queued?.includes(w.entry.id)) status = '<p class="hint">Comes next when you study.</p>'
+    else status = `<button class="btn primary" data-act="queue" data-id="${w.entry.id}">Study this word next</button>`
+  } else if (w.batch === 2) status = '<p class="hint">Coming in the next word batch.</p>'
+  const isForm = form.toLowerCase() !== w.word.toLowerCase() && !w.word.includes(' ')
+  sheet.innerHTML = `<div class="sheet-in">
+    <button class="close" data-act="sheet-close" aria-label="Close">✕</button>
+    <div class="word small">${head} ${speakBtn(full)}</div>
+    ${isForm ? `<p class="hint"><i>${esc(form)}</i> is a form of <b>${esc(w.word)}</b></p>` : ''}
+    <p class="meaning">${esc(w.en)}</p>
+    ${w.entry?.plural ? `<p class="meta">plural: <b>${esc(w.entry.plural)}</b></p>` : ''}
+    ${status}
+  </div>`
+  sheet.hidden = false
+  if (progress.settings.autoplay) say(full)
+}
+
+function queueWord(id: string): void {
+  progress.queued = [...(progress.queued ?? []).filter((x) => x !== id), id]
+  day(progress, dayKey(now())).extraNew += 1 // an extra word, not one of today's planned ones
+  save(progress)
+  toast(`"${dutch(byId.get(id)!)}" comes next when you study.`)
+}
+
 // ---------- settings ----------
 type Key = keyof Settings
 function chips(name: Key, values: (number | string)[], label: (v: any) => string = String): string {
@@ -414,12 +509,22 @@ function route(): void {
   session = null
   if (h.startsWith('#/settings')) return renderSettings()
   if (h.startsWith('#/words')) return renderWords()
+  if (h.startsWith('#/read/')) { readOpen.clear(); return renderText(decodeURIComponent(h.slice(7))) }
+  if (h.startsWith('#/read')) return renderReadList()
   renderHome()
 }
 
 app.addEventListener('click', async (ev) => {
-  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-set],[data-filter],[data-pause],[data-unflag]')
+  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-set],[data-filter],[data-pause],[data-unflag],[data-w],[data-sent]')
   if (!el) return
+  if (el.dataset.w) { ev.stopPropagation(); return showWord(el.dataset.w, el.dataset.form ?? '') }
+  if (el.dataset.sent !== undefined) { // tap a sentence: show or hide its English
+    const i = Number(el.dataset.sent)
+    readOpen.has(i) ? readOpen.delete(i) : readOpen.add(i)
+    const t = TEXTS.find((x) => x.id === document.querySelector<HTMLElement>('[data-text]')!.dataset.text)!
+    el.outerHTML = sentenceHtml(t.s[i], i)
+    return
+  }
   if (el.dataset.say !== undefined) { ev.stopPropagation(); say(el.dataset.say); return }
   if (el.dataset.grade) return answer(Number(el.dataset.grade))
   if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; return renderWords() }
@@ -449,6 +554,17 @@ app.addEventListener('click', async (ev) => {
       save(progress)
       return el.dataset.act === 'more' ? renderHome() : startSession('normal')
     case 'export': return exportBackup()
+    case 'read-en': {
+      readShowEn = !readShowEn
+      readOpen.clear()
+      return renderText(document.querySelector<HTMLElement>('[data-text]')!.dataset.text!)
+    }
+    case 'sheet-close': document.querySelector<HTMLElement>('[data-sheet]')!.hidden = true; return
+    case 'queue': {
+      const id = el.dataset.id!
+      queueWord(id)
+      return showWord(`e:${id}`, byId.get(id)!.word)
+    }
     case 'flag': {
       ev.stopPropagation()
       const { entry } = currentInfo()
