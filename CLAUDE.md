@@ -11,11 +11,11 @@ Goal: an Anki-like app for learning Dutch, built on our own clean word pack, lat
 ## Where things are
 - `data/raw/` : downloaded sources (frequency lists, Anki exports). Untrusted, never edited.
 - `data/clean/` : our word pack, the source of truth.
-- `data/work/a1_core_draft.txt` : hand-made A1 entries (dutch | hint | article | plural | pos | english | theme | forms | note).
+- `data/work/a1_core_draft.txt` : hand-made A1 entries (dutch | hint | article | plural | pos | english | theme | forms | note | cue). `batch2_draft.txt` + `batch2_examples_own.txt`: next 318 words, checked, not in the app until the user says go (then append to the A1 files).
 - `data/work/a1_examples_own.txt` : our own example sentences; they replace the automatic Tatoeba pick.
 - `data/clean/a1_pack.csv` : generated review file (Excel, UTF-8). Rebuild: `python -I scripts/build_pack.py data/work/a1_core_draft.txt data/work/a1_examples_own.txt data/clean/a1_pack.csv`
-- `scripts/` : `candidates.py` (ranked A1 candidates), `tatoeba_index.py` (sentence pairs), `build_pack.py`.
-- `app/` : the flashcard web app (Vite + TypeScript, ts-fsrs). `npm run build`, then `npx vite preview --port 4173`; test: `node tests/smoke.mjs <shot-dir>` (Edge, phone size). Pack JSON: `python -I scripts/export_pack.py data/clean/a1_pack.csv app/src/data/a1.json`. Time travel for tests: localStorage `dutch.debugOffsetMs`.
+- `scripts/` : `candidates.py` (ranked A1 candidates), `tatoeba_index.py` (sentence pairs), `build_pack.py`, `kaikki_check.py` (Wiktionary check), `make_audio.py` (Azure voice files, see `docs/AZURE_SETUP.md`), `lemma_map.py` + `text_words.py` (words in a subtitle file, ebook or text vs our packs).
+- `app/` : the flashcard web app (Vite + TypeScript, ts-fsrs). `npm run build`, then `npx vite preview --port 4173`; test: `node tests/smoke.mjs <shot-dir>` (Edge, phone size); also `settings.mjs`, `offline.mjs`, `audio.mjs`. Pack JSON: `python -I scripts/export_pack.py data/clean/a1_pack.csv app/src/data/a1.json`. Time travel for tests: localStorage `dutch.debugOffsetMs`.
 - `docs/PLAN.md` : the step plan and decisions. `docs/SOURCES.md` : data sources and licences.
 
 ## Tools
@@ -27,4 +27,5 @@ Goal: an Anki-like app for learning Dutch, built on our own clean word pack, lat
 - Step 2a+2b done and live at https://lgiloni.github.io/language-learning/ : study loop, Anki-style settings (sliders), word list with pause, backup/restore, leeches, bury siblings. Smoke + settings tests pass locally and live (`APP_URL=... node tests/...`).
 - Defaults: 95% retention, steps 1m 10m (decided 2026-12-21; refit FSRS on own reviews after ~1 month).
 - App works offline (PWA via vite-plugin-pwa). Word ids are slugs of dutch+hint: keep them stable or progress is lost.
-- Next: step 3 Azure voices, then login + sync (Supabase + Google sign-in); gh `workflow` scope for auto-deploy (optional).
+- Step 3 (voices) built and tested with a mock, waiting for the user's Azure key (`docs/AZURE_SETUP.md`). Branch `away-work` (local, not pushed) holds this, batch 2 and the text tool.
+- Next: Azure key -> run make_audio, deploy; batch 2 into the app when the user says go; then login + sync (Supabase + Google sign-in). The user's Dutch media (SpongeBob, books) is on another laptop: copy into `data/raw/media/` (never in git).
