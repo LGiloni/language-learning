@@ -23,6 +23,7 @@ export const defaultSettings: Settings = {
   dayStartHour: 4,
   autoplay: true,
   slowVoice: false,
+  practiceMic: true,
 }
 
 export const STEPS_RE = /^\s*\d+(\.\d+)?[mhd](\s+\d+(\.\d+)?[mhd])*\s*$/

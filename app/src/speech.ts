@@ -37,23 +37,32 @@ function stop(): void {
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
 }
 
-function phoneVoice(text: string, slow: boolean): void {
-  if (typeof speechSynthesis === 'undefined') return
+function phoneVoice(text: string, slow: boolean, done: () => void): void {
+  if (typeof speechSynthesis === 'undefined') return done()
   const u = new SpeechSynthesisUtterance(text)
   u.lang = 'nl-NL'
   if (voice) u.voice = voice
   u.rate = slow ? 0.7 : 0.95
+  u.onend = done
+  u.onerror = done
   speechSynthesis.speak(u)
 }
 
-export function speak(text: string, slow = false): void {
+/** Plays the text; the promise ends when it has finished (or after a safe time, if the browser never says). */
+export function speak(text: string, slow = false): Promise<void> {
   const t = clean(text)
-  if (!t) return
+  if (!t) return Promise.resolve()
   stop()
-  const file = clips[t]
-  if (!file) return phoneVoice(t, slow)
-  const a = new Audio(`audio/${file}`)
-  a.playbackRate = slow ? 0.75 : 1 // pitch is kept, so slow still sounds natural
-  playing = a
-  a.play().catch(() => { if (playing === a) phoneVoice(t, slow) })
+  return new Promise((res) => {
+    let over = false
+    const done = () => { if (!over) { over = true; res() } }
+    setTimeout(done, (1500 + t.length * 120) * (slow ? 1.4 : 1))
+    const file = clips[t]
+    if (!file) return phoneVoice(t, slow, done)
+    const a = new Audio(`audio/${file}`)
+    a.playbackRate = slow ? 0.75 : 1 // pitch is kept, so slow still sounds natural
+    a.onended = done
+    playing = a
+    a.play().catch(() => { if (playing === a) phoneVoice(t, slow, done); else done() })
+  })
 }

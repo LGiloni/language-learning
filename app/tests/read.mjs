@@ -65,7 +65,7 @@ check(await page.locator('.sent >> nth=1 >> .en').count() === 0, 'tap again hide
 
 // sentence speaker plays (phone voice or clip), and does not toggle the English
 await page.evaluate(() => (window.__said = []))
-await page.locator('.sent >> nth=0 >> .speak').click()
+await page.locator('.sent >> nth=0 >> [data-say]').click()
 const said = await page.evaluate(() => window.__said)
 check(said.length === 1 && (said[0] === 'clip' || said[0].startsWith('Hallo') || said[0].length > 5), `sentence audio plays (${said[0]})`)
 check(await page.locator('.sent >> nth=0 >> .en').count() === 0, 'speaker does not open the English')

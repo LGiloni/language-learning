@@ -4,6 +4,7 @@ import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
 import { initSpeech, recordedCount, speak, voiceName } from './speech'
+import { micBtn as mic, openPractice, practiceOpen } from './pronounce'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
 import { day, defaultSettings, load, reset, restore, save, STEPS_RE } from './store'
 import type { Entry, Progress, Settings, StoredCard } from './types'
@@ -33,6 +34,7 @@ const dutch = (e: Entry) => (e.article ? `${e.article} ${e.word}` : e.word)
 const dutchHtml = (e: Entry) =>
   e.article ? `<span class="art art-${e.article}">${e.article}</span> ${esc(e.word)}` : esc(e.word)
 const say = (text: string) => speak(text, progress.settings.slowVoice)
+const micBtn = (text: string) => (progress.settings.practiceMic ? mic(text) : '')
 const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>`
 const speakBtn = (text: string, label = 'Play') =>
   `<button class="speak" data-say="${esc(text)}" aria-label="${label}">${SPEAKER}</button>`
@@ -156,13 +158,13 @@ function renderCard(): void {
   const labels = ['Again', 'Hard', 'Good', 'Easy']
   const pos = e.pos.split('/').map((x) => POS[x] ?? x).join(' · ')
   const front = dir === 'nl-en'
-    ? `<div class="word">${dutchHtml(e)}</div>${speakBtn(dutch(e))}`
+    ? `<div class="word">${dutchHtml(e)}</div><div class="btns">${speakBtn(dutch(e))}${micBtn(dutch(e))}</div>`
     : `<div class="word en">${esc(e.en)}</div>${e.cue ? `<p class="cue">(${esc(e.cue)})</p>` : ''}<p class="ask">${e.pos === 'noun' ? 'In Dutch, with de or het?' : 'In Dutch?'}</p>`
   const back = `
     <div class="answer">
-      ${dir === 'en-nl' ? `<div class="word small">${dutchHtml(e)} ${speakBtn(dutch(e))}</div>` : `<div class="meaning">${esc(e.en)}</div>`}
+      ${dir === 'en-nl' ? `<div class="word small">${dutchHtml(e)} ${speakBtn(dutch(e))}${micBtn(dutch(e))}</div>` : `<div class="meaning">${esc(e.en)}</div>`}
       ${e.plural ? `<p class="meta">plural: <b>${esc(e.plural)}</b></p>` : ''}
-      ${e.exNl ? `<div class="example"><p class="ex-nl">${esc(e.exNl)} ${speakBtn(e.exNl, 'Play sentence')}</p><p class="ex-en">${esc(e.exEn)}</p></div>` : ''}
+      ${e.exNl ? `<div class="example"><p class="ex-nl">${esc(e.exNl)} <span class="btns">${speakBtn(e.exNl, 'Play sentence')}${micBtn(e.exNl)}</span></p><p class="ex-en">${esc(e.exEn)}</p></div>` : ''}
       ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}
       ${dir === 'en-nl' ? othersHtml(e) : ''}
       <button class="report" data-act="flag">${progress.flags?.[e.id] ? '⚑ Reported: ' + esc(progress.flags[e.id]) : '⚑ Report a mistake'}</button>
@@ -372,7 +374,7 @@ function sentenceHtml(s: Sentence, i: number): string {
   html += esc(s.nl.slice(pos))
   const showEn = readShowEn || readOpen.has(i)
   return `<div class="sent" data-sent="${i}"><p class="nl">${html}</p>
-    <span class="sbtns"><button class="entoggle ${showEn ? 'on' : ''}" aria-label="English">EN</button>${speakBtn(s.nl, 'Play sentence')}</span>
+    <span class="sbtns"><button class="entoggle ${showEn ? 'on' : ''}" aria-label="English">EN</button>${speakBtn(s.nl, 'Play sentence')}${micBtn(s.nl)}</span>
     ${showEn ? `<p class="en">${esc(s.en)}</p>` : ''}</div>`
 }
 
@@ -404,7 +406,7 @@ function showWord(ref: string, form: string): void {
   const isForm = form.toLowerCase() !== w.word.toLowerCase() && !w.word.includes(' ')
   sheet.innerHTML = `<div class="sheet-in">
     <button class="close" data-act="sheet-close" aria-label="Close">✕</button>
-    <div class="word small">${head} ${speakBtn(full)}</div>
+    <div class="word small">${head} ${speakBtn(full)}${micBtn(full)}</div>
     ${isForm ? `<p class="hint"><i>${esc(form)}</i> is a form of <b>${esc(w.word)}</b></p>` : ''}
     <p class="meaning">${esc(w.en)}</p>
     ${w.entry?.plural ? `<p class="meta">plural: <b>${esc(w.entry.plural)}</b></p>` : ''}
@@ -483,6 +485,7 @@ function renderSettings(): void {
     ${section('Audio', `
       ${toggle('autoplay', 'Play audio automatically', 'Say the Dutch word when a card appears')}
       ${toggle('slowVoice', 'Slow voice', 'Speak more slowly')}
+      ${toggle('practiceMic', 'Pronunciation practice', 'A mic button next to words and sentences: record yourself and compare')}
       <p class="hint" data-test="voice">${recordedCount() ? `Voice: recorded Dutch voice for all ${recordedCount()} words and sentences, also offline.` : `Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}`}</p>
       <button class="btn" data-say="Hoe gaat het met je?">Test the voice</button>`)}
     ${section('Backup', `
@@ -515,7 +518,7 @@ function route(): void {
 }
 
 app.addEventListener('click', async (ev) => {
-  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-set],[data-filter],[data-pause],[data-unflag],[data-w],[data-sent]')
+  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-mic],[data-set],[data-filter],[data-pause],[data-unflag],[data-w],[data-sent]')
   if (!el) return
   if (el.dataset.w) { ev.stopPropagation(); return showWord(el.dataset.w, el.dataset.form ?? '') }
   if (el.dataset.sent !== undefined) { // tap a sentence: show or hide its English
@@ -526,6 +529,7 @@ app.addEventListener('click', async (ev) => {
     return
   }
   if (el.dataset.say !== undefined) { ev.stopPropagation(); say(el.dataset.say); return }
+  if (el.dataset.mic !== undefined) { ev.stopPropagation(); openPractice(el.dataset.mic, say); return }
   if (el.dataset.grade) return answer(Number(el.dataset.grade))
   if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; return renderWords() }
   if (el.dataset.pause) return togglePause(el.dataset.pause)
@@ -645,15 +649,14 @@ app.addEventListener('input', (ev) => {
 })
 
 document.addEventListener('keydown', (ev) => {
-  if (!session?.current) return
+  if (!session?.current || practiceOpen()) return
   if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); reveal() }
   else if (['1', '2', '3', '4'].includes(ev.key)) answer(Number(ev.key))
   else if (ev.key === 'z' && (ev.ctrlKey || ev.metaKey)) undo()
 })
 
-window.addEventListener('hashchange', route)
-
 applySettings().then(() => {
+  window.addEventListener('hashchange', route) // only once the scheduler is ready
   route()
   initSpeech().then(() => { if (location.hash.startsWith('#/settings')) route() }) // show the recorded voice once loaded
 })

@@ -64,6 +64,7 @@ export interface Settings {
   // audio
   autoplay: boolean
   slowVoice: boolean
+  practiceMic: boolean // mic buttons to practise saying words and sentences
 }
 
 export interface DayStats {
