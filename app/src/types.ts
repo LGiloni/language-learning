@@ -85,4 +85,8 @@ export interface Progress {
   days: Record<string, DayStats>
   log: LogItem[]
   settings: Settings
+  /** bumped when defaults change, so old saved settings can be updated once */
+  settingsVersion?: number
+  /** words reported as wrong: entry id -> what is wrong */
+  flags?: Record<string, string>
 }

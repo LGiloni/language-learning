@@ -153,3 +153,6 @@ h1, h2 { margin: 0; }
 .slider { display: flex; align-items: center; gap: 14px; }
 .slider input { flex: 1; accent-color: var(--accent); height: 28px; }
 .slider output { min-width: 64px; text-align: right; font-weight: 700; color: var(--accent); }
+.report { align-self: center; border: 0; background: none; color: var(--muted); font-size: 0.85rem; padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; }
+.flagtxt { color: var(--again) !important; font-size: 0.85rem; }
+.linkbtn { border: 0; background: none; color: var(--muted); text-decoration: underline; font-size: 0.8rem; padding: 0 4px; }

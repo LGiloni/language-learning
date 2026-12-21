@@ -16,7 +16,7 @@ export const defaultSettings: Settings = {
   newReviewOrder: 'mix',
   reviewSort: 'risk',
   burySiblings: true,
-  desiredRetention: 0.9,
+  desiredRetention: 0.95, // beginner: gaps grow gently (2, 6, 16 days); refit FSRS on own data later
   maxInterval: 36500,
   autoReduceNew: true,
   quickMinutes: 5,
@@ -27,17 +27,26 @@ export const defaultSettings: Settings = {
 
 export const STEPS_RE = /^\s*\d+(\.\d+)?[mhd](\s+\d+(\.\d+)?[mhd])*\s*$/
 
+const SETTINGS_VERSION = 2
+
 function fresh(): Progress {
-  return { version: 1, cards: {}, days: {}, log: [], settings: { ...defaultSettings } }
+  return { version: 1, cards: {}, days: {}, log: [], settings: { ...defaultSettings }, settingsVersion: SETTINGS_VERSION, flags: {} }
+}
+
+/** One-time updates of saved settings when a default changes. */
+function migrate(p: Progress): Progress {
+  p.settings = { ...defaultSettings, ...p.settings }
+  p.flags ??= {}
+  if ((p.settingsVersion ?? 1) < 2) p.settings.desiredRetention = 0.95
+  p.settingsVersion = SETTINGS_VERSION
+  return p
 }
 
 export function load(): Progress {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return fresh()
-    const p = JSON.parse(raw) as Progress
-    p.settings = { ...defaultSettings, ...p.settings }
-    return p
+    return migrate(JSON.parse(raw) as Progress)
   } catch {
     return fresh()
   }
@@ -52,8 +61,7 @@ export function restore(json: string): Progress | null {
   try {
     const p = JSON.parse(json) as Progress
     if (p.version !== 1 || typeof p.cards !== 'object' || !Array.isArray(p.log)) return null
-    p.settings = { ...defaultSettings, ...p.settings }
-    save(p)
+    save(migrate(p))
     return p
   } catch {
     return null

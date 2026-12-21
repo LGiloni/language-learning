@@ -153,6 +153,7 @@ function renderCard(): void {
       ${e.plural ? `<p class="meta">plural: <b>${esc(e.plural)}</b></p>` : ''}
       ${e.exNl ? `<div class="example"><p class="ex-nl">${esc(e.exNl)} ${speakBtn(e.exNl, 'Play sentence')}</p><p class="ex-en">${esc(e.exEn)}</p></div>` : ''}
       ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}
+      <button class="report" data-act="flag">${progress.flags?.[e.id] ? '⚑ Reported: ' + esc(progress.flags[e.id]) : '⚑ Report a mistake'}</button>
     </div>`
   app.innerHTML = `
   <main class="page study">
@@ -256,7 +257,7 @@ function renderDone(msg = 'All done for now!'): void {
 }
 
 // ---------- words ----------
-type WordFilter = 'all' | 'new' | 'learning' | 'known' | 'paused' | 'leech'
+type WordFilter = 'all' | 'new' | 'learning' | 'known' | 'paused' | 'leech' | 'flagged'
 let wordFilter: WordFilter = 'all'
 let wordSearch = ''
 
@@ -273,7 +274,9 @@ function wordRows(): string {
   const q = wordSearch.trim().toLowerCase()
   const rows = entries.filter((e) => {
     const s = wordStatus(e)
-    if (wordFilter === 'leech' ? !s.card?.leech : wordFilter !== 'all' && s.label !== wordFilter) return false
+    if (wordFilter === 'leech') { if (!s.card?.leech) return false }
+    else if (wordFilter === 'flagged') { if (!progress.flags?.[e.id]) return false }
+    else if (wordFilter !== 'all' && s.label !== wordFilter) return false
     return !q || e.word.toLowerCase().includes(q) || e.en.toLowerCase().includes(q)
   })
   if (!rows.length) return '<p class="hint">No words here.</p>'
@@ -281,7 +284,7 @@ function wordRows(): string {
     const s = wordStatus(e)
     const due = s.card && s.card.fsrs.state !== State.New && !s.card.suspended ? ` · next ${formatWhen(s.card)}` : ''
     return `<div class="wrow">
-      <div class="wtext"><b>${dutchHtml(e)}</b><span>${esc(e.en)}</span></div>
+      <div class="wtext"><b>${dutchHtml(e)}</b><span>${esc(e.en)}</span>${progress.flags?.[e.id] ? `<span class="flagtxt">⚑ ${esc(progress.flags[e.id])} <button class="linkbtn" data-unflag="${e.id}">remove</button></span>` : ''}</div>
       <span class="pill p-${s.label}">${s.label}${s.card?.leech ? ' · leech' : ''}${due}</span>
       <button class="btn small" data-pause="${e.id}">${s.label === 'paused' ? 'Resume' : 'Pause'}</button>
     </div>`
@@ -294,7 +297,8 @@ function renderWords(): void {
   <main class="page">
     <header class="top"><h1>Words</h1><p class="sub">A1 pack · ${entries.length} words</p></header>
     <input class="search" type="search" placeholder="Search Dutch or English" value="${esc(wordSearch)}" data-search>
-    <div class="chips">${f('all', 'All')}${f('new', 'New')}${f('learning', 'Learning')}${f('known', 'Known')}${f('paused', 'Paused')}${f('leech', 'Leeches')}</div>
+    <div class="chips">${f('all', 'All')}${f('new', 'New')}${f('learning', 'Learning')}${f('known', 'Known')}${f('paused', 'Paused')}${f('leech', 'Leeches')}${f('flagged', `Reported (${Object.keys(progress.flags ?? {}).length})`)}</div>
+    ${wordFilter === 'flagged' && Object.keys(progress.flags ?? {}).length ? '<button class="btn" data-act="copyflags">Copy the list, to send to Claude</button>' : ''}
     <p class="hint">Pause a word you already know or don't want to study. It stops coming back until you resume it.</p>
     <section class="panel wlist" data-wlist>${wordRows()}</section>
   </main>${nav('words')}`
@@ -403,12 +407,13 @@ function route(): void {
 }
 
 app.addEventListener('click', async (ev) => {
-  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-set],[data-filter],[data-pause]')
+  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-set],[data-filter],[data-pause],[data-unflag]')
   if (!el) return
   if (el.dataset.say !== undefined) { ev.stopPropagation(); say(el.dataset.say); return }
   if (el.dataset.grade) return answer(Number(el.dataset.grade))
   if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; return renderWords() }
   if (el.dataset.pause) return togglePause(el.dataset.pause)
+  if (el.dataset.unflag) { delete progress.flags![el.dataset.unflag]; save(progress); return renderWords() }
   if (el.dataset.set) {
     const k = el.dataset.set as Key
     const raw = el.dataset.val!
@@ -433,6 +438,23 @@ app.addEventListener('click', async (ev) => {
       save(progress)
       return el.dataset.act === 'more' ? renderHome() : startSession('normal')
     case 'export': return exportBackup()
+    case 'flag': {
+      ev.stopPropagation()
+      const { entry } = currentInfo()
+      const msg = prompt(`What is wrong with "${dutch(entry)}"? (translation, de/het, example...)`, progress.flags?.[entry.id] ?? '')
+      if (msg === null) return
+      if (msg.trim()) progress.flags![entry.id] = msg.trim()
+      else delete progress.flags![entry.id]
+      save(progress)
+      toast(msg.trim() ? 'Reported. Find it under Words → Reported.' : 'Report removed')
+      return renderCard()
+    }
+    case 'copyflags': {
+      const text = Object.entries(progress.flags ?? {}).map(([id, m]) => { const e = byId.get(id); return e ? `${dutch(e)} = ${e.en}: ${m}` : `${id}: ${m}` }).join('\n')
+      try { await navigator.clipboard.writeText(text); toast('Copied. Paste it in your chat with Claude.') }
+      catch { prompt('Copy this list:', text) }
+      return
+    }
     case 'defaults':
       if (confirm('Reset all settings to their defaults? Your progress stays.')) {
         progress.settings = { ...defaultSettings }

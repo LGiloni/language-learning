@@ -55,7 +55,8 @@ check(await total() === 5, '+5 new words adds 5 for today')
 
 // tomorrow: 10 reverse cards + 10 new words
 await setOffset(1 * DAY)
-check(await total() === 20, `tomorrow: 10 new words + 10 English to Dutch cards (got ${await total()})`)
+const newTomorrow = parseInt(await page.textContent('.split .c-new'))
+check(newTomorrow === 20, `tomorrow: 10 new words + 10 English to Dutch cards as new (got ${newTomorrow}; total with reviews ${await total()})`)
 await page.click('[data-act=study]')
 let sawReverse = false
 for (let i = 0; i < 4; i++) {
