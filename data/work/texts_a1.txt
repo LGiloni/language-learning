@@ -1,5 +1,6 @@
 # Reading texts, A1. Our own, written for the app.
 # A text: "## id | Dutch title | English title", then one sentence per line: "Dutch | English".
+# A blank line between sentences starts a new paragraph (lines in quotes always get their own).
 # Glossary for words not in our packs: "~ word | article | meaning" (article may be empty).
 # Names (plain text): "! Name, Name". A form that means a pack card: "> form | pack word".
 # Build: python -I scripts/build_texts.py  (writes app/src/data/texts.json and reports words without a meaning)
@@ -42,28 +43,48 @@
 
 ## cafe | In het café | At the café
 Goedemiddag! Wat wilt u drinken? | Good afternoon! What would you like to drink?
+
 Ik wil graag een koffie, alstublieft. | I'd like a coffee, please.
+
 Met melk en suiker? | With milk and sugar?
+
 Alleen met melk, graag. | Just with milk, please.
+
 En wilt u ook iets eten? | And would you like something to eat as well?
+
 Ja, een broodje kaas. | Yes, a cheese sandwich.
+
 Prima. Een momentje. | Fine. Just a moment.
+
 Mag ik de rekening, alstublieft? | Can I have the bill, please?
+
 Dat is dan zeven euro vijftig. | That'll be seven euros fifty.
+
 Kan ik pinnen? | Can I pay by card?
+
 Natuurlijk. Alstublieft, uw bon. | Of course. Here you are, your receipt.
+
 Dank u wel. Fijne dag! | Thank you. Have a nice day!
 
 ## meet | Kennismaken | Meeting someone
 Hoi! Ik ben Tom. Hoe heet jij? | Hi! I'm Tom. What's your name?
+
 Hoi Tom, ik heet Lisa. | Hi Tom, my name is Lisa.
+
 Leuk je te ontmoeten. Waar kom je vandaan? | Nice to meet you. Where are you from?
+
 Ik kom uit Spanje, maar ik woon nu in Rotterdam. | I'm from Spain, but I live in Rotterdam now.
+
 O, leuk! Wat doe je in Rotterdam? | Oh, nice! What do you do in Rotterdam?
+
 Ik werk in een ziekenhuis. En jij? | I work in a hospital. And you?
+
 Ik ben leraar. Spreek je Nederlands? | I'm a teacher. Do you speak Dutch?
+
 Een beetje. Ik leer het nu. | A little. I'm learning it now.
+
 Je spreekt het al goed! | You already speak it well!
+
 Dank je! Het is een moeilijke taal. | Thanks! It's a difficult language.
 
 ## family | Mijn familie | My family
@@ -72,6 +93,7 @@ Mijn vader heet Mark en mijn moeder heet Eva. | My father is called Mark and my 
 Ik heb een broer en een zus. | I have a brother and a sister.
 Mijn broer is twintig en hij studeert in Leiden. | My brother is twenty and he studies in Leiden.
 Mijn zus is zeventien. Ze zit nog op school. | My sister is seventeen. She's still at school.
+
 Mijn opa en oma wonen in een klein dorp. | My grandpa and grandma live in a small village.
 Elke zondag eten we bij opa en oma. | Every Sunday we eat at grandpa and grandma's.
 Oma kookt altijd heel lekker. | Grandma always cooks really well.
@@ -106,9 +128,11 @@ Sam staat elke dag om zeven uur op. | Sam gets up at seven every day.
 Hij drinkt koffie en eet een boterham met hagelslag. | He drinks coffee and eats a slice of bread with chocolate sprinkles.
 Om acht uur fietst hij naar zijn werk. | At eight he cycles to work.
 Hij werkt op een kantoor in het centrum. | He works in an office in the city centre.
+
 Om twaalf uur luncht hij met zijn collega's. | At twelve he has lunch with his colleagues.
 's Middags heeft hij veel vergaderingen. | In the afternoon he has a lot of meetings.
 Om vijf uur is hij klaar. | At five he's done.
+
 Thuis kookt hij en daarna kijkt hij een film. | At home he cooks, and after that he watches a film.
 Om elf uur gaat hij naar bed. | At eleven he goes to bed.
 Welterusten, Sam! | Good night, Sam!
@@ -119,6 +143,7 @@ In Nederland verandert het weer vaak. | In the Netherlands the weather changes o
 's Middags gaat het regenen. | In the afternoon it starts to rain.
 En 's avonds is er veel wind. | And in the evening there's a lot of wind.
 Neem altijd een jas mee! | Always take a coat with you!
+
 In de zomer is het soms warm, maar niet heel heet. | In summer it's sometimes warm, but not very hot.
 In de winter is het koud en donker. | In winter it's cold and dark.
 Sneeuw valt er niet vaak. | It doesn't snow often.
@@ -155,6 +180,7 @@ Haar familie en vrienden komen 's middags. | Her family and friends come in the 
 Iedereen zit in een kring in de woonkamer. | Everyone sits in a circle in the living room.
 Iedereen zegt: "Gefeliciteerd!" | Everyone says: "Happy birthday!"
 Ze feliciteren ook haar ouders: "Gefeliciteerd met jullie dochter!" | They also congratulate her parents: "Congratulations on your daughter!"
+
 Er is koffie met taart. | There's coffee and cake.
 Eva krijgt veel cadeaus. | Eva gets a lot of presents.
 Later drinken ze wijn en bier. | Later they drink wine and beer.
@@ -167,6 +193,7 @@ Er is een woonkamer, een keuken, een slaapkamer en een badkamer. | There's a liv
 De woonkamer heeft grote ramen. | The living room has big windows.
 Ik heb ook een klein balkon. | I also have a small balcony.
 Daar drink ik 's ochtends mijn koffie. | That's where I drink my coffee in the morning.
+
 De buren zijn aardig. | The neighbours are nice.
 Mijn buurman heeft een hond. | My neighbour has a dog.
 Het centrum is niet ver. | The centre isn't far.
@@ -179,6 +206,7 @@ Ik fiets elke dag naar mijn werk. | I cycle to work every day.
 Het is snel, gezond en goedkoop. | It's fast, healthy and cheap.
 Als het regent, draag ik een regenjas. | When it rains, I wear a raincoat.
 Pas op voor de tram en de auto's! | Watch out for the trams and the cars!
+
 Mijn fiets is oud, maar hij doet het nog. | My bike is old, but it still works.
 Vorige week was mijn fiets weg. | Last week my bike was gone.
 Gelukkig vond ik hem bij het station. | Luckily I found it at the station.
@@ -221,6 +249,7 @@ Ik maak soep, en daarna kip met rijst. | I'm making soup, and then chicken with 
 Eerst snijd ik de groente. | First I cut the vegetables.
 Dan doe ik alles in een grote pan. | Then I put everything in a big pan.
 Zout, peper... en even wachten. | Salt, pepper... and wait a bit.
+
 Om zeven uur komen mijn vrienden. | At seven my friends arrive.
 "Mmm, dat ruikt lekker!" | "Mmm, that smells good!"
 We gaan aan tafel. "Eet smakelijk!" | We sit down at the table. "Enjoy your meal!"

@@ -48,7 +48,7 @@ const tap = async (word) => { await page.locator('.w', { hasText: new RegExp(`^$
 const close = () => page.click('[data-act=sheet-close]')
 
 await page.goto(URL)
-await page.evaluate(async () => { localStorage.clear(); await new Promise((r) => { const q = indexedDB.deleteDatabase('dutch-books'); q.onsuccess = q.onerror = q.onblocked = r }) })
+await page.evaluate(async () => { localStorage.clear(); localStorage.setItem('dutch.readView', 'lines'); await new Promise((r) => { const q = indexedDB.deleteDatabase('dutch-books'); q.onsuccess = q.onerror = q.onblocked = r }) })
 await page.goto(URL + '#/read')
 await page.reload()
 check((await page.locator('[data-books]').textContent()).includes('No books yet'), 'no books at first')

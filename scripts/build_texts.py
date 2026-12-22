@@ -22,11 +22,13 @@ for line in (open(root/'data/work/batch2_draft.txt', encoding='utf-8') if (root/
     if k not in entry_of: gloss[k] = {'word': f[0], 'article': f[2], 'en': f[5], 'batch': 2}
 
 texts, cur, names, alias, group = [], None, set(), {}, 'Short texts'
+brk = False  # a blank line: the next sentence starts a paragraph
 for path in sorted((root/'data/work').glob('texts_*.txt')):
     group = 'Short texts'
     for line in open(path, encoding='utf-8'):
         line = line.rstrip('\n')
-        if not line.strip() or line.startswith('# '): continue
+        if not line.strip(): brk = True; continue
+        if line.startswith('# '): continue
         if line.startswith('@ '):                 # a group of texts, e.g. a story in chapters
             group = line[2:].strip()
         elif line.startswith('! '):                 # names: plain text, never looked up
@@ -42,7 +44,13 @@ for path in sorted((root/'data/work').glob('texts_*.txt')):
             cur = {'id': tid, 'title': title, 'en': en, 'group': group, 's': []}; texts.append(cur)
         else:
             nl, en = [x.strip() for x in line.split(' | ')]
-            cur['s'].append({'nl': nl, 'en': en})
+            # a paragraph starts: first line, after a blank line, at spoken lines ("...") and right after one
+            q = lambda t: t[:1] in '"\'“‘„«'
+            prev = cur['s'][-1]['nl'] if cur['s'] else None
+            sent = {'nl': nl, 'en': en}
+            if prev is None or brk or q(nl) or q(prev): sent['p'] = 1
+            brk = False
+            cur['s'].append(sent)
 
 known = set(entry_of) | set(gloss) | set(alias)
 def ref(k):

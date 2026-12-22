@@ -349,11 +349,13 @@ function togglePause(id: string): void {
 
 // ---------- reading ----------
 interface Gloss { word: string; article: string; en: string; batch: number }
-interface Sentence { nl: string; en: string; w: [number, number, string][] }
+interface Sentence { nl: string; en: string; w: [number, number, string][]; p?: number } // p: starts a paragraph
 interface Text { id: string; title: string; en: string; group: string; s: Sentence[] }
 const TEXTS = (textsData as unknown as { texts: Text[] }).texts
 const GLOSS = (textsData as unknown as { gloss: Record<string, Gloss> }).gloss
 let readShowEn = false
+/** How texts look: 'book' flowing paragraphs (default), 'lines' one sentence a row with its buttons. */
+const readLines = () => localStorage.getItem('dutch.readView') === 'lines'
 const readOpen = new Set<number>()
 let curSents: Sentence[] = [] // the sentences on screen, for the EN button
 setPack(entries)
@@ -422,7 +424,7 @@ async function openBook(id: string): Promise<typeof bookCache> {
   const [book] = await Promise.all([getBook(id), loadDict()])
   if (!book) return null
   const names = bookNames(book)
-  bookCache = { book, sents: book.chapters.map((c) => c.s.map((nl) => ({ nl, en: '', w: linkSentence(nl, names) }))) }
+  bookCache = { book, sents: book.chapters.map((c) => { const ps = new Set(c.p ?? []); return c.s.map((nl, i) => ({ nl, en: '', w: linkSentence(nl, names), ...(ps.has(i) ? { p: 1 } : {}) })) }) }
   return bookCache
 }
 
@@ -452,22 +454,55 @@ async function renderChapter(id: string, n: number): Promise<void> {
   const last = bc.book.chapters.length - 1
   app.innerHTML = `
   <main class="page reader">
-    <header class="study-top"><a class="close" href="#/book/${id}" aria-label="Back">←</a><b>${esc(bc.book.chapters[n].title)}</b><span class="hint">${n + 1}/${last + 1}</span></header>
-    <section class="panel text" data-text="book">${curSents.map(sentenceHtml).join('')}</section>
+    <header class="study-top"><a class="close" href="#/book/${id}" aria-label="Back">←</a><b>${esc(bc.book.chapters[n].title)}</b>${viewBtns(false)}</header>
+    <p class="hint">Chapter ${n + 1} of ${last + 1}</p>
+    <section class="panel text" data-text="book">${textHtml(curSents)}</section>
     <div class="row">${n > 0 ? `<a class="btn" href="#/book/${id}/${n - 1}">← Previous</a>` : ''}${n < last ? `<a class="btn primary" href="#/book/${id}/${n + 1}">Next chapter →</a>` : ''}</div>
     <div class="sheet" data-sheet hidden></div>
   </main>${nav('read')}`
   scrollTo(0, 0)
 }
 
-function sentenceHtml(s: Sentence, i: number): string {
+function wordsHtml(s: Sentence): string {
   let html = '', pos = 0
   for (const [a, b, r] of s.w) {
     const cls = !r.startsWith('e:') ? 'x' : isStarted(r.slice(2)) ? 'k' : 'u'
     html += esc(s.nl.slice(pos, a)) + `<span class="w ${cls}" data-w="${esc(r)}" data-form="${esc(s.nl.slice(a, b))}">${esc(s.nl.slice(a, b))}</span>`
     pos = b
   }
-  html += esc(s.nl.slice(pos))
+  return html + esc(s.nl.slice(pos))
+}
+
+const isQuote = (t: string) => /^["'“‘„«]/.test(t)
+/** Where paragraphs start. Books imported before paragraphs were kept: at spoken lines, else every 5 sentences. */
+function paraStarts(ss: Sentence[]): boolean[] {
+  if (ss.some((x, i) => i > 0 && x.p)) return ss.map((x, i) => i === 0 || !!x.p)
+  let run = 0
+  return ss.map((x, i) => {
+    const st = i === 0 || isQuote(x.nl) || isQuote(ss[i - 1].nl) || run >= 5
+    run = st ? 1 : run + 1
+    return st
+  })
+}
+
+/** Book view: the text as paragraphs. Tap a word for its meaning, between words for the sentence. */
+function proseHtml(ss: Sentence[]): string {
+  const st = paraStarts(ss)
+  let html = '', en: string[] = []
+  const close = () => { html += '</p>' + (readShowEn && en.length ? `<p class="para-en">${esc(en.join(' '))}</p>` : '') }
+  ss.forEach((x, i) => {
+    if (st[i]) { if (i) close(); html += '<p class="para">'; en = [] }
+    html += `<span class="ps" data-ps="${i}">${wordsHtml(x)}</span> `
+    if (x.en) en.push(x.en)
+  })
+  close()
+  return `<div class="prose">${html}</div>`
+}
+const textHtml = (ss: Sentence[]) => (readLines() ? ss.map(sentenceHtml).join('') : proseHtml(ss))
+const viewBtns = (en: boolean) => `<span class="btns">${en ? `<button class="undo ${readShowEn ? 'on' : ''}" data-act="read-en">English</button>` : ''}<button class="undo ${readLines() ? 'on' : ''}" data-act="read-view" aria-label="One sentence a row">Lines</button></span>`
+
+function sentenceHtml(s: Sentence, i: number): string {
+  const html = wordsHtml(s)
   const showEn = readShowEn || readOpen.has(i)
   return `<div class="sent" data-sent="${i}"><p class="nl">${html}</p>
     <span class="sbtns">${badge(s.nl)}${s.en ? `<button class="entoggle ${showEn ? 'on' : ''}" aria-label="English">EN</button>` : ''}${speakBtn(s.nl, 'Play sentence')}${micBtn(s.nl)}</span>
@@ -480,15 +515,14 @@ function renderText(id: string): void {
   curSents = t.s
   app.innerHTML = `
   <main class="page reader">
-    <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(t.title)}</b>
-      <button class="undo ${readShowEn ? 'on' : ''}" data-act="read-en">English</button></header>
-    <section class="panel text" data-text="${t.id}">${t.s.map(sentenceHtml).join('')}</section>
-    <p class="hint">${esc(t.en)}. Tap any word for its meaning.</p>
+    <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(t.title)}</b>${viewBtns(true)}</header>
+    <section class="panel text" data-text="${t.id}">${textHtml(t.s)}</section>
+    <p class="hint">${esc(t.en)}. Tap a word for its meaning${readLines() ? '' : ', or the space between words for the whole sentence'}. Lines: one sentence a row, to practise.</p>
     <div class="sheet" data-sheet hidden></div>
   </main>${nav('read')}`
 }
 
-function showWord(ref: string, form: string): void {
+function showWord(ref: string, form: string, si?: number): void {
   const w = wordInfo(ref)
   const sheet = document.querySelector<HTMLElement>('[data-sheet]')!
   const full = w.article ? `${w.article} ${w.word}` : w.word
@@ -509,9 +543,25 @@ function showWord(ref: string, form: string): void {
     <p class="meaning">${w.en ? esc(w.en) : '<span class="hint">No meaning found</span>'}</p>
     ${w.entry?.plural ? `<p class="meta">plural: <b>${esc(w.entry.plural)}</b></p>` : ''}
     ${status}
+    ${si !== undefined && curSents[si] ? sentenceBox(curSents[si], false) : ''}
   </div>`
   sheet.hidden = false
   if (progress.settings.autoplay) say(full)
+}
+
+/** The sentence in the sheet: hear it, practise it, its English (hidden until asked). */
+function sentenceBox(x: Sentence, whole: boolean): string {
+  return `<div class="sheet-sent">${whole ? `<p class="nl">${wordsHtml(x)}</p>` : `<p class="hint">In the sentence: <i>${esc(x.nl.length > 90 ? x.nl.slice(0, 88) + '…' : x.nl)}</i></p>`}
+    <span class="sbtns">${badge(x.nl)}${x.en ? `<button class="entoggle" data-act="sheet-en" aria-label="English">EN</button>` : ''}${speakBtn(x.nl, 'Play sentence')}${micBtn(x.nl)}</span>
+    ${x.en ? `<p class="en" hidden>${esc(x.en)}</p>` : ''}</div>`
+}
+
+function showSentence(si: number): void {
+  const x = curSents[si]
+  if (!x) return
+  const sheet = document.querySelector<HTMLElement>('[data-sheet]')!
+  sheet.innerHTML = `<div class="sheet-in" data-sheet-si="${si}"><button class="close" data-act="sheet-close" aria-label="Close">✕</button>${sentenceBox(x, true)}</div>`
+  sheet.hidden = false
 }
 
 function queueWord(id: string): void {
@@ -673,7 +723,8 @@ function aloud(t: Text, i: number): void {
 function openMic(el: HTMLElement): void {
   aloudParts = null
   const box = el.closest('.sheet') ? null : el.closest('main')
-  const list = box ? [...box.querySelectorAll<HTMLElement>('[data-mic]')].filter((m) => !m.closest('.sheet')).map((m) => m.dataset.mic!) : []
+  const list = box ? [...box.querySelectorAll<HTMLElement>('[data-mic]')].filter((m) => !m.closest('.sheet')).map((m) => m.dataset.mic!)
+    : el.closest('.reader') && el.closest('.sheet-sent') ? curSents.map((x) => x.nl) : []
   const at = (i: number): void => openPractice(list[i], say, null, false, {
     prev: i > 0 ? () => at(i - 1) : undefined, next: i + 1 < list.length ? () => at(i + 1) : undefined, pos: `${i + 1} / ${list.length}`,
   })
@@ -888,9 +939,15 @@ function route(): void {
 }
 
 app.addEventListener('click', async (ev) => {
-  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-mic],[data-set],[data-filter],[data-wlevel],[data-wkind],[data-pause],[data-unflag],[data-w],[data-sent]')
+  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-mic],[data-set],[data-filter],[data-wlevel],[data-wkind],[data-pause],[data-unflag],[data-w],[data-sent],[data-ps]')
   if (!el) return
-  if (el.dataset.w) { ev.stopPropagation(); return showWord(el.dataset.w, el.dataset.form ?? '') }
+  if (el.dataset.w) {
+    ev.stopPropagation()
+    const ps = el.closest<HTMLElement>('[data-ps],[data-sheet-si]')
+    const si = ps ? Number(ps.dataset.ps ?? ps.dataset.sheetSi) : undefined
+    return showWord(el.dataset.w, el.dataset.form ?? '', si)
+  }
+  if (el.dataset.ps !== undefined) return showSentence(Number(el.dataset.ps))
   if (el.dataset.sent !== undefined) { // tap a sentence: show or hide its English
     const i = Number(el.dataset.sent)
     readOpen.has(i) ? readOpen.delete(i) : readOpen.add(i)
@@ -962,6 +1019,20 @@ app.addEventListener('click', async (ev) => {
       readShowEn = !readShowEn
       readOpen.clear()
       return renderText(document.querySelector<HTMLElement>('[data-text]')!.dataset.text!)
+    }
+    case 'read-view': {
+      readLines() ? localStorage.removeItem('dutch.readView') : localStorage.setItem('dutch.readView', 'lines')
+      const y = scrollY, ch = location.hash.match(/^#\/book\/([^/]+)\/(\d+)/)
+      if (ch) await renderChapter(ch[1], Number(ch[2]))
+      else route()
+      scrollTo(0, y)
+      return
+    }
+    case 'sheet-en': {
+      el.classList.toggle('on')
+      const en = el.closest('.sheet-sent')?.querySelector<HTMLElement>('.en')
+      if (en) en.hidden = !en.hidden
+      return
     }
     case 'aloud': {
       const t = TEXTS.find((x) => x.id === el.dataset.id)!

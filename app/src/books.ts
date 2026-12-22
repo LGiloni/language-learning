@@ -4,7 +4,8 @@
 // first, then from a small Wiktionary dictionary (data/dict.json, loaded only when a book is opened).
 import type { Entry } from './types'
 
-export interface Chapter { title: string; s: string[] }
+/** s: the sentences; p: where paragraphs start (sentence index; books imported before it was kept have none) */
+export interface Chapter { title: string; s: string[]; p?: number[] }
 export interface Book { id: string; title: string; author: string; chapters: Chapter[] }
 export interface BookMeta { id: string; title: string; author: string; chapters: string[]; sentences: number; added: number; last?: number }
 type Link = [number, number, string]
@@ -71,11 +72,21 @@ function htmlParagraphs(doc: Document): { title: string; pars: string[] } {
 }
 
 const MAX = 300 // a very long chapter is split into parts of about this many sentences
-function addChapter(chs: Chapter[], title: string, s: string[]): void {
-  if (!s.length) return
-  if (s.length <= MAX * 1.3) { chs.push({ title, s }); return }
-  const parts = Math.ceil(s.length / MAX)
-  for (let i = 0; i < parts; i++) chs.push({ title: `${title} (${i + 1}/${parts})`, s: s.slice(i * MAX, (i + 1) * MAX) })
+function addChapter(chs: Chapter[], title: string, pars: string[][]): void {
+  pars = pars.filter((x) => x.length)
+  const n = pars.reduce((a, x) => a + x.length, 0)
+  if (!n) return
+  const parts = n <= MAX * 1.3 ? 1 : Math.ceil(n / MAX), size = n / parts
+  const out: Chapter[] = []
+  let cur: Chapter = { title, s: [], p: [] }
+  for (const par of pars) { // a long chapter is cut at a paragraph end
+    if (cur.s.length >= size && out.length < parts - 1) { out.push(cur); cur = { title, s: [], p: [] } }
+    cur.p!.push(cur.s.length)
+    cur.s.push(...par)
+  }
+  out.push(cur)
+  if (out.length > 1) out.forEach((c, k) => (c.title = `${title} (${k + 1}/${out.length})`))
+  chs.push(...out)
 }
 
 function resolve(base: string, href: string): string {
@@ -103,7 +114,7 @@ export async function parseEpub(buf: ArrayBuffer, fallbackTitle: string): Promis
     let doc = new DOMParser().parseFromString(src, 'application/xhtml+xml')
     if (doc.getElementsByTagName('parsererror').length) doc = new DOMParser().parseFromString(src, 'text/html')
     const { title, pars } = htmlParagraphs(doc)
-    addChapter(chapters, title || `Part ${chapters.length + 1}`, pars.flatMap(splitSentences))
+    addChapter(chapters, title || `Part ${chapters.length + 1}`, pars.map(splitSentences))
   }
   if (!chapters.length) throw new Error('No text found in this book. Is it copy protected (DRM)?')
   return { id: '', title: meta('title') || fallbackTitle, author: meta('creator'), chapters }
@@ -113,7 +124,7 @@ export async function parseEpub(buf: ArrayBuffer, fallbackTitle: string): Promis
 export function parseTxt(text: string, fallbackTitle: string): Book {
   const chapters: Chapter[] = []
   let title = 'Part 1', pars: string[] = []
-  const flush = () => { addChapter(chapters, title, pars.flatMap(splitSentences)); pars = [] }
+  const flush = () => { addChapter(chapters, title, pars.map(splitSentences)); pars = [] }
   for (const block of text.replace(/\r/g, '').split(/\n\s*\n/)) {
     const line = block.trim()
     if (/^(hoofdstuk|chapter|deel)\s+\S+/i.test(line) && line.length < 80) { flush(); title = line.split('\n')[0]; continue }

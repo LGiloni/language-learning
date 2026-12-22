@@ -32,7 +32,7 @@ const check = (ok, msg) => { console.log(ok ? 'ok  ' : 'FAIL', msg); if (!ok) fa
 const sheet = () => page.locator('.practice .sheet-in')
 
 await page.goto(URL)
-await page.evaluate(() => { localStorage.clear(); localStorage.setItem('dutch.progress.v1', JSON.stringify({ version: 1, cards: {}, days: {}, log: [], settings: { practiceMic: true }, settingsVersion: 3 })) })
+await page.evaluate(() => { localStorage.clear(); localStorage.setItem('dutch.readView', 'lines'); localStorage.setItem('dutch.progress.v1', JSON.stringify({ version: 1, cards: {}, days: {}, log: [], settings: { practiceMic: true }, settingsVersion: 3 })) })
 await page.reload()
 
 // study card: mic on the front, opens the practice sheet without turning the card
