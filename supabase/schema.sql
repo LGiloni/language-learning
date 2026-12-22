@@ -48,5 +48,22 @@ create policy "own book files, approved users" on storage.objects for all to aut
   using (bucket_id = 'books' and (storage.foldername(name))[1] = auth.uid()::text and public.is_allowed())
   with check (bucket_id = 'books' and (storage.foldername(name))[1] = auth.uid()::text and public.is_allowed());
 
+-- Fenna's voice for books, made on demand by the Edge Function "tts": characters used per month, so books
+-- never use up the free Azure speech characters (500,000 a month, shared with the word recordings).
+create table if not exists public.tts_usage (month text primary key, chars integer not null default 0);
+alter table public.tts_usage enable row level security; -- no policies: only the function below touches it
+create or replace function public.add_tts_chars(n integer) returns integer
+language plpgsql security definer set search_path = public as $$
+declare total integer;
+begin
+  if not public.is_allowed() or n < 0 or n > 1000 then raise exception 'not allowed'; end if;
+  insert into public.tts_usage values (to_char(now(), 'YYYY-MM'), n)
+    on conflict (month) do update set chars = tts_usage.chars + excluded.chars
+    returning chars into total;
+  return total;
+end $$;
+revoke execute on function public.add_tts_chars(integer) from public, anon;
+grant execute on function public.add_tts_chars(integer) to authenticated;
+
 -- Approve yourself (change the email). Later, to let someone else in, run only this line with their email.
 insert into public.allowed_emails values ('your-email@example.com') on conflict do nothing;

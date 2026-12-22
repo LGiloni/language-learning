@@ -3,7 +3,7 @@ import pack from './data/a1.json'
 import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
-import { canKeepOffline, downloadVoices, initSpeech, recordedCount, removeVoices, speak, stopSpeech, voiceName, voicesSaved } from './speech'
+import { canKeepOffline, downloadVoices, initSpeech, recordedCount, prepare, removeVoices, setRemoteVoice, speak, stopSpeech, voiceName, voicesSaved } from './speech'
 import { azureOn, canCheck, micBtn as mic, onCheckResult, openPractice, practiceOpen, setScorer, words as spokenWords } from './pronounce'
 import { lessonOf, SOUND_BY_ID, SOUND_NAME, SOUNDS, soundLevels, soundScoresOf, soundsIn } from './sounds'
 import * as cloud from './cloud'
@@ -568,6 +568,7 @@ async function plRun(): Promise<void> {
   player.on = true
   while (player.on && g === player.gen && player.i < curSents.length) {
     plMark(true)
+    if (curSents[player.i + 1]) prepare(curSents[player.i + 1].nl) // the next sentence's voice, ready in time
     await say(curSents[player.i].nl)
     if (g !== player.gen) return
     await new Promise((r) => setTimeout(r, 300))
@@ -894,7 +895,7 @@ function renderSettings(): void {
       ${toggle('autoplay', 'Play audio automatically', 'Say the Dutch word when a card appears')}
       ${toggle('slowVoice', 'Slow voice', 'Speak more slowly')}
       ${toggle('practiceMic', 'Mic on study cards', 'Practise saying words while you study. Read and Speak always have the mic.')}
-      <p class="hint" data-test="voice">${recordedCount() ? `Voice: recorded Dutch voice for all ${recordedCount()} words and sentences, also offline.` : `Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}`}</p>
+      <p class="hint" data-test="voice">${recordedCount() ? `Voice: recorded Dutch voice for all ${recordedCount()} words and sentences, also offline. Books: the same voice, made as you listen when signed in (kept for offline), otherwise the phone's voice.` : `Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}`}</p>
       <button class="btn" data-say="Hoe gaat het met je?">Test the voice</button>`)}
     ${recordedCount() && canKeepOffline() ? section('Downloads for offline', `
       <p class="hint">Voices you have played are kept already. Download the rest to hear every word and sentence without internet. Best on Wi-Fi.</p>
@@ -1301,5 +1302,6 @@ applySettings().then(() => {
   window.addEventListener('hashchange', route) // only once the scheduler is ready
   route()
   void cloud.init().then((err) => { if (err) toast(`Sign-in: ${err}`) })
+  setRemoteVoice(cloud.configured() ? cloud.tts : null) // books: Fenna's voice from the server when signed in
   initSpeech().then(() => { if (location.hash.startsWith('#/settings')) rerenderSettings() }) // show the recorded voice once loaded (sections stay open)
 })

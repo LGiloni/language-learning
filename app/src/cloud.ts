@@ -159,3 +159,16 @@ export async function translate(texts: string[]): Promise<string[]> {
   if (!r.ok) throw new Error(j.error ?? `Translation failed (${r.status}).`)
   return j.en as string[]
 }
+
+/** Fenna's voice for a text without a recording (a book sentence), through our server function. */
+export async function tts(text: string): Promise<Blob> {
+  if (!libraryOn()) throw new Error('not signed in')
+  const { data } = await (await sb()).auth.getSession()
+  if (!data.session) throw new Error('not signed in')
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/tts`, {
+    method: 'POST', body: JSON.stringify({ text }),
+    headers: { Authorization: `Bearer ${data.session.access_token}`, apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+  })
+  if (!r.ok) throw Object.assign(new Error(`voice ${r.status}`), { status: r.status })
+  return r.blob()
+}

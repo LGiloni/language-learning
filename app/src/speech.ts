@@ -1,8 +1,49 @@
 // Dutch audio: recorded neural voice files (audio/index.json, made by scripts/make_audio.py) when there is one
-// for the text, otherwise the phone's built-in voice.
+// for the text; else (book sentences) the same voice made on demand by the server (signed in, online), kept
+// in the cache 'tts'; else the phone's built-in voice.
 let voice: SpeechSynthesisVoice | null = null
 let clips: Record<string, string> = {}
 let playing: HTMLAudioElement | null = null
+let token = 0 // changes on every stop: a voice still being fetched for an older call is not played
+
+// ---------- the voice made on demand (books) ----------
+type Remote = (text: string) => Promise<Blob>
+let remote: Remote | null = null
+let remoteOff = false // this month's share used up: the phone voice until the app restarts
+const inflight = new Map<string, Promise<Blob | null>>()
+/** How to get a voice for text without a recording (cloud.tts); null: none. */
+export function setRemoteVoice(fn: Remote | null): void { remote = fn }
+async function ttsKey(t: string): Promise<string> {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(`nl-NL-FennaNeural|${t}`)))
+  return new URL(`tts/${[...h.slice(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join('')}.mp3`, location.href).href
+}
+function remoteClip(t: string): Promise<Blob | null> {
+  if (typeof caches === 'undefined' || typeof crypto?.subtle === 'undefined') return Promise.resolve(null)
+  const was = inflight.get(t)
+  if (was) return was
+  const p = (async () => {
+    const key = await ttsKey(t)
+    const c = await caches.open('tts')
+    const hit = await c.match(key)
+    if (hit) return hit.blob()
+    if (!remote || remoteOff || !navigator.onLine) return null
+    try {
+      const b = await remote(t)
+      await c.put(key, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } }))
+      return b
+    } catch (e) {
+      if ((e as Error & { status?: number }).status === 429) remoteOff = true
+      return null
+    }
+  })().finally(() => inflight.delete(t))
+  inflight.set(t, p)
+  return p
+}
+/** Get the voice for a sentence ready (the next one in the player), so it plays without a wait. */
+export function prepare(text: string): void {
+  const t = clean(text)
+  if (t && !clips[t] && !clips[t.toLowerCase()] && remote) void remoteClip(t)
+}
 
 function pickVoice(): void {
   const vs = typeof speechSynthesis !== 'undefined' ? speechSynthesis.getVoices() : []
@@ -59,7 +100,7 @@ export async function downloadVoices(step: (have: number, total: number) => void
 }
 
 export async function removeVoices(): Promise<void> {
-  if (canKeepOffline()) await caches.delete(AUDIO_CACHE)
+  if (canKeepOffline()) { await caches.delete(AUDIO_CACHE); await caches.delete('tts') }
 }
 
 export const recordedCount = () => Object.keys(clips).length
@@ -72,6 +113,7 @@ export function voiceName(): string | null {
 export function stopSpeech(): void { stop() }
 
 function stop(): void {
+  token++
   playing?.pause()
   playing = null
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
@@ -93,16 +135,27 @@ export function speak(text: string, slow = false): Promise<void> {
   const t = clean(text)
   if (!t) return Promise.resolve()
   stop()
+  const mine = token
   return new Promise((res) => {
     let over = false
     const done = () => { if (!over) { over = true; res() } }
-    setTimeout(done, (1500 + t.length * 120) * (slow ? 1.4 : 1))
+    const guard = () => setTimeout(done, (1500 + t.length * 120) * (slow ? 1.4 : 1)) // if the browser never says it ended
+    const play = (src: string, after?: () => void) => {
+      const a = new Audio(src)
+      a.playbackRate = slow ? 0.75 : 1 // pitch is kept, so slow still sounds natural
+      a.onended = () => { after?.(); done() }
+      playing = a
+      guard()
+      a.play().catch(() => { after?.(); if (playing === a) phoneVoice(t, slow, done); else done() })
+    }
     const file = clips[t] ?? clips[t.toLowerCase()] // a word at the start of a sentence: the lowercase recording
-    if (!file) return phoneVoice(t, slow, done)
-    const a = new Audio(`audio/${file}`)
-    a.playbackRate = slow ? 0.75 : 1 // pitch is kept, so slow still sounds natural
-    a.onended = done
-    playing = a
-    a.play().catch(() => { if (playing === a) phoneVoice(t, slow, done); else done() })
+    if (file) return play(`audio/${file}`)
+    if (!remote) { guard(); return phoneVoice(t, slow, done) }
+    void remoteClip(t).then((b) => {
+      if (mine !== token) return done() // stopped meanwhile
+      if (!b) { guard(); return phoneVoice(t, slow, done) }
+      const url = URL.createObjectURL(b)
+      play(url, () => URL.revokeObjectURL(url))
+    })
   })
 }
