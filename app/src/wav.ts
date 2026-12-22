@@ -65,3 +65,50 @@ export function toWav(bufs: Float32Array[], rate: number): Blob {
   str(36, 'data'); h.setUint32(40, n * 2, true)
   return new Blob([h.buffer, pcm.buffer], { type: 'audio/wav' })
 }
+
+/** Keep listening and hand over a WAV at each pause (reading on without stopping). A stretch longer than
+ *  softMs is cut at the next short dip, and always at hardMs. Ends when stopped() or after idleMs without voice. */
+export async function recordStream(o: { quietMs: number; idleMs: number; softMs: number; hardMs: number; stopped: () => boolean; onChunk: (wav: Blob) => void; onLevel?: (talking: boolean) => void }): Promise<'stopped' | 'idle'> {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } })
+  const ctx = new AudioContext()
+  await ctx.resume().catch(() => {})
+  const src = ctx.createMediaStreamSource(stream)
+  const proc = ctx.createScriptProcessor(4096, 1, 1)
+  const rate = ctx.sampleRate
+  let bufs: Float32Array[] = [], pre: Float32Array[] = []
+  let floor = 0, nFloor = 0, startedAt = 0, lastLoud = performance.now(), talking = false
+  return new Promise((resolve) => {
+    let done = false
+    const flush = () => { if (startedAt && bufs.length) o.onChunk(toWav([...pre, ...bufs], rate)); bufs = []; pre = []; startedAt = 0 }
+    const end = (why: 'stopped' | 'idle') => {
+      if (done) return
+      done = true
+      proc.onaudioprocess = null
+      proc.disconnect(); src.disconnect()
+      stream.getTracks().forEach((t) => t.stop())
+      void ctx.close()
+      flush()
+      resolve(why)
+    }
+    proc.onaudioprocess = (e) => {
+      const d = new Float32Array(e.inputBuffer.getChannelData(0))
+      let sum = 0
+      for (let i = 0; i < d.length; i++) sum += d[i] * d[i]
+      const rms = Math.sqrt(sum / d.length), now = performance.now()
+      if (nFloor < 3) { floor = (floor * nFloor + rms) / (nFloor + 1); nFloor++ }
+      const loud = rms > Math.max(0.015, floor * 3)
+      if (loud) lastLoud = now
+      if (loud !== talking) { talking = loud; o.onLevel?.(loud) }
+      if (startedAt) bufs.push(d)
+      else { pre.push(d); if (pre.length > 4) pre.shift() } // a little before the first word
+      if (loud && !startedAt) startedAt = now
+      if (o.stopped()) return end('stopped')
+      if (startedAt) {
+        const len = now - startedAt
+        if (now - lastLoud > o.quietMs || len > o.hardMs || (len > o.softMs && !loud)) flush()
+      } else if (now - lastLoud > o.idleMs) end('idle')
+    }
+    src.connect(proc)
+    proc.connect(ctx.destination)
+  })
+}

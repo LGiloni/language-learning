@@ -262,3 +262,10 @@ progress[data-dl-bar] { width: 100%; height: 10px; margin: 8px 0; accent-color: 
 .player .pl-slow { width: auto; height: 32px; border-radius: 999px; padding: 0 10px; font-size: 0.78rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); }
 .player .pl-slow.on { color: var(--accent); border-color: var(--accent); }
 .ps.cur, .sent.cur .nl { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* read aloud in the reader: the marker where you are, the listening light */
+.ps.here::before { content: '▸'; color: var(--accent); font-weight: 700; margin-right: 2px; }
+.sent.here { box-shadow: inset 3px 0 0 var(--accent); }
+.player .ra-what { font-size: 0.85rem; font-weight: 600; padding: 0 4px; white-space: nowrap; }
+.player .ra-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--line); margin-left: 8px; transition: background 0.1s; }
+.player .ra-dot.on { background: var(--again); }
+.sheet-sent .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }

@@ -4,7 +4,8 @@ import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
 import { canKeepOffline, downloadVoices, initSpeech, recordedCount, prepare, removeVoices, setRemoteVoice, speak, stopSpeech, voiceName, voicesSaved } from './speech'
-import { azureOn, canCheck, micBtn as mic, onCheckResult, openPractice, practiceOpen, setScorer, words as spokenWords } from './pronounce'
+import { type AzureWord, azureOn, canCheck, lcsPairs, micBtn as mic, onCheckResult, openPractice, practiceOpen, scoreWav, setScorer, words as spokenWords } from './pronounce'
+import { recordStream } from './wav'
 import { lessonOf, SOUND_BY_ID, SOUND_NAME, SOUNDS, soundLevels, soundScoresOf, soundsIn } from './sounds'
 import * as cloud from './cloud'
 import { mergeProgress } from './merge'
@@ -527,9 +528,16 @@ function proseHtml(ss: Sentence[]): string {
   let html = ''
   ss.forEach((x, i) => {
     if (st[i]) html += `${i ? '</p>' : ''}<p class="para">`
-    html += `<span class="ps" data-ps="${i}">${wordsHtml(x)}</span>${readShowEn ? `<span class="ps-en">${esc(x.en)}</span>` : ' '}`
+    html += `<span class="ps${ra.open && i === ra.pos ? ' here' : ''}" data-ps="${i}">${psInner(x, i)}</span>${readShowEn ? `<span class="ps-en">${esc(x.en)}</span>` : ' '}`
   })
   return `<div class="prose${readShowEn ? ' with-en' : ''}">${html}</p></div>`
+}
+/** A sentence in the book view: tappable words, or while reading aloud, coloured by how it was said. */
+function psInner(x: Sentence, i: number): string {
+  if (!ra.open) return wordsHtml(x)
+  const part = ra.partial.get(i)
+  if (part) return saidHtml(x.nl, part.map((a) => (a === null ? '-' : a < 60 ? 'r' : a < 80 ? 'o' : 'g')).join(''))
+  return progress.spokenMarks?.[x.nl] ? saidHtml(x.nl) : wordsHtml(x)
 }
 const textHtml = (ss: Sentence[]) => (readLines() ? ss.map(sentenceHtml).join('') : proseHtml(ss))
 const viewBtns = () => `<span class="btns"><button class="undo ${readShowEn ? 'on' : ''}" data-act="read-en" aria-label="Show or hide the English">English</button><button class="undo ${readLines() ? 'on' : ''}" data-act="read-view" aria-label="One sentence a row">Lines</button></span>`
@@ -540,6 +548,7 @@ const ICON = {
   pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
   prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6L18 18V6z"/></svg>',
   next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>',
 }
 const player = { i: 0, on: false, gen: 0, page: '' }
 const playerBar = () => `<div class="player" data-player>
@@ -547,11 +556,133 @@ const playerBar = () => `<div class="player" data-player>
   <button class="pl-main" data-act="pl-play" aria-label="Play">${ICON.play}</button>
   <button data-act="pl-next" aria-label="Next sentence">${ICON.next}</button>
   <span class="pl-pos" data-pl-pos></span>
+  ${canCheck() ? `<button data-act="ra-open" aria-label="Read aloud yourself">${ICON.mic}</button>` : ''}
   <button class="pl-slow ${progress.settings.slowVoice ? 'on' : ''}" data-act="pl-slow">Slow</button></div>`
 /** A reader page was drawn: a new page starts at its first sentence; the same page keeps its place. */
 function readerShown(page: string): void {
-  if (player.page !== page) { plStop(); player.i = 0; player.page = page }
+  if (player.page !== page) { plStop(); raEnd(); player.i = 0; player.page = page }
   plMark()
+  raBar()
+}
+
+// ---------- read aloud in the reader: read on at your pace, the app follows and scores; a marker keeps your place ----------
+const aloudAt: Record<string, number> = JSON.parse(localStorage.getItem('dutch.aloudAt') ?? '{}')
+const ra = { open: false, on: false, pos: 0, gen: 0, busy: 0, talking: false, partial: new Map<number, (number | null)[]>(), partialAz: new Map<number, (AzureWord | null)[]>() }
+function raEnd(): void { ra.on = false; ra.open = false; ra.gen++; ra.partial.clear(); ra.partialAz.clear() }
+function raMarker(): void {
+  aloudAt[player.page] = ra.pos
+  localStorage.setItem('dutch.aloudAt', JSON.stringify(aloudAt))
+}
+/** The bottom bar while reading aloud (the player otherwise). */
+function raBar(): void {
+  const bar = document.querySelector<HTMLElement>('[data-player]')
+  if (!bar) return
+  if (!ra.open) { if (bar.dataset.mode === 'ra') { bar.outerHTML = playerBar(); plMark() } return }
+  bar.dataset.mode = 'ra'
+  const done = ra.pos >= curSents.length
+  const pos = `<span class="pl-pos">${done ? 'Done' : `${ra.pos + 1} / ${curSents.length}`}</span>`
+  bar.innerHTML = ra.on
+    ? `<span class="ra-dot ${ra.talking ? 'on' : ''}"></span><span class="ra-what">${ra.busy ? 'Scoring…' : 'Listening…'}</span>${pos}<button class="pl-slow on" data-act="ra-stop">Stop</button>`
+    : `<button class="pl-main" data-act="ra-go" aria-label="${done ? 'Read again from the start' : 'Go on reading aloud'}">${ICON.mic}</button><span class="ra-what">${done ? 'From the start' : ra.pos ? `Go on from ${ra.pos + 1}` : 'Read aloud'}</span>${pos}<button data-act="ra-close" aria-label="Close read aloud">✕</button>`
+}
+function raRefresh(ids: Iterable<number>): void {
+  for (const i of ids) {
+    const x = curSents[i]
+    if (!x) continue
+    const lines = document.querySelector<HTMLElement>(`.text [data-sent="${i}"]`)
+    if (lines) { lines.outerHTML = sentenceHtml(x, i); continue }
+    const el = document.querySelector<HTMLElement>(`[data-ps="${i}"]`)
+    if (el) el.innerHTML = psInner(x, i)
+  }
+  document.querySelectorAll('.ps.here').forEach((e) => e.classList.remove('here'))
+  const here = document.querySelector<HTMLElement>(`[data-ps="${ra.pos}"]`) ?? document.querySelector<HTMLElement>(`.text [data-sent="${ra.pos}"]`)
+  if (here && ra.open) {
+    here.classList.add('here')
+    const r = here.getBoundingClientRect()
+    if (r.top < 70 || r.bottom > innerHeight - 170) here.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }
+}
+async function raOpen(from: number): Promise<void> {
+  if (!azureOn()) return aloudList(curSents.map((x) => x.nl), from) // no Azure: one sentence at a time in the practice sheet
+  plStop()
+  ra.open = true
+  ra.pos = Math.max(0, Math.min(from, curSents.length - 1))
+  ra.partial.clear(); ra.partialAz.clear()
+  raRefresh(curSents.map((_, i) => i))
+  await raRun()
+}
+async function raRun(): Promise<void> {
+  if (ra.pos >= curSents.length) ra.pos = 0
+  const g = ++ra.gen
+  ra.on = true
+  raBar(); raRefresh([])
+  let queue = Promise.resolve()
+  const why = await recordStream({
+    quietMs: 900, idleMs: 12000, softMs: 14000, hardMs: 24000,
+    stopped: () => !ra.on || g !== ra.gen,
+    onChunk: (wav) => { ra.busy++; raBar(); queue = queue.then(() => raScore(wav, g)).finally(() => { ra.busy--; if (g === ra.gen) raBar() }) },
+    onLevel: (t) => { ra.talking = t; if (g === ra.gen) document.querySelector('.ra-dot')?.classList.toggle('on', t) },
+  }).catch(() => { toast('Microphone not allowed. Allow it in the browser settings.'); return 'stopped' as const })
+  await queue
+  if (g !== ra.gen) return
+  ra.on = false
+  raMarker(); raBar()
+  if (why === 'idle') toast('Paused: heard nothing for a while. Tap the mic to go on.')
+}
+/** Score one stretch against the next sentences, colour what was read, and move the marker to where you are. */
+async function raScore(wav: Blob, g: number): Promise<void> {
+  if (g !== ra.gen || ra.pos >= curSents.length) return
+  const idx: number[] = []
+  let chars = 0
+  for (let i = ra.pos; i < curSents.length && idx.length < 4; i++) {
+    if (idx.length && chars + curSents[i].nl.length > 450) break
+    idx.push(i); chars += curSents[i].nl.length
+  }
+  let r
+  try { r = await scoreWav(idx.map((i) => curSents[i].nl).join(' '), wav) } catch (e) { toast((e as Error).message || 'Scoring failed.'); return }
+  if (g !== ra.gen || r.status !== 'Success' || !r.words.length) return
+  const sw = idx.map((i) => spokenWords(curSents[i].nl)), flat = sw.flat()
+  const az = r.words.filter((w) => w.error !== 'Insertion')
+  const acc: (number | null)[] = new Array(flat.length).fill(null), azAt: (AzureWord | null)[] = new Array(flat.length).fill(null)
+  let last = -1
+  for (const [i, j] of lcsPairs(flat, az.map((w) => spokenWords(w.word).join('')))) {
+    if (az[j].error === 'Omission') continue
+    acc[i] = Math.round(az[j].accuracy); azAt[i] = az[j]; last = Math.max(last, i)
+  }
+  if (last < 0) return
+  const touched: number[] = []
+  let off = 0
+  for (let k = 0; k < idx.length; k++) {
+    const si = idx[k], n = sw[k].length
+    if (off > last) break
+    const mine = ra.partial.get(si) ?? new Array(n).fill(null)
+    const mineAz = ra.partialAz.get(si) ?? new Array(n).fill(null)
+    for (let x = 0; x < n; x++) if (acc[off + x] !== null) { mine[x] = acc[off + x]; mineAz[x] = azAt[off + x] }
+    touched.push(si)
+    if (last >= off + n - (n > 2 ? 2 : 1)) { // read to the end (the last word may be swallowed)
+      const ws = spokenWords(curSents[si].nl), a = mine.map((v) => v ?? 0)
+      storeCheck(curSents[si].nl, ws, a.map((v) => v >= 60), Math.round(a.reduce((t, v) => t + v, 0) / Math.max(1, n)),
+        { acc: a, words: mineAz.filter((w): w is AzureWord => !!w) })
+      ra.partial.delete(si); ra.partialAz.delete(si)
+      ra.pos = si + 1
+    } else {
+      ra.partial.set(si, mine); ra.partialAz.set(si, mineAz)
+      ra.pos = si
+      break
+    }
+    off += n
+  }
+  raMarker()
+  raRefresh(touched)
+  raBar()
+}
+/** Without Azure scoring: the practice sheet, one sentence at a time, going on by itself. */
+function aloudList(list: string[], i: number): void {
+  if (i >= list.length) { toast('Done! Each sentence keeps its score.'); return }
+  aloudAt[player.page] = i
+  localStorage.setItem('dutch.aloudAt', JSON.stringify(aloudAt))
+  openPractice(list[i], say, { label: i + 1 < list.length ? `Next sentence (${i + 2}/${list.length}) →` : 'Done', go: () => aloudList(list, i + 1) }, true,
+    { prev: i > 0 ? () => aloudList(list, i - 1) : undefined, next: i + 1 < list.length ? () => aloudList(list, i + 1) : undefined, pos: `${i + 1} / ${list.length}` })
 }
 function plMark(scroll = false): void {
   document.querySelectorAll('.ps.cur,.sent.cur').forEach((e) => e.classList.remove('cur'))
@@ -652,7 +783,7 @@ function sentenceBox(x: Sentence, whole: boolean, si?: number): string {
   return `<div class="sheet-sent">${whole ? `<p class="nl">${wordsHtml(x)}</p>` : `<p class="hint">In the sentence: <i>${esc(x.nl.length > 90 ? x.nl.slice(0, 88) + '…' : x.nl)}</i></p>`}
     <span class="sbtns">${badge(x.nl)}${x.en ? `<button class="entoggle" data-act="sheet-en" aria-label="English">EN</button>` : ''}${speakBtn(x.nl, 'Play sentence')}${micBtn(x.nl)}</span>
     ${x.en ? `<p class="en" hidden>${esc(x.en)}</p>` : ''}
-    ${si !== undefined ? `<button class="btn small" data-act="play-from" data-si="${si}">${ICON.play.replace('<svg', '<svg class="inline"')} Play from here</button>` : ''}</div>`
+    ${si !== undefined ? `<span class="row"><button class="btn small" data-act="play-from" data-si="${si}">${ICON.play.replace('<svg', '<svg class="inline"')} Play from here</button>${canCheck() ? `<button class="btn small" data-act="ra-from" data-si="${si}">${ICON.mic.replace('<svg', '<svg class="inline"')} Read aloud from here</button>` : ''}</span>` : ''}</div>`
 }
 
 function showSentence(si: number): void {
@@ -674,15 +805,14 @@ function queueWord(id: string): void {
 const scoreCls = (n: number) => (n >= 80 ? 'good' : n >= 50 ? 'mid' : 'low')
 const badge = (text: string) => { const n = progress.spoken?.[text]; return n === undefined ? '' : `<span class="score ${scoreCls(n)}">${n}%</span>` }
 /** The sentence with each word coloured by how it was said last time (plain if never read aloud). */
-function saidHtml(text: string): string {
-  const m = progress.spokenMarks?.[text]
+function saidHtml(text: string, m = progress.spokenMarks?.[text]): string {
   if (!m) return esc(text)
   let i = 0
   return `<span class="said">${text.split(/(\s+)/).map((t) => {
     const n = spokenWords(t).length
     if (!n) return esc(t)
     const part = m.slice(i, i + n); i += n
-    const cls = part.includes('r') ? 'miss' : part.includes('o') ? 'near' : part ? 'hit' : ''
+    const cls = part.includes('r') ? 'miss' : part.includes('o') ? 'near' : part.includes('g') ? 'hit' : ''
     return cls ? `<span class="${cls}">${esc(t)}</span>` : esc(t)
   }).join('')}</span>`
 }
@@ -693,7 +823,8 @@ function hasSound(w: string, id: string): boolean {
 }
 
 let aloudParts: string[] | null = null // the sentences in the paragraph being read aloud
-onCheckResult((target, ws, ok, score, azure) => {
+/** Keep what was said: words for the sound stats, Azure sound scores, the sentence's score and word colours. */
+function storeCheck(target: string, ws: string[], ok: boolean[], score: number, azure?: { acc: (number | null)[]; words: AzureWord[] }): void {
   const tm = Date.now()
   progress.speech = [...(progress.speech ?? []), ...ws.map((w, i) => [w, ok[i], tm] as [string, boolean, number])].slice(-5000)
   if (azure) { // Azure: a score per sound of each word said
@@ -715,6 +846,9 @@ onCheckResult((target, ws, ok, score, azure) => {
     }
   } else { spoken[target] = score; marks[target] = mark }
   save(progress)
+}
+onCheckResult((target, ws, ok, score, azure) => {
+  storeCheck(target, ws, ok, score, azure)
   if (location.hash.startsWith('#/speak')) route() // show the new score behind the practice sheet
   else document.querySelectorAll<HTMLElement>('[data-sent]').forEach((el) => { // reader: update the sentences just read
     const i = Number(el.dataset.sent)
@@ -1026,6 +1160,7 @@ function route(): void {
   const h = location.hash || '#/'
   session = null
   if (player.on) plStop()
+  if (ra.open) raEnd()
   if (h.startsWith('#/settings')) return renderSettings()
   if (h.startsWith('#/words')) return renderWords()
   if (h.startsWith('#/read/')) { readOpen.clear(); return renderText(decodeURIComponent(h.slice(7))) }
@@ -1133,6 +1268,16 @@ app.addEventListener('click', async (ev) => {
       progress.settingsAt = Date.now(); save(progress)
       el.classList.toggle('on', progress.settings.slowVoice)
       return
+    case 'ra-open': {
+      const at = aloudAt[player.page]
+      return raOpen(at !== undefined && at < curSents.length ? at : player.i)
+    }
+    case 'ra-go': return void raRun()
+    case 'ra-stop': ra.on = false; return
+    case 'ra-close': raEnd(); raRefresh(curSents.map((_, i) => i)); return raBar()
+    case 'ra-from':
+      document.querySelector<HTMLElement>('[data-sheet]')!.hidden = true
+      return raOpen(Number(el.dataset.si))
     case 'play-from':
       document.querySelector<HTMLElement>('[data-sheet]')!.hidden = true
       player.i = Number(el.dataset.si)

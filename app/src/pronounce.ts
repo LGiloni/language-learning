@@ -17,6 +17,8 @@ type Scorer = { ready: () => boolean; score: (text: string, wav: Blob) => Promis
 let scorer: Scorer | null = null
 export function setScorer(s: Scorer | null): void { scorer = s }
 export const azureOn = () => !!scorer?.ready() && canRecord() && typeof AudioContext !== 'undefined'
+/** Azure scores for a recording of the text (the reader's read-aloud mode). */
+export const scoreWav = (text: string, wav: Blob) => scorer!.score(text, wav)
 export const canCheck = () => !!(W.SpeechRecognition || W.webkitSpeechRecognition) || azureOn()
 
 const MIC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>`
@@ -42,7 +44,7 @@ export function words(s: string): string[] {
 }
 
 /** Pairs [i, j] where a[i] = b[j], in order (longest common subsequence). */
-function lcsPairs(a: string[], b: string[]): [number, number][] {
+export function lcsPairs(a: string[], b: string[]): [number, number][] {
   const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0))
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
     L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1])
