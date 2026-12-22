@@ -1,4 +1,5 @@
-// Books you import yourself (.epub or .txt): read on the phone, never uploaded.
+// Books you import yourself (.epub or .txt), kept on the device. Signed in, they are also kept in your
+// private library (cloud.ts), so other devices can get them; never on the public site.
 // The book is split into chapters and sentences and kept in IndexedDB. Words get meanings from the app pack
 // first, then from a small Wiktionary dictionary (data/dict.json, loaded only when a book is opened).
 import type { Entry } from './types'
@@ -128,6 +129,16 @@ export async function readBookFile(file: File): Promise<Book> {
   const book = /\.epub$/i.test(file.name) ? await parseEpub(await file.arrayBuffer(), name) : parseTxt(await file.text(), name)
   book.id = `b${Date.now().toString(36)}`
   return book
+}
+
+/** The book as the app reads it, gzipped: the file kept in the library. */
+export async function packBook(b: Book): Promise<Blob> {
+  return new Response(new Blob([JSON.stringify(b)]).stream().pipeThrough(new CompressionStream('gzip'))).blob()
+}
+export async function unpackBook(file: Blob): Promise<Book> {
+  const b = JSON.parse(await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text()) as Book
+  if (!b?.id || !Array.isArray(b.chapters)) throw new Error('not a book file')
+  return b
 }
 
 // ---------- storage (IndexedDB) ----------

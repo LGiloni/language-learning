@@ -111,3 +111,38 @@ export async function score(text: string, wav: Blob): Promise<AzureResult> {
   if (!r.ok) throw new Error(j.error ?? `Scoring failed (${r.status}).`)
   return j as AzureResult
 }
+
+// ---------- book library: your imported books, private to you (table books + storage bucket books) ----------
+export interface LibBook { id: string; title: string; author: string; size: number; added: string }
+/** Signed in, approved and online: the library can be used. */
+export const libraryOn = () => !!sess && approved === true && navigator.onLine
+const bookPath = (id: string) => `${sess!.user.id}/${id}`
+
+export async function libraryList(): Promise<LibBook[]> {
+  const { data, error } = await (await sb()).from('books').select('id,title,author,size,added').order('added', { ascending: false })
+  if (error) throw new Error(error.message)
+  return (data ?? []) as LibBook[]
+}
+
+export async function libraryPut(b: { id: string; title: string; author: string }, file: Blob): Promise<void> {
+  const c = await sb()
+  // raw bytes, not a Blob: supabase-js would send a Blob as a multipart form
+  const up = await c.storage.from('books').upload(bookPath(b.id), await file.arrayBuffer(), { upsert: true, contentType: 'application/octet-stream' })
+  if (up.error) throw new Error(up.error.message)
+  const { error } = await c.from('books').upsert({ user_id: sess!.user.id, id: b.id, title: b.title, author: b.author, size: file.size })
+  if (error) throw new Error(error.message)
+}
+
+export async function libraryGet(id: string): Promise<Blob> {
+  const { data, error } = await (await sb()).storage.from('books').download(bookPath(id))
+  if (error || !data) throw new Error(error?.message ?? 'not found')
+  return data
+}
+
+export async function libraryDelete(id: string): Promise<void> {
+  const c = await sb()
+  const rm = await c.storage.from('books').remove([bookPath(id)])
+  if (rm.error) throw new Error(rm.error.message)
+  const { error } = await c.from('books').delete().eq('id', id)
+  if (error) throw new Error(error.message)
+}

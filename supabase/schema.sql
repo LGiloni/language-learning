@@ -24,5 +24,29 @@ create policy "own progress, approved users" on public.progress for all to authe
   using (user_id = auth.uid() and public.is_allowed())
   with check (user_id = auth.uid() and public.is_allowed());
 
+-- Book library: books you import are kept here too, so your other devices can get them. Private: each user
+-- sees only their own. The file is the book as the app reads it (text only, gzip), in storage at <user id>/<book id>.
+create table if not exists public.books (
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  id text not null,
+  title text not null,
+  author text not null default '',
+  size integer not null default 0,
+  added timestamptz not null default now(),
+  primary key (user_id, id)
+);
+alter table public.books enable row level security;
+drop policy if exists "own books, approved users" on public.books;
+create policy "own books, approved users" on public.books for all to authenticated
+  using (user_id = auth.uid() and public.is_allowed())
+  with check (user_id = auth.uid() and public.is_allowed());
+
+insert into storage.buckets (id, name, public, file_size_limit) values ('books', 'books', false, 52428800)
+  on conflict (id) do update set public = false, file_size_limit = 52428800;
+drop policy if exists "own book files, approved users" on storage.objects;
+create policy "own book files, approved users" on storage.objects for all to authenticated
+  using (bucket_id = 'books' and (storage.foldername(name))[1] = auth.uid()::text and public.is_allowed())
+  with check (bucket_id = 'books' and (storage.foldername(name))[1] = auth.uid()::text and public.is_allowed());
+
 -- Approve yourself (change the email). Later, to let someone else in, run only this line with their email.
 insert into public.allowed_emails values ('your-email@example.com') on conflict do nothing;

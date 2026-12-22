@@ -1,4 +1,4 @@
-// Account, sync and Azure scoring against a faked Supabase (no real server, no email sent).
+// Account, sync, Azure scoring and the book library against a faked Supabase (no real server, no email sent).
 // Usage: node tests/cloud.mjs <shot-dir>
 import { chromium } from 'playwright-core'
 const out = process.argv[2] || '.'
@@ -25,6 +25,9 @@ let allowed = true
 let cloudRow = null // what the 'database' holds
 const pushes = []
 const pronCalls = []
+let libRows = [] // the 'books' table
+const libFiles = new Map() // storage: path -> bytes
+let failUpload = false
 await ctx.route(`https://${REF}.supabase.co/**`, async (route) => {
   const req = route.request(), u = new globalThis.URL(req.url())
   const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' }
@@ -37,6 +40,20 @@ await ctx.route(`https://${REF}.supabase.co/**`, async (route) => {
     const row = Array.isArray(body) ? body[0] : body
     pushes.push(row); cloudRow = row.data
     return route.fulfill({ status: 201, headers: cors, body: '' })
+  }
+  if (u.pathname === '/rest/v1/books') {
+    if (req.method() === 'GET') return json(libRows)
+    if (req.method() === 'POST') { const b = JSON.parse(req.postData()); for (const r of [b].flat()) { libRows = libRows.filter((x) => x.id !== r.id); libRows.unshift({ added: new Date().toISOString(), ...r }) } return route.fulfill({ status: 201, headers: cors, body: '' }) }
+    if (req.method() === 'DELETE') { const id = u.searchParams.get('id')?.replace(/^eq\./, ''); libRows = libRows.filter((x) => x.id !== id); return route.fulfill({ status: 204, headers: cors, body: '' }) }
+  }
+  if (u.pathname.startsWith('/storage/v1/object/books')) {
+    const path = decodeURIComponent(u.pathname.slice('/storage/v1/object/books/'.length))
+    if (req.method() === 'POST' || req.method() === 'PUT') {
+      if (failUpload) { failUpload = false; return json({ statusCode: '500', error: 'offline', message: 'upload failed' }, 500) }
+      libFiles.set(path, req.postDataBuffer()); return json({ Key: `books/${path}`, Id: path })
+    }
+    if (req.method() === 'GET') return libFiles.has(path) ? route.fulfill({ status: 200, headers: { ...cors, 'Content-Type': 'application/octet-stream' }, body: libFiles.get(path) }) : json({ error: 'not found' }, 400)
+    if (req.method() === 'DELETE') { for (const x of JSON.parse(req.postData()).prefixes) libFiles.delete(x); return json([]) }
   }
   if (u.pathname === '/auth/v1/otp') return json({})
   if (u.pathname === '/auth/v1/verify') return json({ ...JSON.parse(sessionJson), user })
@@ -114,6 +131,44 @@ p = await prog()
 check((p.soundScores ?? []).length > 0, `per-sound scores saved (${(p.soundScores ?? []).length})`)
 await page.screenshot({ path: `${out}/cloud-azure.png` })
 await page.click('[data-p=close]')
+
+// ---------- 3b. book library: import saves it there, another device gets it, delete everywhere ----------
+const accept = (d) => d.accept()
+page.on('dialog', accept)
+const story = 'Hoofdstuk 1\n\nDe kat zit op de mat. Ze is blij.\n\nHoofdstuk 2\n\nDe hond loopt naar huis.'
+await page.evaluate(() => { location.hash = '#/read' })
+await page.setInputFiles('[data-book-file]', { name: 'Mijn boek.txt', mimeType: 'text/plain', buffer: Buffer.from(story) })
+await page.waitForFunction(() => location.hash.startsWith('#/book/'))
+const bookId = await page.evaluate(() => location.hash.split('/')[2])
+await page.waitForFunction(() => /library/.test(document.querySelector('.toast')?.textContent ?? ''), null, { timeout: 5000 }).catch(() => {})
+check(libRows.length === 1 && libRows[0].title === 'Mijn boek' && libRows[0].id === bookId && libFiles.has(`${user.id}/${bookId}`), 'import: book saved to the library (table row + file in your own folder)')
+// another device: nothing local
+await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('dutch-books', 1); q.onsuccess = () => { const t = q.result.transaction(['books', 'meta'], 'readwrite'); t.objectStore('books').clear(); t.objectStore('meta').clear(); t.oncomplete = () => r() } }))
+await page.evaluate(() => { location.hash = '#/' })
+await page.evaluate(() => { location.hash = '#/read' })
+await page.waitForSelector(`[data-lib="${bookId}"]`, { timeout: 8000 })
+check((await page.locator(`[data-lib="${bookId}"]`).textContent()).includes('Mijn boek'), 'other device: book listed under "In your library"')
+await page.screenshot({ path: `${out}/cloud-library.png` })
+await page.click(`[data-lib="${bookId}"] [data-act=lib-get]`)
+await page.waitForFunction((id) => location.hash === `#/book/${id}`, bookId, { timeout: 8000 })
+await page.waitForSelector('.trow')
+check((await page.locator('main').textContent()).includes('Hoofdstuk 2'), 'Get: the book downloaded, chapters there')
+await page.click('[data-act=book-del]')
+await page.waitForFunction(() => location.hash === '#/read')
+await page.waitForTimeout(300)
+check(libRows.length === 0 && libFiles.size === 0, 'delete, both dialogs yes: gone from the device and the library')
+// upload fails at import: the book stays here, Read offers to save it later
+failUpload = true
+await page.setInputFiles('[data-book-file]', { name: 'Tweede.txt', mimeType: 'text/plain', buffer: Buffer.from('De zon schijnt.') })
+await page.waitForFunction(() => location.hash.startsWith('#/book/'))
+await page.waitForTimeout(300)
+check(libRows.length === 0, 'upload failed: not in the library')
+await page.evaluate(() => { location.hash = '#/read' })
+await page.waitForSelector('[data-test=lib-unsaved]', { timeout: 8000 })
+await page.click('[data-act=lib-save]')
+await page.waitForFunction(() => !document.querySelector('[data-test=lib-unsaved]'), null, { timeout: 8000 }).catch(() => {})
+check(libRows.length === 1 && libRows[0].title === 'Tweede' && libFiles.size === 1, '"Save to library" uploads it afterwards')
+page.off('dialog', accept)
 
 // ---------- 4. not approved: no sync, no Azure; sign out ----------
 allowed = false

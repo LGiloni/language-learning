@@ -8,7 +8,7 @@ import { azureOn, canCheck, micBtn as mic, onCheckResult, openPractice, practice
 import { lessonOf, SOUND_BY_ID, SOUND_NAME, SOUNDS, soundLevels, soundScoresOf, soundsIn } from './sounds'
 import * as cloud from './cloud'
 import { mergeProgress } from './merge'
-import { type Book, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, putMeta, readBookFile, saveBook, setPack } from './books'
+import { type Book, type BookMeta, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, packBook, putMeta, readBookFile, saveBook, setPack, unpackBook } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
 import { day, defaultSettings, load, migrate, onSave, reset, restore, save, STEPS_RE } from './store'
 import type { Entry, Progress, Settings, StoredCard } from './types'
@@ -380,7 +380,7 @@ function renderReadList(): void {
     <h2 class="group">Your books</h2>
     <section class="panel tlist" data-books><p class="hint">…</p></section>
     <label class="btn file">Import a book (.epub or .txt)<input type="file" accept=".epub,.txt,application/epub+zip,text/plain" data-book-file hidden></label>
-    <p class="hint">Books stay on this phone only. Meanings of words outside your pack come from Wiktionary, automatically, so some can be rough. Copy-protected books (DRM) can't be opened.</p>
+    <p class="hint">${cloud.signedIn() ? 'Books you import are also saved to your private library, so your other devices can get them.' : 'Books stay on this device. Sign in (Settings) to keep them in your private library for your other devices.'} Meanings of words outside your pack come from Wiktionary, automatically, so some can be rough. Copy-protected books (DRM) can't be opened.</p>
     <p class="hint">Tap a word for its meaning, EN for the English of a sentence, ${SPEAKER.replace('<svg', '<svg class="inline"')} to hear it, the mic to practise saying it. Underlined words are in your pack but not studied yet.</p>
     ${[...new Set(TEXTS.map((t) => t.group))].map((g) => `<h2 class="group">${esc(g)}</h2>
     <section class="panel tlist">${TEXTS.filter((t) => t.group === g).map((t) => {
@@ -389,11 +389,29 @@ function renderReadList(): void {
         <span class="pill" data-cov="${t.id}">${Math.round((100 * c.known) / Math.max(1, c.total))}% known</span></a>`
     }).join('')}</section>`).join('')}
   </main>${nav('read')}`
-  listBooks().then((bs) => {
-    const el = document.querySelector('[data-books]')
-    if (el) el.innerHTML = bs.length ? bs.map((b) => `<a class="trow" href="#/book/${b.id}"><span class="ttext"><b>${esc(b.title)}</b><span>${esc(b.author ? b.author + ' · ' : '')}${b.chapters.length} chapters · ${b.sentences} sentences</span></span></a>`).join('')
-      : '<p class="hint">No books yet.</p>'
-  }).catch(() => {})
+  void showBooks()
+}
+
+/** Your books: the ones on this device, then the ones in your library that this device does not have yet. */
+let libCache: cloud.LibBook[] | null = null
+async function showBooks(): Promise<void> {
+  const el = document.querySelector('[data-books]')
+  if (!el) return
+  const bs = await listBooks().catch(() => [] as BookMeta[])
+  let lib: cloud.LibBook[] | null = null
+  if (cloud.signedIn() && cloud.isApproved() === null) await cloud.checkApproved().catch(() => null)
+  if (cloud.libraryOn()) lib = await cloud.libraryList().catch(() => null)
+  libCache = lib
+  if (!el.isConnected) return
+  const here = new Set(bs.map((b) => b.id)), inLib = new Set((lib ?? []).map((b) => b.id))
+  const away = (lib ?? []).filter((b) => !here.has(b.id))
+  const notSaved = lib ? bs.filter((b) => !inLib.has(b.id)).length : 0
+  const mb = (n: number) => (n < 100_000 ? '0.1' : (n / 1e6).toFixed(1))
+  el.innerHTML = bs.map((b) => `<a class="trow" href="#/book/${b.id}"><span class="ttext"><b>${esc(b.title)}</b><span>${esc(b.author ? b.author + ' · ' : '')}${b.chapters.length} chapters · ${b.sentences} sentences</span></span></a>`).join('')
+    + (away.length ? `<p class="hint" data-test="lib-head">In your library, not on this device:</p>` : '')
+    + away.map((b) => `<div class="trow" data-lib="${esc(b.id)}"><span class="ttext"><b>${esc(b.title)}</b><span>${esc(b.author ? b.author + ' · ' : '')}${mb(b.size)} MB</span></span><button class="btn small" data-act="lib-get" data-id="${esc(b.id)}">Get</button></div>`).join('')
+    + (notSaved ? `<p class="hint" data-test="lib-unsaved">${notSaved === 1 ? '1 book on this device is' : `${notSaved} books on this device are`} not in your library yet. <button class="linkbtn" data-act="lib-save">Save to library</button></p>` : '')
+    || '<p class="hint">No books yet.</p>'
 }
 
 // ---------- books ----------
@@ -954,9 +972,43 @@ app.addEventListener('click', async (ev) => {
       progress.settingsAt = Date.now()
       save(progress)
       return route()
-    case 'book-del':
-      if (confirm('Delete this book from this phone?')) { await deleteBook(el.dataset.id!); bookCache = null; location.hash = '#/read' }
+    case 'book-del': {
+      const id = el.dataset.id!
+      if (!confirm('Delete this book from this device?')) return
+      await deleteBook(id); bookCache = null
+      const inLib = cloud.libraryOn() && (await cloud.libraryList().catch(() => [])).some((b) => b.id === id)
+      if (inLib && confirm('Also delete it from your library, for all your devices? (Cancel keeps it there.)'))
+        await cloud.libraryDelete(id).then(() => toast('Deleted from your library too')).catch((e) => toast(`Could not delete it from your library: ${(e as Error).message}`))
+      location.hash = '#/read'
       return
+    }
+    case 'lib-get': {
+      const id = el.dataset.id!
+      el.textContent = '…'; (el as HTMLButtonElement).disabled = true
+      try {
+        const b = await unpackBook(await cloud.libraryGet(id))
+        await saveBook(b)
+        toast(`"${b.title}" is now on this device`)
+        location.hash = `#/book/${b.id}`
+      } catch (e) {
+        toast(`Could not get the book: ${(e as Error).message}`)
+        void showBooks()
+      }
+      return
+    }
+    case 'lib-save': {
+      el.textContent = 'Saving…'; (el as HTMLButtonElement).disabled = true
+      const inLib = new Set((libCache ?? []).map((b) => b.id))
+      let n = 0, err = ''
+      for (const m of await listBooks()) {
+        if (inLib.has(m.id)) continue
+        const b = await getBook(m.id)
+        if (b) await cloud.libraryPut(b, await packBook(b)).then(() => n++).catch((e) => { err = (e as Error).message })
+      }
+      toast(err ? `Saved ${n}; some failed: ${err}` : `Saved ${n} to your library`)
+      void showBooks()
+      return
+    }
     case 'sheet-close': document.querySelector<HTMLElement>('[data-sheet]')!.hidden = true; return
     case 'queue': {
       const id = el.dataset.id!
@@ -1024,7 +1076,12 @@ app.addEventListener('change', async (ev) => {
     try {
       const book = await readBookFile(file)
       await saveBook(book)
-      toast(`Imported "${book.title}": ${book.chapters.length} chapters`)
+      let where = ''
+      if (cloud.libraryOn()) {
+        toast(`Saving "${book.title}" to your library…`)
+        where = await cloud.libraryPut(book, await packBook(book)).then(() => ', saved to your library').catch((e) => ` (not in your library: ${(e as Error).message})`)
+      }
+      toast(`Imported "${book.title}": ${book.chapters.length} chapters${where}`)
       location.hash = `#/book/${book.id}`
     } catch (e) {
       toast(`Could not open this book: ${(e as Error).message}`)
