@@ -5,7 +5,7 @@
 import type { Entry } from './types'
 
 /** s: the sentences; p: where paragraphs start (sentence index; books imported before it was kept have none) */
-export interface Chapter { title: string; s: string[]; p?: number[] }
+export interface Chapter { title: string; s: string[]; p?: number[]; en?: string[] } // en: English per sentence, once translated
 export interface Book { id: string; title: string; author: string; chapters: Chapter[] }
 export interface BookMeta { id: string; title: string; author: string; chapters: string[]; sentences: number; added: number; last?: number }
 type Link = [number, number, string]
@@ -176,6 +176,7 @@ export async function saveBook(b: Book): Promise<BookMeta> {
   return m
 }
 export const listBooks = () => run<BookMeta[]>('meta', 'readonly', (s) => s.getAll()).then((l) => l.sort((a, b) => b.added - a.added))
+export const putBook = (b: Book) => run('books', 'readwrite', (s) => s.put(b))
 export const getBook = (id: string) => run<Book | undefined>('books', 'readonly', (s) => s.get(id))
 export const getMeta = (id: string) => run<BookMeta | undefined>('meta', 'readonly', (s) => s.get(id))
 export const putMeta = (m: BookMeta) => run('meta', 'readwrite', (s) => s.put(m))

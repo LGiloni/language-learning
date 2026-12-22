@@ -28,6 +28,7 @@ const pronCalls = []
 let libRows = [] // the 'books' table
 const libFiles = new Map() // storage: path -> bytes
 let failUpload = false
+const translateCalls = []
 await ctx.route(`https://${REF}.supabase.co/**`, async (route) => {
   const req = route.request(), u = new globalThis.URL(req.url())
   const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' }
@@ -55,6 +56,7 @@ await ctx.route(`https://${REF}.supabase.co/**`, async (route) => {
     if (req.method() === 'GET') return libFiles.has(path) ? route.fulfill({ status: 200, headers: { ...cors, 'Content-Type': 'application/octet-stream' }, body: libFiles.get(path) }) : json({ error: 'not found' }, 400)
     if (req.method() === 'DELETE') { for (const x of JSON.parse(req.postData()).prefixes) libFiles.delete(x); return json([]) }
   }
+  if (u.pathname === '/functions/v1/translate') { const { texts } = JSON.parse(req.postData()); translateCalls.push(texts); return json({ en: texts.map((t) => `EN ${t}`) }) }
   if (u.pathname === '/auth/v1/otp') return json({})
   if (u.pathname === '/auth/v1/verify') return json({ ...JSON.parse(sessionJson), user })
   if (u.pathname === '/auth/v1/user') return json(user)
@@ -168,6 +170,20 @@ await page.waitForSelector('[data-test=lib-unsaved]', { timeout: 8000 })
 await page.click('[data-act=lib-save]')
 await page.waitForFunction(() => !document.querySelector('[data-test=lib-unsaved]'), null, { timeout: 8000 }).catch(() => {})
 check(libRows.length === 1 && libRows[0].title === 'Tweede' && libFiles.size === 1, '"Save to library" uploads it afterwards')
+// English for a book chapter: translated once, kept, and saved to the library again
+await page.click('.trow:has-text("Tweede")').catch(async () => { await page.evaluate(() => { location.hash = '#/read' }); await page.click('.trow:has-text("Tweede")') })
+await page.waitForSelector('.tlist .trow')
+await page.locator('.tlist .trow').first().click()
+await page.waitForSelector('.prose')
+const filesBefore = libFiles.get([...libFiles.keys()][0]).length
+await page.click('[data-act=read-en]')
+await page.waitForSelector('.ps-en:has-text("EN De zon schijnt.")', { timeout: 8000 })
+check(translateCalls.length === 1 && translateCalls[0][0] === 'De zon schijnt.', 'English on in a book: the chapter is translated through the server')
+await page.waitForTimeout(500)
+check(libFiles.get([...libFiles.keys()][0]).length !== filesBefore, 'the book with its English saved to the library again')
+await page.reload(); await page.waitForSelector('.ps-en:has-text("EN De zon schijnt.")')
+check(translateCalls.length === 1, 'opened again: the English is kept, not translated again')
+await page.click('[data-act=read-en]')
 page.off('dialog', accept)
 
 // ---------- 4. not approved: no sync, no Azure; sign out ----------

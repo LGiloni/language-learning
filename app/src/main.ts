@@ -3,12 +3,12 @@ import pack from './data/a1.json'
 import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
-import { canKeepOffline, downloadVoices, initSpeech, recordedCount, removeVoices, speak, voiceName, voicesSaved } from './speech'
+import { canKeepOffline, downloadVoices, initSpeech, recordedCount, removeVoices, speak, stopSpeech, voiceName, voicesSaved } from './speech'
 import { azureOn, canCheck, micBtn as mic, onCheckResult, openPractice, practiceOpen, setScorer, words as spokenWords } from './pronounce'
 import { lessonOf, SOUND_BY_ID, SOUND_NAME, SOUNDS, soundLevels, soundScoresOf, soundsIn } from './sounds'
 import * as cloud from './cloud'
 import { mergeProgress } from './merge'
-import { type Book, type BookMeta, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, packBook, putMeta, readBookFile, saveBook, setPack, unpackBook } from './books'
+import { type Book, type BookMeta, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, packBook, putBook, putMeta, readBookFile, saveBook, setPack, unpackBook } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
 import { day, defaultSettings, load, migrate, onSave, reset, restore, save, STEPS_RE } from './store'
 import type { Entry, Progress, Settings, StoredCard } from './types'
@@ -353,7 +353,7 @@ interface Sentence { nl: string; en: string; w: [number, number, string][]; p?: 
 interface Text { id: string; title: string; en: string; group: string; s: Sentence[] }
 const TEXTS = (textsData as unknown as { texts: Text[] }).texts
 const GLOSS = (textsData as unknown as { gloss: Record<string, Gloss> }).gloss
-let readShowEn = false
+let readShowEn = localStorage.getItem('dutch.readEn') === '1' // English under each sentence (remembered)
 /** How texts look: 'book' flowing paragraphs (default), 'lines' one sentence a row with its buttons. */
 const readLines = () => localStorage.getItem('dutch.readView') === 'lines'
 const readOpen = new Set<number>()
@@ -424,7 +424,7 @@ async function openBook(id: string): Promise<typeof bookCache> {
   const [book] = await Promise.all([getBook(id), loadDict()])
   if (!book) return null
   const names = bookNames(book)
-  bookCache = { book, sents: book.chapters.map((c) => { const ps = new Set(c.p ?? []); return c.s.map((nl, i) => ({ nl, en: '', w: linkSentence(nl, names), ...(ps.has(i) ? { p: 1 } : {}) })) }) }
+  bookCache = { book, sents: book.chapters.map((c) => { const ps = new Set(c.p ?? []); return c.s.map((nl, i) => ({ nl, en: c.en?.[i] ?? '', w: linkSentence(nl, names), ...(ps.has(i) ? { p: 1 } : {}) })) }) }
   return bookCache
 }
 
@@ -445,6 +445,38 @@ async function renderBook(id: string): Promise<void> {
   </main>${nav('read')}`
 }
 
+/** English for a book chapter, once: kept with the book on this device (and in the library, if signed in). */
+const translating = new Set<string>()
+async function translateChapter(bc: NonNullable<typeof bookCache>, n: number): Promise<void> {
+  const key = `${bc.book.id}:${n}`
+  if (translating.has(key)) return
+  translating.add(key)
+  const ch = bc.book.chapters[n], sents = bc.sents[n]
+  const status = (t: string) => { const el = document.querySelector('[data-en-status]'); if (el) el.textContent = t }
+  try {
+    if (!cloud.signedIn()) throw new Error('Sign in (Settings > Account and sync) to get English for books.')
+    const en = ch.en ?? new Array(ch.s.length).fill('')
+    const todo = ch.s.map((_, i) => i).filter((i) => !en[i])
+    for (let k = 0; k < todo.length;) { // batches of up to 100 sentences and about 9,000 characters
+      const batch: number[] = []
+      let chars = 0
+      while (k < todo.length && batch.length < 100 && chars + ch.s[todo[k]].length < 9000) { chars += ch.s[todo[k]].length; batch.push(todo[k++]) }
+      if (!batch.length) batch.push(todo[k++])
+      const out = await cloud.translate(batch.map((i) => ch.s[i]))
+      batch.forEach((i, j) => { en[i] = out[j] ?? ''; sents[i].en = en[i] })
+      status(`Getting the English… ${Math.round((100 * k) / todo.length)}%`)
+    }
+    ch.en = en
+    await putBook(bc.book)
+    if (cloud.libraryOn()) void packBook(bc.book).then((f) => cloud.libraryPut(bc.book, f)).catch(() => {})
+    if (location.hash === `#/book/${bc.book.id}/${n}` && readShowEn) await rerenderReader()
+  } catch (e) {
+    status(`No English yet: ${(e as Error).message}`)
+  } finally {
+    translating.delete(key)
+  }
+}
+
 async function renderChapter(id: string, n: number): Promise<void> {
   const [bc, meta] = await Promise.all([openBook(id), getMeta(id)])
   if (!bc || !meta || !bc.book.chapters[n]) { location.hash = `#/book/${id}`; return }
@@ -454,13 +486,17 @@ async function renderChapter(id: string, n: number): Promise<void> {
   const last = bc.book.chapters.length - 1
   app.innerHTML = `
   <main class="page reader">
-    <header class="study-top"><a class="close" href="#/book/${id}" aria-label="Back">←</a><b>${esc(bc.book.chapters[n].title)}</b>${viewBtns(false)}</header>
+    <header class="study-top"><a class="close" href="#/book/${id}" aria-label="Back">←</a><b>${esc(bc.book.chapters[n].title)}</b>${viewBtns()}</header>
     <p class="hint">Chapter ${n + 1} of ${last + 1}</p>
+    ${readShowEn && curSents.some((x) => !x.en) ? `<p class="hint" data-en-status>Getting the English…</p>` : ''}
     <section class="panel text" data-text="book">${textHtml(curSents)}</section>
     <div class="row">${n > 0 ? `<a class="btn" href="#/book/${id}/${n - 1}">← Previous</a>` : ''}${n < last ? `<a class="btn primary" href="#/book/${id}/${n + 1}">Next chapter →</a>` : ''}</div>
+    ${playerBar()}
     <div class="sheet" data-sheet hidden></div>
   </main>${nav('read')}`
+  readerShown(`b:${id}:${n}`)
   scrollTo(0, 0)
+  if (readShowEn && curSents.some((x) => !x.en)) void translateChapter(bc, n)
 }
 
 function wordsHtml(s: Sentence): string {
@@ -488,18 +524,77 @@ function paraStarts(ss: Sentence[]): boolean[] {
 /** Book view: the text as paragraphs. Tap a word for its meaning, between words for the sentence. */
 function proseHtml(ss: Sentence[]): string {
   const st = paraStarts(ss)
-  let html = '', en: string[] = []
-  const close = () => { html += '</p>' + (readShowEn && en.length ? `<p class="para-en">${esc(en.join(' '))}</p>` : '') }
+  let html = ''
   ss.forEach((x, i) => {
-    if (st[i]) { if (i) close(); html += '<p class="para">'; en = [] }
-    html += `<span class="ps" data-ps="${i}">${wordsHtml(x)}</span> `
-    if (x.en) en.push(x.en)
+    if (st[i]) html += `${i ? '</p>' : ''}<p class="para">`
+    html += `<span class="ps" data-ps="${i}">${wordsHtml(x)}</span>${readShowEn ? `<span class="ps-en">${esc(x.en)}</span>` : ' '}`
   })
-  close()
-  return `<div class="prose">${html}</div>`
+  return `<div class="prose${readShowEn ? ' with-en' : ''}">${html}</p></div>`
 }
 const textHtml = (ss: Sentence[]) => (readLines() ? ss.map(sentenceHtml).join('') : proseHtml(ss))
-const viewBtns = (en: boolean) => `<span class="btns">${en ? `<button class="undo ${readShowEn ? 'on' : ''}" data-act="read-en">English</button>` : ''}<button class="undo ${readLines() ? 'on' : ''}" data-act="read-view" aria-label="One sentence a row">Lines</button></span>`
+const viewBtns = () => `<span class="btns"><button class="undo ${readShowEn ? 'on' : ''}" data-act="read-en" aria-label="Show or hide the English">English</button><button class="undo ${readLines() ? 'on' : ''}" data-act="read-view" aria-label="One sentence a row">Lines</button></span>`
+
+// ---------- play the text: play, pause, continue, previous/next sentence, play from a sentence ----------
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6L18 18V6z"/></svg>',
+  next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>',
+}
+const player = { i: 0, on: false, gen: 0, page: '' }
+const playerBar = () => `<div class="player" data-player>
+  <button data-act="pl-prev" aria-label="Previous sentence">${ICON.prev}</button>
+  <button class="pl-main" data-act="pl-play" aria-label="Play">${ICON.play}</button>
+  <button data-act="pl-next" aria-label="Next sentence">${ICON.next}</button>
+  <span class="pl-pos" data-pl-pos></span>
+  <button class="pl-slow ${progress.settings.slowVoice ? 'on' : ''}" data-act="pl-slow">Slow</button></div>`
+/** A reader page was drawn: a new page starts at its first sentence; the same page keeps its place. */
+function readerShown(page: string): void {
+  if (player.page !== page) { plStop(); player.i = 0; player.page = page }
+  plMark()
+}
+function plMark(scroll = false): void {
+  document.querySelectorAll('.ps.cur,.sent.cur').forEach((e) => e.classList.remove('cur'))
+  const el = document.querySelector<HTMLElement>(`[data-ps="${player.i}"]`) ?? document.querySelector<HTMLElement>(`.text [data-sent="${player.i}"]`)
+  if (el && (player.on || player.i > 0)) el.classList.add('cur')
+  if (el && scroll) { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 170) el.scrollIntoView({ block: 'center', behavior: 'smooth' }) }
+  const btn = document.querySelector<HTMLElement>('.pl-main')
+  if (btn) { btn.innerHTML = player.on ? ICON.pause : ICON.play; btn.setAttribute('aria-label', player.on ? 'Pause' : 'Play') }
+  const pos = document.querySelector('[data-pl-pos]')
+  if (pos) pos.textContent = curSents.length ? `${player.i + 1} / ${curSents.length}` : ''
+}
+async function plRun(): Promise<void> {
+  const g = ++player.gen
+  player.on = true
+  while (player.on && g === player.gen && player.i < curSents.length) {
+    plMark(true)
+    await say(curSents[player.i].nl)
+    if (g !== player.gen) return
+    await new Promise((r) => setTimeout(r, 300))
+    if (g !== player.gen) return
+    if (player.i + 1 >= curSents.length) break
+    player.i++
+  }
+  if (g === player.gen) { player.on = false; plMark() }
+}
+function plStop(): void {
+  if (player.on) stopSpeech()
+  player.on = false
+  player.gen++
+  plMark()
+}
+function plGo(i: number): void {
+  player.i = Math.max(0, Math.min(curSents.length - 1, i))
+  if (player.on) void plRun()
+  else plMark(true)
+}
+/** Draw the reader page again (English or Lines switched), keeping the place on the page and in the player. */
+async function rerenderReader(): Promise<void> {
+  const y = scrollY, ch = location.hash.match(/^#\/book\/([^/]+)\/(\d+)/), tx = location.hash.match(/^#\/read\/(.+)/)
+  if (ch) await renderChapter(ch[1], Number(ch[2]))
+  else if (tx) renderText(decodeURIComponent(tx[1]))
+  scrollTo(0, y)
+}
 
 function sentenceHtml(s: Sentence, i: number): string {
   const html = wordsHtml(s)
@@ -515,11 +610,13 @@ function renderText(id: string): void {
   curSents = t.s
   app.innerHTML = `
   <main class="page reader">
-    <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(t.title)}</b>${viewBtns(true)}</header>
+    <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(t.title)}</b>${viewBtns()}</header>
     <section class="panel text" data-text="${t.id}">${textHtml(t.s)}</section>
-    <p class="hint">${esc(t.en)}. Tap a word for its meaning${readLines() ? '' : ', or the space between words for the whole sentence'}. Lines: one sentence a row, to practise.</p>
+    <p class="hint">${esc(t.en)}. Tap a word for its meaning${readLines() ? '' : ', or the space between words for the whole sentence (and to play from there)'}. Lines: one sentence a row, to practise.</p>
+    ${playerBar()}
     <div class="sheet" data-sheet hidden></div>
   </main>${nav('read')}`
+  readerShown(`t:${id}`)
 }
 
 function showWord(ref: string, form: string, si?: number): void {
@@ -550,17 +647,18 @@ function showWord(ref: string, form: string, si?: number): void {
 }
 
 /** The sentence in the sheet: hear it, practise it, its English (hidden until asked). */
-function sentenceBox(x: Sentence, whole: boolean): string {
+function sentenceBox(x: Sentence, whole: boolean, si?: number): string {
   return `<div class="sheet-sent">${whole ? `<p class="nl">${wordsHtml(x)}</p>` : `<p class="hint">In the sentence: <i>${esc(x.nl.length > 90 ? x.nl.slice(0, 88) + '…' : x.nl)}</i></p>`}
     <span class="sbtns">${badge(x.nl)}${x.en ? `<button class="entoggle" data-act="sheet-en" aria-label="English">EN</button>` : ''}${speakBtn(x.nl, 'Play sentence')}${micBtn(x.nl)}</span>
-    ${x.en ? `<p class="en" hidden>${esc(x.en)}</p>` : ''}</div>`
+    ${x.en ? `<p class="en" hidden>${esc(x.en)}</p>` : ''}
+    ${si !== undefined ? `<button class="btn small" data-act="play-from" data-si="${si}">${ICON.play.replace('<svg', '<svg class="inline"')} Play from here</button>` : ''}</div>`
 }
 
 function showSentence(si: number): void {
   const x = curSents[si]
   if (!x) return
   const sheet = document.querySelector<HTMLElement>('[data-sheet]')!
-  sheet.innerHTML = `<div class="sheet-in" data-sheet-si="${si}"><button class="close" data-act="sheet-close" aria-label="Close">✕</button>${sentenceBox(x, true)}</div>`
+  sheet.innerHTML = `<div class="sheet-in" data-sheet-si="${si}"><button class="close" data-act="sheet-close" aria-label="Close">✕</button>${sentenceBox(x, true, si)}</div>`
   sheet.hidden = false
 }
 
@@ -926,6 +1024,7 @@ function exportBackup(): void {
 function route(): void {
   const h = location.hash || '#/'
   session = null
+  if (player.on) plStop()
   if (h.startsWith('#/settings')) return renderSettings()
   if (h.startsWith('#/words')) return renderWords()
   if (h.startsWith('#/read/')) { readOpen.clear(); return renderText(decodeURIComponent(h.slice(7))) }
@@ -954,8 +1053,8 @@ app.addEventListener('click', async (ev) => {
     if (curSents[i]?.en) el.outerHTML = sentenceHtml(curSents[i], i)
     return
   }
-  if (el.dataset.say !== undefined) { ev.stopPropagation(); say(el.dataset.say); return }
-  if (el.dataset.mic !== undefined) { ev.stopPropagation(); return openMic(el) }
+  if (el.dataset.say !== undefined) { ev.stopPropagation(); if (player.on) plStop(); say(el.dataset.say); return }
+  if (el.dataset.mic !== undefined) { ev.stopPropagation(); if (player.on) plStop(); return openMic(el) }
   if (el.dataset.grade) return answer(Number(el.dataset.grade))
   if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; return renderWords() }
   if (el.dataset.wlevel) { wordLevel = el.dataset.wlevel; return renderWords() }
@@ -1017,17 +1116,26 @@ app.addEventListener('click', async (ev) => {
       return rerenderSettings()
     case 'read-en': {
       readShowEn = !readShowEn
+      readShowEn ? localStorage.setItem('dutch.readEn', '1') : localStorage.removeItem('dutch.readEn')
       readOpen.clear()
-      return renderText(document.querySelector<HTMLElement>('[data-text]')!.dataset.text!)
+      return rerenderReader()
     }
     case 'read-view': {
       readLines() ? localStorage.removeItem('dutch.readView') : localStorage.setItem('dutch.readView', 'lines')
-      const y = scrollY, ch = location.hash.match(/^#\/book\/([^/]+)\/(\d+)/)
-      if (ch) await renderChapter(ch[1], Number(ch[2]))
-      else route()
-      scrollTo(0, y)
-      return
+      return rerenderReader()
     }
+    case 'pl-play': return player.on ? plStop() : void plRun()
+    case 'pl-prev': return plGo(player.i - 1)
+    case 'pl-next': return plGo(player.i + 1)
+    case 'pl-slow':
+      progress.settings.slowVoice = !progress.settings.slowVoice
+      progress.settingsAt = Date.now(); save(progress)
+      el.classList.toggle('on', progress.settings.slowVoice)
+      return
+    case 'play-from':
+      document.querySelector<HTMLElement>('[data-sheet]')!.hidden = true
+      player.i = Number(el.dataset.si)
+      return void plRun()
     case 'sheet-en': {
       el.classList.toggle('on')
       const en = el.closest('.sheet-sent')?.querySelector<HTMLElement>('.en')

@@ -146,3 +146,16 @@ export async function libraryDelete(id: string): Promise<void> {
   const { error } = await c.from('books').delete().eq('id', id)
   if (error) throw new Error(error.message)
 }
+
+/** Dutch sentences to English through our server function (Azure Translator; the key stays on the server). */
+export async function translate(texts: string[]): Promise<string[]> {
+  const { data } = await (await sb()).auth.getSession()
+  if (!data.session) throw new Error('Sign in (Settings) to get English for books.')
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/translate`, {
+    method: 'POST', body: JSON.stringify({ texts }),
+    headers: { Authorization: `Bearer ${data.session.access_token}`, apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+  })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(j.error ?? `Translation failed (${r.status}).`)
+  return j.en as string[]
+}

@@ -68,6 +68,9 @@ export function voiceName(): string | null {
   return voice ? `${voice.name} (${voice.lang})` : null
 }
 
+/** Stops whatever is playing. */
+export function stopSpeech(): void { stop() }
+
 function stop(): void {
   playing?.pause()
   playing = null

@@ -23,3 +23,11 @@ Cost: the free tier (F0) gives 500,000 characters a month; the whole A1 pack is 
 3. Listens to a sample, runs the tests (`node tests/audio.mjs`), deploys.
 
 New words later: run the same script; it only makes the new ones and removes unused files.
+
+## Translator (English for books)
+The English under book sentences comes from Azure Translator through the Edge Function `translate`
+(`supabase/functions/translate`). It needs its own key: Azure portal > Create a resource > Translator,
+pricing tier Free F0 (2 million characters a month). Put its key and region in `.azure_key` as
+`TRANSLATOR_KEY=...` and `TRANSLATOR_REGION=...`, then set them as function secrets
+(`npx -y supabase secrets set --env-file <file with the two lines> --yes`, delete that file after).
+Each chapter is translated once and kept with the book (and in the library).
