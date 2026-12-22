@@ -1,0 +1,47 @@
+// Merge progress from two devices (this phone and the cloud copy) so that every review counts once.
+// Cards: the one reviewed last wins. Review log: union. Day counters: the larger. Settings: the last changed.
+// After 'Delete all progress' (resetAt), the side with the newer reset wins outright.
+import type { DayStats, Progress, StoredCard } from './types'
+
+const t = (c: StoredCard) => (c.fsrs.lastReviewAt ? new Date(c.fsrs.lastReviewAt).getTime() : 0)
+const reps = (c: StoredCard) => Number(c.fsrs.reps ?? 0)
+
+export function mergeProgress(local: Progress, remote: Progress | null): Progress {
+  if (!remote) return local
+  const ra = local.resetAt ?? 0, rb = remote.resetAt ?? 0
+  if (ra !== rb) return ra > rb ? local : remote
+
+  const cards: Record<string, StoredCard> = { ...remote.cards }
+  for (const [k, c] of Object.entries(local.cards)) {
+    const o = cards[k]
+    if (!o || t(c) > t(o) || (t(c) === t(o) && reps(c) >= reps(o))) cards[k] = c
+  }
+  const seen = new Set<string>()
+  const log = [...local.log, ...remote.log].filter((l) => { const k = `${l.t}|${l.key}`; if (seen.has(k)) return false; seen.add(k); return true }).sort((a, b) => a.t - b.t)
+
+  const days: Record<string, DayStats> = { ...remote.days }
+  for (const [k, d] of Object.entries(local.days)) {
+    const o = days[k]
+    days[k] = o ? { newSeen: Math.max(d.newSeen, o.newSeen), reverseSeen: Math.max(d.reverseSeen, o.reverseSeen), reviews: Math.max(d.reviews, o.reviews), extraNew: Math.max(d.extraNew, o.extraNew) } : d
+  }
+
+  const sk = (e: [string, boolean, number?], i: number) => (e[2] ? `${e[2]}|${e[0]}` : `old${i}|${e[0]}`)
+  const sp = new Map<string, [string, boolean, number?]>()
+  for (const list of [remote.speech ?? [], local.speech ?? []]) list.forEach((e, i) => sp.set(sk(e, i), e))
+  const speech = [...sp.values()].sort((a, b) => (a[2] ?? 0) - (b[2] ?? 0)).slice(-5000)
+  const ss = new Map<string, [string, number, number]>()
+  for (const e of [...(remote.soundScores ?? []), ...(local.soundScores ?? [])]) ss.set(`${e[2]}|${e[0]}|${e[1]}`, e)
+
+  const newerSettings = (local.settingsAt ?? 0) >= (remote.settingsAt ?? 0) ? local : remote
+  return {
+    ...remote, ...local,
+    cards, log, days,
+    settings: newerSettings.settings, settingsAt: newerSettings.settingsAt,
+    settingsVersion: Math.max(local.settingsVersion ?? 1, remote.settingsVersion ?? 1),
+    flags: { ...remote.flags, ...local.flags },
+    queued: [...new Set([...(local.queued ?? []), ...(remote.queued ?? [])])],
+    speech,
+    soundScores: [...ss.values()].sort((a, b) => a[2] - b[2]).slice(-5000),
+    spoken: { ...remote.spoken, ...local.spoken },
+  }
+}

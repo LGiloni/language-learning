@@ -199,6 +199,7 @@ svg.inline { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.15e
 .study ~ .practice, body:has(.study) .practice { bottom: 12px; }
 .ptarget { margin: 0; font-size: 1.4rem; font-weight: 600; line-height: 1.4; }
 .ptarget .hit { color: var(--good); }
+.ptarget .near { color: var(--hard); text-decoration: underline dotted; text-underline-offset: 4px; }
 .ptarget .miss { color: var(--again); text-decoration: underline wavy; text-underline-offset: 4px; }
 .pscore { margin: 0; font-size: 1.6rem; font-weight: 800; display: flex; flex-direction: column; }
 .pscore small { font-size: 0.85rem; font-weight: 400; color: var(--muted); }

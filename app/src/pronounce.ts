@@ -2,12 +2,22 @@
 // and, where the browser has speech recognition (Chrome on Android, Edge; needs internet), check which words it understood.
 // The practice sheet lives outside #app, so it stays open over the study card or the reader.
 
+import { type Capture, recordUntilQuiet } from './wav'
+
 type Rec = { start(): void; stop(): void; abort(): void; lang: string; interimResults: boolean; maxAlternatives: number; continuous: boolean
   onresult: ((e: any) => void) | null; onerror: ((e: any) => void) | null; onend: (() => void) | null }
 
 const W = window as any
 export const canRecord = () => !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined'
-export const canCheck = () => !!(W.SpeechRecognition || W.webkitSpeechRecognition)
+
+// Azure scoring (signed in and approved, online): grades each word and sound instead of only 'heard or not'.
+export type AzureWord = { word: string; accuracy: number; error: string; sounds: number[] }
+export type AzureResult = { status: string; heard: string; score?: number; accuracy?: number; fluency?: number; completeness?: number; words: AzureWord[] }
+type Scorer = { ready: () => boolean; score: (text: string, wav: Blob) => Promise<AzureResult> }
+let scorer: Scorer | null = null
+export function setScorer(s: Scorer | null): void { scorer = s }
+export const azureOn = () => !!scorer?.ready() && canRecord() && typeof AudioContext !== 'undefined'
+export const canCheck = () => !!(W.SpeechRecognition || W.webkitSpeechRecognition) || azureOn()
 
 const MIC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>`
 const escH = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
@@ -31,16 +41,23 @@ export function words(s: string): string[] {
     .flatMap((w) => (/^\d+$/.test(w) ? numberWords(Number(w)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(' ') : [w]))
 }
 
-/** Which words of the target were heard, in order (longest common subsequence). */
-export function matchWords(target: string, heard: string): { ok: boolean[]; score: number } {
-  const a = words(target), b = words(heard)
+/** Pairs [i, j] where a[i] = b[j], in order (longest common subsequence). */
+function lcsPairs(a: string[], b: string[]): [number, number][] {
   const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0))
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
     L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1])
-  const ok = new Array(a.length).fill(false)
+  const out: [number, number][] = []
   for (let i = 0, j = 0; i < a.length && j < b.length;) {
-    if (a[i] === b[j]) { ok[i] = true; i++; j++ } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++
+    if (a[i] === b[j]) { out.push([i, j]); i++; j++ } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++
   }
+  return out
+}
+
+/** Which words of the target were heard, in order. */
+export function matchWords(target: string, heard: string): { ok: boolean[]; score: number } {
+  const a = words(target), b = words(heard)
+  const ok = new Array(a.length).fill(false)
+  for (const [i] of lcsPairs(a, b)) ok[i] = true
   const extra = b.length - ok.filter(Boolean).length // words heard that are not in the target
   const score = a.length ? Math.max(0, Math.round((100 * ok.filter(Boolean).length) / (a.length + Math.max(0, extra) * 0.5))) : 0
   return { ok, score }
@@ -70,15 +87,18 @@ async function startRecording(): Promise<void> {
 // small pauses between them (restarting when the phone stops on its own) until the last word is heard,
 // or after a few seconds of silence.
 let rec: Rec | null = null
-type Best = { heard: string; ok: boolean[]; score: number }
-let session: { finals: string; interim: string; single: Best | null; lastAt: number; startedAt: number; stopped: boolean; timer: number } | null = null
+type Best = { heard: string; ok: boolean[]; score: number; acc?: (number | null)[]; detail?: string; az?: AzureWord[] }
+type Listen = { finals: string; interim: string; single: Best | null; lastAt: number; startedAt: number; stopped: boolean; timer: number; azure: boolean }
+let session: Listen | null = null
+let scoring = false
 const SILENCE_MS = 3000, NOTHING_MS = 8000, MAX_MS = 90000
 const isMulti = () => (state.text.match(/[.!?…]+["'”’]?(\s|$)/g) ?? []).length > 1
 
 function listen(): void {
   state.heard = null
   state.error = ''
-  session = { finals: '', interim: '', single: null, lastAt: Date.now(), startedAt: Date.now(), stopped: false, timer: 0 }
+  session = { finals: '', interim: '', single: null, lastAt: Date.now(), startedAt: Date.now(), stopped: false, timer: 0, azure: azureOn() }
+  if (session.azure) { void listenAzure(session); return }
   startRec()
   session.timer = window.setInterval(() => {
     const s = session
@@ -143,7 +163,53 @@ function stopListening(): void {
   if (!s) return
   s.stopped = true
   if (rec) rec.stop()
-  else finish()
+  else if (!s.azure) finish() // Azure: the recorder sees 'stopped' and sends what it has
+}
+
+// Azure: record until a pause, send the recording, colour each word by how close it was.
+async function listenAzure(s: Listen): Promise<void> {
+  const text = state.text
+  let cap: Capture
+  try {
+    cap = await recordUntilQuiet({ quietMs: isMulti() ? 2500 : 1300, nothingMs: NOTHING_MS, maxMs: 55000, stopped: () => s.stopped || session !== s })
+  } catch {
+    state.error = 'Microphone not allowed. Allow it in the browser settings.'
+    if (session === s) session = null
+    auto = false
+    return render()
+  }
+  if (session !== s) return // closed or paused
+  if (cap.wav) {
+    if (mine) URL.revokeObjectURL(mine)
+    mine = URL.createObjectURL(cap.wav) // 'Play mine' works after a check too
+    scoring = true
+    render()
+    try {
+      const r = await scorer!.score(text, cap.wav)
+      if (r.status === 'Success' && r.words.length) s.single = alignAzure(text, r)
+      else state.error = 'Could not make out the words. Try again, a bit closer.'
+    } catch (e) {
+      state.error = (e as Error).message || 'Scoring failed.'
+    }
+    scoring = false
+  }
+  if (session === s) finish()
+}
+
+function alignAzure(target: string, r: AzureResult): Best {
+  const a = words(target)
+  const ref = r.words.filter((w) => w.error !== 'Insertion')
+  const ok: boolean[] = new Array(a.length).fill(false), acc: (number | null)[] = new Array(a.length).fill(null)
+  for (const [i, j] of lcsPairs(a, ref.map((w) => words(w.word).join('')))) {
+    const w = ref[j]
+    if (w.error === 'Omission') continue
+    acc[i] = Math.round(w.accuracy)
+    ok[i] = w.accuracy >= 60
+  }
+  const got = acc.filter((x): x is number => x !== null)
+  const score = Math.round(r.score ?? (got.reduce((n, x) => n + x, 0) / Math.max(1, a.length)))
+  const pct = (x?: number) => (x === undefined ? '' : String(Math.round(x)))
+  return { heard: r.heard, ok, acc, score, az: r.words, detail: r.accuracy === undefined ? '' : `Sounds ${pct(r.accuracy)} · Flow ${pct(r.fluency)} · Complete ${pct(r.completeness)}` }
 }
 
 function finish(): void {
@@ -155,7 +221,7 @@ function finish(): void {
   const best: Best | null = s.single ?? (said ? { heard: said, ...matchWords(state.text, said) } : null)
   if (best) {
     state.heard = best
-    onCheck(state.text, words(state.text), best.ok, best.score)
+    onCheck(state.text, words(state.text), best.ok, best.score, best.acc ? { acc: best.acc, words: best.az ?? [] } : undefined)
   } else if (!state.error) state.error = 'Heard nothing. Try again, a bit closer.'
   if (auto && (!best || state.error)) auto = false // hands-free pauses when nothing was heard
   render()
@@ -166,12 +232,12 @@ function finish(): void {
 }
 
 // ---------- the practice sheet ----------
-const state: { text: string; heard: { heard: string; ok: boolean[]; score: number } | null; error: string } = { text: '', heard: null, error: '' }
+const state: { text: string; heard: Best | null; error: string } = { text: '', heard: null, error: '' }
 let playModel: (t: string) => Promise<void> = async () => {}
 let next: { label: string; go: () => void } | null = null
 let auto = false // hands-free: listen as soon as the text shows, go on by itself
 let autoWanted = false // paused hands-free, so offer to turn it back on
-let onCheck: (target: string, words: string[], ok: boolean[], score: number) => void = () => {}
+let onCheck: (target: string, words: string[], ok: boolean[], score: number, azure?: { acc: (number | null)[]; words: AzureWord[] }) => void = () => {}
 /** Called after every speech check, to keep score per sound. */
 export function onCheckResult(cb: typeof onCheck): void { onCheck = cb }
 let el: HTMLDivElement | null = null
@@ -203,6 +269,7 @@ function closePractice(keepAuto = false): void {
   if (session) { clearInterval(session.timer); session = null }
   rec?.abort()
   rec = null
+  scoring = false
   if (!keepAuto) auto = false
   if (el) el.hidden = true
 }
@@ -213,29 +280,32 @@ function targetHtml(): string {
   let i = 0
   return toks.map((t) => {
     if (!words(t).length) return escH(t)
-    const n = words(t).length, ok = state.heard!.ok.slice(i, i + n).every(Boolean); i += n
-    return `<span class="${ok ? 'hit' : 'miss'}">${escH(t)}</span>`
+    const n = words(t).length, ok = state.heard!.ok.slice(i, i + n).every(Boolean)
+    const acc = state.heard!.acc?.slice(i, i + n).filter((x): x is number => x !== null) ?? []
+    i += n
+    const cls = !ok ? 'miss' : acc.length && Math.min(...acc) < 80 ? 'near' : 'hit'
+    return `<span class="${cls}"${acc.length ? ` title="${Math.min(...acc)}%"` : ''}>${escH(t)}</span>`
   }).join('')
 }
 
 function render(): void {
   if (!el) return
-  const recording = !!recorder, listening = !!session
+  const recording = !!recorder, listening = !!session, az = azureOn()
   const h = state.heard
   el.innerHTML = `<div class="sheet-in">
     <button class="close" data-p="close" aria-label="Close">✕</button>
     <p class="hint">${auto ? (listening ? 'Hands-free: listening… read it out loud' : 'Hands-free') : 'Say it out loud'}</p>
     <p class="ptarget">${targetHtml()}</p>
-    ${h ? `<p class="pscore ${h.score >= 80 ? 'good' : h.score >= 50 ? 'mid' : 'low'}">${h.score}%<small>It heard: “${escH(h.heard)}”</small></p>` : ''}
+    ${h ? `<p class="pscore ${h.score >= 80 ? 'good' : h.score >= 50 ? 'mid' : 'low'}">${h.score}%<small>It heard: “${escH(h.heard)}”</small>${h.detail ? `<small>${escH(h.detail)}</small>` : ''}</p>` : ''}
     ${state.error ? `<p class="perr">${escH(state.error)}</p>` : ''}
     <div class="row">
       <button class="btn" data-p="model">Listen</button>
       ${canRecord() ? `<button class="btn ${recording ? 'rec' : 'primary'}" data-p="rec" ${listening ? 'disabled' : ''}>${recording ? 'Stop' : mine ? 'Record again' : 'Record me'}</button>` : ''}
     </div>
     ${mine && !recording ? `<div class="row"><button class="btn" data-p="mine">Play mine</button><button class="btn" data-p="both">Dutch, then mine</button></div>` : ''}
-    ${canCheck() ? `<button class="btn ${listening ? 'rec' : ''}" data-p="check" ${recording ? 'disabled' : ''}>${listening ? 'Listening… speak now' : 'Check me (needs internet)'}</button>` : ''}
+    ${canCheck() ? `<button class="btn ${listening ? 'rec' : ''}" data-p="check" ${recording ? 'disabled' : ''}>${scoring ? 'Scoring…' : listening ? (az ? 'Listening… stops after a pause' : 'Listening… speak now') : 'Check me (needs internet)'}</button>` : ''}
     ${next ? `<div class="row">${auto ? '<button class="btn" data-p="pause">Pause</button>' : next && canCheck() && autoWanted ? '<button class="btn" data-p="resume">Hands-free on</button>' : ''}<button class="btn primary" data-p="next">${escH(next.label)}</button></div>` : ''}
-    <p class="hint small">${canCheck() ? 'The check shows which words a speech recogniser understood. It does not grade your accent.' : 'Compare your recording with the Dutch voice.'}</p>
+    <p class="hint small">${az ? 'Scored per word and sound: green is close to a native speaker, orange is a bit off, red is missed or wrong.' : canCheck() ? 'The check shows which words a speech recogniser understood. It does not grade your accent.' : 'Compare your recording with the Dutch voice.'}</p>
   </div>`
 }
 
@@ -269,6 +339,7 @@ async function onClick(ev: Event): Promise<void> {
       try { await startRecording() } catch { state.error = 'Microphone not allowed. Allow it in the browser settings.' }
       return render()
     case 'check':
+      if (scoring) return
       if (session) { stopListening(); return }
       try { listen() } catch { state.error = 'Speech check is not available here.' }
       return render()

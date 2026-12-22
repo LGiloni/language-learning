@@ -83,7 +83,7 @@ export function soundsIn(word: string): string[] {
   return [...out]
 }
 
-export type SpeechLog = [string, boolean][] // checked words: [word, understood]
+export type SpeechLog = [string, boolean, number?][] // checked words: [word, understood, time]
 
 /** Per sound: words checked and how many were understood. */
 export function soundStats(log: SpeechLog): Map<string, { ok: number; n: number }> {
@@ -93,5 +93,64 @@ export function soundStats(log: SpeechLog): Map<string, { ok: number; n: number 
     v.n++; if (ok) v.ok++
     m.set(s, v)
   }
+  return m
+}
+
+// ---------- Azure per-sound scores ----------
+// Azure scores every phoneme of a word but, for Dutch, does not name them. We split the spelling into units
+// that are one phoneme each (sch = 2, ng = 1, ij = 1, aai = 2, double consonants = 1...) and name them with
+// our sound ids. If our count matches Azure's, each score goes to its sound; otherwise the word score is used.
+const UNITS: [RegExp, (string | null)[]][] = [
+  [/^sch/, ['sch', 'sch']], [/^(eeuw|ieuw)/, ['eeuw', 'eeuw']], [/^(aai|ooi|oei)/, ['aai', 'aai']],
+  [/^lijk/, [null, 'schwa', null]], [/^(tje|sje)/, ['tje', 'tje', 'schwa']],
+  [/^(ij|ei)/, ['ij']], [/^ui/, ['ui']], [/^eu/, ['eu']], [/^oe/, ['oe']], [/^(ou|au)w?/, ['ou']], [/^ie/, ['ie']],
+  [/^aa/, ['aa']], [/^ee/, ['ee']], [/^oo/, ['oo']], [/^uu/, ['uu']],
+  [/^ch/, ['g']], [/^ng/, [null]], [/^qu/, [null, 'w']], [/^x/, [null, null]],
+]
+const SINGLE: Record<string, [string, string]> = { a: ['aa', 'a'], e: ['ee', 'e'], o: ['oo', 'o'], u: ['uu', 'u'], i: ['ie', 'i'] }
+
+/** The sound id of each phoneme of a word, as far as our spelling rules can tell (null: a plain consonant). */
+export function phonemeSounds(word: string): (string | null)[] {
+  const w = word.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '')
+  if (WEAK.has(w)) return w.split('').map((ch) => (/[aeiou]/.test(ch) ? 'schwa' : null))
+  const stem = w.replace(/^(ge|be|ver|te)(?=..)/, '')
+  const prefix = w.length - stem.length
+  const out: (string | null)[] = []
+  for (let i = 0; i < w.length;) {
+    const rest = w.slice(i)
+    const u = UNITS.find(([re]) => re.test(rest))
+    if (u) { out.push(...u[1]); i += rest.match(u[0])![0].length; continue }
+    const ch = w[i], nx = w[i + 1] ?? ''
+    if (SINGLE[ch]) {
+      const open = nx === '' ? ch !== 'e' : /[bcdfghjklmnpqrstvwxz]/.test(nx) && /[aeiouy]/.test(w[i + 2] ?? '')
+      const multi = vowelGroups(w) > 1
+      if (ch === 'e' && multi && rest === 'en') out.push('en')
+      else if ((ch === 'e' && (i < prefix || (multi && /^e[lrm]?$/.test(rest)))) || (ch === 'i' && multi && rest === 'ig')) out.push('schwa') // weak endings: -e, -er, -el, -ig
+      else out.push(open ? SINGLE[ch][0] : SINGLE[ch][1])
+      i++; continue
+    }
+    if (ch === nx) { i++; continue } // double consonant: one sound
+    out.push(ch === 'r' ? 'r' : ch === 'w' ? 'w' : ch === 'v' || ch === 'z' ? 'vz' : ch === 'g' ? 'g' : /[db]/.test(ch) && i === w.length - 1 ? 'dev' : null)
+    i++
+  }
+  return out
+}
+
+/** Per-sound scores from one Azure word result: [sound id, score] (sounds of the word get the word score if the counts differ). */
+export function soundScoresOf(word: string, wordScore: number, phonemes: number[]): [string, number][] {
+  const ids = phonemeSounds(word)
+  const sums = new Map<string, number[]>()
+  if (phonemes.length && ids.length === phonemes.length) ids.forEach((id, i) => { if (id) sums.set(id, [...(sums.get(id) ?? []), phonemes[i]]) })
+  else for (const id of soundsIn(word)) sums.set(id, [wordScore])
+  return [...sums].map(([id, v]) => [id, Math.round(v.reduce((a, b) => a + b, 0) / v.length)])
+}
+
+/** Per sound: a 0..100 level and how many words it is based on. Azure scores (when there are 5+) beat the rough estimate. */
+export function soundLevels(log: SpeechLog, azure: [string, number, number][] = []): Map<string, { p: number; n: number; azure: boolean }> {
+  const m = new Map<string, { p: number; n: number; azure: boolean }>()
+  for (const [id, v] of soundStats(log)) m.set(id, { p: Math.round((100 * v.ok) / v.n), n: v.n, azure: false })
+  const az = new Map<string, number[]>()
+  for (const [id, s] of azure) az.set(id, [...(az.get(id) ?? []), s])
+  for (const [id, v] of az) if (v.length >= 5) { const last = v.slice(-30); m.set(id, { p: Math.round(last.reduce((a, b) => a + b, 0) / last.length), n: v.length, azure: true }) }
   return m
 }

@@ -57,7 +57,7 @@ await page.evaluate(() => (window.__played = []))
 await page.click('[data-p=both]')
 await page.waitForFunction(() => window.__played.length >= 2, null, { timeout: 8000 })
 let played = await page.evaluate(() => window.__played)
-check(played[0].startsWith('voice:') && played[1].startsWith('blob:'), `"Dutch, then mine" plays the voice, then the recording`)
+check((played[0].startsWith('voice:') || played[0].includes('/audio/')) && played[1].startsWith('blob:'), `"Dutch, then mine" plays the voice, then the recording`)
 
 // speech check: the word is heard
 await page.evaluate((w) => (window.__heard = [w.replace(/^(de|het) /, '')]), word)

@@ -97,7 +97,13 @@ export interface Progress {
   /** words picked in the reader with 'Study this word next': they come first among new words */
   queued?: string[]
   /** every word a speech check heard or missed: [word, understood], for the sound scores */
-  speech?: [string, boolean][]
+  speech?: [string, boolean, number?][] // [word, understood, time]
+  /** Azure scores per sound: [sound id, 0..100, time] */
+  soundScores?: [string, number, number][]
+  /** when 'Delete all progress' was used (sync: the newer reset wins) */
+  resetAt?: number
+  /** when a setting last changed (sync: the newer settings win) */
+  settingsAt?: number
   /** last speech-check score (0..100) per sentence */
   spoken?: Record<string, number>
 }

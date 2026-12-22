@@ -4,11 +4,13 @@ import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
 import { initSpeech, recordedCount, speak, voiceName } from './speech'
-import { canCheck, micBtn as mic, onCheckResult, openPractice, practiceOpen, words as spokenWords } from './pronounce'
-import { lessonOf, SOUND_BY_ID, SOUND_NAME, SOUNDS, soundsIn, soundStats } from './sounds'
+import { azureOn, canCheck, micBtn as mic, onCheckResult, openPractice, practiceOpen, setScorer, words as spokenWords } from './pronounce'
+import { lessonOf, SOUND_BY_ID, SOUND_NAME, SOUNDS, soundLevels, soundScoresOf, soundsIn } from './sounds'
+import * as cloud from './cloud'
+import { mergeProgress } from './merge'
 import { type Book, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, putMeta, readBookFile, saveBook, setPack } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
-import { day, defaultSettings, load, reset, restore, save, STEPS_RE } from './store'
+import { day, defaultSettings, load, onSave, reset, restore, save, STEPS_RE } from './store'
 import type { Entry, Progress, Settings, StoredCard } from './types'
 
 const entries = (pack as Entry[]).slice().sort((a, b) => a.order - b.order)
@@ -499,27 +501,38 @@ function hasSound(w: string, id: string): boolean {
 }
 
 let aloudParts: string[] | null = null // the sentences in the paragraph being read aloud
-onCheckResult((target, ws, ok, score) => {
-  progress.speech = [...(progress.speech ?? []), ...ws.map((w, i) => [w, ok[i]] as [string, boolean])].slice(-5000)
+onCheckResult((target, ws, ok, score, azure) => {
+  const tm = Date.now()
+  progress.speech = [...(progress.speech ?? []), ...ws.map((w, i) => [w, ok[i], tm] as [string, boolean, number])].slice(-5000)
+  if (azure) { // Azure: a score per sound of each word said
+    const add = azure.words.filter((w) => w.error !== 'Omission' && w.error !== 'Insertion')
+      .flatMap((w) => soundScoresOf(w.word, w.accuracy, w.sounds).map(([id, sc]) => [id, sc, tm] as [string, number, number]))
+    progress.soundScores = [...(progress.soundScores ?? []), ...add].slice(-5000)
+  }
   const spoken = (progress.spoken ??= {})
   if (aloudParts && aloudParts.length > 1 && aloudParts.join(' ') === target) {
     let i = 0 // each sentence of the paragraph gets its own score
     for (const s of aloudParts) {
-      const n = spokenWords(s).length, hit = ok.slice(i, i + n).filter(Boolean).length
-      spoken[s] = Math.round((100 * hit) / Math.max(1, n)); i += n
+      const n = spokenWords(s).length
+      spoken[s] = azure
+        ? Math.round(azure.acc.slice(i, i + n).reduce<number>((a, x) => a + (x ?? 0), 0) / Math.max(1, n))
+        : Math.round((100 * ok.slice(i, i + n).filter(Boolean).length) / Math.max(1, n))
+      i += n
     }
   } else spoken[target] = score
   save(progress)
   if (location.hash.startsWith('#/speak')) route() // show the new score behind the practice sheet
 })
 
-function myScore(id: string): string {
-  const st = soundStats(progress.speech ?? []).get(id)
-  return st && st.n >= 3 ? `<span class="score ${scoreCls((100 * st.ok) / st.n)}">${Math.round((100 * st.ok) / st.n)}%</span>` : ''
+const levels = () => soundLevels(progress.speech ?? [], progress.soundScores ?? [])
+function myScore(id: string, lv = levels()): string {
+  const st = lv.get(id)
+  return st && st.n >= 3 ? `<span class="score ${scoreCls(st.p)}">${st.p}%</span>` : ''
 }
 
 function renderSpeak(): void {
-  const stats = [...soundStats(progress.speech ?? [])].filter(([, v]) => v.n >= 5).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n)
+  const lv = levels()
+  const stats = [...lv].filter(([, v]) => v.n >= 5).sort((a, b) => a[1].p - b[1].p)
   const groups = [...new Set(SOUNDS.map((s) => s.group))]
   app.innerHTML = `
   <main class="page">
@@ -527,19 +540,21 @@ function renderSpeak(): void {
     ${canCheck() ? '' : '<p class="hint warn">This browser has no speech check, so there are no scores here. Recording yourself and comparing still works. For scores, open the app in Chrome.</p>'}
     <h2 class="group">My sounds</h2>
     <section class="panel" data-mysounds>${stats.length
-      ? stats.slice(0, 8).map(([id, v]) => { const p = Math.round((100 * v.ok) / v.n); return `<a class="srow" href="#/speak/sound/${lessonOf(id)}"><b>${esc(SOUND_NAME[id] ?? id)}</b>
-          <span class="sbar"><i class="${scoreCls(p)}" style="width:${p}%"></i></span><span class="pill">${p}% · ${v.n} words</span></a>` }).join('')
+      ? stats.slice(0, 8).map(([id, v]) => { const p = v.p; return `<a class="srow" href="#/speak/sound/${lessonOf(id)}"><b>${esc(SOUND_NAME[id] ?? id)}</b>
+          <span class="sbar"><i class="${scoreCls(p)}" style="width:${p}%"></i></span><span class="pill">${p}% · ${v.n} ${v.azure ? 'scores' : 'words'}</span></a>` }).join('')
         + '<p class="hint">Weakest first. Tap one to practise it.</p>'
       : '<p class="hint">Use "Check me" a few times, here or in Read. Your weakest sounds then show up here.</p>'}</section>
     ${groups.map((g) => `<h2 class="group">${esc(g)}</h2><section class="panel tlist">${SOUNDS.filter((s) => s.group === g).map((s) =>
-      `<a class="trow" href="#/speak/sound/${s.id}"><span class="ttext"><b>${esc(s.name)}</b><span>${esc(s.tip.split(':').pop()!.trim().replace(/\.$/, ''))}</span></span>${myScore(s.id)}</a>`).join('')}</section>`).join('')}
+      `<a class="trow" href="#/speak/sound/${s.id}"><span class="ttext"><b>${esc(s.name)}</b><span>${esc(s.tip.split(':').pop()!.trim().replace(/\.$/, ''))}</span></span>${myScore(s.id, lv)}</a>`).join('')}</section>`).join('')}
     <h2 class="group">Read aloud</h2>
     <section class="panel tlist">${TEXTS.map((t) => {
       const done = t.s.filter((s) => progress.spoken?.[s.nl] !== undefined)
       const avg = done.length ? Math.round(done.reduce((n, s) => n + progress.spoken![s.nl], 0) / done.length) : null
       return `<a class="trow" href="#/speak/read/${t.id}"><span class="ttext"><b>${esc(t.title)}</b><span>${done.length} of ${t.s.length} sentences said</span></span>${avg === null ? '' : `<span class="score ${scoreCls(avg)}">${avg}%</span>`}</a>`
     }).join('')}</section>
-    <p class="hint">How scores work: your phone's speech recognition writes down what it heard. A word it missed counts against the sounds in that word. It is rough, but over many words it shows which sounds need work.</p>
+    <p class="hint">${azureOn()
+      ? 'How scores work: Azure grades each sound you say against a native speaker. Sounds with 5 or more scores use those; the others use the rough estimate (a word the recogniser missed counts against its sounds).'
+      : "How scores work: your phone's speech recognition writes down what it heard. A word it missed counts against the sounds in that word. It is rough, but over many words it shows which sounds need work. Signed in (Settings), Azure grades each sound instead."}</p>
   </main>${nav('speak')}`
 }
 
@@ -559,7 +574,7 @@ function renderSound(id: string): void {
   const ids = [id, ...(s.also ?? [])]
   app.innerHTML = `
   <main class="page">
-    <header class="study-top"><a class="close" href="#/speak" aria-label="Back">←</a><b>${esc(s.name)}</b><span>${ids.map(myScore).join(' ')}</span></header>
+    <header class="study-top"><a class="close" href="#/speak" aria-label="Back">←</a><b>${esc(s.name)}</b><span>${ids.map((id) => myScore(id)).join(' ')}</span></header>
     <section class="panel"><p class="tip">${esc(s.tip)}</p></section>
     ${s.pairs.length ? `<h2 class="group">Pairs: hear the difference</h2><section class="panel tlist">${s.pairs.map(([a, ae, b, be]) => `${practiceRow(a, ae)}${practiceRow(b, be)}`).join('<hr>')}</section>` : ''}
     <h2 class="group">Words</h2>
@@ -669,14 +684,91 @@ function renderSettings(): void {
       ${toggle('practiceMic', 'Mic on study cards', 'Practise saying words while you study. Read and Speak always have the mic.')}
       <p class="hint" data-test="voice">${recordedCount() ? `Voice: recorded Dutch voice for all ${recordedCount()} words and sentences, also offline.` : `Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}`}</p>
       <button class="btn" data-say="Hoe gaat het met je?">Test the voice</button>`)}
+    ${cloud.configured() ? section('Account and sync', accountHtml(), cloud.signedIn() && cloud.isApproved() === false) : ''}
     ${section('Backup', `
-      <p class="hint">Your progress is saved on this device only. Download a backup now and then, and to move to a new phone.</p>
+      <p class="hint">${cloud.signedIn() && cloud.isApproved() ? 'Your progress is synced to your account. A backup file is still a good extra copy.' : 'Your progress is saved on this device only. Download a backup now and then, and to move to a new phone.'}</p>
       <button class="btn" data-act="export">Download backup</button>
       <label class="btn file">Restore from backup<input type="file" accept="application/json,.json" data-import hidden></label>
       <button class="btn" data-act="defaults">Reset settings to default</button>
       <button class="btn danger" data-act="reset">Delete all progress</button>`)}
   </main>${nav('settings')}`
 }
+
+let loginEmail = '', linkSent = false
+function accountHtml(): string {
+  if (!cloud.signedIn()) return `
+    <p class="hint">Sign in to keep your progress on all your devices and to get sound-by-sound pronunciation scores.</p>
+    <label class="item"><b>Email</b><input type="email" data-login-email value="${esc(loginEmail)}" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+    <button class="btn primary" data-act="cloud-link">${linkSent ? 'Send again' : 'Email me a sign-in link'}</button>
+    ${linkSent ? `<p class="hint">Sent. Open the link on this device, or type the 6-digit code from the email:</p>
+      <label class="item"><b>Code</b><input type="text" data-login-code inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
+      <button class="btn" data-act="cloud-code">Sign in with the code</button>` : ''}
+    ${cloud.googleOn() ? '<button class="btn" data-act="cloud-google">Sign in with Google</button>' : ''}`
+  const ok = cloud.isApproved()
+  const when = lastSync ? `Last synced ${formatAgo(Date.now() - lastSync)}.` : 'Not synced yet.'
+  return `
+    <p class="hint" data-test="account">Signed in as <b>${esc(cloud.email() ?? '')}</b>.</p>
+    ${ok === false ? '<p class="hint warn">This account is not approved yet, so nothing is synced. Ask the app owner to add your email.</p>'
+      : ok === null ? '<p class="hint">Checking your account…</p>'
+      : `<p class="hint" data-test="sync">${syncErr ? `Sync problem: ${esc(syncErr)}` : esc(when)}</p><button class="btn" data-act="cloud-sync">Sync now</button>`}
+    <button class="btn" data-act="cloud-out">Sign out</button>`
+}
+const formatAgo = (ms: number) => (ms < 60_000 ? 'just now' : ms < 3_600_000 ? `${Math.round(ms / 60_000)} min ago` : ms < 86_400_000 ? `${Math.round(ms / 3_600_000)} h ago` : `${Math.round(ms / 86_400_000)} days ago`)
+
+// ---------- sync ----------
+// Pull the cloud copy, merge it with this device (merge.ts), push the result. Never during a study session or practice.
+let lastSync = 0, syncErr = '', syncing = false, syncTimer = 0
+const canSync = () => cloud.signedIn() && cloud.isApproved() === true && navigator.onLine
+function syncSoon(ms = 20_000): void {
+  if (!canSync()) return
+  clearTimeout(syncTimer)
+  syncTimer = window.setTimeout(() => void syncNow(), ms)
+}
+async function syncNow(): Promise<void> {
+  if (!canSync()) return
+  if (session || practiceOpen()) return syncSoon(30_000) // busy: try again later
+  if (syncing) return
+  syncing = true
+  clearTimeout(syncTimer)
+  try {
+    const remote = await cloud.pull()
+    const before = JSON.stringify(progress)
+    const merged = mergeProgress(progress, remote)
+    progress = merged
+    save(progress, true)
+    await cloud.push(merged)
+    lastSync = Date.now()
+    syncErr = ''
+    if (JSON.stringify(progress) !== before) {
+      await applySettings()
+      const h = location.hash || '#/'
+      if (!session && !practiceOpen() && (h === '#/' || h.startsWith('#/words') || h.startsWith('#/speak'))) route()
+    }
+  } catch (e) {
+    syncErr = (e as Error).message || 'failed'
+  } finally {
+    syncing = false
+  }
+  if (location.hash.startsWith('#/settings')) rerenderSettings()
+}
+function rerenderSettings(): void {
+  const open = [...document.querySelectorAll('details.sect')].map((d) => (d as HTMLDetailsElement).open)
+  const typed = document.querySelector<HTMLInputElement>('[data-login-code]')?.value ?? ''
+  renderSettings()
+  document.querySelectorAll('details.sect').forEach((d, i) => ((d as HTMLDetailsElement).open = open[i] ?? false))
+  const c = document.querySelector<HTMLInputElement>('[data-login-code]')
+  if (c) c.value = typed
+}
+onSave(() => syncSoon())
+cloud.onChange(() => {
+  if (canSync()) void syncNow()
+  if (location.hash.startsWith('#/settings')) rerenderSettings()
+})
+setScorer({ ready: () => canSync(), score: cloud.score })
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || Date.now() - lastSync > 60_000) void syncNow() // leaving: send; coming back: fetch the other device's work
+})
+window.addEventListener('online', () => void syncNow())
 
 function exportBackup(): void {
   const blob = new Blob([JSON.stringify(progress)], { type: 'application/json' })
@@ -723,7 +815,7 @@ app.addEventListener('click', async (ev) => {
     const k = el.dataset.set as Key
     const raw = el.dataset.val!
     ;(progress.settings as any)[k] = typeof defaultSettings[k] === 'number' ? Number(raw) : raw
-    save(progress)
+    progress.settingsAt = Date.now(); save(progress)
     await applySettings()
     const open = [...document.querySelectorAll('details.sect')].map((d) => (d as HTMLDetailsElement).open)
     renderSettings()
@@ -743,6 +835,30 @@ app.addEventListener('click', async (ev) => {
       save(progress)
       return el.dataset.act === 'more' ? renderHome() : startSession('normal')
     case 'export': return exportBackup()
+    case 'cloud-link': {
+      loginEmail = document.querySelector<HTMLInputElement>('[data-login-email]')?.value.trim() ?? ''
+      if (!/^\S+@\S+\.\S+$/.test(loginEmail)) { toast('Type your email first.'); return }
+      el.setAttribute('disabled', '')
+      const err = await cloud.sendLink(loginEmail)
+      if (err) { el.removeAttribute('disabled'); toast(err); return }
+      linkSent = true
+      return rerenderSettings()
+    }
+    case 'cloud-code': {
+      const code = document.querySelector<HTMLInputElement>('[data-login-code]')?.value.replace(/\s/g, '') ?? ''
+      if (!code) { toast('Type the code from the email.'); return }
+      const err = await cloud.verifyCode(loginEmail, code)
+      if (err) { toast(err); return }
+      linkSent = false
+      toast('Signed in')
+      return rerenderSettings()
+    }
+    case 'cloud-google': { const err = await cloud.signInGoogle(); if (err) toast(err); return }
+    case 'cloud-sync': await syncNow(); if (!syncErr) toast('Synced'); return
+    case 'cloud-out':
+      if (!confirm('Sign out? Your progress stays on this device.')) return
+      await cloud.signOut()
+      return rerenderSettings()
     case 'read-en': {
       readShowEn = !readShowEn
       readOpen.clear()
@@ -755,6 +871,7 @@ app.addEventListener('click', async (ev) => {
     }
     case 'aloud-chunk':
       progress.settings.aloudChunk = el.dataset.val as Settings['aloudChunk']
+      progress.settingsAt = Date.now()
       save(progress)
       return route()
     case 'book-del':
@@ -786,13 +903,13 @@ app.addEventListener('click', async (ev) => {
     case 'defaults':
       if (confirm('Reset all settings to their defaults? Your progress stays.')) {
         progress.settings = { ...defaultSettings }
-        save(progress)
+        progress.settingsAt = Date.now(); save(progress)
         await applySettings()
         renderSettings()
       }
       return
     case 'reset':
-      if (confirm('Delete all progress on this device? This cannot be undone.')) {
+      if (confirm(cloud.signedIn() ? 'Delete all progress, on this device and in your account (all synced devices)? This cannot be undone.' : 'Delete all progress on this device? This cannot be undone.')) {
         progress = reset()
         await applySettings()
         renderSettings()
@@ -805,10 +922,10 @@ app.addEventListener('change', async (ev) => {
   const el = ev.target as HTMLInputElement
   if (el.dataset.toggle) {
     ;(progress.settings as any)[el.dataset.toggle] = el.checked
-    save(progress)
+    progress.settingsAt = Date.now(); save(progress)
   } else if (el.dataset.slide) {
     ;(progress.settings as any)[el.dataset.slide] = JSON.parse(el.dataset.values!)[Number(el.value)]
-    save(progress)
+    progress.settingsAt = Date.now(); save(progress)
     await applySettings()
   } else if (el.dataset.steps) {
     if (!STEPS_RE.test(el.value)) {
@@ -818,7 +935,7 @@ app.addEventListener('change', async (ev) => {
     }
     el.classList.remove('bad')
     ;(progress.settings as any)[el.dataset.steps] = el.value.trim().replace(/\s+/g, ' ')
-    save(progress)
+    progress.settingsAt = Date.now(); save(progress)
     await applySettings()
     toast('Saved')
   } else if (el.dataset.bookFile !== undefined && el.files?.[0]) {
@@ -866,5 +983,6 @@ document.addEventListener('keydown', (ev) => {
 applySettings().then(() => {
   window.addEventListener('hashchange', route) // only once the scheduler is ready
   route()
+  void cloud.init().then((err) => { if (err) toast(`Sign-in: ${err}`) })
   initSpeech().then(() => { if (location.hash.startsWith('#/settings')) route() }) // show the recorded voice once loaded
 })

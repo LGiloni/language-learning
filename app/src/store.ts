@@ -85,8 +85,13 @@ export function load(): Progress {
   }
 }
 
-export function save(p: Progress): void {
+let saved: () => void = () => {}
+/** Called after every save (the cloud sync waits a little, then syncs). */
+export function onSave(cb: () => void): void { saved = cb }
+
+export function save(p: Progress, quiet = false): void {
   localStorage.setItem(KEY, JSON.stringify(p))
+  if (!quiet) saved()
 }
 
 /** Replace progress with a backup; returns false if the file does not look like one. */
@@ -103,6 +108,7 @@ export function restore(json: string): Progress | null {
 
 export function reset(): Progress {
   const p = fresh()
+  p.resetAt = Date.now()
   save(p)
   return p
 }
