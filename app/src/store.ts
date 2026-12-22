@@ -24,6 +24,8 @@ export const defaultSettings: Settings = {
   autoplay: true,
   slowVoice: false,
   practiceMic: false, // pronunciation has its own tab; the mic on study cards is optional
+  aloudChunk: 'sentence',
+  aloudAuto: true,
 }
 
 export const STEPS_RE = /^\s*\d+(\.\d+)?[mhd](\s+\d+(\.\d+)?[mhd])*\s*$/

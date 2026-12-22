@@ -11,7 +11,15 @@ await page.addInitScript(() => {
   speechSynthesis.speak = (u) => setTimeout(() => u.onend?.(), 30)
   window.__heard = ['hallo']
   window.SpeechRecognition = window.webkitSpeechRecognition = class {
-    start() { setTimeout(() => { this.onresult?.({ results: [window.__heard.map((t) => ({ transcript: t }))] }); this.onend?.() }, 100) }
+    start() {
+      setTimeout(() => {
+        const said = JSON.stringify(window.__heard)
+        if (this.continuous && window.__lastSaid === said) this.onerror?.({ error: 'no-speech' }) // like a real restart in silence
+        else if (window.__recErr) this.onerror?.({ error: window.__recErr })
+        else { window.__lastSaid = this.continuous ? said : null; this.onresult?.({ resultIndex: 0, results: [Object.assign(window.__heard.map((t) => ({ transcript: t })), { isFinal: true })] }) }
+        this.onend?.()
+      }, 100)
+    }
     stop() {} abort() {}
   }
 })
@@ -72,22 +80,45 @@ const first = await page.locator('.srow b').first().textContent()
 check(first === 'ui', `My sounds: weakest first (${first})`)
 await page.screenshot({ path: `${out}/speak-mysounds.png` })
 
-// read aloud, step by step
+// read aloud, hands-free, one sentence at a time (the default)
 await page.goto(URL + '#/speak/read/cafe')
+await page.evaluate(() => (window.__heard = ['goedemiddag wat wilt u drinken']))
 await page.click('[data-act=aloud]')
 await page.waitForSelector('.practice:not([hidden])')
 check((await page.locator('.ptarget').textContent()) === 'Goedemiddag! Wat wilt u drinken?', 'read aloud starts at the first sentence')
-await page.evaluate(() => (window.__heard = ['goedemiddag wat wilt u drinken']))
+await page.waitForSelector('.pscore')
+check((await page.locator('.pscore').textContent()).startsWith('100%'), 'hands-free: listened and scored 100% without a tap')
+await page.evaluate(() => (window.__recErr = 'no-speech'))
+await page.waitForFunction(() => document.querySelector('.ptarget')?.textContent?.startsWith('Ik wil graag een koffie'), null, { timeout: 5000 })
+check(true, 'hands-free: went on to sentence 2 by itself')
+await page.waitForSelector('[data-p=resume]')
+check((await page.locator('.perr').textContent()).includes('Heard nothing'), 'nothing heard: hands-free pauses, offers to turn it back on')
+await page.click('[data-p=close]')
+await page.evaluate(() => (window.__recErr = null))
+check(await page.locator('.prow').first().locator('.score.good').count() === 1, 'sentence 1 shows 100% in the list')
+
+// paragraph mode: 2-3 sentences at a time, each sentence gets its own score
+await page.click('[data-act=aloud-chunk][data-val=paragraph]')
+check((await page.locator('.chip.on').textContent()) === 'Paragraph', 'switched to paragraphs')
+const target = 'Goedemiddag! Wat wilt u drinken? Ik wil graag een koffie, alstublieft. Met melk en suiker?'
+await page.evaluate(() => (window.__heard = ['goedemiddag wat wilt u drinken ik wil graag een koffie alstublieft met melk']))
+await page.click('[data-act=aloud]')
+await page.waitForSelector('.practice:not([hidden])')
+check((await page.locator('.ptarget').textContent()) === target, 'a paragraph of three sentences')
+await page.click('[data-p=pause]') // stop before it listens: then nothing goes on by itself
+await page.waitForTimeout(800)
+check(await page.locator('.pscore').count() === 0 && (await page.locator('.ptarget').textContent()) === target, 'Pause: no listening, stays on this part')
+await page.evaluate(() => (window.__heard = ['goedemiddag wat wilt u drinken ik wil graag een koffie alstublieft met melk en zuiker']))
 await page.click('[data-p=check]')
 await page.waitForSelector('.pscore')
-check((await page.locator('.pscore').textContent()).startsWith('100%'), 'sentence scored 100%')
-await page.click('[data-p=next]')
-await page.waitForSelector('.practice:not([hidden])')
-check((await page.locator('.ptarget').textContent()).startsWith('Ik wil graag een koffie'), 'Next goes to sentence 2')
+p = await prog()
+check(p.spoken['Goedemiddag! Wat wilt u drinken?'] === 100 && p.spoken['Ik wil graag een koffie, alstublieft.'] === 100 && p.spoken['Met melk en suiker?'] === 75,
+  `per-sentence scores from one paragraph (${p.spoken['Met melk en suiker?']}% for "Met melk en suiker?")`)
+await page.screenshot({ path: `${out}/speak-paragraph.png` })
 await page.click('[data-p=close]')
-check(await page.locator('.prow').first().locator('.score.good').count() === 1, 'sentence 1 shows 100% in the list')
+p = await prog(); p.settings.aloudChunk = 'sentence'; await setProg(p)
 await page.goto(URL + '#/speak')
-check((await page.locator('a[href="#/speak/read/cafe"]').textContent()).includes('1 of 12'), 'text list: 1 of 12 sentences said')
+check((await page.locator('a[href="#/speak/read/cafe"]').textContent()).includes('3 of 12'), 'text list: 3 of 12 sentences said')
 
 // the setting brings the mic back on study cards
 p = await prog(); p.settings.practiceMic = true; await setProg(p)

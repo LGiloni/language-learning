@@ -66,37 +66,111 @@ async function startRecording(): Promise<void> {
 }
 
 // ---------- recognition ----------
+// One sentence: a single short listen, the best of 5 guesses. Several sentences: keep listening through the
+// small pauses between them (restarting when the phone stops on its own) until the last word is heard,
+// or after a few seconds of silence.
 let rec: Rec | null = null
+type Best = { heard: string; ok: boolean[]; score: number }
+let session: { finals: string; interim: string; single: Best | null; lastAt: number; startedAt: number; stopped: boolean; timer: number } | null = null
+const SILENCE_MS = 3000, NOTHING_MS = 8000, MAX_MS = 90000
+const isMulti = () => (state.text.match(/[.!?…]+["'”’]?(\s|$)/g) ?? []).length > 1
+
 function listen(): void {
-  const R = W.SpeechRecognition || W.webkitSpeechRecognition
-  rec = new R() as Rec
-  rec.lang = 'nl-NL'
-  rec.interimResults = false
-  rec.maxAlternatives = 5
-  rec.continuous = false
   state.heard = null
   state.error = ''
-  rec.onresult = (e: any) => {
-    const alts: string[] = Array.from(e.results[0] as ArrayLike<{ transcript: string }>).map((a) => a.transcript)
-    let best = { heard: alts[0] ?? '', ...matchWords(state.text, alts[0] ?? '') }
-    for (const h of alts.slice(1)) { const m = matchWords(state.text, h); if (m.score > best.score) best = { heard: h, ...m } }
-    state.heard = best
-    onCheck(state.text, words(state.text), best.ok, best.score)
+  session = { finals: '', interim: '', single: null, lastAt: Date.now(), startedAt: Date.now(), stopped: false, timer: 0 }
+  startRec()
+  session.timer = window.setInterval(() => {
+    const s = session
+    if (!s || !isMulti()) return
+    const said = (s.finals + s.interim).trim(), now = Date.now()
+    if ((said && now - s.lastAt > SILENCE_MS) || (!said && now - s.startedAt > NOTHING_MS) || now - s.startedAt > MAX_MS) stopListening()
+  }, 400)
+}
+
+function startRec(): void {
+  const R = W.SpeechRecognition || W.webkitSpeechRecognition
+  const multi = isMulti()
+  const r = new R() as Rec
+  rec = r
+  r.lang = 'nl-NL'
+  r.interimResults = multi
+  r.maxAlternatives = multi ? 1 : 5
+  r.continuous = multi
+  r.onresult = (e: any) => {
+    const s = session
+    if (!s) return
+    s.lastAt = Date.now()
+    if (!multi) {
+      const alts: string[] = Array.from(e.results[0] as ArrayLike<{ transcript: string }>).map((a) => a.transcript)
+      let best: Best = { heard: alts[0] ?? '', ...matchWords(state.text, alts[0] ?? '') }
+      for (const h of alts.slice(1)) { const m = matchWords(state.text, h); if (m.score > best.score) best = { heard: h, ...m } }
+      s.single = best
+      return
+    }
+    let interim = ''
+    for (let i = e.resultIndex ?? 0; i < e.results.length; i++) {
+      const res = e.results[i]
+      if (res.isFinal) s.finals += ' ' + res[0].transcript
+      else interim += ' ' + res[0].transcript
+    }
+    s.interim = interim
+    const m = matchWords(state.text, s.finals + interim)
+    if (m.ok[m.ok.length - 1]) stopListening() // the last word is said: done
+    else render()
   }
-  rec.onerror = (e: any) => {
+  r.onerror = (e: any) => {
+    const s = session
+    if (multi && e.error === 'no-speech' && s && (s.finals + s.interim).trim()) return // a pause between sentences
+    if (multi && e.error === 'aborted') return
     state.error = e.error === 'network' ? 'Speech check needs internet.'
       : e.error === 'not-allowed' ? 'Microphone not allowed. Allow it in the browser settings.'
       : e.error === 'audio-capture' ? 'No microphone found.'
       : e.error === 'no-speech' ? 'Heard nothing. Try again, a bit closer.' : `Speech check failed (${e.error}).`
+    if (s) s.stopped = true
   }
-  rec.onend = () => { rec = null; render() }
-  rec.start()
+  r.onend = () => {
+    if (rec === r) rec = null
+    const s = session
+    if (s && multi && !s.stopped) { try { startRec(); return } catch { /* fall through */ } } // the phone stopped on its own
+    finish()
+  }
+  r.start()
+}
+
+function stopListening(): void {
+  const s = session
+  if (!s) return
+  s.stopped = true
+  if (rec) rec.stop()
+  else finish()
+}
+
+function finish(): void {
+  const s = session
+  if (!s) return
+  clearInterval(s.timer)
+  session = null
+  const said = (s.finals + s.interim).trim()
+  const best: Best | null = s.single ?? (said ? { heard: said, ...matchWords(state.text, said) } : null)
+  if (best) {
+    state.heard = best
+    onCheck(state.text, words(state.text), best.ok, best.score)
+  } else if (!state.error) state.error = 'Heard nothing. Try again, a bit closer.'
+  if (auto && (!best || state.error)) auto = false // hands-free pauses when nothing was heard
+  render()
+  if (auto && best && next) {
+    const go = next
+    setTimeout(() => { if (auto && next === go && practiceOpen()) { closePractice(true); go.go() } }, 1500)
+  }
 }
 
 // ---------- the practice sheet ----------
 const state: { text: string; heard: { heard: string; ok: boolean[]; score: number } | null; error: string } = { text: '', heard: null, error: '' }
 let playModel: (t: string) => Promise<void> = async () => {}
 let next: { label: string; go: () => void } | null = null
+let auto = false // hands-free: listen as soon as the text shows, go on by itself
+let autoWanted = false // paused hands-free, so offer to turn it back on
 let onCheck: (target: string, words: string[], ok: boolean[], score: number) => void = () => {}
 /** Called after every speech check, to keep score per sound. */
 export function onCheckResult(cb: typeof onCheck): void { onCheck = cb }
@@ -104,9 +178,11 @@ let el: HTMLDivElement | null = null
 
 export const practiceOpen = () => !!el && !el.hidden
 
-export function openPractice(text: string, play: (t: string) => Promise<void>, nextStep: typeof next = null): void {
+export function openPractice(text: string, play: (t: string) => Promise<void>, nextStep: typeof next = null, handsFree = false): void {
   playModel = play
   next = nextStep
+  auto = handsFree && canCheck()
+  autoWanted = handsFree && canCheck()
   state.text = text
   state.heard = null
   state.error = ''
@@ -119,11 +195,15 @@ export function openPractice(text: string, play: (t: string) => Promise<void>, n
   }
   el.hidden = false
   render()
+  if (auto) setTimeout(() => { if (auto && state.text === text && !session) listen(); render() }, 350)
 }
 
-function closePractice(): void {
+function closePractice(keepAuto = false): void {
   recorder?.stop()
+  if (session) { clearInterval(session.timer); session = null }
   rec?.abort()
+  rec = null
+  if (!keepAuto) auto = false
   if (el) el.hidden = true
 }
 
@@ -140,11 +220,11 @@ function targetHtml(): string {
 
 function render(): void {
   if (!el) return
-  const recording = !!recorder, listening = !!rec
+  const recording = !!recorder, listening = !!session
   const h = state.heard
   el.innerHTML = `<div class="sheet-in">
     <button class="close" data-p="close" aria-label="Close">✕</button>
-    <p class="hint">Say it out loud</p>
+    <p class="hint">${auto ? (listening ? 'Hands-free: listening… read it out loud' : 'Hands-free') : 'Say it out loud'}</p>
     <p class="ptarget">${targetHtml()}</p>
     ${h ? `<p class="pscore ${h.score >= 80 ? 'good' : h.score >= 50 ? 'mid' : 'low'}">${h.score}%<small>It heard: “${escH(h.heard)}”</small></p>` : ''}
     ${state.error ? `<p class="perr">${escH(state.error)}</p>` : ''}
@@ -154,7 +234,7 @@ function render(): void {
     </div>
     ${mine && !recording ? `<div class="row"><button class="btn" data-p="mine">Play mine</button><button class="btn" data-p="both">Dutch, then mine</button></div>` : ''}
     ${canCheck() ? `<button class="btn ${listening ? 'rec' : ''}" data-p="check" ${recording ? 'disabled' : ''}>${listening ? 'Listening… speak now' : 'Check me (needs internet)'}</button>` : ''}
-    ${next ? `<button class="btn primary" data-p="next">${escH(next.label)}</button>` : ''}
+    ${next ? `<div class="row">${auto ? '<button class="btn" data-p="pause">Pause</button>' : next && canCheck() && autoWanted ? '<button class="btn" data-p="resume">Hands-free on</button>' : ''}<button class="btn primary" data-p="next">${escH(next.label)}</button></div>` : ''}
     <p class="hint small">${canCheck() ? 'The check shows which words a speech recogniser understood. It does not grade your accent.' : 'Compare your recording with the Dutch voice.'}</p>
   </div>`
 }
@@ -173,7 +253,9 @@ async function onClick(ev: Event): Promise<void> {
   if (!b) return
   switch (b.dataset.p) {
     case 'close': return closePractice()
-    case 'next': { const n = next; closePractice(); n?.go(); return }
+    case 'next': { const n = next, a = auto; closePractice(a); n?.go(); return }
+    case 'pause': auto = false; autoWanted = true; if (session) { clearInterval(session.timer); session = null; rec?.abort() } return render()
+    case 'resume': auto = true; if (!session) listen(); return render()
     case 'model': await playModel(state.text); return
     case 'mine': await playMine(); return
     case 'both': {
@@ -187,7 +269,7 @@ async function onClick(ev: Event): Promise<void> {
       try { await startRecording() } catch { state.error = 'Microphone not allowed. Allow it in the browser settings.' }
       return render()
     case 'check':
-      if (rec) { rec.stop(); return }
+      if (session) { stopListening(); return }
       try { listen() } catch { state.error = 'Speech check is not available here.' }
       return render()
   }

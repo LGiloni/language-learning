@@ -65,6 +65,8 @@ export interface Settings {
   autoplay: boolean
   slowVoice: boolean
   practiceMic: boolean // mic buttons on study cards (Read and Speak always have them)
+  aloudChunk: 'sentence' | 'paragraph' // read aloud: one sentence at a time, or 2-3
+  aloudAuto: boolean // read aloud hands-free: listen and go on by itself
 }
 
 export interface DayStats {

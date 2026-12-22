@@ -498,9 +498,17 @@ function hasSound(w: string, id: string): boolean {
   return spokenWords(w).some((x) => soundsIn(x).some((s) => ids.includes(s)))
 }
 
+let aloudParts: string[] | null = null // the sentences in the paragraph being read aloud
 onCheckResult((target, ws, ok, score) => {
   progress.speech = [...(progress.speech ?? []), ...ws.map((w, i) => [w, ok[i]] as [string, boolean])].slice(-5000)
-  ;(progress.spoken ??= {})[target] = score
+  const spoken = (progress.spoken ??= {})
+  if (aloudParts && aloudParts.length > 1 && aloudParts.join(' ') === target) {
+    let i = 0 // each sentence of the paragraph gets its own score
+    for (const s of aloudParts) {
+      const n = spokenWords(s).length, hit = ok.slice(i, i + n).filter(Boolean).length
+      spoken[s] = Math.round((100 * hit) / Math.max(1, n)); i += n
+    }
+  } else spoken[target] = score
   save(progress)
   if (location.hash.startsWith('#/speak')) route() // show the new score behind the practice sheet
 })
@@ -566,15 +574,34 @@ function renderReadAloud(id: string): void {
   app.innerHTML = `
   <main class="page">
     <header class="study-top"><a class="close" href="#/speak" aria-label="Back">←</a><b>${esc(t.title)}</b><span></span></header>
-    <button class="btn primary" data-act="aloud" data-id="${t.id}">${t.s.some((s) => progress.spoken?.[s.nl] !== undefined) ? 'Go on reading aloud' : 'Start reading aloud'}</button>
+    <section class="panel">
+      <div class="chips">${(['sentence', 'paragraph'] as const).map((c) => `<button class="chip ${progress.settings.aloudChunk === c ? 'on' : ''}" data-act="aloud-chunk" data-val="${c}">${c === 'sentence' ? 'Sentence' : 'Paragraph'}</button>`).join('')}</div>
+      ${canCheck() ? toggle('aloudAuto', 'Hands-free', 'Listens as soon as the text shows and goes on by itself. Stops when it hears nothing.') : ''}
+      <button class="btn primary" data-act="aloud" data-id="${t.id}">${t.s.some((s) => progress.spoken?.[s.nl] !== undefined) ? 'Go on reading aloud' : 'Start reading aloud'}</button>
+    </section>
     <section class="panel tlist">${t.s.map((s) => practiceRow(s.nl, s.en)).join('')}</section>
-    <p class="hint">Sentence by sentence: listen, say it, check it, next.</p>
+    <p class="hint">${progress.settings.aloudChunk === 'paragraph' ? 'Two or three sentences at a time; small pauses between them are fine.' : 'One sentence at a time.'} Each sentence keeps its last score.</p>
   </main>${nav('speak')}`
 }
 
+/** The text in parts: single sentences, or paragraphs of 2-3 sentences (up to about 30 words). */
+function aloudChunks(t: Text): string[][] {
+  if (progress.settings.aloudChunk !== 'paragraph') return t.s.map((s) => [s.nl])
+  const out: string[][] = []
+  for (const s of t.s) {
+    const cur = out[out.length - 1], n = (x: string[]) => x.join(' ').split(/\s+/).length
+    if (cur && cur.length < 3 && n([...cur, s.nl]) <= 30) cur.push(s.nl)
+    else out.push([s.nl])
+  }
+  return out
+}
+
 function aloud(t: Text, i: number): void {
-  if (i >= t.s.length) { toast('Text done! Scores are next to each sentence.'); return }
-  openPractice(t.s[i].nl, say, { label: i + 1 < t.s.length ? `Next sentence (${i + 2}/${t.s.length}) →` : 'Done', go: () => aloud(t, i + 1) })
+  const chunks = aloudChunks(t)
+  if (i >= chunks.length) { aloudParts = null; toast('Text done! Scores are next to each sentence.'); return }
+  aloudParts = chunks[i]
+  const what = chunks[i].length > 1 ? 'part' : 'sentence'
+  openPractice(chunks[i].join(' '), say, { label: i + 1 < chunks.length ? `Next ${what} (${i + 2}/${chunks.length}) →` : 'Done', go: () => aloud(t, i + 1) }, progress.settings.aloudAuto)
 }
 
 // ---------- settings ----------
@@ -723,9 +750,13 @@ app.addEventListener('click', async (ev) => {
     }
     case 'aloud': {
       const t = TEXTS.find((x) => x.id === el.dataset.id)!
-      const first = t.s.findIndex((s) => progress.spoken?.[s.nl] === undefined)
+      const first = aloudChunks(t).findIndex((c) => c.some((s) => progress.spoken?.[s] === undefined))
       return aloud(t, first < 0 ? 0 : first)
     }
+    case 'aloud-chunk':
+      progress.settings.aloudChunk = el.dataset.val as Settings['aloudChunk']
+      save(progress)
+      return route()
     case 'book-del':
       if (confirm('Delete this book from this phone?')) { await deleteBook(el.dataset.id!); bookCache = null; location.hash = '#/read' }
       return
