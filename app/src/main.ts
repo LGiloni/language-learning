@@ -1064,5 +1064,5 @@ applySettings().then(() => {
   window.addEventListener('hashchange', route) // only once the scheduler is ready
   route()
   void cloud.init().then((err) => { if (err) toast(`Sign-in: ${err}`) })
-  initSpeech().then(() => { if (location.hash.startsWith('#/settings')) route() }) // show the recorded voice once loaded
+  initSpeech().then(() => { if (location.hash.startsWith('#/settings')) rerenderSettings() }) // show the recorded voice once loaded (sections stay open)
 })
