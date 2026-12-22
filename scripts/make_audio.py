@@ -7,7 +7,7 @@ Key: environment AZURE_SPEECH_KEY and AZURE_SPEECH_REGION, or a file .azure_key 
 (not in git) with lines KEY=... and REGION=... . Optional: AZURE_VOICE (default nl-NL-FennaNeural).
 Usage: python -I scripts/make_audio.py [--dry-run]
 Testing: AZURE_TTS_URL replaces the Azure address, AUDIO_DIR the output folder."""
-import hashlib, json, os, pathlib, sys, time, urllib.error, urllib.request
+import re, hashlib, json, os, pathlib, sys, time, urllib.error, urllib.request
 from xml.sax.saxutils import escape
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -39,6 +39,9 @@ for t in reading['texts']:
     texts += [clean(x['nl']) for x in t['s']]
 for g in reading['gloss'].values():
     texts.append(clean(f"{g['article']} {g['word']}" if g['article'] else g['word']))
+texts += [clean(e['word']) for e in pack if e['article']]   # Speak tab: nouns said on their own too
+sounds_ts = (root/'app/src/sounds.ts').read_text(encoding='utf-8')     # Speak tab: the word pairs
+for a_, b_ in re.findall(r"\['([^']+)', '[^']*', '([^']+)', '[^']*'\]", sounds_ts): texts += [a_, b_]
 texts = sorted(set(t for t in texts if t))
 
 fname = lambda t: hashlib.sha1(f'{VOICE}|{t}'.encode()).hexdigest()[:16] + '.mp3'

@@ -23,12 +23,12 @@ export const defaultSettings: Settings = {
   dayStartHour: 4,
   autoplay: true,
   slowVoice: false,
-  practiceMic: true,
+  practiceMic: false, // pronunciation has its own tab; the mic on study cards is optional
 }
 
 export const STEPS_RE = /^\s*\d+(\.\d+)?[mhd](\s+\d+(\.\d+)?[mhd])*\s*$/
 
-const SETTINGS_VERSION = 2
+const SETTINGS_VERSION = 3
 
 function fresh(): Progress {
   return { version: 1, cards: {}, days: {}, log: [], settings: { ...defaultSettings }, settingsVersion: SETTINGS_VERSION, flags: {} }
@@ -66,6 +66,7 @@ function migrate(p: Progress): Progress {
   p.flags ??= {}
   mergeIds(p)
   if ((p.settingsVersion ?? 1) < 2) p.settings.desiredRetention = 0.95
+  if ((p.settingsVersion ?? 1) < 3) p.settings.practiceMic = false // the Speak tab came; study cards without a mic by default
   p.settingsVersion = SETTINGS_VERSION
   return p
 }

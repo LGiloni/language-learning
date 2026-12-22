@@ -81,6 +81,7 @@ function listen(): void {
     let best = { heard: alts[0] ?? '', ...matchWords(state.text, alts[0] ?? '') }
     for (const h of alts.slice(1)) { const m = matchWords(state.text, h); if (m.score > best.score) best = { heard: h, ...m } }
     state.heard = best
+    onCheck(state.text, words(state.text), best.ok, best.score)
   }
   rec.onerror = (e: any) => {
     state.error = e.error === 'network' ? 'Speech check needs internet.'
@@ -95,12 +96,17 @@ function listen(): void {
 // ---------- the practice sheet ----------
 const state: { text: string; heard: { heard: string; ok: boolean[]; score: number } | null; error: string } = { text: '', heard: null, error: '' }
 let playModel: (t: string) => Promise<void> = async () => {}
+let next: { label: string; go: () => void } | null = null
+let onCheck: (target: string, words: string[], ok: boolean[], score: number) => void = () => {}
+/** Called after every speech check, to keep score per sound. */
+export function onCheckResult(cb: typeof onCheck): void { onCheck = cb }
 let el: HTMLDivElement | null = null
 
 export const practiceOpen = () => !!el && !el.hidden
 
-export function openPractice(text: string, play: (t: string) => Promise<void>): void {
+export function openPractice(text: string, play: (t: string) => Promise<void>, nextStep: typeof next = null): void {
   playModel = play
+  next = nextStep
   state.text = text
   state.heard = null
   state.error = ''
@@ -148,6 +154,7 @@ function render(): void {
     </div>
     ${mine && !recording ? `<div class="row"><button class="btn" data-p="mine">Play mine</button><button class="btn" data-p="both">Dutch, then mine</button></div>` : ''}
     ${canCheck() ? `<button class="btn ${listening ? 'rec' : ''}" data-p="check" ${recording ? 'disabled' : ''}>${listening ? 'Listening… speak now' : 'Check me (needs internet)'}</button>` : ''}
+    ${next ? `<button class="btn primary" data-p="next">${escH(next.label)}</button>` : ''}
     <p class="hint small">${canCheck() ? 'The check shows which words a speech recogniser understood. It does not grade your accent.' : 'Compare your recording with the Dutch voice.'}</p>
   </div>`
 }
@@ -166,6 +173,7 @@ async function onClick(ev: Event): Promise<void> {
   if (!b) return
   switch (b.dataset.p) {
     case 'close': return closePractice()
+    case 'next': { const n = next; closePractice(); n?.go(); return }
     case 'model': await playModel(state.text); return
     case 'mine': await playMine(); return
     case 'both': {

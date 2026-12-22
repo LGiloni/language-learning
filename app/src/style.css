@@ -207,3 +207,20 @@ svg.inline { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.15e
 .btn.rec { border-color: var(--again); color: var(--again); background: color-mix(in srgb, var(--again) 10%, transparent); }
 .hint.small { font-size: 0.8rem; }
 .group { font-size: 1rem; margin: 6px 4px -4px; color: var(--muted); }
+
+/* speak */
+.tabs a { padding: 10px 4px; font-size: 0.92rem; }
+.hint.warn { color: var(--hard); }
+.srow { display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: center; gap: 10px; color: inherit; text-decoration: none; padding: 4px 0; }
+.sbar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.sbar i { display: block; height: 100%; }
+.sbar i.good { background: var(--good); } .sbar i.mid { background: var(--hard); } .sbar i.low { background: var(--again); }
+.score { font-size: 0.8rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.score.good { color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+.score.mid { color: var(--hard); background: color-mix(in srgb, var(--hard) 12%, transparent); }
+.score.low { color: var(--again); background: color-mix(in srgb, var(--again) 12%, transparent); }
+.prow { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.prow:last-child { border-bottom: 0; }
+.prow .speak { width: 36px; height: 36px; }
+.tlist hr { border: 0; border-top: 2px solid var(--line); margin: 0; }
+.tip { margin: 0; line-height: 1.5; }

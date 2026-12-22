@@ -32,7 +32,7 @@ const check = (ok, msg) => { console.log(ok ? 'ok  ' : 'FAIL', msg); if (!ok) fa
 const sheet = () => page.locator('.practice .sheet-in')
 
 await page.goto(URL)
-await page.evaluate(() => localStorage.clear())
+await page.evaluate(() => { localStorage.clear(); localStorage.setItem('dutch.progress.v1', JSON.stringify({ version: 1, cards: {}, days: {}, log: [], settings: { practiceMic: true }, settingsVersion: 3 })) })
 await page.reload()
 
 // study card: mic on the front, opens the practice sheet without turning the card
@@ -98,10 +98,13 @@ await page.click('[data-p=close]')
 await page.locator('.w', { hasText: /^koffie$/ }).first().click()
 check(await page.locator('.sheet-in [data-mic]').count() === 1, 'word sheet has a mic button')
 
-// setting off: no mic buttons
+// setting off: no mic on study cards, Read keeps it
 await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('dutch.progress.v1')) ?? { version: 1, cards: {}, days: {}, log: [], settings: {} }; p.settings.practiceMic = false; localStorage.setItem('dutch.progress.v1', JSON.stringify(p)) })
 await page.reload()
-check(await page.locator('[data-mic]').count() === 0, 'setting off hides the mic buttons')
+check(await page.locator('.sent [data-mic]').count() > 0, 'setting off: Read still has the mic')
+await page.goto(URL + '#/'); await page.reload()
+await page.click('[data-act=study]')
+check(await page.locator('.flash [data-mic]').count() === 0, 'setting off: no mic on study cards')
 
 check(errors.length === 0, `no page errors ${errors.join(' | ')}`)
 await browser.close()

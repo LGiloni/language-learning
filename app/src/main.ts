@@ -4,7 +4,8 @@ import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
 import { initSpeech, recordedCount, speak, voiceName } from './speech'
-import { micBtn as mic, openPractice, practiceOpen } from './pronounce'
+import { canCheck, micBtn as mic, onCheckResult, openPractice, practiceOpen, words as spokenWords } from './pronounce'
+import { lessonOf, SOUND_BY_ID, SOUND_NAME, SOUNDS, soundsIn, soundStats } from './sounds'
 import { type Book, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, putMeta, readBookFile, saveBook, setPack } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
 import { day, defaultSettings, load, reset, restore, save, STEPS_RE } from './store'
@@ -35,15 +36,16 @@ const dutch = (e: Entry) => (e.article ? `${e.article} ${e.word}` : e.word)
 const dutchHtml = (e: Entry) =>
   e.article ? `<span class="art art-${e.article}">${e.article}</span> ${esc(e.word)}` : esc(e.word)
 const say = (text: string) => speak(text, progress.settings.slowVoice)
-const micBtn = (text: string) => (progress.settings.practiceMic ? mic(text) : '')
+const cardMic = (text: string) => (progress.settings.practiceMic ? mic(text) : '')
+const micBtn = mic
 const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>`
 const speakBtn = (text: string, label = 'Play') =>
   `<button class="speak" data-say="${esc(text)}" aria-label="${label}">${SPEAKER}</button>`
 
-type Tab = 'home' | 'read' | 'words' | 'settings'
+type Tab = 'home' | 'read' | 'speak' | 'words' | 'settings'
 function nav(active: Tab): string {
   const t = (id: Tab, href: string, label: string) => `<a href="${href}" class="${active === id ? 'on' : ''}">${label}</a>`
-  return `<nav class="tabs">${t('home', '#/', 'Home')}${t('read', '#/read', 'Read')}${t('words', '#/words', 'Words')}${t('settings', '#/settings', 'Settings')}</nav>`
+  return `<nav class="tabs">${t('home', '#/', 'Home')}${t('read', '#/read', 'Read')}${t('speak', '#/speak', 'Speak')}${t('words', '#/words', 'Words')}${t('settings', '#/settings', 'Settings')}</nav>`
 }
 
 function toast(msg: string): void {
@@ -159,13 +161,13 @@ function renderCard(): void {
   const labels = ['Again', 'Hard', 'Good', 'Easy']
   const pos = e.pos.split('/').map((x) => POS[x] ?? x).join(' · ')
   const front = dir === 'nl-en'
-    ? `<div class="word">${dutchHtml(e)}</div><div class="btns">${speakBtn(dutch(e))}${micBtn(dutch(e))}</div>`
+    ? `<div class="word">${dutchHtml(e)}</div><div class="btns">${speakBtn(dutch(e))}${cardMic(dutch(e))}</div>`
     : `<div class="word en">${esc(e.en)}</div>${e.cue ? `<p class="cue">(${esc(e.cue)})</p>` : ''}<p class="ask">${e.pos === 'noun' ? 'In Dutch, with de or het?' : 'In Dutch?'}</p>`
   const back = `
     <div class="answer">
-      ${dir === 'en-nl' ? `<div class="word small">${dutchHtml(e)} ${speakBtn(dutch(e))}${micBtn(dutch(e))}</div>` : `<div class="meaning">${esc(e.en)}</div>`}
+      ${dir === 'en-nl' ? `<div class="word small">${dutchHtml(e)} ${speakBtn(dutch(e))}${cardMic(dutch(e))}</div>` : `<div class="meaning">${esc(e.en)}</div>`}
       ${e.plural ? `<p class="meta">plural: <b>${esc(e.plural)}</b></p>` : ''}
-      ${e.exNl ? `<div class="example"><p class="ex-nl">${esc(e.exNl)} <span class="btns">${speakBtn(e.exNl, 'Play sentence')}${micBtn(e.exNl)}</span></p><p class="ex-en">${esc(e.exEn)}</p></div>` : ''}
+      ${e.exNl ? `<div class="example"><p class="ex-nl">${esc(e.exNl)} <span class="btns">${speakBtn(e.exNl, 'Play sentence')}${cardMic(e.exNl)}</span></p><p class="ex-en">${esc(e.exEn)}</p></div>` : ''}
       ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}
       ${dir === 'en-nl' ? othersHtml(e) : ''}
       <button class="report" data-act="flag">${progress.flags?.[e.id] ? '⚑ Reported: ' + esc(progress.flags[e.id]) : '⚑ Report a mistake'}</button>
@@ -487,6 +489,94 @@ function queueWord(id: string): void {
   toast(`"${dutch(byId.get(id)!)}" comes next when you study.`)
 }
 
+// ---------- speak ----------
+const scoreCls = (n: number) => (n >= 80 ? 'good' : n >= 50 ? 'mid' : 'low')
+const badge = (text: string) => { const n = progress.spoken?.[text]; return n === undefined ? '' : `<span class="score ${scoreCls(n)}">${n}%</span>` }
+const plainWord = (e: Entry) => !/[\s.?!]/.test(e.word)
+function hasSound(w: string, id: string): boolean {
+  const ids = [id, ...(SOUND_BY_ID.get(id)?.also ?? [])]
+  return spokenWords(w).some((x) => soundsIn(x).some((s) => ids.includes(s)))
+}
+
+onCheckResult((target, ws, ok, score) => {
+  progress.speech = [...(progress.speech ?? []), ...ws.map((w, i) => [w, ok[i]] as [string, boolean])].slice(-5000)
+  ;(progress.spoken ??= {})[target] = score
+  save(progress)
+  if (location.hash.startsWith('#/speak')) route() // show the new score behind the practice sheet
+})
+
+function myScore(id: string): string {
+  const st = soundStats(progress.speech ?? []).get(id)
+  return st && st.n >= 3 ? `<span class="score ${scoreCls((100 * st.ok) / st.n)}">${Math.round((100 * st.ok) / st.n)}%</span>` : ''
+}
+
+function renderSpeak(): void {
+  const stats = [...soundStats(progress.speech ?? [])].filter(([, v]) => v.n >= 5).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n)
+  const groups = [...new Set(SOUNDS.map((s) => s.group))]
+  app.innerHTML = `
+  <main class="page">
+    <header class="top"><h1>Speak</h1><p class="sub">Pronunciation practice</p></header>
+    ${canCheck() ? '' : '<p class="hint warn">This browser has no speech check, so there are no scores here. Recording yourself and comparing still works. For scores, open the app in Chrome.</p>'}
+    <h2 class="group">My sounds</h2>
+    <section class="panel" data-mysounds>${stats.length
+      ? stats.slice(0, 8).map(([id, v]) => { const p = Math.round((100 * v.ok) / v.n); return `<a class="srow" href="#/speak/sound/${lessonOf(id)}"><b>${esc(SOUND_NAME[id] ?? id)}</b>
+          <span class="sbar"><i class="${scoreCls(p)}" style="width:${p}%"></i></span><span class="pill">${p}% · ${v.n} words</span></a>` }).join('')
+        + '<p class="hint">Weakest first. Tap one to practise it.</p>'
+      : '<p class="hint">Use "Check me" a few times, here or in Read. Your weakest sounds then show up here.</p>'}</section>
+    ${groups.map((g) => `<h2 class="group">${esc(g)}</h2><section class="panel tlist">${SOUNDS.filter((s) => s.group === g).map((s) =>
+      `<a class="trow" href="#/speak/sound/${s.id}"><span class="ttext"><b>${esc(s.name)}</b><span>${esc(s.tip.split(':').pop()!.trim().replace(/\.$/, ''))}</span></span>${myScore(s.id)}</a>`).join('')}</section>`).join('')}
+    <h2 class="group">Read aloud</h2>
+    <section class="panel tlist">${TEXTS.map((t) => {
+      const done = t.s.filter((s) => progress.spoken?.[s.nl] !== undefined)
+      const avg = done.length ? Math.round(done.reduce((n, s) => n + progress.spoken![s.nl], 0) / done.length) : null
+      return `<a class="trow" href="#/speak/read/${t.id}"><span class="ttext"><b>${esc(t.title)}</b><span>${done.length} of ${t.s.length} sentences said</span></span>${avg === null ? '' : `<span class="score ${scoreCls(avg)}">${avg}%</span>`}</a>`
+    }).join('')}</section>
+    <p class="hint">How scores work: your phone's speech recognition writes down what it heard. A word it missed counts against the sounds in that word. It is rough, but over many words it shows which sounds need work.</p>
+  </main>${nav('speak')}`
+}
+
+function practiceRow(dutchText: string, en: string, html = esc(dutchText)): string {
+  return `<div class="prow"><span class="ttext"><b>${html}</b>${en ? `<span>${esc(en)}</span>` : ''}</span>${badge(dutchText)}<span class="btns">${speakBtn(dutchText)}${micBtn(dutchText)}</span></div>`
+}
+
+function renderSound(id: string): void {
+  const s = SOUND_BY_ID.get(id)
+  if (!s) { location.hash = '#/speak'; return }
+  const started = (e: Entry) => isStarted(e.id) ? 0 : 1
+  const ws = entries.filter((e) => plainWord(e) && hasSound(e.word, id)).sort((a, b) => started(a) - started(b) || a.order - b.order).slice(0, 10)
+  const pool = [...TEXTS.flatMap((t) => t.s.map((x) => [x.nl, x.en])), ...entries.filter((e) => e.exNl).map((e) => [e.exNl, e.exEn])]
+  const count = (nl: string) => nl.split(/\s+/).filter((w) => hasSound(w, id)).length
+  const sents = [...new Map(pool.map((p) => [p[0], p])).values()].filter(([nl]) => nl.split(/\s+/).length <= 9)
+    .map((p) => [p, count(p[0])] as const).filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1] || a[0][0].length - b[0][0].length).slice(0, 6).map(([p]) => p)
+  const ids = [id, ...(s.also ?? [])]
+  app.innerHTML = `
+  <main class="page">
+    <header class="study-top"><a class="close" href="#/speak" aria-label="Back">←</a><b>${esc(s.name)}</b><span>${ids.map(myScore).join(' ')}</span></header>
+    <section class="panel"><p class="tip">${esc(s.tip)}</p></section>
+    ${s.pairs.length ? `<h2 class="group">Pairs: hear the difference</h2><section class="panel tlist">${s.pairs.map(([a, ae, b, be]) => `${practiceRow(a, ae)}${practiceRow(b, be)}`).join('<hr>')}</section>` : ''}
+    <h2 class="group">Words</h2>
+    <section class="panel tlist">${ws.map((e) => practiceRow(e.word, e.en, dutchHtml({ ...e, article: '' }))).join('')}</section>
+    ${sents.length ? `<h2 class="group">Sentences</h2><section class="panel tlist">${sents.map(([nl, en]) => practiceRow(nl, en)).join('')}</section>` : ''}
+  </main>${nav('speak')}`
+}
+
+function renderReadAloud(id: string): void {
+  const t = TEXTS.find((x) => x.id === id)
+  if (!t) { location.hash = '#/speak'; return }
+  app.innerHTML = `
+  <main class="page">
+    <header class="study-top"><a class="close" href="#/speak" aria-label="Back">←</a><b>${esc(t.title)}</b><span></span></header>
+    <button class="btn primary" data-act="aloud" data-id="${t.id}">${t.s.some((s) => progress.spoken?.[s.nl] !== undefined) ? 'Go on reading aloud' : 'Start reading aloud'}</button>
+    <section class="panel tlist">${t.s.map((s) => practiceRow(s.nl, s.en)).join('')}</section>
+    <p class="hint">Sentence by sentence: listen, say it, check it, next.</p>
+  </main>${nav('speak')}`
+}
+
+function aloud(t: Text, i: number): void {
+  if (i >= t.s.length) { toast('Text done! Scores are next to each sentence.'); return }
+  openPractice(t.s[i].nl, say, { label: i + 1 < t.s.length ? `Next sentence (${i + 2}/${t.s.length}) →` : 'Done', go: () => aloud(t, i + 1) })
+}
+
 // ---------- settings ----------
 type Key = keyof Settings
 function chips(name: Key, values: (number | string)[], label: (v: any) => string = String): string {
@@ -549,7 +639,7 @@ function renderSettings(): void {
     ${section('Audio', `
       ${toggle('autoplay', 'Play audio automatically', 'Say the Dutch word when a card appears')}
       ${toggle('slowVoice', 'Slow voice', 'Speak more slowly')}
-      ${toggle('practiceMic', 'Pronunciation practice', 'A mic button next to words and sentences: record yourself and compare')}
+      ${toggle('practiceMic', 'Mic on study cards', 'Practise saying words while you study. Read and Speak always have the mic.')}
       <p class="hint" data-test="voice">${recordedCount() ? `Voice: recorded Dutch voice for all ${recordedCount()} words and sentences, also offline.` : `Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}`}</p>
       <button class="btn" data-say="Hoe gaat het met je?">Test the voice</button>`)}
     ${section('Backup', `
@@ -580,6 +670,9 @@ function route(): void {
   const bm = h.match(/^#\/book\/([^/]+)(?:\/(\d+))?/)
   if (bm) { readOpen.clear(); void (bm[2] === undefined ? renderBook(bm[1]) : renderChapter(bm[1], Number(bm[2]))); return }
   if (h.startsWith('#/read')) return renderReadList()
+  if (h.startsWith('#/speak/sound/')) return renderSound(decodeURIComponent(h.slice(14)))
+  if (h.startsWith('#/speak/read/')) return renderReadAloud(decodeURIComponent(h.slice(13)))
+  if (h.startsWith('#/speak')) return renderSpeak()
   renderHome()
 }
 
@@ -627,6 +720,11 @@ app.addEventListener('click', async (ev) => {
       readShowEn = !readShowEn
       readOpen.clear()
       return renderText(document.querySelector<HTMLElement>('[data-text]')!.dataset.text!)
+    }
+    case 'aloud': {
+      const t = TEXTS.find((x) => x.id === el.dataset.id)!
+      const first = t.s.findIndex((s) => progress.spoken?.[s.nl] === undefined)
+      return aloud(t, first < 0 ? 0 : first)
     }
     case 'book-del':
       if (confirm('Delete this book from this phone?')) { await deleteBook(el.dataset.id!); bookCache = null; location.hash = '#/read' }

@@ -64,7 +64,7 @@ export interface Settings {
   // audio
   autoplay: boolean
   slowVoice: boolean
-  practiceMic: boolean // mic buttons to practise saying words and sentences
+  practiceMic: boolean // mic buttons on study cards (Read and Speak always have them)
 }
 
 export interface DayStats {
@@ -94,4 +94,8 @@ export interface Progress {
   flags?: Record<string, string>
   /** words picked in the reader with 'Study this word next': they come first among new words */
   queued?: string[]
+  /** every word a speech check heard or missed: [word, understood], for the sound scores */
+  speech?: [string, boolean][]
+  /** last speech-check score (0..100) per sentence */
+  spoken?: Record<string, number>
 }
