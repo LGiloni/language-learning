@@ -23,21 +23,38 @@ export async function initSpeech(): Promise<void> {
   } catch {
     clips = {} // no recordings yet, or offline before the first install: use the phone voice
   }
-  setTimeout(() => void keepVoicesOffline(), 5000)
 }
 
-/** Fetch the voice files not kept yet, a few at a time, so they play offline too (not on mobile data or data saver). */
-async function keepVoicesOffline(): Promise<void> {
-  const conn = (navigator as any).connection
-  if (!navigator.onLine || typeof caches === 'undefined' || conn?.saveData || conn?.type === 'cellular') return
-  try {
-    const cache = await caches.open('audio') // the same cache the service worker plays from
-    const have = new Set((await cache.keys()).map((r) => r.url))
-    const todo = [...new Set(Object.values(clips))].map((f) => new URL(`audio/${f}`, location.href).href).filter((u) => !have.has(u))
-    for (let i = 0; i < todo.length && navigator.onLine; i += 4) {
-      await Promise.all(todo.slice(i, i + 4).map((u) => cache.add(u).catch(() => {})))
-    }
-  } catch { /* no storage: voices still play online */ }
+// ---------- voices for offline: downloaded only when asked (Settings > Downloads for offline) ----------
+// A voice that was played once is kept anyway (service worker cache 'audio').
+const AUDIO_CACHE = 'audio'
+const clipUrls = () => [...new Set(Object.values(clips))].map((f) => new URL(`audio/${f}`, location.href).href)
+export const canKeepOffline = () => typeof caches !== 'undefined'
+
+export async function voicesSaved(): Promise<{ have: number; total: number }> {
+  const total = clipUrls().length
+  if (!canKeepOffline() || !total) return { have: 0, total }
+  const have = new Set((await (await caches.open(AUDIO_CACHE)).keys()).map((r) => r.url))
+  return { have: clipUrls().filter((u) => have.has(u)).length, total }
+}
+
+/** Fetch the voices not saved yet, 4 at a time. Returns true when all are saved. */
+export async function downloadVoices(step: (have: number, total: number) => void, stopped: () => boolean): Promise<boolean> {
+  const cache = await caches.open(AUDIO_CACHE)
+  const have = new Set((await cache.keys()).map((r) => r.url))
+  const all = clipUrls(), todo = all.filter((u) => !have.has(u))
+  let done = all.length - todo.length, failed = 0
+  step(done, all.length)
+  for (let i = 0; i < todo.length; i += 4) {
+    if (stopped()) return false
+    await Promise.all(todo.slice(i, i + 4).map((u) => cache.add(u).then(() => done++, () => failed++)))
+    step(done, all.length)
+  }
+  return failed === 0
+}
+
+export async function removeVoices(): Promise<void> {
+  if (canKeepOffline()) await caches.delete(AUDIO_CACHE)
 }
 
 export const recordedCount = () => Object.keys(clips).length

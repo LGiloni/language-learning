@@ -3,7 +3,7 @@ import pack from './data/a1.json'
 import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
 import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
-import { initSpeech, recordedCount, speak, voiceName } from './speech'
+import { canKeepOffline, downloadVoices, initSpeech, recordedCount, removeVoices, speak, voiceName, voicesSaved } from './speech'
 import { azureOn, canCheck, micBtn as mic, onCheckResult, openPractice, practiceOpen, setScorer, words as spokenWords } from './pronounce'
 import { lessonOf, SOUND_BY_ID, SOUND_NAME, SOUNDS, soundLevels, soundScoresOf, soundsIn } from './sounds'
 import * as cloud from './cloud'
@@ -684,6 +684,10 @@ function renderSettings(): void {
       ${toggle('practiceMic', 'Mic on study cards', 'Practise saying words while you study. Read and Speak always have the mic.')}
       <p class="hint" data-test="voice">${recordedCount() ? `Voice: recorded Dutch voice for all ${recordedCount()} words and sentences, also offline.` : `Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}`}</p>
       <button class="btn" data-say="Hoe gaat het met je?">Test the voice</button>`)}
+    ${recordedCount() && canKeepOffline() ? section('Downloads for offline', `
+      <p class="hint">Voices you have played are kept already. Download the rest to hear every word and sentence without internet. Best on Wi-Fi.</p>
+      <div class="item"><b>Voices</b><small data-dl-text>Checking…</small><progress data-dl-bar max="1" value="0"></progress>
+        <div class="row"><button class="btn primary" data-act="dl-voices">${dl ? 'Stop' : 'Download'}</button><button class="btn" data-act="dl-remove" ${dl ? 'disabled' : ''}>Remove</button></div></div>`) : ''}
     ${cloud.configured() ? section('Account and sync', accountHtml(), cloud.signedIn() && cloud.isApproved() === false) : ''}
     ${section('Backup', `
       <p class="hint">${cloud.signedIn() && cloud.isApproved() ? 'Your progress is synced to your account. A backup file is still a good extra copy.' : 'Your progress is saved on this device only. Download a backup now and then, and to move to a new phone.'}</p>
@@ -692,6 +696,30 @@ function renderSettings(): void {
       <button class="btn" data-act="defaults">Reset settings to default</button>
       <button class="btn danger" data-act="reset">Delete all progress</button>`)}
   </main>${nav('settings')}`
+  if (document.querySelector('[data-dl-text]')) void dlRefresh()
+}
+
+// ---------- downloads for offline ----------
+let dl: { stop: boolean } | null = null // a download running
+const MB_PER_VOICE = 0.0134 // average file size
+function dlShow(have: number, total: number): void {
+  const t = document.querySelector('[data-dl-text]'), bar = document.querySelector<HTMLProgressElement>('[data-dl-bar]')
+  if (bar) { bar.max = total || 1; bar.value = have }
+  if (t) t.textContent = have >= total ? `All ${total} saved on this device (about ${Math.round(total * MB_PER_VOICE)} MB).`
+    : `${have} of ${total} saved${dl ? '… downloading' : ''}. ${dl ? '' : `The rest is about ${Math.max(1, Math.round((total - have) * MB_PER_VOICE))} MB.`}`
+  const b = document.querySelector<HTMLButtonElement>('[data-act=dl-voices]')
+  if (b) { b.textContent = dl ? 'Stop' : have >= total ? 'Check again' : have ? 'Download the rest' : 'Download'; b.disabled = !dl && have >= total }
+  document.querySelector<HTMLButtonElement>('[data-act=dl-remove]')?.toggleAttribute('disabled', !!dl || !have)
+}
+async function dlRefresh(): Promise<void> { const v = await voicesSaved(); dlShow(v.have, v.total) }
+async function dlStart(): Promise<void> {
+  if (dl) { dl.stop = true; return }
+  if (!navigator.onLine) { toast('You are offline. Connect to download.'); return }
+  const me = (dl = { stop: false })
+  const ok = await downloadVoices((h, t) => dlShow(h, t), () => me.stop).catch(() => false)
+  dl = null
+  await dlRefresh()
+  if (!me.stop) toast(ok ? 'Voices saved for offline' : 'Some voices did not download. Try again later.')
 }
 
 let loginEmail = '', linkSent = false
@@ -836,6 +864,11 @@ app.addEventListener('click', async (ev) => {
       save(progress)
       return el.dataset.act === 'more' ? renderHome() : startSession('normal')
     case 'export': return exportBackup()
+    case 'dl-voices': return dlStart()
+    case 'dl-remove':
+      if (!confirm('Remove the saved voices from this device? They play online, and download again when you ask.')) return
+      await removeVoices()
+      return dlRefresh()
     case 'cloud-link': {
       loginEmail = document.querySelector<HTMLInputElement>('[data-login-email]')?.value.trim() ?? ''
       if (!/^\S+@\S+\.\S+$/.test(loginEmail)) { toast('Type your email first.'); return }
