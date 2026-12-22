@@ -24,7 +24,12 @@ export default defineConfig({
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,json,mp3}'], maximumFileSizeToCacheInBytes: 3_000_000 },
+      workbox: {
+        // the app itself: small, so an update installs quickly. The voice files are not in it (27 MB would hold
+        // every update back); they are kept once fetched, and speech.ts fetches the rest in the background.
+        globPatterns: ['**/*.{js,css,html,svg,png,json}'], maximumFileSizeToCacheInBytes: 3_000_000,
+        runtimeCaching: [{ urlPattern: /\/audio\/[0-9a-f]+\.mp3$/, handler: 'CacheFirst', options: { cacheName: 'audio' } }],
+      },
     }),
   ],
 })

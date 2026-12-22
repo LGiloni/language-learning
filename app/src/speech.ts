@@ -23,6 +23,21 @@ export async function initSpeech(): Promise<void> {
   } catch {
     clips = {} // no recordings yet, or offline before the first install: use the phone voice
   }
+  setTimeout(() => void keepVoicesOffline(), 5000)
+}
+
+/** Fetch the voice files not kept yet, a few at a time, so they play offline too (not on mobile data or data saver). */
+async function keepVoicesOffline(): Promise<void> {
+  const conn = (navigator as any).connection
+  if (!navigator.onLine || typeof caches === 'undefined' || conn?.saveData || conn?.type === 'cellular') return
+  try {
+    const cache = await caches.open('audio') // the same cache the service worker plays from
+    const have = new Set((await cache.keys()).map((r) => r.url))
+    const todo = [...new Set(Object.values(clips))].map((f) => new URL(`audio/${f}`, location.href).href).filter((u) => !have.has(u))
+    for (let i = 0; i < todo.length && navigator.onLine; i += 4) {
+      await Promise.all(todo.slice(i, i + 4).map((u) => cache.add(u).catch(() => {})))
+    }
+  } catch { /* no storage: voices still play online */ }
 }
 
 export const recordedCount = () => Object.keys(clips).length
