@@ -403,3 +403,396 @@ regenen | Als het regent, ga ik niet. | If it rains, I'm not going.
 vies | De keuken is vies. | The kitchen is dirty.
 gezond | Fruit is gezond. | Fruit is healthy.
 computer | Ik werk op de computer. | I'm working on the computer.
+
+# --- batch 3 (added 2026-12-22) ---
+roepen | Mijn moeder roept me. | My mother is calling me.
+trekken | Trek de deur dicht. | Pull the door shut.
+springen | De kat springt op de tafel. | The cat jumps onto the table.
+volgen | Volg mij maar. | Just follow me.
+slaan | Je mag je broer niet slaan. | You mustn't hit your brother.
+merken | Ik merk het niet. | I don't notice it.
+durven | Ik durf het niet. | I don't dare.
+draaien | Draai hier naar links. | Turn left here.
+kloppen | Er klopt iemand op de deur. | Someone is knocking on the door.
+schrikken | Ik schrok van de hond. | The dog gave me a fright.
+klinken | Dat klinkt goed! | That sounds good!
+bedoelen | Wat bedoel je? | What do you mean?
+betekenen | Wat betekent dit woord? | What does this word mean?
+beloven | Ik beloof het. | I promise.
+verdwijnen | Mijn sleutel is verdwenen. | My key has disappeared.
+bestaan | Bestaat dat echt? | Does that really exist?
+stelen | Iemand heeft mijn fiets gestolen. | Someone has stolen my bike.
+vechten | De twee jongens vechten. | The two boys are fighting.
+duwen | Je moet de deur duwen. | You have to push the door.
+zwaaien | Ze zwaait naar haar vader. | She waves to her father.
+houden | Kun je mijn tas even houden? | Can you hold my bag for a moment?
+meenemen | Neem een jas mee, het is koud. | Take a coat with you, it's cold.
+weggaan | Ik ga om vijf uur weg. | I'm leaving at five o'clock.
+terugkomen | Hij komt morgen terug. | He's coming back tomorrow.
+binnenkomen | Ze komt de kamer binnen. | She comes into the room.
+thuiskomen | Ik kom om zes uur thuis. | I get home at six o'clock.
+meegaan | Ga je mee naar de markt? | Are you coming along to the market?
+opschrijven | Schrijf je telefoonnummer op. | Write down your phone number.
+tegenkomen | Ik kwam mijn buurman tegen in de winkel. | I ran into my neighbour in the shop.
+uitnodigen | We nodigen jullie uit voor het feest. | We're inviting you to the party.
+opeten | Wie heeft mijn taart opgegeten? | Who ate up my cake?
+klimmen | De kinderen klimmen in de boom. | The children are climbing the tree.
+vangen | Kun je de bal vangen? | Can you catch the ball?
+verstoppen | De kat verstopt zich onder het bed. | The cat hides under the bed.
+lukken | Het lukt me niet. | I can't manage it.
+grijpen | Hij grijpt mijn hand. | He grabs my hand.
+dromen | Ik droomde over de zee. | I dreamt about the sea.
+redden | Hij heeft de hond gered. | He saved the dog.
+klagen | Je klaagt altijd over het weer. | You always complain about the weather.
+ruiken | Het ruikt hier lekker. | It smells nice here.
+snijden | Ik snijd het brood. | I'm cutting the bread.
+knippen | Ik laat mijn haar knippen. | I'm having my hair cut.
+liegen | Je mag niet liegen. | You mustn't lie.
+breken | Het glas is gebroken. | The glass is broken.
+genieten | We genieten van de zon. | We're enjoying the sun.
+verwachten | Ik verwacht een pakje. | I'm expecting a parcel.
+waarschuwen | Ik waarschuw je: het is heet. | I'm warning you: it's hot.
+bezoeken | We bezoeken mijn oma. | We're visiting my grandma.
+huren | We huren een auto. | We're renting a car.
+ontdekken | Ik heb een leuk café ontdekt. | I've discovered a nice café.
+bewaren | Bewaar de bon goed. | Keep the receipt safe.
+vullen | Ik vul de fles met water. | I fill the bottle with water.
+tillen | Die doos is te zwaar om te tillen. | That box is too heavy to lift.
+rollen | De bal rolt onder de auto. | The ball rolls under the car.
+bewegen | Niet bewegen! | Don't move!
+verhuizen | We verhuizen naar Amsterdam. | We're moving to Amsterdam.
+tellen | Tel tot tien. | Count to ten.
+rekenen | Mijn zoon kan goed rekenen. | My son is good at arithmetic.
+wijzen | Hij wijst naar het station. | He points to the station.
+schudden | Schud de fles eerst. | Shake the bottle first.
+fluisteren | Ze fluistert iets in mijn oor. | She whispers something in my ear.
+schreeuwen | Je hoeft niet te schreeuwen. | You don't have to shout.
+knikken | Hij knikt en lacht. | He nods and laughs.
+glimlachen | Ze glimlacht naar me. | She smiles at me.
+stappen | Hij stapt in de auto. | He gets into the car.
+instappen | Kom, we moeten instappen. | Come on, we have to get on.
+uitstappen | We stappen bij het station uit. | We get off at the station.
+overstappen | U moet in Amersfoort overstappen. | You have to change in Amersfoort.
+lenen | Mag ik je pen lenen? | Can I borrow your pen?
+ruilen | Zullen we ruilen? | Shall we swap?
+oefenen | Ik oefen elke dag Nederlands. | I practise Dutch every day.
+herhalen | Kunt u de vraag herhalen? | Could you repeat the question?
+onthouden | Ik kan geen namen onthouden. | I can't remember names.
+beslissen | Jij mag beslissen. | You can decide.
+regelen | Ik regel de kaartjes. | I'll sort out the tickets.
+reserveren | Ik wil een tafel reserveren. | I'd like to book a table.
+wandelen | We wandelen in het park. | We're walking in the park.
+roken | Hier mag je niet roken. | You can't smoke here.
+groeien | De boom groeit snel. | The tree grows quickly.
+bakken | Mijn vader bakt een taart. | My father is baking a cake.
+douchen | Ik douche elke ochtend. | I shower every morning.
+aankleden | De kinderen kleden zich aan. | The children are getting dressed.
+aantrekken | Trek je jas aan. | Put your coat on.
+uittrekken | Trek je schoenen uit. | Take your shoes off.
+opruimen | Ruim je kamer op! | Tidy up your room!
+afwassen | Wie wast er vanavond af? | Who's doing the dishes tonight?
+vervelen | Ik verveel me. | I'm bored.
+wennen | Ik moet nog wennen aan het weer. | I still have to get used to the weather.
+hoeven | Je hoeft niet te betalen. | You don't have to pay.
+ander | Ik wil een andere kleur. | I want a different colour.
+vast | Hij komt vast later. | He'll surely come later.
+dood | De plant is dood. | The plant is dead.
+nodig | Dat is niet nodig. | That's not necessary.
+prachtig | Wat een prachtig huis! | What a gorgeous house!
+rijk | Hij is heel rijk. | He's very rich.
+vrolijk | Ze is altijd vrolijk. | She's always cheerful.
+verdrietig | Waarom ben je verdrietig? | Why are you sad?
+eenzaam | Mijn opa is soms eenzaam. | My grandpa is sometimes lonely.
+verbaasd | Ik was heel verbaasd. | I was very surprised.
+voorzichtig | Wees voorzichtig, het is glad. | Be careful, it's slippery.
+trots | Ik ben trots op je. | I'm proud of you.
+tevreden | Bent u tevreden? | Are you satisfied?
+vriendelijk | De mensen hier zijn vriendelijk. | The people here are friendly.
+nieuwsgierig | Ik ben nieuwsgierig. | I'm curious.
+eng | Die film is eng. | That film is scary.
+dapper | Je bent heel dapper. | You're very brave.
+stom | Wat stom van me! | How stupid of me!
+mager | Die hond is te mager. | That dog is too skinny.
+blond | Ze heeft blond haar. | She has blond hair.
+diep | Het water is hier diep. | The water is deep here.
+breed | De straat is breed. | The street is wide.
+smal | De gracht is smal. | The canal is narrow.
+scherp | Pas op, het mes is scherp. | Careful, the knife is sharp.
+wild | Het paard is wild. | The horse is wild.
+beroemd | Hij is een beroemde zanger. | He's a famous singer.
+geheim | Dat is geheim. | That's secret.
+mogelijk | Is dat mogelijk? | Is that possible?
+onmogelijk | Dat is onmogelijk. | That's impossible.
+vreselijk | Wat een vreselijk weer! | What terrible weather!
+bijzonder | Het was een bijzondere dag. | It was a special day.
+ernstig | Is het ernstig, dokter? | Is it serious, doctor?
+gelijk | Je hebt gelijk. | You're right.
+vorig | Vorige week was ik ziek. | Last week I was ill.
+volgend | Volgende week ga ik op vakantie. | Next week I'm going on holiday.
+vers | Het brood is vers. | The bread is fresh.
+zuur | De citroen is zuur. | The lemon is sour.
+zoet | Deze appel is lekker zoet. | This apple is nice and sweet.
+rond | De tafel is rond. | The table is round.
+plat | Nederland is plat. | The Netherlands is flat.
+los | Mijn tand zit los. | My tooth is loose.
+nerveus | Ik ben nerveus voor het examen. | I'm nervous about the exam.
+jaloers | Hij is jaloers op zijn broer. | He's jealous of his brother.
+dankbaar | Ik ben je heel dankbaar. | I'm very grateful to you.
+verlegen | Ons kind is een beetje verlegen. | Our child is a bit shy.
+lui | Ik ben vandaag lui. | I'm lazy today.
+handig | Dat is handig! | That's handy!
+toevallig | Ik zag hem toevallig in de trein. | I happened to see him on the train.
+gewond | Is er iemand gewond? | Is anyone injured?
+verkouden | Ik ben verkouden. | I have a cold.
+jarig | Mijn zus is morgen jarig. | It's my sister's birthday tomorrow.
+kwijt | Ik ben mijn telefoon kwijt. | I've lost my phone.
+weg | Mijn fiets is weg. | My bike is gone.
+af | Is het werk af? | Is the work finished?
+heen | Waar ga je heen? | Where are you going?
+naartoe | Waar gaan we naartoe? | Where are we going?
+toe | De winkel is al toe. | The shop is already closed.
+ineens | Ineens ging het licht uit. | Suddenly the light went out.
+eindelijk | Eindelijk is het weekend! | It's finally the weekend!
+gauw | Kom gauw terug! | Come back soon!
+zelfs | Zelfs mijn moeder vindt het leuk. | Even my mother likes it.
+pas | Ik ben hier pas een week. | I've only been here a week.
+juist | Dat is het juiste antwoord. | That's the correct answer.
+intussen | Intussen kook ik het eten. | Meanwhile I'll cook the food.
+tegelijk | We praten niet allemaal tegelijk. | We don't all talk at the same time.
+vanzelf | De deur gaat vanzelf open. | The door opens by itself.
+namelijk | Ik kom niet, ik ben namelijk ziek. | I'm not coming, you see, I'm ill.
+bijvoorbeeld | Ik eet graag fruit, bijvoorbeeld appels. | I like eating fruit, for example apples.
+behalve | Iedereen komt, behalve Tom. | Everyone's coming, except Tom.
+alsof | Hij doet alsof hij slaapt. | He's pretending to be asleep.
+zodat | Ik bel je, zodat je het weet. | I'll call you, so that you know.
+totdat | Ik wacht totdat je komt. | I'll wait until you come.
+zodra | Ik bel je zodra ik thuis ben. | I'll call you as soon as I'm home.
+nadat | Nadat we gegeten hadden, gingen we wandelen. | After we had eaten, we went for a walk.
+hoewel | Hoewel het regent, gaan we fietsen. | Although it's raining, we're going cycling.
+ieder | Ieder kind krijgt een cadeau. | Every child gets a present.
+sommige | Sommige mensen houden niet van kaas. | Some people don't like cheese.
+beide | Beide kinderen zijn ziek. | Both children are ill.
+zich | Hij verveelt zich. | He's bored.
+langs | We fietsen langs de gracht. | We're cycling along the canal.
+via | We gaan via Amsterdam. | We're going via Amsterdam.
+per | Het kost vijf euro per persoon. | It costs five euros per person.
+boven | Mijn kamer is boven. | My room is upstairs.
+beneden | De keuken is beneden. | The kitchen is downstairs.
+omhoog | Kijk eens omhoog! | Look up!
+omlaag | De lift gaat omlaag. | The lift is going down.
+vooruit | Vooruit, we gaan! | Come on, let's go!
+achteruit | De auto rijdt achteruit. | The car is reversing.
+tegenover | De bakker is tegenover het station. | The bakery is opposite the station.
+onderweg | Ik ben onderweg. | I'm on my way.
+overdag | Overdag werk ik. | During the day I work.
+vannacht | Ik heb vannacht slecht geslapen. | I slept badly last night.
+vanmiddag | Ik zie je vanmiddag. | I'll see you this afternoon.
+laatst | Ik heb hem laatst nog gezien. | I saw him just the other day.
+zomaar | Hij ging zomaar weg. | He just left, out of the blue.
+zoiets | Ik heb zoiets nog nooit gezien. | I've never seen anything like it.
+nogal | Het is nogal duur. | It's rather expensive.
+best | Dat is best. | That's fine.
+tenminste | Het regent niet, tenminste nu niet. | It's not raining, at least not now.
+kast | Het glas staat in de kast. | The glass is in the cupboard.
+vloer | Er ligt een boek op de vloer. | There's a book on the floor.
+lamp | Doe de lamp aan. | Turn the lamp on.
+gordijn | Doe het gordijn dicht. | Close the curtain.
+kussen | Het kussen is lekker zacht. | The pillow is nice and soft.
+deken | Ik heb het koud, mag ik een deken? | I'm cold, can I have a blanket?
+spiegel | Ze kijkt in de spiegel. | She looks in the mirror.
+douche | De douche is kapot. | The shower is broken.
+zolder | De oude spullen staan op de zolder. | The old things are in the attic.
+kelder | De fietsen staan in de kelder. | The bikes are in the basement.
+woonkamer | We zitten in de woonkamer. | We're sitting in the living room.
+gang | Mijn jas hangt in de gang. | My coat is hanging in the hallway.
+schuur | De fiets staat in de schuur. | The bike is in the shed.
+koelkast | De melk staat in de koelkast. | The milk is in the fridge.
+wasmachine | De wasmachine is klaar. | The washing machine is done.
+oven | De pizza zit in de oven. | The pizza is in the oven.
+pan | Zet de pan op het vuur. | Put the pan on the stove.
+emmer | De emmer is vol water. | The bucket is full of water.
+afval | Waar moet het afval heen? | Where does the rubbish go?
+schaar | Heb je een schaar? | Do you have some scissors?
+papier | Ik heb een stuk papier nodig. | I need a piece of paper.
+pen | Mag ik de pen even? | Could I have the pen for a moment?
+potlood | Het kind tekent met een potlood. | The child is drawing with a pencil.
+tekening | Wat een mooie tekening! | What a lovely drawing!
+speelgoed | Het speelgoed ligt overal. | The toys are everywhere.
+bal | Gooi de bal naar mij! | Throw the ball to me!
+hoed | Hij draagt een zwarte hoed. | He's wearing a black hat.
+muts | Zet je muts op, het is koud. | Put your hat on, it's cold.
+sok | Ik heb een gat in mijn sok. | I have a hole in my sock.
+laars | Mijn laarzen zijn nat. | My boots are wet.
+overhemd | Hij draagt een wit overhemd. | He's wearing a white shirt.
+rok | Ze heeft een nieuwe rok. | She has a new skirt.
+kleren | Mijn kleren zijn nat. | My clothes are wet.
+riem | Deze riem is te kort. | This belt is too short.
+paraplu | Neem een paraplu mee. | Take an umbrella with you.
+bril | Waar is mijn bril? | Where are my glasses?
+paspoort | Vergeet je paspoort niet! | Don't forget your passport!
+koffer | Mijn koffer is te zwaar. | My suitcase is too heavy.
+vinger | Ik heb in mijn vinger gesneden. | I've cut my finger.
+duim | Hij steekt zijn duim op. | He gives a thumbs up.
+nek | Ik heb pijn in mijn nek. | My neck hurts.
+keel | Mijn keel doet pijn. | My throat hurts.
+schouder | Ze legt haar hand op mijn schouder. | She puts her hand on my shoulder.
+knie | Hij is op zijn knie gevallen. | He fell on his knee.
+huid | De zon is slecht voor je huid. | The sun is bad for your skin.
+bloed | Er zit bloed op je hand. | There's blood on your hand.
+lichaam | Sporten is goed voor je lichaam. | Exercise is good for your body.
+koorts | Het kind heeft koorts. | The child has a fever.
+griep | Ik heb griep. | I have the flu.
+medicijn | Neem je medicijn in. | Take your medicine.
+pleister | Heb je een pleister voor me? | Do you have a plaster for me?
+tandarts | Ik moet morgen naar de tandarts. | I have to go to the dentist tomorrow.
+ziekte | Het is een gevaarlijke ziekte. | It's a dangerous disease.
+gezondheid | Gezondheid! | Bless you!
+pannenkoek | We eten vanavond pannenkoeken. | We're having pancakes tonight.
+koekje | Wil je een koekje bij de koffie? | Would you like a biscuit with your coffee?
+chocolade | Ik hou van chocolade. | I love chocolate.
+snoep | Te veel snoep is slecht voor je tanden. | Too many sweets are bad for your teeth.
+boter | Ik doe boter op mijn brood. | I put butter on my bread.
+pindakaas | Ik eet graag brood met pindakaas. | I like bread with peanut butter.
+jam | Deze jam is van aardbeien. | This jam is made of strawberries.
+peper | Mag ik het zout en de peper? | Can I have the salt and pepper?
+peer | Wil je een appel of een peer? | Would you like an apple or a pear?
+aardbei | De aardbeien zijn heerlijk. | The strawberries are delicious.
+druif | Ik koop een kilo druiven. | I'm buying a kilo of grapes.
+citroen | Thee met citroen, graag. | Tea with lemon, please.
+wortel | Konijnen houden van wortels. | Rabbits love carrots.
+ui | Ik snijd een ui. | I'm cutting an onion.
+sla | We eten sla bij het eten. | We're having salad with dinner.
+komkommer | Ik doe komkommer op mijn broodje. | I put cucumber on my roll.
+paprika | De paprika is rood. | The pepper is red.
+friet | Een friet met mayonaise, graag. | Chips with mayonnaise, please.
+stroopwafel | Een stroopwafel bij de koffie is lekker. | A syrup waffle with coffee is nice.
+drop | Nederlanders eten veel drop. | Dutch people eat a lot of liquorice.
+maaltijd | Het ontbijt is de belangrijkste maaltijd. | Breakfast is the most important meal.
+dier | Welk dier vind je het mooist? | Which animal do you like best?
+paard | Het paard staat in de wei. | The horse is in the meadow.
+koe | De koe geeft melk. | The cow gives milk.
+varken | Het varken is vies. | The pig is dirty.
+schaap | Het schaap is wit. | The sheep is white.
+vogel | Er zit een vogel in de boom. | There's a bird in the tree.
+eend | De eenden zwemmen in de gracht. | The ducks are swimming in the canal.
+muis | De kat vangt een muis. | The cat catches a mouse.
+konijn | Het kind heeft een konijn. | The child has a rabbit.
+gras | Het gras is nat. | The grass is wet.
+blad | De bladeren zijn geel. | The leaves are yellow.
+tak | De vogel zit op een tak. | The bird is sitting on a branch.
+steen | Hij gooit een steen in het water. | He throws a stone into the water.
+zand | De kinderen spelen in het zand. | The children are playing in the sand.
+lucht | De lucht is blauw. | The sky is blue.
+wolk | Er is geen wolk in de lucht. | There's not a cloud in the sky.
+ster | Kijk, een ster! | Look, a star!
+maan | De maan is vol vannacht. | The moon is full tonight.
+natuur | Ik hou van de natuur. | I love nature.
+rivier | De rivier is breed. | The river is wide.
+berg | Nederland heeft geen bergen. | The Netherlands has no mountains.
+eiland | Texel is een eiland. | Texel is an island.
+onweer | Er komt onweer. | There's a thunderstorm coming.
+mist | Er is veel mist vanochtend. | There's a lot of fog this morning.
+hoek | De bakker is op de hoek. | The bakery is on the corner.
+kant | Aan welke kant? | On which side?
+midden | De tafel staat in het midden. | The table is in the middle.
+plaats | Is deze plaats vrij? | Is this seat free?
+gebouw | Dat is een oud gebouw. | That's an old building.
+fabriek | Hij werkt in een fabriek. | He works in a factory.
+haven | De boot ligt in de haven. | The boat is in the harbour.
+toren | De toren is heel hoog. | The tower is very tall.
+speeltuin | De kinderen spelen in de speeltuin. | The children are playing in the playground.
+dierentuin | Zondag gaan we naar de dierentuin. | On Sunday we're going to the zoo.
+universiteit | Mijn zus studeert aan de universiteit. | My sister studies at the university.
+kruispunt | Ga bij het kruispunt rechtsaf. | Turn right at the crossroads.
+stoplicht | Het stoplicht is rood. | The traffic light is red.
+snelweg | Er is een file op de snelweg. | There's a traffic jam on the motorway.
+file | We staan in de file. | We're stuck in a traffic jam.
+schip | Het schip vaart naar Engeland. | The ship is sailing to England.
+kilometer | Het is nog vijf kilometer. | It's another five kilometres.
+meter | De muur is twee meter hoog. | The wall is two metres high.
+grens | We rijden over de grens. | We're driving across the border.
+buitenland | Ze woont in het buitenland. | She lives abroad.
+klas | Er zitten twintig kinderen in de klas. | There are twenty children in the class.
+leerling | De leerlingen luisteren naar de juf. | The pupils are listening to the teacher.
+student | Hij is student in Leiden. | He's a student in Leiden.
+cursus | Ik doe een cursus Nederlands. | I'm taking a Dutch course.
+examen | Morgen heb ik een examen. | Tomorrow I have an exam.
+opleiding | Hij doet een opleiding tot kok. | He's training to be a chef.
+boer | De boer heeft veel koeien. | The farmer has a lot of cows.
+agent | Vraag het aan de agent. | Ask the police officer.
+kapper | Ik ga naar de kapper. | I'm going to the hairdresser.
+verkoper | De verkoper helpt me. | The shop assistant is helping me.
+klant | De klant wil betalen. | The customer wants to pay.
+chauffeur | De chauffeur stopt bij de halte. | The driver stops at the bus stop.
+gast | We hebben gasten vanavond. | We have guests tonight.
+buurvrouw | Mijn buurvrouw is heel aardig. | My neighbour is very nice.
+neef | Mijn neef woont in Rotterdam. | My cousin lives in Rotterdam.
+nicht | Mijn nicht is twaalf jaar. | My niece is twelve years old.
+koning | De koning woont in Den Haag. | The king lives in The Hague.
+koningin | De koningin zwaait naar de mensen. | The queen waves to the people.
+dief | De politie zoekt de dief. | The police are looking for the thief.
+groep | We reizen met een groep. | We're travelling with a group.
+stuk | Wil je een stuk taart? | Would you like a piece of cake?
+deel | Een deel van het geld is voor jou. | Part of the money is for you.
+helft | Ik geef je de helft. | I'll give you half.
+kans | Dit is je kans! | This is your chance!
+moment | Een moment, alstublieft. | One moment, please.
+woord | Ik ken dit woord niet. | I don't know this word.
+zin | Lees de zin nog een keer. | Read the sentence once more.
+lijst | Ik maak een lijst voor de supermarkt. | I'm making a list for the supermarket.
+plan | Wat is het plan? | What's the plan?
+soort | Wat voor soort muziek vind je leuk? | What kind of music do you like?
+geluk | Veel geluk! | Good luck!
+pech | Wat een pech! | What bad luck!
+liefde | Liefde is belangrijk. | Love is important.
+waarheid | Vertel me de waarheid. | Tell me the truth.
+gevoel | Ik heb een goed gevoel. | I have a good feeling.
+geluid | Wat is dat voor geluid? | What's that sound?
+lawaai | De buren maken veel lawaai. | The neighbours are making a lot of noise.
+vuur | We maken een vuur op het strand. | We're making a fire on the beach.
+brand | Er is brand in de keuken! | There's a fire in the kitchen!
+droom | Ik had een rare droom. | I had a strange dream.
+grap | Dat was maar een grap. | That was only a joke.
+ruzie | Ze hebben ruzie. | They're arguing.
+hulp | Heeft u hulp nodig? | Do you need help?
+rust | Ik heb rust nodig. | I need some rest.
+haast | Ik heb haast. | I'm in a hurry.
+regel | Dat is de regel. | That's the rule.
+verschil | Wat is het verschil? | What's the difference?
+richting | Welke richting moet ik op? | Which way do I go?
+afstand | Wat is de afstand naar Amsterdam? | What's the distance to Amsterdam?
+gesprek | We hadden een leuk gesprek. | We had a nice conversation.
+bericht | Ik stuur je een bericht. | I'll send you a message.
+nieuws | Heb je het nieuws gehoord? | Have you heard the news?
+informatie | Waar kan ik informatie vinden? | Where can I find information?
+mening | Wat is jouw mening? | What's your opinion?
+ervaring | Heeft u ervaring? | Do you have experience?
+toekomst | Wat wil je in de toekomst doen? | What do you want to do in the future?
+geschiedenis | Ik vind geschiedenis interessant. | I find history interesting.
+kleur | Wat is je favoriete kleur? | What's your favourite colour?
+spel | We spelen een spel. | We're playing a game.
+sport | Wat is je favoriete sport? | What's your favourite sport?
+voetbal | Hij kijkt naar voetbal op tv. | He's watching football on TV.
+hobby | Wat zijn je hobby's? | What are your hobbies?
+wedstrijd | We hebben de wedstrijd gewonnen. | We won the match.
+liedje | Zing een liedje voor me. | Sing me a song.
+kerst | Wat doe je met kerst? | What are you doing at Christmas?
+cent | Het kost vijftig cent. | It costs fifty cents.
+munt | Heb je een munt voor de kar? | Do you have a coin for the trolley?
+procent | Tien procent korting! | Ten percent off!
+eeuw | Het huis is een eeuw oud. | The house is a century old.
+seconde | Wacht een seconde. | Wait a second.
+tot gauw! | Tot gauw! | See you soon!
+kom binnen! | Kom binnen, de deur is open! | Come in, the door is open!
+hou op! | Hou op, dat doet pijn! | Stop it, that hurts!
+dat kan | Morgen om acht uur? Dat kan. | Tomorrow at eight? That's fine.
+heb je zin om ...? | Heb je zin om mee te gaan? | Do you feel like coming along?
+wat een ...! | Wat een mooie dag! | What a lovely day!
+wat leuk! | Je komt ook? Wat leuk! | You're coming too? How nice!
+het gaat goed | Het gaat goed met me. | I'm doing fine.
+hoe was het? | Hoe was het op school? | How was school?
+ik heb het druk | Ik heb het druk deze week. | I'm busy this week.
+goed idee! | Zullen we gaan fietsen? Goed idee! | Shall we go cycling? Good idea!
+in orde | Is alles in orde? | Is everything all right?
+op tijd | De trein is op tijd. | The train is on time.
+heen en weer | De hond rent heen en weer. | The dog runs back and forth.

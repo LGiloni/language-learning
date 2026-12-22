@@ -32,7 +32,7 @@ const epub = zip([
     <spine><itemref idref="cover"/><itemref idref="c1"/><itemref idref="c2"/></spine></package>`],
   ['OEBPS/cover.xhtml', xhtml('', [])],
   ['OEBPS/style.css', 'p { margin: 0 }'],
-  ['OEBPS/text/hoofdstuk 1.xhtml', xhtml('Het begin', ['Daniel woont in een klein huis. De huizen in de straat zijn mooi.', 'Hij draagt een grote hoed, bijv. op zondag. Dat is blorpig!', '"Kom binnen!" riep Daniel.'])],
+  ['OEBPS/text/hoofdstuk 1.xhtml', xhtml('Het begin', ['Daniel woont in een klein huis. De huizen in de straat zijn mooi.', 'Hij draagt een grote sjaal, bijv. op zondag. Dat is blorpig!', '"Kom binnen!" riep Daniel.'])],
   ['OEBPS/text/h2.xhtml', xhtml('Het einde', ['Het boek is uit. Dank je wel.'])],
 ])
 const txt = 'Een tekst\n\nHoofdstuk 1\n\nIk heb een kat. De kat is zwart.\n\nHoofdstuk 2\n\nHet regent vandaag.\n'
@@ -66,15 +66,15 @@ await page.screenshot({ path: `${out}/book.png` })
 await page.click('.tlist .trow >> nth=0')
 await page.waitForSelector('[data-text=book]')
 const sents = await page.locator('.sent .nl').allTextContents()
-check(sents.length === 5 && sents[2] === 'Hij draagt een grote hoed, bijv. op zondag.', `sentences split, "bijv." kept inside (${sents.length})`)
+check(sents.length === 5 && sents[2] === 'Hij draagt een grote sjaal, bijv. op zondag.', `sentences split, "bijv." kept inside (${sents.length})`)
 check(sents[4] === '"Kom binnen!" riep Daniel.', 'quote with "riep" stays one sentence')
 check(await page.locator('.sent .w', { hasText: /^Daniel$/ }).count() === 0, 'name "Daniel" is not looked up')
 check(await page.locator('.entoggle').count() === 0, 'no EN button (no translation in a book)')
 let sh = await tap('huizen')
 check(sh.includes('huis') && sh.includes('is a form of') && (await page.locator('[data-act=queue]').count()) === 1, 'pack word "huizen" -> huis, with "Study this word next"')
 await close()
-sh = await tap('hoed')
-check(/hat/.test(sh) && sh.includes('Wiktionary'), `dictionary word "hoed": ${sh.replace(/\s+/g, " ").trim().slice(0, 40)}`)
+sh = await tap('sjaal')
+check(/scarf/.test(sh) && sh.includes('Wiktionary'), `dictionary word "sjaal": ${sh.replace(/\s+/g, " ").trim().slice(0, 40)}`)
 await close()
 sh = await tap('blorpig')
 check(sh.includes('No meaning found') && sh.includes('Look it up'), 'unknown word: no meaning, link to look it up')
