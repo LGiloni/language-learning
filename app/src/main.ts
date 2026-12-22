@@ -635,7 +635,21 @@ function aloud(t: Text, i: number): void {
   if (i >= chunks.length) { aloudParts = null; toast('Text done! Scores are next to each sentence.'); return }
   aloudParts = chunks[i]
   const what = chunks[i].length > 1 ? 'part' : 'sentence'
-  openPractice(chunks[i].join(' '), say, { label: i + 1 < chunks.length ? `Next ${what} (${i + 2}/${chunks.length}) →` : 'Done', go: () => aloud(t, i + 1) }, progress.settings.aloudAuto)
+  openPractice(chunks[i].join(' '), say, { label: i + 1 < chunks.length ? `Next ${what} (${i + 2}/${chunks.length}) →` : 'Done', go: () => aloud(t, i + 1) }, progress.settings.aloudAuto,
+    { prev: i > 0 ? () => aloud(t, i - 1) : undefined, next: i + 1 < chunks.length ? () => aloud(t, i + 1) : undefined, pos: `${i + 1} / ${chunks.length}` })
+}
+
+/** A mic button: practise its text, with arrows to the other texts of the same list (sentences of a text, words of a lesson). */
+function openMic(el: HTMLElement): void {
+  aloudParts = null
+  const box = el.closest('.sheet') ? null : el.closest('main')
+  const list = box ? [...box.querySelectorAll<HTMLElement>('[data-mic]')].filter((m) => !m.closest('.sheet')).map((m) => m.dataset.mic!) : []
+  const at = (i: number): void => openPractice(list[i], say, null, false, {
+    prev: i > 0 ? () => at(i - 1) : undefined, next: i + 1 < list.length ? () => at(i + 1) : undefined, pos: `${i + 1} / ${list.length}`,
+  })
+  const i = list.indexOf(el.dataset.mic!)
+  if (list.length > 1 && i >= 0) at(i)
+  else openPractice(el.dataset.mic!, say)
 }
 
 // ---------- settings ----------
@@ -854,7 +868,7 @@ app.addEventListener('click', async (ev) => {
     return
   }
   if (el.dataset.say !== undefined) { ev.stopPropagation(); say(el.dataset.say); return }
-  if (el.dataset.mic !== undefined) { ev.stopPropagation(); openPractice(el.dataset.mic, say); return }
+  if (el.dataset.mic !== undefined) { ev.stopPropagation(); return openMic(el) }
   if (el.dataset.grade) return answer(Number(el.dataset.grade))
   if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; return renderWords() }
   if (el.dataset.pause) return togglePause(el.dataset.pause)

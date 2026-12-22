@@ -89,7 +89,7 @@ export function speak(text: string, slow = false): Promise<void> {
     let over = false
     const done = () => { if (!over) { over = true; res() } }
     setTimeout(done, (1500 + t.length * 120) * (slow ? 1.4 : 1))
-    const file = clips[t]
+    const file = clips[t] ?? clips[t.toLowerCase()] // a word at the start of a sentence: the lowercase recording
     if (!file) return phoneVoice(t, slow, done)
     const a = new Audio(`audio/${file}`)
     a.playbackRate = slow ? 0.75 : 1 // pitch is kept, so slow still sounds natural

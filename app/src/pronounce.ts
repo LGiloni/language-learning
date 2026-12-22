@@ -235,6 +235,9 @@ function finish(): void {
 const state: { text: string; heard: Best | null; error: string } = { text: '', heard: null, error: '' }
 let playModel: (t: string) => Promise<void> = async () => {}
 let next: { label: string; go: () => void } | null = null
+/** Arrows to the sentence before and after, without going back to the list. */
+export type PracticeNav = { prev?: () => void; next?: () => void; pos?: string }
+let pnav: PracticeNav = {}
 let auto = false // hands-free: listen as soon as the text shows, go on by itself
 let autoWanted = false // paused hands-free, so offer to turn it back on
 let onCheck: (target: string, words: string[], ok: boolean[], score: number, azure?: { acc: (number | null)[]; words: AzureWord[] }) => void = () => {}
@@ -244,9 +247,11 @@ let el: HTMLDivElement | null = null
 
 export const practiceOpen = () => !!el && !el.hidden
 
-export function openPractice(text: string, play: (t: string) => Promise<void>, nextStep: typeof next = null, handsFree = false): void {
+export function openPractice(text: string, play: (t: string) => Promise<void>, nextStep: typeof next = null, handsFree = false, nav: PracticeNav = {}): void {
+  if (session || rec || recorder) closePractice(true) // moving on from a sheet that is still listening
   playModel = play
   next = nextStep
+  pnav = nav
   auto = handsFree && canCheck()
   autoWanted = handsFree && canCheck()
   state.text = text
@@ -276,7 +281,12 @@ function closePractice(keepAuto = false): void {
 
 function targetHtml(): string {
   const toks = state.text.split(/(\s+)/)
-  if (!state.heard) return escH(state.text)
+  // every word can be tapped to hear it alone
+  const tap = (t: string, cls = '', title = '') => {
+    const w = t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+    return w ? `<span class="pw ${cls}" data-pw="${escH(w)}"${title}>${escH(t)}</span>` : escH(t)
+  }
+  if (!state.heard) return toks.map((t) => (words(t).length ? tap(t) : escH(t))).join('')
   let i = 0
   return toks.map((t) => {
     if (!words(t).length) return escH(t)
@@ -284,7 +294,7 @@ function targetHtml(): string {
     const acc = state.heard!.acc?.slice(i, i + n).filter((x): x is number => x !== null) ?? []
     i += n
     const cls = !ok ? 'miss' : acc.length && Math.min(...acc) < 80 ? 'near' : 'hit'
-    return `<span class="${cls}"${acc.length ? ` title="${Math.min(...acc)}%"` : ''}>${escH(t)}</span>`
+    return tap(t, cls, acc.length ? ` title="${Math.min(...acc)}%"` : '')
   }).join('')
 }
 
@@ -294,6 +304,7 @@ function render(): void {
   const h = state.heard
   el.innerHTML = `<div class="sheet-in">
     <button class="close" data-p="close" aria-label="Close">✕</button>
+    ${pnav.prev || pnav.next ? `<div class="pnav"><button class="btn" data-p="prev" aria-label="Previous sentence" ${pnav.prev ? '' : 'disabled'}>‹</button><span>${escH(pnav.pos ?? '')}</span><button class="btn" data-p="fwd" aria-label="Next sentence" ${pnav.next ? '' : 'disabled'}>›</button></div>` : ''}
     <p class="hint">${auto ? (listening ? 'Hands-free: listening… read it out loud' : 'Hands-free') : 'Say it out loud'}</p>
     <p class="ptarget">${targetHtml()}</p>
     ${h ? `<p class="pscore ${h.score >= 80 ? 'good' : h.score >= 50 ? 'mid' : 'low'}">${h.score}%<small>It heard: “${escH(h.heard)}”</small>${h.detail ? `<small>${escH(h.detail)}</small>` : ''}</p>` : ''}
@@ -319,9 +330,16 @@ function playMine(): Promise<void> {
 }
 
 async function onClick(ev: Event): Promise<void> {
+  const w = (ev.target as HTMLElement).closest<HTMLElement>('[data-pw]')
+  if (w) { await playModel(w.dataset.pw!); return }
   const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-p]')
   if (!b) return
   switch (b.dataset.p) {
+    case 'prev': case 'fwd': {
+      const go = b.dataset.p === 'prev' ? pnav.prev : pnav.next
+      if (go) { closePractice(auto); go() }
+      return
+    }
     case 'close': return closePractice()
     case 'next': { const n = next, a = auto; closePractice(a); n?.go(); return }
     case 'pause': auto = false; autoWanted = true; if (session) { clearInterval(session.timer); session = null; rec?.abort() } return render()

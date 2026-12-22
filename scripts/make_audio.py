@@ -42,6 +42,11 @@ for g in reading['gloss'].values():
 texts += [clean(e['word']) for e in pack if e['article']]   # Speak tab: nouns said on their own too
 sounds_ts = (root/'app/src/sounds.ts').read_text(encoding='utf-8')     # Speak tab: the word pairs
 for a_, b_ in re.findall(r"\['([^']+)', '[^']*', '([^']+)', '[^']*'\]", sounds_ts): texts += [a_, b_]
+for t in reading['texts']:   # every word of the reading texts, tapped alone in the practice sheet (lowercase: speech.ts falls back to it)
+    for x in t['s']:
+        for w in x['nl'].split():
+            w = re.sub(r'^[^\w]+|[^\w]+$', '', w)
+            if w: texts.append(w.lower())
 texts = sorted(set(t for t in texts if t))
 
 fname = lambda t: hashlib.sha1(f'{VOICE}|{t}'.encode()).hexdigest()[:16] + '.mp3'
