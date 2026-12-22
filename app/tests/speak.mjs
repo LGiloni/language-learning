@@ -38,7 +38,7 @@ await page.waitForSelector('[data-mysounds]')
 check(await page.locator('nav.tabs a').count() === 5 && (await page.locator('nav.tabs a.on').textContent()) === 'Speak', 'Speak tab in the bar')
 check((await page.locator('[data-mysounds]').textContent()).includes('Check me'), 'My sounds: explains how to fill it')
 const lessons = await page.locator('a[href^="#/speak/sound/"]').count()
-check(lessons === 15, `${lessons} sound lessons`)
+check(lessons === 21, `${lessons} sound lessons`)
 check(await page.locator('a[href^="#/speak/read/"]').count() === 22, 'every text can be read aloud')
 await page.screenshot({ path: `${out}/speak.png`, fullPage: true })
 
