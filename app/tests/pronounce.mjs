@@ -86,6 +86,9 @@ const miss = await page.locator('.ptarget .miss').allTextContents()
 score = await page.locator('.pscore').textContent()
 check(miss.join(' ') === 'vijftig.' && score.startsWith('83%'), `missed words marked (${miss.join(' ')}), best alternative used (${score.slice(0, 4)})`)
 await page.screenshot({ path: `${out}/practice.png` })
+await page.click('[data-p=close]')
+check((await sent.locator('.score').textContent()) === '83%', 'reader: the sentence shows its last score after a check')
+await sent.locator('[data-mic]').click()
 
 // offline: a clear message
 await page.evaluate(() => (window.__recErr = 'network'))

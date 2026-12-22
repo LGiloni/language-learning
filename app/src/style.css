@@ -226,3 +226,7 @@ svg.inline { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.15e
 .tlist hr { border: 0; border-top: 2px solid var(--line); margin: 0; }
 .tip { margin: 0; line-height: 1.5; }
 progress[data-dl-bar] { width: 100%; height: 10px; margin: 8px 0; accent-color: var(--good); }
+.said .hit { color: var(--good); }
+.said .near { color: var(--hard); text-decoration: underline dotted; text-underline-offset: 3px; }
+.said .miss { color: var(--again); text-decoration: underline wavy; text-underline-offset: 3px; }
+.sbtns .score { font-size: 0.75rem; align-self: center; }

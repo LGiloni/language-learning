@@ -43,5 +43,6 @@ export function mergeProgress(local: Progress, remote: Progress | null): Progres
     speech,
     soundScores: [...ss.values()].sort((a, b) => a[2] - b[2]).slice(-5000),
     spoken: { ...remote.spoken, ...local.spoken },
+    spokenMarks: { ...remote.spokenMarks, ...local.spokenMarks },
   }
 }

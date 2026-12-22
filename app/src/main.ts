@@ -440,7 +440,7 @@ function sentenceHtml(s: Sentence, i: number): string {
   html += esc(s.nl.slice(pos))
   const showEn = readShowEn || readOpen.has(i)
   return `<div class="sent" data-sent="${i}"><p class="nl">${html}</p>
-    <span class="sbtns">${s.en ? `<button class="entoggle ${showEn ? 'on' : ''}" aria-label="English">EN</button>` : ''}${speakBtn(s.nl, 'Play sentence')}${micBtn(s.nl)}</span>
+    <span class="sbtns">${badge(s.nl)}${s.en ? `<button class="entoggle ${showEn ? 'on' : ''}" aria-label="English">EN</button>` : ''}${speakBtn(s.nl, 'Play sentence')}${micBtn(s.nl)}</span>
     ${showEn && s.en ? `<p class="en">${esc(s.en)}</p>` : ''}</div>`
 }
 
@@ -494,6 +494,19 @@ function queueWord(id: string): void {
 // ---------- speak ----------
 const scoreCls = (n: number) => (n >= 80 ? 'good' : n >= 50 ? 'mid' : 'low')
 const badge = (text: string) => { const n = progress.spoken?.[text]; return n === undefined ? '' : `<span class="score ${scoreCls(n)}">${n}%</span>` }
+/** The sentence with each word coloured by how it was said last time (plain if never read aloud). */
+function saidHtml(text: string): string {
+  const m = progress.spokenMarks?.[text]
+  if (!m) return esc(text)
+  let i = 0
+  return `<span class="said">${text.split(/(\s+)/).map((t) => {
+    const n = spokenWords(t).length
+    if (!n) return esc(t)
+    const part = m.slice(i, i + n); i += n
+    const cls = part.includes('r') ? 'miss' : part.includes('o') ? 'near' : part ? 'hit' : ''
+    return cls ? `<span class="${cls}">${esc(t)}</span>` : esc(t)
+  }).join('')}</span>`
+}
 const plainWord = (e: Entry) => !/[\s.?!]/.test(e.word)
 function hasSound(w: string, id: string): boolean {
   const ids = [id, ...(SOUND_BY_ID.get(id)?.also ?? [])]
@@ -509,19 +522,25 @@ onCheckResult((target, ws, ok, score, azure) => {
       .flatMap((w) => soundScoresOf(w.word, w.accuracy, w.sounds).map(([id, sc]) => [id, sc, tm] as [string, number, number]))
     progress.soundScores = [...(progress.soundScores ?? []), ...add].slice(-5000)
   }
-  const spoken = (progress.spoken ??= {})
+  const spoken = (progress.spoken ??= {}), marks = (progress.spokenMarks ??= {})
+  const mark = ok.map((g, i) => (!g ? 'r' : azure && (azure.acc[i] ?? 0) < 80 ? 'o' : 'g')).join('')
   if (aloudParts && aloudParts.length > 1 && aloudParts.join(' ') === target) {
     let i = 0 // each sentence of the paragraph gets its own score
     for (const s of aloudParts) {
       const n = spokenWords(s).length
+      marks[s] = mark.slice(i, i + n)
       spoken[s] = azure
         ? Math.round(azure.acc.slice(i, i + n).reduce<number>((a, x) => a + (x ?? 0), 0) / Math.max(1, n))
         : Math.round((100 * ok.slice(i, i + n).filter(Boolean).length) / Math.max(1, n))
       i += n
     }
-  } else spoken[target] = score
+  } else { spoken[target] = score; marks[target] = mark }
   save(progress)
   if (location.hash.startsWith('#/speak')) route() // show the new score behind the practice sheet
+  else document.querySelectorAll<HTMLElement>('[data-sent]').forEach((el) => { // reader: update the sentences just read
+    const i = Number(el.dataset.sent)
+    if (curSents[i] && (target === curSents[i].nl || (aloudParts ?? []).includes(curSents[i].nl) || target.includes(curSents[i].nl))) el.outerHTML = sentenceHtml(curSents[i], i)
+  })
 })
 
 const levels = () => soundLevels(progress.speech ?? [], progress.soundScores ?? [])
@@ -576,10 +595,10 @@ function renderSound(id: string): void {
   <main class="page">
     <header class="study-top"><a class="close" href="#/speak" aria-label="Back">←</a><b>${esc(s.name)}</b><span>${ids.map((id) => myScore(id)).join(' ')}</span></header>
     <section class="panel"><p class="tip">${esc(s.tip)}</p></section>
-    ${s.pairs.length ? `<h2 class="group">Pairs: hear the difference</h2><section class="panel tlist">${s.pairs.map(([a, ae, b, be]) => `${practiceRow(a, ae)}${practiceRow(b, be)}`).join('<hr>')}</section>` : ''}
+    ${s.pairs.length ? `<h2 class="group">Pairs: hear the difference</h2><section class="panel tlist">${s.pairs.map(([a, ae, b, be]) => `${practiceRow(a, ae, saidHtml(a))}${practiceRow(b, be, saidHtml(b))}`).join('<hr>')}</section>` : ''}
     <h2 class="group">Words</h2>
     <section class="panel tlist">${ws.map((e) => practiceRow(e.word, e.en, dutchHtml({ ...e, article: '' }))).join('')}</section>
-    ${sents.length ? `<h2 class="group">Sentences</h2><section class="panel tlist">${sents.map(([nl, en]) => practiceRow(nl, en)).join('')}</section>` : ''}
+    ${sents.length ? `<h2 class="group">Sentences</h2><section class="panel tlist">${sents.map(([nl, en]) => practiceRow(nl, en, saidHtml(nl))).join('')}</section>` : ''}
   </main>${nav('speak')}`
 }
 
@@ -594,7 +613,7 @@ function renderReadAloud(id: string): void {
       ${canCheck() ? toggle('aloudAuto', 'Hands-free', 'Listens as soon as the text shows and goes on by itself. Stops when it hears nothing.') : ''}
       <button class="btn primary" data-act="aloud" data-id="${t.id}">${t.s.some((s) => progress.spoken?.[s.nl] !== undefined) ? 'Go on reading aloud' : 'Start reading aloud'}</button>
     </section>
-    <section class="panel tlist">${t.s.map((s) => practiceRow(s.nl, s.en)).join('')}</section>
+    <section class="panel tlist">${t.s.map((s) => practiceRow(s.nl, s.en, saidHtml(s.nl))).join('')}</section>
     <p class="hint">${progress.settings.aloudChunk === 'paragraph' ? 'Two or three sentences at a time; small pauses between them are fine.' : 'One sentence at a time.'} Each sentence keeps its last score.</p>
   </main>${nav('speak')}`
 }

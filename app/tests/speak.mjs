@@ -119,6 +119,11 @@ await page.click('[data-p=close]')
 p = await prog(); p.settings.aloudChunk = 'sentence'; await setProg(p)
 await page.goto(URL + '#/speak')
 check((await page.locator('a[href="#/speak/read/cafe"]').textContent()).includes('3 of 12'), 'text list: 3 of 12 sentences said')
+await page.goto(URL + '#/speak/read/cafe')
+const row = page.locator('.prow', { hasText: 'Met melk en suiker?' })
+await page.screenshot({ path: `${out}/speak-said.png` })
+check(await row.locator('.said .hit').count() === 3 && (await row.locator('.said .miss').textContent()) === 'suiker?' && (await row.locator('.score').textContent()) === '75%',
+  'read-aloud list: words coloured as said (suiker? missed), score shown')
 
 // the setting brings the mic back on study cards
 p = await prog(); p.settings.practiceMic = true; await setProg(p)

@@ -106,4 +106,6 @@ export interface Progress {
   settingsAt?: number
   /** last speech-check score (0..100) per sentence */
   spoken?: Record<string, number>
+  /** how each word of a sentence was said last time: one letter per word, g good, o a bit off, r missed */
+  spokenMarks?: Record<string, string>
 }
