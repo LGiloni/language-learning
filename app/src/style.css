@@ -235,3 +235,4 @@ progress[data-dl-bar] { width: 100%; height: 10px; margin: 8px 0; accent-color: 
 .pnav span { color: var(--muted); font-size: 0.85rem; min-width: 56px; text-align: center; }
 .ptarget .pw { cursor: pointer; border-radius: 4px; }
 .ptarget .pw:active { background: var(--line, #e6e3dc); }
+.lvl { font-size: 0.65rem; font-weight: 700; color: var(--muted); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; vertical-align: 2px; margin-left: 4px; }

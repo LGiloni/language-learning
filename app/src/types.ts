@@ -13,6 +13,8 @@ export interface Entry {
   cue?: string
   exNl: string
   exEn: string
+  /** course level: A1 core, then A2 (from the study order, scripts/export_pack.py) */
+  level: string
 }
 
 export type Dir = 'nl-en' | 'en-nl'

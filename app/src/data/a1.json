@@ -12,7 +12,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben moe.",
-"exEn": "I'm tired."
+"exEn": "I'm tired.",
+"level": "A1"
 },
 {
 "id": "je",
@@ -27,7 +28,8 @@
 "note": "informal; unstressed",
 "cue": "informal, unstressed",
 "exNl": "Heb je tijd?",
-"exEn": "Do you have time?"
+"exEn": "Do you have time?",
+"level": "A1"
 },
 {
 "id": "het",
@@ -42,7 +44,8 @@
 "note": "het huis = the house; het is koud = it's cold",
 "cue": "",
 "exNl": "Het weer is mooi, het is warm.",
-"exEn": "The weather is nice, it's warm."
+"exEn": "The weather is nice, it's warm.",
+"level": "A1"
 },
 {
 "id": "de-article",
@@ -57,7 +60,8 @@
 "note": "for de-words and all plurals",
 "cue": "",
 "exNl": "De trein is laat.",
-"exEn": "The train is late."
+"exEn": "The train is late.",
+"level": "A1"
 },
 {
 "id": "dat",
@@ -72,7 +76,8 @@
 "note": "with het-words; also 'that' joining sentences",
 "cue": "with het-words",
 "exNl": "Dat is mijn fiets.",
-"exEn": "That's my bike."
+"exEn": "That's my bike.",
+"level": "A1"
 },
 {
 "id": "zijn",
@@ -87,7 +92,8 @@
 "note": "to be: ik ben, jij bent, hij is. his: zijn auto = his car",
 "cue": "",
 "exNl": "Hij is bij zijn moeder.",
-"exEn": "He's at his mother's."
+"exEn": "He's at his mother's.",
+"level": "A1"
 },
 {
 "id": "een-article",
@@ -102,7 +108,8 @@
 "note": "één (with accents) = one",
 "cue": "",
 "exNl": "Ik heb een hond.",
-"exEn": "I have a dog."
+"exEn": "I have a dog.",
+"level": "A1"
 },
 {
 "id": "een",
@@ -117,7 +124,8 @@
 "note": "",
 "cue": "",
 "exNl": "Eén koffie, alstublieft.",
-"exEn": "One coffee, please."
+"exEn": "One coffee, please.",
+"level": "A1"
 },
 {
 "id": "niet",
@@ -132,7 +140,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben niet moe.",
-"exEn": "I'm not tired."
+"exEn": "I'm not tired.",
+"level": "A1"
 },
 {
 "id": "ik-weet-het-niet",
@@ -147,7 +156,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet het niet.",
-"exEn": "I don't know."
+"exEn": "I don't know.",
+"level": "A1"
 },
 {
 "id": "en",
@@ -162,7 +172,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb een broer en een zus.",
-"exEn": "I have a brother and a sister."
+"exEn": "I have a brother and a sister.",
+"level": "A1"
 },
 {
 "id": "van",
@@ -177,7 +188,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dit is de fiets van mijn broer.",
-"exEn": "This is my brother's bike."
+"exEn": "This is my brother's bike.",
+"level": "A1"
 },
 {
 "id": "wat",
@@ -192,7 +204,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is dat?",
-"exEn": "What is that?"
+"exEn": "What is that?",
+"level": "A1"
 },
 {
 "id": "we",
@@ -207,7 +220,8 @@
 "note": "unstressed",
 "cue": "unstressed",
 "exNl": "We wonen in Haarlem.",
-"exEn": "We live in Haarlem."
+"exEn": "We live in Haarlem.",
+"level": "A1"
 },
 {
 "id": "in",
@@ -222,7 +236,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik woon in Amsterdam.",
-"exEn": "I live in Amsterdam."
+"exEn": "I live in Amsterdam.",
+"level": "A1"
 },
 {
 "id": "waar-is",
@@ -237,7 +252,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar is het toilet?",
-"exEn": "Where is the toilet?"
+"exEn": "Where is the toilet?",
+"level": "A1"
 },
 {
 "id": "ze",
@@ -252,7 +268,8 @@
 "note": "unstressed",
 "cue": "unstressed",
 "exNl": "Ze is mijn collega.",
-"exEn": "She's my colleague."
+"exEn": "She's my colleague.",
+"level": "A1"
 },
 {
 "id": "hij",
@@ -267,7 +284,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij werkt in een winkel.",
-"exEn": "He works in a shop."
+"exEn": "He works in a shop.",
+"level": "A1"
 },
 {
 "id": "te",
@@ -282,7 +300,8 @@
 "note": "te duur = too expensive; also 'to' before a verb",
 "cue": "too much, too big",
 "exNl": "Het is te duur.",
-"exEn": "It's too expensive."
+"exEn": "It's too expensive.",
+"level": "A1"
 },
 {
 "id": "hoe-gaat-het",
@@ -297,7 +316,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe gaat het met je?",
-"exEn": "How are you doing?"
+"exEn": "How are you doing?",
+"level": "A1"
 },
 {
 "id": "op",
@@ -312,7 +332,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het boek ligt op de tafel.",
-"exEn": "The book is on the table."
+"exEn": "The book is on the table.",
+"level": "A1"
 },
 {
 "id": "ik-kom-uit",
@@ -327,7 +348,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kom uit Engeland.",
-"exEn": "I'm from England."
+"exEn": "I'm from England.",
+"level": "A1"
 },
 {
 "id": "maar",
@@ -342,7 +364,8 @@
 "note": "",
 "cue": "",
 "exNl": "Maar ik wil niet.",
-"exEn": "But I don't want to."
+"exEn": "But I don't want to.",
+"level": "A1"
 },
 {
 "id": "er",
@@ -357,7 +380,8 @@
 "note": "er is = there is",
 "cue": "there is, there are",
 "exNl": "Er is een probleem.",
-"exEn": "There is a problem."
+"exEn": "There is a problem.",
+"level": "A1"
 },
 {
 "id": "goed-en-met-jou",
@@ -372,7 +396,8 @@
 "note": "",
 "cue": "",
 "exNl": "Met mij gaat het goed, en met jou?",
-"exEn": "I'm fine, and you?"
+"exEn": "I'm fine, and you?",
+"level": "A1"
 },
 {
 "id": "met",
@@ -387,7 +412,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ga met de trein.",
-"exEn": "I'm going by train."
+"exEn": "I'm going by train.",
+"level": "A1"
 },
 {
 "id": "voor",
@@ -402,7 +428,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb iets voor je.",
-"exEn": "I've got something for you."
+"exEn": "I've got something for you.",
+"level": "A1"
 },
 {
 "id": "die",
@@ -417,7 +444,8 @@
 "note": "with de-words and plurals",
 "cue": "with de-words and plurals",
 "exNl": "Die man is mijn vader.",
-"exEn": "That man is my father."
+"exEn": "That man is my father.",
+"level": "A1"
 },
 {
 "id": "hebben",
@@ -432,7 +460,8 @@
 "note": "ik heb, jij hebt, hij heeft",
 "cue": "",
 "exNl": "Heb je een fiets?",
-"exEn": "Do you have a bike?"
+"exEn": "Do you have a bike?",
+"level": "A1"
 },
 {
 "id": "oke",
@@ -447,7 +476,8 @@
 "note": "",
 "cue": "",
 "exNl": "Oké, tot morgen!",
-"exEn": "Okay, see you tomorrow!"
+"exEn": "Okay, see you tomorrow!",
+"level": "A1"
 },
 {
 "id": "als",
@@ -462,7 +492,8 @@
 "note": "",
 "cue": "not a question",
 "exNl": "Als je wilt, kom ik morgen.",
-"exEn": "If you want, I'll come tomorrow."
+"exEn": "If you want, I'll come tomorrow.",
+"level": "A1"
 },
 {
 "id": "om",
@@ -477,7 +508,8 @@
 "note": "om drie uur = at three o'clock",
 "cue": "",
 "exNl": "Ik ben om zes uur thuis.",
-"exEn": "I'll be home at six."
+"exEn": "I'll be home at six.",
+"level": "A1"
 },
 {
 "id": "dit",
@@ -492,7 +524,8 @@
 "note": "with het-words",
 "cue": "with het-words",
 "exNl": "Dit is lekker.",
-"exEn": "This is tasty."
+"exEn": "This is tasty.",
+"level": "A1"
 },
 {
 "id": "mijn",
@@ -507,7 +540,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dit is mijn vriend.",
-"exEn": "This is my friend."
+"exEn": "This is my friend.",
+"level": "A1"
 },
 {
 "id": "aan",
@@ -522,7 +556,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik denk aan jou.",
-"exEn": "I'm thinking of you."
+"exEn": "I'm thinking of you.",
+"level": "A1"
 },
 {
 "id": "u",
@@ -537,7 +572,8 @@
 "note": "formal; also object",
 "cue": "formal",
 "exNl": "Kunt u mij helpen?",
-"exEn": "Can you help me?"
+"exEn": "Can you help me?",
+"level": "A1"
 },
 {
 "id": "dan",
@@ -552,7 +588,8 @@
 "note": "",
 "cue": "",
 "exNl": "Eerst koffie, dan werken.",
-"exEn": "First coffee, then work."
+"exEn": "First coffee, then work.",
+"level": "A1"
 },
 {
 "id": "mag-ik",
@@ -567,7 +604,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mag ik een koffie?",
-"exEn": "Can I have a coffee?"
+"exEn": "Can I have a coffee?",
+"level": "A1"
 },
 {
 "id": "naar",
@@ -582,7 +620,8 @@
 "note": "ik ga naar huis = I'm going home",
 "cue": "",
 "exNl": "Ik ga naar de supermarkt.",
-"exEn": "I'm going to the supermarket."
+"exEn": "I'm going to the supermarket.",
+"level": "A1"
 },
 {
 "id": "weten",
@@ -597,7 +636,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat weet ik.",
-"exEn": "I know that."
+"exEn": "I know that.",
+"level": "A1"
 },
 {
 "id": "hier",
@@ -612,7 +652,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik woon hier.",
-"exEn": "I live here."
+"exEn": "I live here.",
+"level": "A1"
 },
 {
 "id": "zo",
@@ -627,7 +668,8 @@
 "note": "",
 "cue": "like this",
 "exNl": "Ik kom zo.",
-"exEn": "I'll be there in a moment."
+"exEn": "I'll be there in a moment.",
+"level": "A1"
 },
 {
 "id": "jij",
@@ -642,7 +684,8 @@
 "note": "informal; stressed form of je",
 "cue": "informal, stressed",
 "exNl": "Kom jij ook?",
-"exEn": "Are you coming too?"
+"exEn": "Are you coming too?",
+"level": "A1"
 },
 {
 "id": "dank-je-wel",
@@ -657,7 +700,8 @@
 "note": "informal",
 "cue": "informal",
 "exNl": "Dank je wel!",
-"exEn": "Thank you!"
+"exEn": "Thank you!",
+"level": "A1"
 },
 {
 "id": "dank-u-wel",
@@ -672,7 +716,8 @@
 "note": "formal",
 "cue": "formal",
 "exNl": "Dank u wel, meneer.",
-"exEn": "Thank you, sir."
+"exEn": "Thank you, sir.",
+"level": "A1"
 },
 {
 "id": "kunnen",
@@ -687,7 +732,8 @@
 "note": "",
 "cue": "",
 "exNl": "Kun je me helpen?",
-"exEn": "Can you help me?"
+"exEn": "Can you help me?",
+"level": "A1"
 },
 {
 "id": "bedankt",
@@ -702,7 +748,8 @@
 "note": "",
 "cue": "",
 "exNl": "Bedankt voor de koffie!",
-"exEn": "Thanks for the coffee!"
+"exEn": "Thanks for the coffee!",
+"level": "A1"
 },
 {
 "id": "geen",
@@ -717,7 +764,8 @@
 "note": "geen + noun: ik heb geen auto",
 "cue": "not a, before a noun",
 "exNl": "Ik heb geen auto.",
-"exEn": "I don't have a car."
+"exEn": "I don't have a car.",
+"level": "A1"
 },
 {
 "id": "nog",
@@ -732,7 +780,8 @@
 "note": "nog een koffie = another coffee",
 "cue": "still, yet, one more",
 "exNl": "Ik weet het nog niet.",
-"exEn": "I don't know yet."
+"exEn": "I don't know yet.",
+"level": "A1"
 },
 {
 "id": "het-spijt-me",
@@ -747,7 +796,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het spijt me, ik ben te laat.",
-"exEn": "I'm sorry, I'm late."
+"exEn": "I'm sorry, I'm late.",
+"level": "A1"
 },
 {
 "id": "ja",
@@ -762,7 +812,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ja, ik weet het.",
-"exEn": "Yes, I know."
+"exEn": "Yes, I know.",
+"level": "A1"
 },
 {
 "id": "hem",
@@ -777,7 +828,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ken hem niet.",
-"exEn": "I don't know him."
+"exEn": "I don't know him.",
+"level": "A1"
 },
 {
 "id": "wel",
@@ -792,7 +844,8 @@
 "note": "the opposite of niet, adds stress",
 "cue": "",
 "exNl": "Ik drink geen koffie, maar wel thee.",
-"exEn": "I don't drink coffee, but I do drink tea."
+"exEn": "I don't drink coffee, but I do drink tea.",
+"level": "A1"
 },
 {
 "id": "moeten",
@@ -807,7 +860,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is laat. Ik moet gaan.",
-"exEn": "It's late. I have to go."
+"exEn": "It's late. I have to go.",
+"level": "A1"
 },
 {
 "id": "sorry",
@@ -822,7 +876,8 @@
 "note": "",
 "cue": "",
 "exNl": "Sorry, ik weet het niet.",
-"exEn": "I'm sorry, I don't know."
+"exEn": "I'm sorry, I don't know.",
+"level": "A1"
 },
 {
 "id": "willen",
@@ -837,7 +892,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil een koffie.",
-"exEn": "I want a coffee."
+"exEn": "I want a coffee.",
+"level": "A1"
 },
 {
 "id": "goed",
@@ -852,7 +908,8 @@
 "note": "",
 "cue": "good, well",
 "exNl": "Het is goed.",
-"exEn": "It's OK."
+"exEn": "It's OK.",
+"level": "A1"
 },
 {
 "id": "haar",
@@ -867,7 +924,8 @@
 "note": "also: hair (het haar)",
 "cue": "",
 "exNl": "Ik zie haar morgen.",
-"exEn": "I'll see her tomorrow."
+"exEn": "I'll see her tomorrow.",
+"level": "A1"
 },
 {
 "id": "graag-gedaan",
@@ -882,7 +940,8 @@
 "note": "",
 "cue": "",
 "exNl": "\"Dank je.\" \"Graag gedaan.\"",
-"exEn": "\"Thank you.\" \"My pleasure.\""
+"exEn": "\"Thank you.\" \"My pleasure.\"",
+"level": "A1"
 },
 {
 "id": "nee",
@@ -897,7 +956,8 @@
 "note": "",
 "cue": "the answer",
 "exNl": "Nee, ik weet het niet.",
-"exEn": "No, I don't know."
+"exEn": "No, I don't know.",
+"level": "A1"
 },
 {
 "id": "ik-wil-graag",
@@ -912,7 +972,8 @@
 "note": "polite way to order or ask",
 "cue": "",
 "exNl": "Ik wil graag een koffie.",
-"exEn": "I'd like a coffee."
+"exEn": "I'd like a coffee.",
+"level": "A1"
 },
 {
 "id": "hoe",
@@ -927,7 +988,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe laat is het?",
-"exEn": "What time is it?"
+"exEn": "What time is it?",
+"level": "A1"
 },
 {
 "id": "alsjeblieft",
@@ -942,7 +1004,8 @@
 "note": "informal",
 "cue": "informal",
 "exNl": "Alsjeblieft, je koffie.",
-"exEn": "Here you are, your coffee."
+"exEn": "Here you are, your coffee.",
+"level": "A1"
 },
 {
 "id": "maakt-niet-uit",
@@ -957,7 +1020,8 @@
 "note": "",
 "cue": "",
 "exNl": "Koffie of thee? Maakt niet uit.",
-"exEn": "Coffee or tea? It doesn't matter."
+"exEn": "Coffee or tea? It doesn't matter.",
+"level": "A1"
 },
 {
 "id": "nu",
@@ -972,7 +1036,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben nu thuis.",
-"exEn": "I'm at home now."
+"exEn": "I'm at home now.",
+"level": "A1"
 },
 {
 "id": "waar",
@@ -987,7 +1052,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar werk je?",
-"exEn": "Where do you work?"
+"exEn": "Where do you work?",
+"level": "A1"
 },
 {
 "id": "hallo",
@@ -1002,7 +1068,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hallo, ik ben Sam.",
-"exEn": "Hello, I'm Sam."
+"exEn": "Hello, I'm Sam.",
+"level": "A1"
 },
 {
 "id": "over",
@@ -1017,7 +1084,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het boek gaat over Amsterdam.",
-"exEn": "The book is about Amsterdam."
+"exEn": "The book is about Amsterdam.",
+"level": "A1"
 },
 {
 "id": "geen-idee",
@@ -1032,7 +1100,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb geen idee wat dat is.",
-"exEn": "I have no idea what that is."
+"exEn": "I have no idea what that is.",
+"level": "A1"
 },
 {
 "id": "ook",
@@ -1047,7 +1116,8 @@
 "note": "",
 "cue": "also, me too",
 "exNl": "Ik wil ook een koffie.",
-"exEn": "I want a coffee too."
+"exEn": "I want a coffee too.",
+"level": "A1"
 },
 {
 "id": "ook-niet",
@@ -1062,7 +1132,8 @@
 "note": "ik ook niet = me neither",
 "cue": "",
 "exNl": "Ik ook niet.",
-"exEn": "Me neither."
+"exEn": "Me neither.",
+"level": "A1"
 },
 {
 "id": "doen",
@@ -1077,7 +1148,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat doe je?",
-"exEn": "What are you doing?"
+"exEn": "What are you doing?",
+"level": "A1"
 },
 {
 "id": "uit",
@@ -1092,7 +1164,8 @@
 "note": "",
 "cue": "",
 "exNl": "Kom je uit Duitsland?",
-"exEn": "Are you from Germany?"
+"exEn": "Are you from Germany?",
+"level": "A1"
 },
 {
 "id": "zullen",
@@ -1107,7 +1180,8 @@
 "note": "",
 "cue": "",
 "exNl": "Zal ik je helpen?",
-"exEn": "Shall I help you?"
+"exEn": "Shall I help you?",
+"level": "A1"
 },
 {
 "id": "gaan",
@@ -1122,7 +1196,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ga naar huis.",
-"exEn": "I'm going home."
+"exEn": "I'm going home.",
+"level": "A1"
 },
 {
 "id": "of",
@@ -1137,7 +1212,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wil je koffie of thee?",
-"exEn": "Do you want coffee or tea?"
+"exEn": "Do you want coffee or tea?",
+"level": "A1"
 },
 {
 "id": "mij",
@@ -1152,7 +1228,8 @@
 "note": "unstressed: me",
 "cue": "",
 "exNl": "Geef het aan mij.",
-"exEn": "Give it to me."
+"exEn": "Give it to me.",
+"level": "A1"
 },
 {
 "id": "bij",
@@ -1167,7 +1244,8 @@
 "note": "bij mij = at my place",
 "cue": "",
 "exNl": "Ik woon bij mijn ouders.",
-"exEn": "I live with my parents."
+"exEn": "I live with my parents.",
+"level": "A1"
 },
 {
 "id": "al",
@@ -1182,7 +1260,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben al klaar.",
-"exEn": "I'm already done."
+"exEn": "I'm already done.",
+"level": "A1"
 },
 {
 "id": "ons",
@@ -1197,7 +1276,8 @@
 "note": "our: ons with het-words (ons huis), onze with de-words (onze auto)",
 "cue": "",
 "exNl": "Dit is ons huis.",
-"exEn": "This is our house."
+"exEn": "This is our house.",
+"level": "A1"
 },
 {
 "id": "iets",
@@ -1212,7 +1292,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil iets eten.",
-"exEn": "I want to eat something."
+"exEn": "I want to eat something.",
+"level": "A1"
 },
 {
 "id": "daar",
@@ -1227,7 +1308,8 @@
 "note": "",
 "cue": "that place",
 "exNl": "Daar is het station.",
-"exEn": "There's the station."
+"exEn": "There's the station.",
+"level": "A1"
 },
 {
 "id": "jullie",
@@ -1242,7 +1324,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar wonen jullie?",
-"exEn": "Where do you (all) live?"
+"exEn": "Where do you (all) live?",
+"level": "A1"
 },
 {
 "id": "tot-morgen",
@@ -1257,7 +1340,8 @@
 "note": "",
 "cue": "",
 "exNl": "Doei, tot morgen!",
-"exEn": "Bye, see you tomorrow!"
+"exEn": "Bye, see you tomorrow!",
+"level": "A1"
 },
 {
 "id": "geen-probleem",
@@ -1272,7 +1356,8 @@
 "note": "",
 "cue": "",
 "exNl": "Geen probleem, ik help je graag.",
-"exEn": "No problem, I'm happy to help."
+"exEn": "No problem, I'm happy to help.",
+"level": "A1"
 },
 {
 "id": "komen",
@@ -1287,7 +1372,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij komt morgen.",
-"exEn": "He's coming tomorrow."
+"exEn": "He's coming tomorrow.",
+"level": "A1"
 },
 {
 "id": "waarom",
@@ -1302,7 +1388,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet niet waarom.",
-"exEn": "I don't know why."
+"exEn": "I don't know why.",
+"level": "A1"
 },
 {
 "id": "meer",
@@ -1317,7 +1404,8 @@
 "note": "niet meer = not anymore",
 "cue": "a larger amount",
 "exNl": "Ik wil meer weten.",
-"exEn": "I want to know more."
+"exEn": "I want to know more.",
+"level": "A1"
 },
 {
 "id": "ik-begrijp-het-niet",
@@ -1332,7 +1420,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik begrijp het niet.",
-"exEn": "I don't understand."
+"exEn": "I don't understand.",
+"level": "A1"
 },
 {
 "id": "deze",
@@ -1347,7 +1436,8 @@
 "note": "with de-words and plurals",
 "cue": "with de-words and plurals",
 "exNl": "Ik neem deze.",
-"exEn": "I'll take this one."
+"exEn": "I'll take this one.",
+"level": "A1"
 },
 {
 "id": "laat",
@@ -1362,7 +1452,8 @@
 "note": "hoe laat is het? = what time is it?",
 "cue": "",
 "exNl": "Het is al laat.",
-"exEn": "It's already late."
+"exEn": "It's already late.",
+"level": "A1"
 },
 {
 "id": "dus",
@@ -1377,7 +1468,8 @@
 "note": "",
 "cue": "therefore",
 "exNl": "Ik ben ziek, dus ik blijf thuis.",
-"exEn": "I'm ill, so I'm staying home."
+"exEn": "I'm ill, so I'm staying home.",
+"level": "A1"
 },
 {
 "id": "jou",
@@ -1392,7 +1484,8 @@
 "note": "informal",
 "cue": "",
 "exNl": "Dit is voor jou.",
-"exEn": "This is for you."
+"exEn": "This is for you.",
+"level": "A1"
 },
 {
 "id": "denken",
@@ -1407,7 +1500,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik denk het niet.",
-"exEn": "I don't think so."
+"exEn": "I don't think so.",
+"level": "A1"
 },
 {
 "id": "wie",
@@ -1422,7 +1516,8 @@
 "note": "",
 "cue": "question: who?",
 "exNl": "Wie is dat?",
-"exEn": "Who is that?"
+"exEn": "Who is that?",
+"level": "A1"
 },
 {
 "id": "alles",
@@ -1437,7 +1532,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat is alles wat ik weet.",
-"exEn": "That's all I know."
+"exEn": "That's all I know.",
+"level": "A1"
 },
 {
 "id": "echt",
@@ -1452,7 +1548,8 @@
 "note": "",
 "cue": "",
 "exNl": "Echt waar?",
-"exEn": "Really?"
+"exEn": "Really?",
+"level": "A1"
 },
 {
 "id": "prima",
@@ -1467,7 +1564,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het gaat prima.",
-"exEn": "I'm doing fine."
+"exEn": "I'm doing fine.",
+"level": "A1"
 },
 {
 "id": "door",
@@ -1482,7 +1580,8 @@
 "note": "",
 "cue": "",
 "exNl": "We lopen door het park.",
-"exEn": "We're walking through the park."
+"exEn": "We're walking through the park.",
+"level": "A1"
 },
 {
 "id": "alleen",
@@ -1497,7 +1596,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik woon alleen.",
-"exEn": "I live alone."
+"exEn": "I live alone.",
+"level": "A1"
 },
 {
 "id": "wat-betekent",
@@ -1512,7 +1612,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat betekent dat?",
-"exEn": "What does this mean?"
+"exEn": "What does this mean?",
+"level": "A1"
 },
 {
 "id": "toch",
@@ -1527,7 +1628,8 @@
 "note": "very common in speech: je komt toch? = you're coming, right?",
 "cue": "anyway; right? at the end",
 "exNl": "Je komt toch ook?",
-"exEn": "You're coming too, right?"
+"exEn": "You're coming too, right?",
+"level": "A1"
 },
 {
 "id": "ik-heet",
@@ -1542,7 +1644,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heet Anna.",
-"exEn": "My name is Anna."
+"exEn": "My name is Anna.",
+"level": "A1"
 },
 {
 "id": "hoe-heet-je",
@@ -1557,7 +1660,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe heet je?",
-"exEn": "What is your name?"
+"exEn": "What is your name?",
+"level": "A1"
 },
 {
 "id": "zien",
@@ -1572,7 +1676,8 @@
 "note": "",
 "cue": "",
 "exNl": "Zie je de bus?",
-"exEn": "Do you see the bus?"
+"exEn": "Do you see the bus?",
+"level": "A1"
 },
 {
 "id": "man",
@@ -1587,7 +1692,8 @@
 "note": "",
 "cue": "",
 "exNl": "De man drinkt koffie.",
-"exEn": "The man is drinking coffee."
+"exEn": "The man is drinking coffee.",
+"level": "A1"
 },
 {
 "id": "dat-klopt",
@@ -1602,7 +1708,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ja, dat klopt.",
-"exEn": "Yes, that's right."
+"exEn": "Yes, that's right.",
+"level": "A1"
 },
 {
 "id": "misschien",
@@ -1617,7 +1724,8 @@
 "note": "",
 "cue": "",
 "exNl": "Misschien kom ik morgen.",
-"exEn": "Maybe I'll come tomorrow."
+"exEn": "Maybe I'll come tomorrow.",
+"level": "A1"
 },
 {
 "id": "nooit",
@@ -1632,7 +1740,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik drink nooit koffie.",
-"exEn": "I never drink coffee."
+"exEn": "I never drink coffee.",
+"level": "A1"
 },
 {
 "id": "zeggen",
@@ -1647,7 +1756,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat zeg je?",
-"exEn": "What are you saying?"
+"exEn": "What are you saying?",
+"level": "A1"
 },
 {
 "id": "niets",
@@ -1662,7 +1772,8 @@
 "note": "spoken also: niks",
 "cue": "",
 "exNl": "Ik zie niets.",
-"exEn": "I can't see anything."
+"exEn": "I can't see anything.",
+"level": "A1"
 },
 {
 "id": "hoi",
@@ -1677,7 +1788,8 @@
 "note": "informal",
 "cue": "",
 "exNl": "Hoi, hoe gaat het?",
-"exEn": "Hi, how are you?"
+"exEn": "Hi, how are you?",
+"level": "A1"
 },
 {
 "id": "veel",
@@ -1692,7 +1804,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb niet veel.",
-"exEn": "I don't have much."
+"exEn": "I don't have much.",
+"level": "A1"
 },
 {
 "id": "even",
@@ -1707,7 +1820,8 @@
 "note": "softens a request: mag ik even ...?",
 "cue": "",
 "exNl": "Wacht even.",
-"exEn": "Wait a moment."
+"exEn": "Wait a moment.",
+"level": "A1"
 },
 {
 "id": "gewoon",
@@ -1722,7 +1836,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet het gewoon niet.",
-"exEn": "I simply don't know."
+"exEn": "I simply don't know.",
+"level": "A1"
 },
 {
 "id": "nodig-hebben",
@@ -1737,7 +1852,8 @@
 "note": "ik heb een pen nodig = I need a pen",
 "cue": "",
 "exNl": "Ik heb je nodig.",
-"exEn": "I need you."
+"exEn": "I need you.",
+"level": "A1"
 },
 {
 "id": "tot",
@@ -1752,7 +1868,8 @@
 "note": "",
 "cue": "",
 "exNl": "De winkel is open tot zes uur.",
-"exEn": "The shop is open until six."
+"exEn": "The shop is open until six.",
+"level": "A1"
 },
 {
 "id": "worden",
@@ -1767,7 +1884,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het wordt koud.",
-"exEn": "It's getting cold."
+"exEn": "It's getting cold.",
+"level": "A1"
 },
 {
 "id": "tijd",
@@ -1782,7 +1900,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb geen tijd.",
-"exEn": "I don't have time."
+"exEn": "I don't have time.",
+"level": "A1"
 },
 {
 "id": "weer",
@@ -1797,7 +1916,8 @@
 "note": "again: hij is weer te laat. weather: het weer (always het)",
 "cue": "",
 "exNl": "Het weer is weer slecht.",
-"exEn": "The weather is bad again."
+"exEn": "The weather is bad again.",
+"level": "A1"
 },
 {
 "id": "leven",
@@ -1812,7 +1932,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn opa leeft nog.",
-"exEn": "My grandpa is still alive."
+"exEn": "My grandpa is still alive.",
+"level": "A1"
 },
 {
 "id": "twee",
@@ -1827,7 +1948,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb twee broers.",
-"exEn": "I have two brothers."
+"exEn": "I have two brothers.",
+"level": "A1"
 },
 {
 "id": "tegen",
@@ -1842,7 +1964,8 @@
 "note": "tegen iemand zeggen = to say to someone",
 "cue": "",
 "exNl": "Wat zei hij tegen je?",
-"exEn": "What did he say to you?"
+"exEn": "What did he say to you?",
+"level": "A1"
 },
 {
 "id": "maken",
@@ -1857,7 +1980,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik maak het ontbijt.",
-"exEn": "I'm making breakfast."
+"exEn": "I'm making breakfast.",
+"level": "A1"
 },
 {
 "id": "alstublieft",
@@ -1872,7 +1996,8 @@
 "note": "formal",
 "cue": "formal",
 "exNl": "Een koffie, alstublieft.",
-"exEn": "A coffee, please."
+"exEn": "A coffee, please.",
+"level": "A1"
 },
 {
 "id": "uw",
@@ -1887,7 +2012,8 @@
 "note": "formal",
 "cue": "formal",
 "exNl": "Is dit uw tas?",
-"exEn": "Is this your bag?"
+"exEn": "Is this your bag?",
+"level": "A1"
 },
 {
 "id": "omdat",
@@ -1902,7 +2028,8 @@
 "note": "verb goes to the end after omdat",
 "cue": "",
 "exNl": "Ik doe het omdat ik het wil.",
-"exEn": "I do it because I want to."
+"exEn": "I do it because I want to.",
+"level": "A1"
 },
 {
 "id": "zitten",
@@ -1917,7 +2044,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mag ik hier zitten?",
-"exEn": "May I sit here?"
+"exEn": "May I sit here?",
+"level": "A1"
 },
 {
 "id": "houden-van",
@@ -1932,7 +2060,8 @@
 "note": "ik hou van jou = I love you",
 "cue": "",
 "exNl": "Ik hou van je.",
-"exEn": "I love you."
+"exEn": "I love you.",
+"level": "A1"
 },
 {
 "id": "kijken",
@@ -1947,7 +2076,8 @@
 "note": "",
 "cue": "",
 "exNl": "Kijk, daar is de trein!",
-"exEn": "Look, there's the train!"
+"exEn": "Look, there's the train!",
+"level": "A1"
 },
 {
 "id": "heel",
@@ -1962,7 +2092,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is heel lekker.",
-"exEn": "It's very tasty."
+"exEn": "It's very tasty.",
+"level": "A1"
 },
 {
 "id": "wij",
@@ -1977,7 +2108,8 @@
 "note": "stressed form of we",
 "cue": "stressed",
 "exNl": "Wij komen uit Spanje.",
-"exEn": "We're from Spain."
+"exEn": "We're from Spain.",
+"level": "A1"
 },
 {
 "id": "altijd",
@@ -1992,7 +2124,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb altijd tijd voor je.",
-"exEn": "I always have time for you."
+"exEn": "I always have time for you.",
+"level": "A1"
 },
 {
 "id": "mogen",
@@ -2007,7 +2140,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hier mag je niet fietsen.",
-"exEn": "You're not allowed to cycle here."
+"exEn": "You're not allowed to cycle here.",
+"level": "A1"
 },
 {
 "id": "jaar",
@@ -2022,7 +2156,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het jaar is bijna voorbij.",
-"exEn": "The year is almost over."
+"exEn": "The year is almost over.",
+"level": "A1"
 },
 {
 "id": "hun",
@@ -2037,7 +2172,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat is hun huis.",
-"exEn": "That's their house."
+"exEn": "That's their house.",
+"level": "A1"
 },
 {
 "id": "tot-straks",
@@ -2052,7 +2188,8 @@
 "note": "later today",
 "cue": "",
 "exNl": "Oké, tot straks!",
-"exEn": "Okay, see you later!"
+"exEn": "Okay, see you later!",
+"level": "A1"
 },
 {
 "id": "ik-heb-zin-in",
@@ -2067,7 +2204,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb zin in een drankje.",
-"exEn": "I feel like having a drink."
+"exEn": "I feel like having a drink.",
+"level": "A1"
 },
 {
 "id": "dag",
@@ -2082,7 +2220,8 @@
 "note": "day: de dag (plural dagen). dag! = hello or bye, said when arriving or leaving",
 "cue": "",
 "exNl": "Dag, tot morgen! Fijne dag!",
-"exEn": "Bye, see you tomorrow! Have a nice day!"
+"exEn": "Bye, see you tomorrow! Have a nice day!",
+"level": "A1"
 },
 {
 "id": "waar-kom-je-vandaan",
@@ -2097,7 +2236,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar kom je vandaan?",
-"exEn": "Where do you come from?"
+"exEn": "Where do you come from?",
+"level": "A1"
 },
 {
 "id": "leuk-je-te-ontmoeten",
@@ -2112,7 +2252,8 @@
 "note": "",
 "cue": "",
 "exNl": "Leuk je te ontmoeten.",
-"exEn": "Nice to meet you."
+"exEn": "Nice to meet you.",
+"level": "A1"
 },
 {
 "id": "jouw",
@@ -2127,7 +2268,8 @@
 "note": "informal; unstressed: je",
 "cue": "informal, stressed",
 "exNl": "Is dit jouw fiets?",
-"exEn": "Is this your bike?"
+"exEn": "Is this your bike?",
+"level": "A1"
 },
 {
 "id": "huis",
@@ -2142,7 +2284,8 @@
 "note": "naar huis = (going) home",
 "cue": "",
 "exNl": "Het huis is oud.",
-"exEn": "The house is old."
+"exEn": "The house is old.",
+"level": "A1"
 },
 {
 "id": "vader",
@@ -2157,7 +2300,8 @@
 "note": "",
 "cue": "",
 "exNl": "De vader van Tom is dokter.",
-"exEn": "Tom's father is a doctor."
+"exEn": "Tom's father is a doctor.",
+"level": "A1"
 },
 {
 "id": "wachten",
@@ -2172,7 +2316,8 @@
 "note": "wachten op = to wait for",
 "cue": "",
 "exNl": "Ik wacht op je.",
-"exEn": "I'm waiting for you."
+"exEn": "I'm waiting for you.",
+"level": "A1"
 },
 {
 "id": "vrouw",
@@ -2187,7 +2332,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar is de vrouw?",
-"exEn": "Where is the woman?"
+"exEn": "Where is the woman?",
+"level": "A1"
 },
 {
 "id": "zij",
@@ -2202,7 +2348,8 @@
 "note": "stressed form of ze",
 "cue": "stressed",
 "exNl": "Zij woont in Den Haag.",
-"exEn": "She lives in The Hague."
+"exEn": "She lives in The Hague.",
+"level": "A1"
 },
 {
 "id": "geven",
@@ -2217,7 +2364,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik geef het boek aan Tom.",
-"exEn": "I'm giving the book to Tom."
+"exEn": "I'm giving the book to Tom.",
+"level": "A1"
 },
 {
 "id": "pardon",
@@ -2232,7 +2380,8 @@
 "note": "",
 "cue": "",
 "exNl": "Pardon, ik heb een vraag.",
-"exEn": "Excuse me, I have a question."
+"exEn": "Excuse me, I have a question.",
+"level": "A1"
 },
 {
 "id": "erg",
@@ -2247,7 +2396,8 @@
 "note": "also: bad (dat is erg)",
 "cue": "",
 "exNl": "Het is erg koud.",
-"exEn": "It's very cold."
+"exEn": "It's very cold.",
+"level": "A1"
 },
 {
 "id": "praten",
@@ -2262,7 +2412,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil niet met je praten.",
-"exEn": "I don't want to talk to you."
+"exEn": "I don't want to talk to you.",
+"level": "A1"
 },
 {
 "id": "geld",
@@ -2277,7 +2428,8 @@
 "note": "",
 "cue": "",
 "exNl": "Heb je het geld?",
-"exEn": "Have you got the money?"
+"exEn": "Have you got the money?",
+"level": "A1"
 },
 {
 "id": "werk",
@@ -2292,7 +2444,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik moet naar het werk.",
-"exEn": "I need to go to work."
+"exEn": "I need to go to work.",
+"level": "A1"
 },
 {
 "id": "werken",
@@ -2307,7 +2460,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik werk thuis.",
-"exEn": "I work from home."
+"exEn": "I work from home.",
+"level": "A1"
 },
 {
 "id": "iedereen",
@@ -2322,7 +2476,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik denk dat iedereen dat weet.",
-"exEn": "I think that everybody knows."
+"exEn": "I think that everybody knows.",
+"level": "A1"
 },
 {
 "id": "moeder",
@@ -2337,7 +2492,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wie is de moeder van Tom?",
-"exEn": "Who's Tom's mother?"
+"exEn": "Who's Tom's mother?",
+"level": "A1"
 },
 {
 "id": "niemand",
@@ -2352,7 +2508,8 @@
 "note": "",
 "cue": "",
 "exNl": "Niemand is thuis.",
-"exEn": "Nobody is home."
+"exEn": "Nobody is home.",
+"level": "A1"
 },
 {
 "id": "vinden",
@@ -2367,7 +2524,8 @@
 "note": "ik vind het leuk = I like it",
 "cue": "",
 "exNl": "Ik vind het leuk.",
-"exEn": "I like it."
+"exEn": "I like it.",
+"level": "A1"
 },
 {
 "id": "staan",
@@ -2382,7 +2540,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar staat je fiets?",
-"exEn": "Where is your bike (parked)?"
+"exEn": "Where is your bike (parked)?",
+"level": "A1"
 },
 {
 "id": "na",
@@ -2397,7 +2556,8 @@
 "note": "",
 "cue": "",
 "exNl": "Zie ik je na het werk?",
-"exEn": "Can I see you after work?"
+"exEn": "Can I see you after work?",
+"level": "A1"
 },
 {
 "id": "helpen",
@@ -2412,7 +2572,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wil je dat ik je help?",
-"exEn": "Do you want me to help you?"
+"exEn": "Do you want me to help you?",
+"level": "A1"
 },
 {
 "id": "tot-ziens",
@@ -2427,7 +2588,8 @@
 "note": "",
 "cue": "",
 "exNl": "Tot ziens, en bedankt!",
-"exEn": "Goodbye, and thanks!"
+"exEn": "Goodbye, and thanks!",
+"level": "A1"
 },
 {
 "id": "succes",
@@ -2442,7 +2604,8 @@
 "note": "",
 "cue": "",
 "exNl": "Succes morgen!",
-"exEn": "Good luck tomorrow!"
+"exEn": "Good luck tomorrow!",
+"level": "A1"
 },
 {
 "id": "uur",
@@ -2457,7 +2620,8 @@
 "note": "drie uur = three o'clock",
 "cue": "",
 "exNl": "Het is drie uur.",
-"exEn": "It's three o'clock."
+"exEn": "It's three o'clock.",
+"level": "A1"
 },
 {
 "id": "klaar",
@@ -2472,7 +2636,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ben je klaar?",
-"exEn": "Are you ready?"
+"exEn": "Are you ready?",
+"level": "A1"
 },
 {
 "id": "nemen",
@@ -2487,7 +2652,8 @@
 "note": "ik neem een koffie = I'll have a coffee",
 "cue": "",
 "exNl": "Ik neem een koffie.",
-"exEn": "I'll have a coffee."
+"exEn": "I'll have a coffee.",
+"level": "A1"
 },
 {
 "id": "leuk",
@@ -2502,7 +2668,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het feest was leuk.",
-"exEn": "The party was fun."
+"exEn": "The party was fun.",
+"level": "A1"
 },
 {
 "id": "natuurlijk",
@@ -2517,7 +2684,8 @@
 "note": "",
 "cue": "",
 "exNl": "Natuurlijk kom ik!",
-"exEn": "Of course I'm coming!"
+"exEn": "Of course I'm coming!",
+"level": "A1"
 },
 {
 "id": "lang",
@@ -2532,7 +2700,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij is lang.",
-"exEn": "He's tall."
+"exEn": "He's tall.",
+"level": "A1"
 },
 {
 "id": "graag",
@@ -2547,7 +2716,8 @@
 "note": "ik drink graag koffie = I like drinking coffee",
 "cue": "",
 "exNl": "Ik drink graag thee.",
-"exEn": "I like drinking tea."
+"exEn": "I like drinking tea.",
+"level": "A1"
 },
 {
 "id": "jammer",
@@ -2562,7 +2732,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat jammer!",
-"exEn": "What a pity!"
+"exEn": "What a pity!",
+"level": "A1"
 },
 {
 "id": "drie",
@@ -2577,7 +2748,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb drie kinderen.",
-"exEn": "I have three children."
+"exEn": "I have three children.",
+"level": "A1"
 },
 {
 "id": "goedemorgen",
@@ -2592,7 +2764,8 @@
 "note": "",
 "cue": "",
 "exNl": "Goedemorgen. Hoe gaat het met je?",
-"exEn": "Good morning. How are you?"
+"exEn": "Good morning. How are you?",
+"level": "A1"
 },
 {
 "id": "krijgen",
@@ -2607,7 +2780,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik krijg morgen een nieuwe fiets.",
-"exEn": "I'm getting a new bike tomorrow."
+"exEn": "I'm getting a new bike tomorrow.",
+"level": "A1"
 },
 {
 "id": "zonder",
@@ -2622,7 +2796,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wil je dat ik zonder je ga?",
-"exEn": "Do you want me to go without you?"
+"exEn": "Do you want me to go without you?",
+"level": "A1"
 },
 {
 "id": "idee",
@@ -2637,7 +2812,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is een goed idee.",
-"exEn": "It's a good idea."
+"exEn": "It's a good idea.",
+"level": "A1"
 },
 {
 "id": "achter",
@@ -2652,7 +2828,8 @@
 "note": "",
 "cue": "",
 "exNl": "De fiets staat achter het huis.",
-"exEn": "The bike is behind the house."
+"exEn": "The bike is behind the house.",
+"level": "A1"
 },
 {
 "id": "blijven",
@@ -2667,7 +2844,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil dat je blijft.",
-"exEn": "I want you to stay."
+"exEn": "I want you to stay.",
+"level": "A1"
 },
 {
 "id": "mooi",
@@ -2682,7 +2860,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is mooi.",
-"exEn": "It's beautiful."
+"exEn": "It's beautiful.",
+"level": "A1"
 },
 {
 "id": "onder",
@@ -2697,7 +2876,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is er onder je bed?",
-"exEn": "What's under your bed?"
+"exEn": "What's under your bed?",
+"level": "A1"
 },
 {
 "id": "naam",
@@ -2712,7 +2892,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is je naam?",
-"exEn": "What's your name?"
+"exEn": "What's your name?",
+"level": "A1"
 },
 {
 "id": "auto",
@@ -2727,7 +2908,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben in de auto.",
-"exEn": "I'm in the car."
+"exEn": "I'm in the car.",
+"level": "A1"
 },
 {
 "id": "luisteren",
@@ -2742,7 +2924,8 @@
 "note": "luisteren naar = to listen to",
 "cue": "",
 "exNl": "Ik luister naar muziek.",
-"exEn": "I'm listening to music."
+"exEn": "I'm listening to music.",
+"level": "A1"
 },
 {
 "id": "snel",
@@ -2757,7 +2940,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij fietst snel.",
-"exEn": "He cycles fast."
+"exEn": "He cycles fast.",
+"level": "A1"
 },
 {
 "id": "vragen",
@@ -2772,7 +2956,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mag ik iets vragen?",
-"exEn": "Can I ask something?"
+"exEn": "Can I ask something?",
+"level": "A1"
 },
 {
 "id": "wanneer",
@@ -2787,7 +2972,8 @@
 "note": "",
 "cue": "question: when?",
 "exNl": "Wanneer kom je?",
-"exEn": "When are you coming?"
+"exEn": "When are you coming?",
+"level": "A1"
 },
 {
 "id": "want",
@@ -2802,7 +2988,8 @@
 "note": "normal word order after want",
 "cue": "",
 "exNl": "Ik weet het niet, want ik was er niet.",
-"exEn": "I don't know because I wasn't there."
+"exEn": "I don't know because I wasn't there.",
+"level": "A1"
 },
 {
 "id": "meneer",
@@ -2817,7 +3004,8 @@
 "note": "",
 "cue": "",
 "exNl": "Goedemorgen, meneer!",
-"exEn": "Good morning, sir!"
+"exEn": "Good morning, sir!",
+"level": "A1"
 },
 {
 "id": "vriend",
@@ -2832,7 +3020,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij is de vriend van een vriend.",
-"exEn": "He's a friend of a friend."
+"exEn": "He's a friend of a friend.",
+"level": "A1"
 },
 {
 "id": "hoeveel-kost-het",
@@ -2847,7 +3036,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoeveel kost het?",
-"exEn": "How much is it?"
+"exEn": "How much is it?",
+"level": "A1"
 },
 {
 "id": "een-beetje",
@@ -2862,7 +3052,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben een beetje moe.",
-"exEn": "I'm a bit tired."
+"exEn": "I'm a bit tired.",
+"level": "A1"
 },
 {
 "id": "vraag",
@@ -2877,7 +3068,8 @@
 "note": "",
 "cue": "",
 "exNl": "De vraag is moeilijk.",
-"exEn": "The question is difficult."
+"exEn": "The question is difficult.",
+"level": "A1"
 },
 {
 "id": "samen",
@@ -2892,7 +3084,8 @@
 "note": "",
 "cue": "",
 "exNl": "We eten samen.",
-"exEn": "We're eating together."
+"exEn": "We're eating together.",
+"level": "A1"
 },
 {
 "id": "eten",
@@ -2907,7 +3100,8 @@
 "note": "to eat: ik eet, wij eten, ik at. food: het eten (always het)",
 "cue": "",
 "exNl": "Het eten is klaar, we gaan eten!",
-"exEn": "The food is ready, let's eat!"
+"exEn": "The food is ready, let's eat!",
+"level": "A1"
 },
 {
 "id": "horen",
@@ -2922,7 +3116,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hoor je.",
-"exEn": "I hear you."
+"exEn": "I hear you.",
+"level": "A1"
 },
 {
 "id": "jongen",
@@ -2937,7 +3132,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik zie de jongen.",
-"exEn": "I see the boy."
+"exEn": "I see the boy.",
+"level": "A1"
 },
 {
 "id": "vandaag",
@@ -2952,7 +3148,8 @@
 "note": "",
 "cue": "",
 "exNl": "Vandaag is het mooi weer.",
-"exEn": "The weather is nice today."
+"exEn": "The weather is nice today.",
+"level": "A1"
 },
 {
 "id": "thuis",
@@ -2967,7 +3164,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ben je thuis?",
-"exEn": "Are you home?"
+"exEn": "Are you home?",
+"level": "A1"
 },
 {
 "id": "kennen",
@@ -2982,7 +3180,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ken je niet.",
-"exEn": "I don't know you."
+"exEn": "I don't know you.",
+"level": "A1"
 },
 {
 "id": "zoon",
@@ -2997,7 +3196,8 @@
 "note": "plural also zoons",
 "cue": "",
 "exNl": "Ik ben de zoon van Mary.",
-"exEn": "I'm Mary's son."
+"exEn": "I'm Mary's son.",
+"level": "A1"
 },
 {
 "id": "morgen-tomorrow",
@@ -3012,7 +3212,8 @@
 "note": "de morgen = the morning",
 "cue": "",
 "exNl": "Ik zie je morgen.",
-"exEn": "I'll see you tomorrow."
+"exEn": "I'll see you tomorrow.",
+"level": "A1"
 },
 {
 "id": "meisje",
@@ -3027,7 +3228,8 @@
 "note": "words ending in -je are always het",
 "cue": "",
 "exNl": "Ik zie het meisje.",
-"exEn": "I see the girl."
+"exEn": "I see the girl.",
+"level": "A1"
 },
 {
 "id": "probleem",
@@ -3042,7 +3244,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is het probleem?",
-"exEn": "What is the problem?"
+"exEn": "What is the problem?",
+"level": "A1"
 },
 {
 "id": "familie",
@@ -3057,7 +3260,8 @@
 "note": "het gezin = the household (parents and kids)",
 "cue": "",
 "exNl": "Hoe gaat het met de familie?",
-"exEn": "How is the family?"
+"exEn": "How is the family?",
+"level": "A1"
 },
 {
 "id": "de-rekening-alstublieft",
@@ -3072,7 +3276,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mag ik de rekening, alstublieft?",
-"exEn": "Can I have the bill, please?"
+"exEn": "Can I have the bill, please?",
+"level": "A1"
 },
 {
 "id": "bijna",
@@ -3087,7 +3292,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben bijna klaar.",
-"exEn": "I'm almost done."
+"exEn": "I'm almost done.",
+"level": "A1"
 },
 {
 "id": "eigenlijk",
@@ -3102,7 +3308,8 @@
 "note": "",
 "cue": "",
 "exNl": "Eigenlijk weet ik het niet.",
-"exEn": "I actually don't know."
+"exEn": "I actually don't know.",
+"level": "A1"
 },
 {
 "id": "kind",
@@ -3117,7 +3324,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het kind is aan het slapen.",
-"exEn": "The child is sleeping."
+"exEn": "The child is sleeping.",
+"level": "A1"
 },
 {
 "id": "begrijpen",
@@ -3132,7 +3340,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik begrijp het.",
-"exEn": "I understand."
+"exEn": "I understand.",
+"level": "A1"
 },
 {
 "id": "vroeg",
@@ -3147,7 +3356,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is nog vroeg.",
-"exEn": "It's still early."
+"exEn": "It's still early.",
+"level": "A1"
 },
 {
 "id": "stoppen",
@@ -3162,7 +3372,8 @@
 "note": "",
 "cue": "",
 "exNl": "De bus stopt hier.",
-"exEn": "The bus stops here."
+"exEn": "The bus stops here.",
+"level": "A1"
 },
 {
 "id": "fijne-dag",
@@ -3177,7 +3388,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dank je, fijne dag!",
-"exEn": "Thanks, have a nice day!"
+"exEn": "Thanks, have a nice day!",
+"level": "A1"
 },
 {
 "id": "rustig",
@@ -3192,7 +3404,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben rustig.",
-"exEn": "I am calm."
+"exEn": "I am calm.",
+"level": "A1"
 },
 {
 "id": "soms",
@@ -3207,7 +3420,8 @@
 "note": "",
 "cue": "",
 "exNl": "Soms doe ik dat.",
-"exEn": "I do that sometimes."
+"exEn": "I do that sometimes.",
+"level": "A1"
 },
 {
 "id": "open",
@@ -3222,7 +3436,8 @@
 "note": "",
 "cue": "",
 "exNl": "De winkel is open.",
-"exEn": "The shop is open."
+"exEn": "The shop is open.",
+"level": "A1"
 },
 {
 "id": "blij",
@@ -3237,7 +3452,8 @@
 "note": "happy right now; gelukkig = happy in life",
 "cue": "right now",
 "exNl": "Ik ben blij dat je er bent.",
-"exEn": "I'm glad you're here."
+"exEn": "I'm glad you're here.",
+"level": "A1"
 },
 {
 "id": "zoeken",
@@ -3252,7 +3468,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik zoek mijn sleutel.",
-"exEn": "I'm looking for my key."
+"exEn": "I'm looking for my key.",
+"level": "A1"
 },
 {
 "id": "bellen",
@@ -3267,7 +3484,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik bel je voor ik kom.",
-"exEn": "I'll give you a call before I come."
+"exEn": "I'll give you a call before I come.",
+"level": "A1"
 },
 {
 "id": "ding",
@@ -3282,7 +3500,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is dat ding?",
-"exEn": "What is that thing?"
+"exEn": "What is that thing?",
+"level": "A1"
 },
 {
 "id": "tussen",
@@ -3297,7 +3516,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is het verschil tussen dit en dat?",
-"exEn": "What's the difference between this and that?"
+"exEn": "What's the difference between this and that?",
+"level": "A1"
 },
 {
 "id": "goedenavond",
@@ -3312,7 +3532,8 @@
 "note": "",
 "cue": "",
 "exNl": "Goedenavond! Hoe gaat het?",
-"exEn": "Good evening! How are you?"
+"exEn": "Good evening! How are you?",
+"level": "A1"
 },
 {
 "id": "vijf",
@@ -3327,7 +3548,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is vijf voor twee.",
-"exEn": "It's five to two."
+"exEn": "It's five to two.",
+"level": "A1"
 },
 {
 "id": "welterusten",
@@ -3342,7 +3564,8 @@
 "note": "only when someone goes to bed",
 "cue": "",
 "exNl": "Welterusten, tot morgen!",
-"exEn": "Good night, see you tomorrow!"
+"exEn": "Good night, see you tomorrow!",
+"level": "A1"
 },
 {
 "id": "stad",
@@ -3357,7 +3580,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben in de stad.",
-"exEn": "I'm in the city."
+"exEn": "I'm in the city.",
+"level": "A1"
 },
 {
 "id": "slecht",
@@ -3372,7 +3596,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het weer is slecht.",
-"exEn": "The weather is bad."
+"exEn": "The weather is bad.",
+"level": "A1"
 },
 {
 "id": "school",
@@ -3387,7 +3612,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar is de school?",
-"exEn": "Where is the school?"
+"exEn": "Where is the school?",
+"level": "A1"
 },
 {
 "id": "broer",
@@ -3402,7 +3628,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn broer is twintig.",
-"exEn": "My brother is twenty."
+"exEn": "My brother is twenty.",
+"level": "A1"
 },
 {
 "id": "hoeveel",
@@ -3417,7 +3644,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoeveel kinderen heb je?",
-"exEn": "How many children do you have?"
+"exEn": "How many children do you have?",
+"level": "A1"
 },
 {
 "id": "kamer",
@@ -3432,7 +3660,8 @@
 "note": "",
 "cue": "",
 "exNl": "De kamer is klein.",
-"exEn": "The room is small."
+"exEn": "The room is small.",
+"level": "A1"
 },
 {
 "id": "spreken",
@@ -3447,7 +3676,8 @@
 "note": "",
 "cue": "",
 "exNl": "Spreek je Nederlands?",
-"exEn": "Do you speak Dutch?"
+"exEn": "Do you speak Dutch?",
+"level": "A1"
 },
 {
 "id": "heten",
@@ -3462,7 +3692,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe heet de straat?",
-"exEn": "What's the street called?"
+"exEn": "What's the street called?",
+"level": "A1"
 },
 {
 "id": "vier",
@@ -3477,7 +3708,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is vier uur.",
-"exEn": "It's four o'clock."
+"exEn": "It's four o'clock.",
+"level": "A1"
 },
 {
 "id": "gebruiken",
@@ -3492,7 +3724,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mag ik je telefoon gebruiken?",
-"exEn": "Can I use your phone?"
+"exEn": "Can I use your phone?",
+"level": "A1"
 },
 {
 "id": "liggen",
@@ -3507,7 +3740,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik lig in bed.",
-"exEn": "I'm lying in bed."
+"exEn": "I'm lying in bed.",
+"level": "A1"
 },
 {
 "id": "welke",
@@ -3522,7 +3756,8 @@
 "note": "welk before het-words",
 "cue": "",
 "exNl": "Welke dag is het vandaag?",
-"exEn": "What day is it today?"
+"exEn": "What day is it today?",
+"level": "A1"
 },
 {
 "id": "dokter",
@@ -3537,7 +3772,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil dat je naar de dokter gaat.",
-"exEn": "I want you to go to the doctor."
+"exEn": "I want you to go to the doctor.",
+"level": "A1"
 },
 {
 "id": "spreekt-u-engels",
@@ -3552,7 +3788,8 @@
 "note": "",
 "cue": "",
 "exNl": "Spreekt u Engels?",
-"exEn": "Do you speak English?"
+"exEn": "Do you speak English?",
+"level": "A1"
 },
 {
 "id": "een-momentje",
@@ -3567,7 +3804,8 @@
 "note": "",
 "cue": "",
 "exNl": "Een momentje, alstublieft.",
-"exEn": "One moment, please."
+"exEn": "One moment, please.",
+"level": "A1"
 },
 {
 "id": "later",
@@ -3582,7 +3820,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik bel je later.",
-"exEn": "I'll call you later."
+"exEn": "I'll call you later.",
+"level": "A1"
 },
 {
 "id": "vrij",
@@ -3597,7 +3836,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben morgen vrij.",
-"exEn": "I'm off tomorrow."
+"exEn": "I'm off tomorrow.",
+"level": "A1"
 },
 {
 "id": "dochter",
@@ -3612,7 +3852,8 @@
 "note": "",
 "cue": "",
 "exNl": "De dochter van Anna is ziek.",
-"exEn": "Anna's daughter is ill."
+"exEn": "Anna's daughter is ill.",
+"level": "A1"
 },
 {
 "id": "water",
@@ -3627,7 +3868,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het water is koud.",
-"exEn": "The water is cold."
+"exEn": "The water is cold.",
+"level": "A1"
 },
 {
 "id": "week",
@@ -3642,7 +3884,8 @@
 "note": "",
 "cue": "",
 "exNl": "De week is voorbij.",
-"exEn": "The week is over."
+"exEn": "The week is over.",
+"level": "A1"
 },
 {
 "id": "beginnen",
@@ -3657,7 +3900,8 @@
 "note": "",
 "cue": "",
 "exNl": "De les begint om negen uur.",
-"exEn": "The lesson starts at nine."
+"exEn": "The lesson starts at nine.",
+"level": "A1"
 },
 {
 "id": "deur",
@@ -3672,7 +3916,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik laat de deur niet open.",
-"exEn": "I'm not leaving the door open."
+"exEn": "I'm not leaving the door open.",
+"level": "A1"
 },
 {
 "id": "groot",
@@ -3687,7 +3932,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het huis is groot.",
-"exEn": "The house is big."
+"exEn": "The house is big.",
+"level": "A1"
 },
 {
 "id": "moeilijk",
@@ -3702,7 +3948,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet dat het moeilijk is.",
-"exEn": "I know it's hard."
+"exEn": "I know it's hard.",
+"level": "A1"
 },
 {
 "id": "spelen",
@@ -3717,7 +3964,8 @@
 "note": "",
 "cue": "",
 "exNl": "De kinderen spelen in het park.",
-"exEn": "The children are playing in the park."
+"exEn": "The children are playing in the park.",
+"level": "A1"
 },
 {
 "id": "mevrouw",
@@ -3732,7 +3980,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dank u wel, mevrouw.",
-"exEn": "Thank you, madam."
+"exEn": "Thank you, madam.",
+"level": "A1"
 },
 {
 "id": "druk",
@@ -3747,7 +3996,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb het druk.",
-"exEn": "I'm busy."
+"exEn": "I'm busy.",
+"level": "A1"
 },
 {
 "id": "lekker",
@@ -3762,7 +4012,8 @@
 "note": "used for food and for anything pleasant",
 "cue": "",
 "exNl": "Het is lekker!",
-"exEn": "It's delicious!"
+"exEn": "It's delicious!",
+"level": "A1"
 },
 {
 "id": "nacht",
@@ -3777,7 +4028,8 @@
 "note": "",
 "cue": "",
 "exNl": "De nacht was kort.",
-"exEn": "The night was short."
+"exEn": "The night was short.",
+"level": "A1"
 },
 {
 "id": "bed",
@@ -3792,7 +4044,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het bed is nog niet opgemaakt.",
-"exEn": "The bed hasn't been made yet."
+"exEn": "The bed hasn't been made yet.",
+"level": "A1"
 },
 {
 "id": "lopen",
@@ -3807,7 +4060,8 @@
 "note": "to run = rennen",
 "cue": "",
 "exNl": "Ik loop naar huis.",
-"exEn": "I'm walking home."
+"exEn": "I'm walking home.",
+"level": "A1"
 },
 {
 "id": "gelukkig",
@@ -3822,7 +4076,8 @@
 "note": "happy in life; blij = happy right now",
 "cue": "in life",
 "exNl": "Ze is gelukkig.",
-"exEn": "She is happy."
+"exEn": "She is happy.",
+"level": "A1"
 },
 {
 "id": "avond",
@@ -3837,7 +4092,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb haar laat in de avond ontmoet.",
-"exEn": "I met her late in the evening."
+"exEn": "I met her late in the evening.",
+"level": "A1"
 },
 {
 "id": "tien",
@@ -3852,7 +4108,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is tien over één.",
-"exEn": "It's ten past one."
+"exEn": "It's ten past one.",
+"level": "A1"
 },
 {
 "id": "zes",
@@ -3867,7 +4124,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is zes uur.",
-"exEn": "It's six o'clock."
+"exEn": "It's six o'clock.",
+"level": "A1"
 },
 {
 "id": "vriendin",
@@ -3882,7 +4140,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wie is de vriendin van Tom?",
-"exEn": "Who is Tom's girlfriend?"
+"exEn": "Who is Tom's girlfriend?",
+"level": "A1"
 },
 {
 "id": "klein",
@@ -3897,7 +4156,8 @@
 "note": "",
 "cue": "size",
 "exNl": "Het is te klein.",
-"exEn": "It's too small."
+"exEn": "It's too small.",
+"level": "A1"
 },
 {
 "id": "ouders",
@@ -3912,7 +4172,8 @@
 "note": "plural of ouder",
 "cue": "",
 "exNl": "Mijn ouders wonen in Spanje.",
-"exEn": "My parents live in Spain."
+"exEn": "My parents live in Spain.",
+"level": "A1"
 },
 {
 "id": "leren",
@@ -3927,7 +4188,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik leer Nederlands.",
-"exEn": "I'm learning Dutch."
+"exEn": "I'm learning Dutch.",
+"level": "A1"
 },
 {
 "id": "telefoon",
@@ -3942,7 +4204,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben nu aan de telefoon.",
-"exEn": "I'm on the phone right now."
+"exEn": "I'm on the phone right now.",
+"level": "A1"
 },
 {
 "id": "slapen",
@@ -3957,7 +4220,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kan niet slapen.",
-"exEn": "I can't sleep."
+"exEn": "I can't sleep.",
+"level": "A1"
 },
 {
 "id": "vaak",
@@ -3972,7 +4236,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben vaak moe.",
-"exEn": "I'm often tired."
+"exEn": "I'm often tired.",
+"level": "A1"
 },
 {
 "id": "belangrijk",
@@ -3987,7 +4252,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet dat het belangrijk is.",
-"exEn": "I know it's important."
+"exEn": "I know it's important.",
+"level": "A1"
 },
 {
 "id": "oud",
@@ -4002,7 +4268,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe oud ben je?",
-"exEn": "How old are you?"
+"exEn": "How old are you?",
+"level": "A1"
 },
 {
 "id": "drinken",
@@ -4017,7 +4284,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat wil je drinken?",
-"exEn": "What would you like to drink?"
+"exEn": "What would you like to drink?",
+"level": "A1"
 },
 {
 "id": "dicht",
@@ -4032,7 +4300,8 @@
 "note": "",
 "cue": "",
 "exNl": "De winkel is dicht.",
-"exEn": "The shop is closed."
+"exEn": "The shop is closed.",
+"level": "A1"
 },
 {
 "id": "betalen",
@@ -4047,7 +4316,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik betaal de koffie.",
-"exEn": "I'll pay for the coffee."
+"exEn": "I'll pay for the coffee.",
+"level": "A1"
 },
 {
 "id": "kantoor",
@@ -4062,7 +4332,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het kantoor is dicht.",
-"exEn": "The office is closed."
+"exEn": "The office is closed.",
+"level": "A1"
 },
 {
 "id": "proost",
@@ -4077,7 +4348,8 @@
 "note": "",
 "cue": "",
 "exNl": "Proost op een lang en gelukkig leven!",
-"exEn": "Here's to a long and happy life!"
+"exEn": "Here's to a long and happy life!",
+"level": "A1"
 },
 {
 "id": "aardig",
@@ -4092,7 +4364,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat aardig van je.",
-"exEn": "How nice of you."
+"exEn": "How nice of you.",
+"level": "A1"
 },
 {
 "id": "straks",
@@ -4107,7 +4380,8 @@
 "note": "",
 "cue": "soon, later today",
 "exNl": "Ik doe het straks.",
-"exEn": "I'll do it later."
+"exEn": "I'll do it later.",
+"level": "A1"
 },
 {
 "id": "doei",
@@ -4122,7 +4396,8 @@
 "note": "informal",
 "cue": "informal",
 "exNl": "Ik moet nu gaan. Doei!",
-"exEn": "I have to go now. Bye!"
+"exEn": "I have to go now. Bye!",
+"level": "A1"
 },
 {
 "id": "zus",
@@ -4137,7 +4412,8 @@
 "note": "",
 "cue": "",
 "exNl": "Zij is de zus van Tom.",
-"exEn": "She's Tom's sister."
+"exEn": "She's Tom's sister.",
+"level": "A1"
 },
 {
 "id": "nieuw",
@@ -4152,7 +4428,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn fiets is nieuw.",
-"exEn": "My bike is new."
+"exEn": "My bike is new.",
+"level": "A1"
 },
 {
 "id": "gisteren",
@@ -4167,7 +4444,8 @@
 "note": "",
 "cue": "",
 "exNl": "Gisteren was ik ziek.",
-"exEn": "Yesterday I was ill."
+"exEn": "Yesterday I was ill.",
+"level": "A1"
 },
 {
 "id": "antwoord",
@@ -4182,7 +4460,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet niet wat het antwoord is.",
-"exEn": "I don't know what the answer is."
+"exEn": "I don't know what the answer is.",
+"level": "A1"
 },
 {
 "id": "antwoorden",
@@ -4197,7 +4476,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij antwoordt niet.",
-"exEn": "He's not answering."
+"exEn": "He's not answering.",
+"level": "A1"
 },
 {
 "id": "boek",
@@ -4212,7 +4492,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik zal je het boek geven.",
-"exEn": "I'm going to give you the book."
+"exEn": "I'm going to give you the book.",
+"level": "A1"
 },
 {
 "id": "ziekenhuis",
@@ -4227,7 +4508,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik was in het ziekenhuis.",
-"exEn": "I was at the hospital."
+"exEn": "I was at the hospital.",
+"level": "A1"
 },
 {
 "id": "hond",
@@ -4242,7 +4524,8 @@
 "note": "",
 "cue": "",
 "exNl": "De hond slaapt.",
-"exEn": "The dog is sleeping."
+"exEn": "The dog is sleeping.",
+"level": "A1"
 },
 {
 "id": "rijden",
@@ -4257,7 +4540,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kan niet rijden.",
-"exEn": "I can't drive."
+"exEn": "I can't drive.",
+"level": "A1"
 },
 {
 "id": "mens",
@@ -4272,7 +4556,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij is een aardig mens.",
-"exEn": "He's a nice person."
+"exEn": "He's a nice person.",
+"level": "A1"
 },
 {
 "id": "kopen",
@@ -4287,7 +4572,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kan dat niet voor je kopen.",
-"exEn": "I can't buy that for you."
+"exEn": "I can't buy that for you.",
+"level": "A1"
 },
 {
 "id": "koffie",
@@ -4302,7 +4588,8 @@
 "note": "twee koffies = two coffees",
 "cue": "",
 "exNl": "De koffie is lekker.",
-"exEn": "The coffee is good."
+"exEn": "The coffee is good.",
+"level": "A1"
 },
 {
 "id": "ziek",
@@ -4317,7 +4604,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik denk dat ze ziek is.",
-"exEn": "I think she is sick."
+"exEn": "I think she is sick.",
+"level": "A1"
 },
 {
 "id": "acht",
@@ -4332,7 +4620,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij is acht.",
-"exEn": "He is eight."
+"exEn": "He is eight.",
+"level": "A1"
 },
 {
 "id": "zeven",
@@ -4347,7 +4636,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is zeven uur.",
-"exEn": "It's seven o'clock."
+"exEn": "It's seven o'clock.",
+"level": "A1"
 },
 {
 "id": "half",
@@ -4362,7 +4652,8 @@
 "note": "half drie = half past two (!)",
 "cue": "",
 "exNl": "Het is half drie.",
-"exEn": "It's half past two."
+"exEn": "It's half past two.",
+"level": "A1"
 },
 {
 "id": "weinig",
@@ -4377,7 +4668,8 @@
 "note": "",
 "cue": "not much, few",
 "exNl": "Ik heb weinig tijd.",
-"exEn": "I have little time."
+"exEn": "I have little time.",
+"level": "A1"
 },
 {
 "id": "makkelijk",
@@ -4392,7 +4684,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet dat het niet makkelijk is.",
-"exEn": "I know this isn't easy."
+"exEn": "I know this isn't easy.",
+"level": "A1"
 },
 {
 "id": "maand",
@@ -4407,7 +4700,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik krijg aan het einde van de maand betaald.",
-"exEn": "I get paid at the end of the month."
+"exEn": "I get paid at the end of the month.",
+"level": "A1"
 },
 {
 "id": "feest",
@@ -4422,7 +4716,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ga je naar het feest?",
-"exEn": "Are you going to the party?"
+"exEn": "Are you going to the party?",
+"level": "A1"
 },
 {
 "id": "wonen",
@@ -4437,7 +4732,8 @@
 "note": "ik woon in Groningen",
 "cue": "",
 "exNl": "Ik woon in Groningen.",
-"exEn": "I live in Groningen."
+"exEn": "I live in Groningen.",
+"level": "A1"
 },
 {
 "id": "muziek",
@@ -4452,7 +4748,8 @@
 "note": "",
 "cue": "",
 "exNl": "De muziek is te hard.",
-"exEn": "The music is too loud."
+"exEn": "The music is too loud.",
+"level": "A1"
 },
 {
 "id": "afspraak",
@@ -4467,7 +4764,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb een afspraak bij de dokter.",
-"exEn": "I have an appointment with the doctor."
+"exEn": "I have an appointment with the doctor.",
+"level": "A1"
 },
 {
 "id": "lezen",
@@ -4482,7 +4780,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik lees een boek.",
-"exEn": "I'm reading a book."
+"exEn": "I'm reading a book.",
+"level": "A1"
 },
 {
 "id": "naast",
@@ -4497,7 +4796,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik woon naast de supermarkt.",
-"exEn": "I live next to the supermarket."
+"exEn": "I live next to the supermarket.",
+"level": "A1"
 },
 {
 "id": "bank",
@@ -4512,7 +4812,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik moet naar de bank.",
-"exEn": "I have to go to the bank."
+"exEn": "I have to go to the bank.",
+"level": "A1"
 },
 {
 "id": "straat",
@@ -4527,7 +4828,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is aan de overkant van de straat.",
-"exEn": "It's across the street."
+"exEn": "It's across the street.",
+"level": "A1"
 },
 {
 "id": "jong",
@@ -4542,7 +4844,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben niet jong.",
-"exEn": "I'm not young."
+"exEn": "I'm not young.",
+"level": "A1"
 },
 {
 "id": "schrijven",
@@ -4557,7 +4860,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe schrijf je dat?",
-"exEn": "How do you spell that?"
+"exEn": "How do you spell that?",
+"level": "A1"
 },
 {
 "id": "goedemiddag",
@@ -4572,7 +4876,8 @@
 "note": "",
 "cue": "",
 "exNl": "Goedemiddag, mevrouw!",
-"exEn": "Good afternoon, madam!"
+"exEn": "Good afternoon, madam!",
+"level": "A1"
 },
 {
 "id": "moe",
@@ -4587,7 +4892,8 @@
 "note": "",
 "cue": "",
 "exNl": "\"Ik ben niet moe.\" \"Ik ook niet.\"",
-"exEn": "\"I am not tired.\" \"Neither am I.\""
+"exEn": "\"I am not tired.\" \"Neither am I.\"",
+"level": "A1"
 },
 {
 "id": "tafel",
@@ -4602,7 +4908,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar is de tafel?",
-"exEn": "Where's the table?"
+"exEn": "Where's the table?",
+"level": "A1"
 },
 {
 "id": "oma",
@@ -4617,7 +4924,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn oma kookt lekker.",
-"exEn": "My grandma is a good cook."
+"exEn": "My grandma is a good cook.",
+"level": "A1"
 },
 {
 "id": "koud",
@@ -4632,7 +4940,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet dat het koud is.",
-"exEn": "I know it's cold."
+"exEn": "I know it's cold.",
+"level": "A1"
 },
 {
 "id": "sleutel",
@@ -4647,7 +4956,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb de sleutel niet.",
-"exEn": "I don't have the key."
+"exEn": "I don't have the key.",
+"level": "A1"
 },
 {
 "id": "negen",
@@ -4662,7 +4972,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij zei: \"Het is negen uur.\"",
-"exEn": "He said, \"It's nine o'clock.\""
+"exEn": "He said, \"It's nine o'clock.\"",
+"level": "A1"
 },
 {
 "id": "kunt-u-dat-herhalen",
@@ -4677,7 +4988,8 @@
 "note": "",
 "cue": "",
 "exNl": "Kunt u dat herhalen?",
-"exEn": "Could you say that again?"
+"exEn": "Could you say that again?",
+"level": "A1"
 },
 {
 "id": "kosten",
@@ -4692,7 +5004,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het kost tien euro.",
-"exEn": "It costs ten euros."
+"exEn": "It costs ten euros.",
+"level": "A1"
 },
 {
 "id": "adres",
@@ -4707,7 +5020,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb nu het adres niet.",
-"exEn": "I don't have the address now."
+"exEn": "I don't have the address now.",
+"level": "A1"
 },
 {
 "id": "les",
@@ -4722,7 +5036,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wanneer ga je naar de les?",
-"exEn": "When do you go to class?"
+"exEn": "When do you go to class?",
+"level": "A1"
 },
 {
 "id": "winkel",
@@ -4737,7 +5052,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ga naar de winkel.",
-"exEn": "I am going to the shop."
+"exEn": "I am going to the shop.",
+"level": "A1"
 },
 {
 "id": "warm",
@@ -4752,7 +5068,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is warm vandaag.",
-"exEn": "It's warm today."
+"exEn": "It's warm today.",
+"level": "A1"
 },
 {
 "id": "park",
@@ -4767,7 +5084,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben in het park.",
-"exEn": "I'm in the park."
+"exEn": "I'm in the park.",
+"level": "A1"
 },
 {
 "id": "kort",
@@ -4782,7 +5100,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is kort.",
-"exEn": "It's short."
+"exEn": "It's short.",
+"level": "A1"
 },
 {
 "id": "bus",
@@ -4797,7 +5116,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik zat voor in de bus.",
-"exEn": "I sat in the front of the bus."
+"exEn": "I sat in the front of the bus.",
+"level": "A1"
 },
 {
 "id": "raam",
@@ -4812,7 +5132,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik zat bij het raam.",
-"exEn": "I sat by the window."
+"exEn": "I sat by the window.",
+"level": "A1"
 },
 {
 "id": "wijn",
@@ -4827,7 +5148,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is de wijn goed?",
-"exEn": "Is the wine good?"
+"exEn": "Is the wine good?",
+"level": "A1"
 },
 {
 "id": "weekend",
@@ -4842,7 +5164,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik zie je in het weekend!",
-"exEn": "See you this weekend!"
+"exEn": "See you this weekend!",
+"level": "A1"
 },
 {
 "id": "tas",
@@ -4857,7 +5180,8 @@
 "note": "",
 "cue": "",
 "exNl": "De tas was niet van mij.",
-"exEn": "The bag wasn't mine."
+"exEn": "The bag wasn't mine.",
+"level": "A1"
 },
 {
 "id": "thee",
@@ -4872,7 +5196,8 @@
 "note": "",
 "cue": "",
 "exNl": "De thee is te koud.",
-"exEn": "The tea's too cold."
+"exEn": "The tea's too cold.",
+"level": "A1"
 },
 {
 "id": "links",
@@ -4887,7 +5212,8 @@
 "note": "",
 "cue": "",
 "exNl": "De bank is links.",
-"exEn": "The bank is on the left."
+"exEn": "The bank is on the left.",
+"level": "A1"
 },
 {
 "id": "collega",
@@ -4902,7 +5228,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn collega is aardig.",
-"exEn": "My colleague is nice."
+"exEn": "My colleague is nice.",
+"level": "A1"
 },
 {
 "id": "rekening",
@@ -4917,7 +5244,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik betaal de rekening.",
-"exEn": "I'll pay the bill."
+"exEn": "I'll pay the bill.",
+"level": "A1"
 },
 {
 "id": "trein",
@@ -4932,7 +5260,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wacht op de trein.",
-"exEn": "I'm waiting for the train."
+"exEn": "I'm waiting for the train.",
+"level": "A1"
 },
 {
 "id": "opa",
@@ -4947,7 +5276,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn opa is oud.",
-"exEn": "My grandpa is old."
+"exEn": "My grandpa is old.",
+"level": "A1"
 },
 {
 "id": "vlees",
@@ -4962,7 +5292,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik eet geen vlees.",
-"exEn": "I don't eat meat."
+"exEn": "I don't eat meat.",
+"level": "A1"
 },
 {
 "id": "ochtend",
@@ -4977,7 +5308,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb een examen in de ochtend.",
-"exEn": "I've got an exam in the morning."
+"exEn": "I've got an exam in the morning.",
+"level": "A1"
 },
 {
 "id": "keuken",
@@ -4992,7 +5324,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is in de keuken.",
-"exEn": "It is in the kitchen."
+"exEn": "It is in the kitchen.",
+"level": "A1"
 },
 {
 "id": "kat",
@@ -5007,7 +5340,8 @@
 "note": "",
 "cue": "",
 "exNl": "De kat is in het huis.",
-"exEn": "The cat is in the house."
+"exEn": "The cat is in the house.",
+"level": "A1"
 },
 {
 "id": "zwart",
@@ -5022,7 +5356,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik drink mijn koffie zwart.",
-"exEn": "I drink my coffee black."
+"exEn": "I drink my coffee black.",
+"level": "A1"
 },
 {
 "id": "stoel",
@@ -5037,7 +5372,8 @@
 "note": "",
 "cue": "",
 "exNl": "Je mag op de stoel zitten.",
-"exEn": "You can sit on the chair."
+"exEn": "You can sit on the chair.",
+"level": "A1"
 },
 {
 "id": "rechts",
@@ -5052,7 +5388,8 @@
 "note": "",
 "cue": "direction",
 "exNl": "Ga hier naar rechts.",
-"exEn": "Turn right here."
+"exEn": "Turn right here.",
+"level": "A1"
 },
 {
 "id": "lunch",
@@ -5067,7 +5404,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik zie je bij de lunch.",
-"exEn": "I'll see you at lunch."
+"exEn": "I'll see you at lunch.",
+"level": "A1"
 },
 {
 "id": "dorp",
@@ -5082,7 +5420,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het dorp is klein.",
-"exEn": "The village is small."
+"exEn": "The village is small.",
+"level": "A1"
 },
 {
 "id": "bier",
@@ -5097,7 +5436,8 @@
 "note": "twee biertjes = two beers",
 "cue": "",
 "exNl": "Het bier is koud.",
-"exEn": "The beer is cold."
+"exEn": "The beer is cold.",
+"level": "A1"
 },
 {
 "id": "restaurant",
@@ -5112,7 +5452,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben in het restaurant.",
-"exEn": "I'm at the restaurant."
+"exEn": "I'm at the restaurant.",
+"level": "A1"
 },
 {
 "id": "vakantie",
@@ -5127,7 +5468,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik werk niet tijdens de vakantie.",
-"exEn": "I don't work during the holidays."
+"exEn": "I don't work during the holidays.",
+"level": "A1"
 },
 {
 "id": "langzaam",
@@ -5142,7 +5484,8 @@
 "note": "",
 "cue": "",
 "exNl": "De bus rijdt langzaam.",
-"exEn": "The bus is going slowly."
+"exEn": "The bus is going slowly.",
+"level": "A1"
 },
 {
 "id": "vis",
@@ -5157,7 +5500,8 @@
 "note": "",
 "cue": "",
 "exNl": "De vis is lekker.",
-"exEn": "The fish is good."
+"exEn": "The fish is good.",
+"level": "A1"
 },
 {
 "id": "rood",
@@ -5172,7 +5516,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is rood.",
-"exEn": "It's red."
+"exEn": "It's red.",
+"level": "A1"
 },
 {
 "id": "ontbijt",
@@ -5187,7 +5532,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat wil je voor het ontbijt?",
-"exEn": "What do you want for breakfast?"
+"exEn": "What do you want for breakfast?",
+"level": "A1"
 },
 {
 "id": "twaalf",
@@ -5202,7 +5548,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben twaalf jaar.",
-"exEn": "I'm twelve years old."
+"exEn": "I'm twelve years old.",
+"level": "A1"
 },
 {
 "id": "minuut",
@@ -5217,7 +5564,8 @@
 "note": "",
 "cue": "",
 "exNl": "De trein komt over een minuut.",
-"exEn": "The train arrives in a minute."
+"exEn": "The train arrives in a minute.",
+"level": "A1"
 },
 {
 "id": "engels",
@@ -5232,7 +5580,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe zeg je dat in het Engels?",
-"exEn": "How do you say that in English?"
+"exEn": "How do you say that in English?",
+"level": "A1"
 },
 {
 "id": "eet-smakelijk",
@@ -5247,7 +5596,8 @@
 "note": "said before eating",
 "cue": "",
 "exNl": "Het eten is klaar. Eet smakelijk!",
-"exEn": "Dinner is ready. Enjoy your meal!"
+"exEn": "Dinner is ready. Enjoy your meal!",
+"level": "A1"
 },
 {
 "id": "honderd",
@@ -5262,7 +5612,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb dat honderd keer gedaan.",
-"exEn": "I've done that a hundred times."
+"exEn": "I've done that a hundred times.",
+"level": "A1"
 },
 {
 "id": "twintig",
@@ -5277,7 +5628,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben twintig jaar.",
-"exEn": "I'm twenty years old."
+"exEn": "I'm twenty years old.",
+"level": "A1"
 },
 {
 "id": "toilet",
@@ -5292,7 +5644,8 @@
 "note": "spoken also: de wc",
 "cue": "",
 "exNl": "Hij is op het toilet.",
-"exEn": "He is in the bathroom."
+"exEn": "He is in the bathroom.",
+"level": "A1"
 },
 {
 "id": "duizend",
@@ -5307,7 +5660,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb nog duizend dingen te doen.",
-"exEn": "I still have a thousand things to do."
+"exEn": "I still have a thousand things to do.",
+"level": "A1"
 },
 {
 "id": "vrijdag",
@@ -5322,7 +5676,8 @@
 "note": "",
 "cue": "",
 "exNl": "Op vrijdag werk ik niet.",
-"exEn": "I don't work on Fridays."
+"exEn": "I don't work on Fridays.",
+"level": "A1"
 },
 {
 "id": "duur",
@@ -5337,7 +5692,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is dat te duur voor je?",
-"exEn": "Is that too expensive for you?"
+"exEn": "Is that too expensive for you?",
+"level": "A1"
 },
 {
 "id": "melk",
@@ -5352,7 +5708,8 @@
 "note": "",
 "cue": "",
 "exNl": "De melk is op.",
-"exEn": "We're out of milk."
+"exEn": "We're out of milk.",
+"level": "A1"
 },
 {
 "id": "koken",
@@ -5367,7 +5724,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben aan het koken.",
-"exEn": "I am cooking now."
+"exEn": "I am cooking now.",
+"level": "A1"
 },
 {
 "id": "station",
@@ -5382,7 +5740,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is dat het station?",
-"exEn": "Is that the station?"
+"exEn": "Is that the station?",
+"level": "A1"
 },
 {
 "id": "slaapkamer",
@@ -5397,7 +5756,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hoorde een geluid in de slaapkamer.",
-"exEn": "I heard a noise in the bedroom."
+"exEn": "I heard a noise in the bedroom.",
+"level": "A1"
 },
 {
 "id": "wit",
@@ -5412,7 +5772,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is het wit?",
-"exEn": "Is it white?"
+"exEn": "Is it white?",
+"level": "A1"
 },
 {
 "id": "zaterdag",
@@ -5427,7 +5788,8 @@
 "note": "",
 "cue": "",
 "exNl": "Zaterdag is er een feest.",
-"exEn": "There's a party on Saturday."
+"exEn": "There's a party on Saturday.",
+"level": "A1"
 },
 {
 "id": "elf",
@@ -5442,7 +5804,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is elf uur en hij komt niet.",
-"exEn": "It's eleven and he's not coming."
+"exEn": "It's eleven and he's not coming.",
+"level": "A1"
 },
 {
 "id": "blauw",
@@ -5457,7 +5820,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn fiets is blauw.",
-"exEn": "My bike is blue."
+"exEn": "My bike is blue.",
+"level": "A1"
 },
 {
 "id": "taal",
@@ -5472,7 +5836,8 @@
 "note": "",
 "cue": "",
 "exNl": "Nederlands is een moeilijke taal.",
-"exEn": "Dutch is a difficult language."
+"exEn": "Dutch is a difficult language.",
+"level": "A1"
 },
 {
 "id": "badkamer",
@@ -5487,7 +5852,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wie is dat in de badkamer?",
-"exEn": "Who is that in the bathroom?"
+"exEn": "Who is that in the bathroom?",
+"level": "A1"
 },
 {
 "id": "zondag",
@@ -5502,7 +5868,8 @@
 "note": "",
 "cue": "",
 "exNl": "Op zondag zijn veel winkels dicht.",
-"exEn": "On Sundays many shops are closed."
+"exEn": "On Sundays many shops are closed.",
+"level": "A1"
 },
 {
 "id": "maandag",
@@ -5517,7 +5884,8 @@
 "note": "no capital letter in Dutch",
 "cue": "",
 "exNl": "Tot maandag!",
-"exEn": "See you on Monday!"
+"exEn": "See you on Monday!",
+"level": "A1"
 },
 {
 "id": "studeren",
@@ -5532,7 +5900,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ben je aan het studeren?",
-"exEn": "Are you studying?"
+"exEn": "Are you studying?",
+"level": "A1"
 },
 {
 "id": "brood",
@@ -5547,7 +5916,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kan het brood niet vinden.",
-"exEn": "I can't find the bread."
+"exEn": "I can't find the bread.",
+"level": "A1"
 },
 {
 "id": "vliegveld",
@@ -5562,7 +5932,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben nu op het vliegveld.",
-"exEn": "I'm at the airport now."
+"exEn": "I'm at the airport now.",
+"level": "A1"
 },
 {
 "id": "centrum",
@@ -5577,7 +5948,8 @@
 "note": "plural also centrums",
 "cue": "",
 "exNl": "Ik woon in het centrum.",
-"exEn": "I live in the city centre."
+"exEn": "I live in the city centre.",
+"level": "A1"
 },
 {
 "id": "kaas",
@@ -5592,7 +5964,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar is de kaas?",
-"exEn": "Where is the cheese?"
+"exEn": "Where is the cheese?",
+"level": "A1"
 },
 {
 "id": "groen",
@@ -5607,7 +5980,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is groen.",
-"exEn": "It's green."
+"exEn": "It's green.",
+"level": "A1"
 },
 {
 "id": "middag",
@@ -5622,7 +5996,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben de hele middag thuis.",
-"exEn": "I'm home all afternoon."
+"exEn": "I'm home all afternoon.",
+"level": "A1"
 },
 {
 "id": "gezellig",
@@ -5637,7 +6012,8 @@
 "note": "a very Dutch word: a warm, sociable atmosphere",
 "cue": "",
 "exNl": "Het is hier gezellig.",
-"exEn": "It's cosy here."
+"exEn": "It's cosy here.",
+"level": "A1"
 },
 {
 "id": "fiets",
@@ -5652,7 +6028,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ga met de fiets naar het werk.",
-"exEn": "I bike to work."
+"exEn": "I bike to work.",
+"level": "A1"
 },
 {
 "id": "fietsen",
@@ -5667,7 +6044,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik fiets naar mijn werk.",
-"exEn": "I cycle to work."
+"exEn": "I cycle to work.",
+"level": "A1"
 },
 {
 "id": "dinsdag",
@@ -5682,7 +6060,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dinsdag heb ik les.",
-"exEn": "I have class on Tuesday."
+"exEn": "I have class on Tuesday.",
+"level": "A1"
 },
 {
 "id": "donderdag",
@@ -5697,7 +6076,8 @@
 "note": "",
 "cue": "",
 "exNl": "Donderdag ben ik vrij.",
-"exEn": "I'm off on Thursday."
+"exEn": "I'm off on Thursday.",
+"level": "A1"
 },
 {
 "id": "cafe",
@@ -5712,7 +6092,8 @@
 "note": "",
 "cue": "",
 "exNl": "We gaan naar het café.",
-"exEn": "We're going to the pub."
+"exEn": "We're going to the pub.",
+"level": "A1"
 },
 {
 "id": "nul",
@@ -5727,7 +6108,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn nummer begint met nul zes.",
-"exEn": "My number starts with zero six."
+"exEn": "My number starts with zero six.",
+"level": "A1"
 },
 {
 "id": "ei",
@@ -5742,7 +6124,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het ei is lekker.",
-"exEn": "The egg is tasty."
+"exEn": "The egg is tasty.",
+"level": "A1"
 },
 {
 "id": "boodschappen",
@@ -5757,7 +6140,8 @@
 "note": "plural only: boodschappen doen = to do the grocery shopping",
 "cue": "",
 "exNl": "Ik doe de boodschappen.",
-"exEn": "I'm doing the grocery shopping."
+"exEn": "I'm doing the grocery shopping.",
+"level": "A1"
 },
 {
 "id": "goedkoop",
@@ -5772,7 +6156,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is heel goedkoop.",
-"exEn": "It's very cheap."
+"exEn": "It's very cheap.",
+"level": "A1"
 },
 {
 "id": "woensdag",
@@ -5787,7 +6172,8 @@
 "note": "",
 "cue": "",
 "exNl": "Woensdag heb ik een afspraak.",
-"exEn": "I have an appointment on Wednesday."
+"exEn": "I have an appointment on Wednesday.",
+"level": "A1"
 },
 {
 "id": "ik-spreek-een-beetje-nederlands",
@@ -5802,7 +6188,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik spreek een beetje Nederlands.",
-"exEn": "I speak a bit of Dutch."
+"exEn": "I speak a bit of Dutch.",
+"level": "A1"
 },
 {
 "id": "fruit",
@@ -5817,7 +6204,8 @@
 "note": "",
 "cue": "",
 "exNl": "Bedankt voor het fruit.",
-"exEn": "Thanks for the fruit."
+"exEn": "Thanks for the fruit.",
+"level": "A1"
 },
 {
 "id": "telefoonnummer",
@@ -5832,7 +6220,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb het telefoonnummer opgeschreven.",
-"exEn": "I made a note of the telephone number."
+"exEn": "I made a note of the telephone number.",
+"level": "A1"
 },
 {
 "id": "appel",
@@ -5847,7 +6236,8 @@
 "note": "",
 "cue": "",
 "exNl": "De appel is rood.",
-"exEn": "The apple is red."
+"exEn": "The apple is red.",
+"level": "A1"
 },
 {
 "id": "avondeten",
@@ -5862,7 +6252,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat wil je voor het avondeten?",
-"exEn": "What would you like for dinner?"
+"exEn": "What would you like for dinner?",
+"level": "A1"
 },
 {
 "id": "geel",
@@ -5877,7 +6268,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is geel.",
-"exEn": "It's yellow."
+"exEn": "It's yellow.",
+"level": "A1"
 },
 {
 "id": "supermarkt",
@@ -5892,7 +6284,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben naar de supermarkt geweest.",
-"exEn": "I've been to the supermarket."
+"exEn": "I've been to the supermarket.",
+"level": "A1"
 },
 {
 "id": "rechtdoor",
@@ -5907,7 +6300,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ga rechtdoor tot je bij de kerk bent.",
-"exEn": "Go straight ahead until you reach the church."
+"exEn": "Go straight ahead until you reach the church.",
+"level": "A1"
 },
 {
 "id": "groente",
@@ -5922,7 +6316,8 @@
 "note": "often used for vegetables in general; plural also groentes",
 "cue": "",
 "exNl": "Ik eet veel groente.",
-"exEn": "I eat a lot of vegetables."
+"exEn": "I eat a lot of vegetables.",
+"level": "A1"
 },
 {
 "id": "aardappel",
@@ -5937,7 +6332,8 @@
 "note": "plural also aardappels",
 "cue": "",
 "exNl": "We eten vis met aardappelen.",
-"exEn": "We're having fish with potatoes."
+"exEn": "We're having fish with potatoes.",
+"level": "A1"
 },
 {
 "id": "nederlands",
@@ -5952,7 +6348,8 @@
 "note": "also adjective: Nederlands (Dutch)",
 "cue": "",
 "exNl": "Hoe zeg je dat in het Nederlands?",
-"exEn": "How do you say that in Dutch?"
+"exEn": "How do you say that in Dutch?",
+"level": "A1"
 },
 {
 "id": "tram",
@@ -5967,7 +6364,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ga je met de fiets of met de tram?",
-"exEn": "Are you going by bicycle or tram?"
+"exEn": "Are you going by bicycle or tram?",
+"level": "A1"
 },
 {
 "id": "wat-is-er",
@@ -5982,7 +6380,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is er?",
-"exEn": "What's the matter?"
+"exEn": "What's the matter?",
+"level": "A2"
 },
 {
 "id": "hoe-laat-is-het",
@@ -5997,7 +6396,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe laat is het nu?",
-"exEn": "What time is it now?"
+"exEn": "What time is it now?",
+"level": "A2"
 },
 {
 "id": "doe-maar",
@@ -6012,7 +6412,8 @@
 "note": "",
 "cue": "",
 "exNl": "\"Mag ik even bellen?\" \"Ja, doe maar.\"",
-"exEn": "\"Can I make a quick call?\" \"Yes, go ahead.\""
+"exEn": "\"Can I make a quick call?\" \"Yes, go ahead.\"",
+"level": "A2"
 },
 {
 "id": "ik-ben-het-met-je-eens",
@@ -6027,7 +6428,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben het met je eens.",
-"exEn": "I agree with you."
+"exEn": "I agree with you.",
+"level": "A2"
 },
 {
 "id": "me",
@@ -6042,7 +6444,8 @@
 "note": "unstressed form of mij",
 "cue": "unstressed",
 "exNl": "Ik heb het bij me.",
-"exEn": "I have it with me."
+"exEn": "I have it with me.",
+"level": "A2"
 },
 {
 "id": "tot-zo",
@@ -6057,7 +6460,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ga even naar de winkel. Tot zo!",
-"exEn": "I'm just going to the shop. See you in a bit!"
+"exEn": "I'm just going to the shop. See you in a bit!",
+"level": "A2"
 },
 {
 "id": "nog-een-keer",
@@ -6072,7 +6476,8 @@
 "note": "kunt u dat nog een keer zeggen? = could you say that again?",
 "cue": "",
 "exNl": "Ik zeg het nog een keer.",
-"exEn": "I'll say it once more."
+"exEn": "I'll say it once more.",
+"level": "A2"
 },
 {
 "id": "even-kijken",
@@ -6087,7 +6492,8 @@
 "note": "",
 "cue": "",
 "exNl": "Even kijken... ja, morgen kan ik.",
-"exEn": "Let me see... yes, I can do tomorrow."
+"exEn": "Let me see... yes, I can do tomorrow.",
+"level": "A2"
 },
 {
 "id": "een-paar",
@@ -6102,7 +6508,8 @@
 "note": "het paar = the pair (plural paren)",
 "cue": "",
 "exNl": "Ik blijf een paar dagen.",
-"exEn": "I'm staying a few days."
+"exEn": "I'm staying a few days.",
+"level": "A2"
 },
 {
 "id": "maak-je-geen-zorgen",
@@ -6117,7 +6524,8 @@
 "note": "",
 "cue": "",
 "exNl": "Maak je geen zorgen, het komt goed.",
-"exEn": "Don't worry, it'll be fine."
+"exEn": "Don't worry, it'll be fine.",
+"level": "A2"
 },
 {
 "id": "laten",
@@ -6132,7 +6540,8 @@
 "note": "laat maar = never mind",
 "cue": "",
 "exNl": "Ik laat mijn fiets thuis.",
-"exEn": "I'm leaving my bike at home."
+"exEn": "I'm leaving my bike at home.",
+"level": "A2"
 },
 {
 "id": "pas-op",
@@ -6147,7 +6556,8 @@
 "note": "",
 "cue": "",
 "exNl": "Pas op je hoofd!",
-"exEn": "Watch your head!"
+"exEn": "Watch your head!",
+"level": "A2"
 },
 {
 "id": "eens",
@@ -6162,7 +6572,8 @@
 "note": "kijk eens = have a look",
 "cue": "",
 "exNl": "Kijk eens, dit is mijn nieuwe fiets.",
-"exEn": "Look, this is my new bike."
+"exEn": "Look, this is my new bike.",
+"level": "A2"
 },
 {
 "id": "nou",
@@ -6177,7 +6588,8 @@
 "note": "very common at the start of a sentence",
 "cue": "",
 "exNl": "Nou, ik ga naar huis.",
-"exEn": "Well, I'm going home."
+"exEn": "Well, I'm going home.",
+"level": "A2"
 },
 {
 "id": "terug",
@@ -6192,7 +6604,8 @@
 "note": "ik ben zo terug = I'll be right back",
 "cue": "",
 "exNl": "Ik ga niet terug.",
-"exEn": "I'm not going back."
+"exEn": "I'm not going back.",
+"level": "A2"
 },
 {
 "id": "mee",
@@ -6207,7 +6620,8 @@
 "note": "ga je mee? = are you coming along?",
 "cue": "",
 "exNl": "Ik ga met je mee.",
-"exEn": "I'm going with you."
+"exEn": "I'm going with you.",
+"level": "A2"
 },
 {
 "id": "iemand",
@@ -6222,7 +6636,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is er iemand thuis?",
-"exEn": "Is anyone home?"
+"exEn": "Is anyone home?",
+"level": "A2"
 },
 {
 "id": "toen",
@@ -6237,7 +6652,8 @@
 "note": "toen ik jong was = when I was young",
 "cue": "",
 "exNl": "Dat wist ik toen niet.",
-"exEn": "I didn't know that at the time."
+"exEn": "I didn't know that at the time.",
+"level": "A2"
 },
 {
 "id": "net",
@@ -6252,7 +6668,8 @@
 "note": "ik ben net thuis = I've just got home",
 "cue": "",
 "exNl": "Ik ben net thuis.",
-"exEn": "I've just got home."
+"exEn": "I've just got home.",
+"level": "A2"
 },
 {
 "id": "zeker",
@@ -6267,7 +6684,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet het zeker.",
-"exEn": "I am sure."
+"exEn": "I am sure.",
+"level": "A2"
 },
 {
 "id": "welkom",
@@ -6282,7 +6700,8 @@
 "note": "",
 "cue": "",
 "exNl": "Welkom in Nederland!",
-"exEn": "Welcome to the Netherlands!"
+"exEn": "Welcome to the Netherlands!",
+"level": "A2"
 },
 {
 "id": "allemaal",
@@ -6297,7 +6716,8 @@
 "note": "we gaan allemaal = we're all going",
 "cue": "",
 "exNl": "Ze komen allemaal.",
-"exEn": "They're all coming."
+"exEn": "They're all coming.",
+"level": "A2"
 },
 {
 "id": "keer",
@@ -6312,7 +6732,8 @@
 "note": "één keer = once; twee keer = twice",
 "cue": "",
 "exNl": "Dit is de laatste keer.",
-"exEn": "This is the last time."
+"exEn": "This is the last time.",
+"level": "A2"
 },
 {
 "id": "zoals",
@@ -6327,7 +6748,8 @@
 "note": "zoals altijd = as always",
 "cue": "",
 "exNl": "Het is zoals het is.",
-"exEn": "It is what it is."
+"exEn": "It is what it is.",
+"level": "A2"
 },
 {
 "id": "anders",
@@ -6342,7 +6764,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik doe dat anders.",
-"exEn": "I do that differently."
+"exEn": "I do that differently.",
+"level": "A2"
 },
 {
 "id": "veel-plezier",
@@ -6357,7 +6780,8 @@
 "note": "",
 "cue": "",
 "exNl": "Veel plezier op het feest!",
-"exEn": "Have fun at the party!"
+"exEn": "Have fun at the party!",
+"level": "A2"
 },
 {
 "id": "beter",
@@ -6372,7 +6796,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het gaat al beter.",
-"exEn": "I'm already feeling better."
+"exEn": "I'm already feeling better.",
+"level": "A2"
 },
 {
 "id": "niks",
@@ -6387,7 +6812,8 @@
 "note": "spoken form of niets",
 "cue": "spoken",
 "exNl": "Ik weet van niks.",
-"exEn": "I don't know anything."
+"exEn": "I don't know anything.",
+"level": "A2"
 },
 {
 "id": "binnen",
@@ -6402,7 +6828,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben binnen.",
-"exEn": "I'm inside."
+"exEn": "I'm inside.",
+"level": "A2"
 },
 {
 "id": "genoeg",
@@ -6417,7 +6844,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb genoeg gegeten.",
-"exEn": "I've eaten enough."
+"exEn": "I've eaten enough.",
+"level": "A2"
 },
 {
 "id": "elkaar",
@@ -6432,7 +6860,8 @@
 "note": "",
 "cue": "",
 "exNl": "We kennen elkaar al lang.",
-"exEn": "We've known each other for a long time."
+"exEn": "We've known each other for a long time.",
+"level": "A2"
 },
 {
 "id": "eerste",
@@ -6447,7 +6876,8 @@
 "note": "de eerste keer = the first time",
 "cue": "the first, second, ...",
 "exNl": "Dit is mijn eerste les.",
-"exEn": "This is my first lesson."
+"exEn": "This is my first lesson.",
+"level": "A2"
 },
 {
 "id": "steeds",
@@ -6462,7 +6892,8 @@
 "note": "steeds beter = better and better; nog steeds = still",
 "cue": "",
 "exNl": "Het wordt steeds kouder.",
-"exEn": "It's getting colder and colder."
+"exEn": "It's getting colder and colder.",
+"level": "A2"
 },
 {
 "id": "vertellen",
@@ -6477,7 +6908,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat kan ik je niet vertellen.",
-"exEn": "I can't tell you that."
+"exEn": "I can't tell you that.",
+"level": "A2"
 },
 {
 "id": "helemaal",
@@ -6492,7 +6924,8 @@
 "note": "helemaal niet = not at all",
 "cue": "",
 "exNl": "Ik ben het helemaal vergeten.",
-"exEn": "I completely forgot."
+"exEn": "I completely forgot.",
+"level": "A2"
 },
 {
 "id": "ik-heb-honger",
@@ -6507,7 +6940,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb honger.",
-"exEn": "I'm hungry."
+"exEn": "I'm hungry.",
+"level": "A2"
 },
 {
 "id": "gefeliciteerd",
@@ -6522,7 +6956,8 @@
 "note": "at a Dutch birthday you also congratulate the family",
 "cue": "",
 "exNl": "Gefeliciteerd met je verjaardag!",
-"exEn": "Happy birthday to you!"
+"exEn": "Happy birthday to you!",
+"level": "A2"
 },
 {
 "id": "lijken",
@@ -6537,7 +6972,8 @@
 "note": "het lijkt me leuk = I think it would be nice",
 "cue": "",
 "exNl": "Je lijkt op je moeder.",
-"exEn": "You look like your mother."
+"exEn": "You look like your mother.",
+"level": "A2"
 },
 {
 "id": "ooit",
@@ -6552,7 +6988,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ben je ooit in Amsterdam geweest?",
-"exEn": "Have you ever been to Amsterdam?"
+"exEn": "Have you ever been to Amsterdam?",
+"level": "A2"
 },
 {
 "id": "zorgen",
@@ -6567,7 +7004,8 @@
 "note": "zorgen voor = to take care of; zich zorgen maken = to worry",
 "cue": "",
 "exNl": "Ik zal voor je zorgen.",
-"exEn": "I'll take care of you."
+"exEn": "I'll take care of you.",
+"level": "A2"
 },
 {
 "id": "gek",
@@ -6582,7 +7020,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ben je gek?",
-"exEn": "Are you crazy?"
+"exEn": "Are you crazy?",
+"level": "A2"
 },
 {
 "id": "hand",
@@ -6597,7 +7036,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn hand doet pijn.",
-"exEn": "My hand hurts."
+"exEn": "My hand hurts.",
+"level": "A2"
 },
 {
 "id": "geweldig",
@@ -6612,7 +7052,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is geweldig.",
-"exEn": "It's awesome."
+"exEn": "It's awesome.",
+"level": "A2"
 },
 {
 "id": "bang",
@@ -6627,7 +7068,8 @@
 "note": "bang voor = afraid of",
 "cue": "",
 "exNl": "Ik ben niet bang.",
-"exEn": "I'm not afraid."
+"exEn": "I'm not afraid.",
+"level": "A2"
 },
 {
 "id": "zelf",
@@ -6642,7 +7084,8 @@
 "note": "ik doe het zelf = I'll do it myself",
 "cue": "",
 "exNl": "Ik doe het zelf.",
-"exEn": "I'll do it myself."
+"exEn": "I'll do it myself.",
+"level": "A2"
 },
 {
 "id": "geleden",
@@ -6657,7 +7100,8 @@
 "note": "twee jaar geleden = two years ago",
 "cue": "",
 "exNl": "Dat was twee jaar geleden.",
-"exEn": "That was two years ago."
+"exEn": "That was two years ago.",
+"level": "A2"
 },
 {
 "id": "wereld",
@@ -6672,7 +7116,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is de mooiste stad van de wereld.",
-"exEn": "It's the most beautiful city in the world."
+"exEn": "It's the most beautiful city in the world.",
+"level": "A2"
 },
 {
 "id": "eerst",
@@ -6687,7 +7132,8 @@
 "note": "eerst ..., dan ... = first ..., then ...",
 "cue": "before something else",
 "exNl": "Ik moet eerst even bellen.",
-"exEn": "I need to make a call first."
+"exEn": "I need to make a call first.",
+"level": "A2"
 },
 {
 "id": "eigen",
@@ -6702,7 +7148,8 @@
 "note": "mijn eigen kamer = my own room",
 "cue": "",
 "exNl": "Ik heb mijn eigen kamer.",
-"exEn": "I have my own room."
+"exEn": "I have my own room.",
+"level": "A2"
 },
 {
 "id": "fijn-weekend",
@@ -6717,7 +7164,8 @@
 "note": "",
 "cue": "",
 "exNl": "Tot maandag, fijn weekend!",
-"exEn": "See you on Monday, have a nice weekend!"
+"exEn": "See you on Monday, have a nice weekend!",
+"level": "A2"
 },
 {
 "id": "buiten",
@@ -6732,7 +7180,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben buiten.",
-"exEn": "I'm outside."
+"exEn": "I'm outside.",
+"level": "A2"
 },
 {
 "id": "geloven",
@@ -6747,7 +7196,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik geloof dat niet.",
-"exEn": "I don't believe that."
+"exEn": "I don't believe that.",
+"level": "A2"
 },
 {
 "id": "halen",
@@ -6762,7 +7212,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik haal even brood.",
-"exEn": "I'm just going to get some bread."
+"exEn": "I'm just going to get some bread.",
+"level": "A2"
 },
 {
 "id": "elke",
@@ -6777,7 +7228,8 @@
 "note": "elk before het-words: elk jaar",
 "cue": "",
 "exNl": "Dat zie je niet elke dag.",
-"exEn": "You don't see that every day."
+"exEn": "You don't see that every day.",
+"level": "A2"
 },
 {
 "id": "hopen",
@@ -6792,7 +7244,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hoop het.",
-"exEn": "I hope so."
+"exEn": "I hope so.",
+"level": "A2"
 },
 {
 "id": "politie",
@@ -6807,7 +7260,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wil je dat ik de politie bel?",
-"exEn": "Do you want me to call the police?"
+"exEn": "Do you want me to call the police?",
+"level": "A2"
 },
 {
 "id": "manier",
@@ -6822,7 +7276,8 @@
 "note": "",
 "cue": "",
 "exNl": "Op deze manier gaat het sneller.",
-"exEn": "It goes faster this way."
+"exEn": "It goes faster this way.",
+"level": "A2"
 },
 {
 "id": "precies",
@@ -6837,7 +7292,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat is precies wat ik wil.",
-"exEn": "This is exactly what I want."
+"exEn": "This is exactly what I want.",
+"level": "A2"
 },
 {
 "id": "verder",
@@ -6852,7 +7308,8 @@
 "note": "verder nog iets? = anything else?",
 "cue": "",
 "exNl": "Het is niet veel verder.",
-"exEn": "It isn't much further."
+"exEn": "It isn't much further.",
+"level": "A2"
 },
 {
 "id": "hoofd",
@@ -6867,7 +7324,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij schudt zijn hoofd.",
-"exEn": "He shakes his head."
+"exEn": "He shakes his head.",
+"level": "A2"
 },
 {
 "id": "daarom",
@@ -6882,7 +7340,8 @@
 "note": "",
 "cue": "",
 "exNl": "Daarom hou ik van je.",
-"exEn": "That's why I love you."
+"exEn": "That's why I love you.",
+"level": "A2"
 },
 {
 "id": "gebeuren",
@@ -6897,7 +7356,8 @@
 "note": "wat is er gebeurd? = what happened?",
 "cue": "",
 "exNl": "Wat is er gebeurd?",
-"exEn": "What happened?"
+"exEn": "What happened?",
+"level": "A2"
 },
 {
 "id": "volgens",
@@ -6912,7 +7372,8 @@
 "note": "volgens mij = I think",
 "cue": "",
 "exNl": "Volgens mij is het al laat.",
-"exEn": "I think it's already late."
+"exEn": "I think it's already late.",
+"level": "A2"
 },
 {
 "id": "voelen",
@@ -6927,7 +7388,8 @@
 "note": "ik voel me goed = I feel good",
 "cue": "",
 "exNl": "Ik weet hoe je je voelt.",
-"exEn": "I know how you feel."
+"exEn": "I know how you feel.",
+"level": "A2"
 },
 {
 "id": "vanavond",
@@ -6942,7 +7404,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik moet dat vanavond doen.",
-"exEn": "I need to do that this evening."
+"exEn": "I need to do that this evening.",
+"level": "A2"
 },
 {
 "id": "proberen",
@@ -6957,7 +7420,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik probeer het.",
-"exEn": "I'll try."
+"exEn": "I'll try.",
+"level": "A2"
 },
 {
 "id": "zetten",
@@ -6972,7 +7436,8 @@
 "note": "koffie zetten = to make coffee",
 "cue": "",
 "exNl": "Ik zet koffie.",
-"exEn": "I'm making coffee."
+"exEn": "I'm making coffee.",
+"level": "A2"
 },
 {
 "id": "brengen",
@@ -6987,7 +7452,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik breng je naar het station.",
-"exEn": "I'll take you to the station."
+"exEn": "I'll take you to the station.",
+"level": "A2"
 },
 {
 "id": "pijn",
@@ -7002,7 +7468,8 @@
 "note": "ik heb pijn = it hurts",
 "cue": "",
 "exNl": "Waar is de pijn?",
-"exEn": "Where is the pain?"
+"exEn": "Where is the pain?",
+"level": "A2"
 },
 {
 "id": "pakken",
@@ -7017,7 +7484,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik pak het wel.",
-"exEn": "I'll grab it."
+"exEn": "I'll grab it.",
+"level": "A2"
 },
 {
 "id": "heet",
@@ -7032,7 +7500,8 @@
 "note": "also: ik heet ... = my name is ...",
 "cue": "very hot",
 "exNl": "De soep is heet.",
-"exEn": "The soup is hot."
+"exEn": "The soup is hot.",
+"level": "A2"
 },
 {
 "id": "ergens",
@@ -7047,7 +7516,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ken ik je ergens van?",
-"exEn": "Do I know you from somewhere?"
+"exEn": "Do I know you from somewhere?",
+"level": "A2"
 },
 {
 "id": "voordat",
@@ -7062,7 +7532,8 @@
 "note": "joins two sentences; the verb goes to the end",
 "cue": "joining two sentences",
 "exNl": "Doe het nu, voordat je het vergeet.",
-"exEn": "Do it right now, before you forget."
+"exEn": "Do it right now, before you forget.",
+"level": "A2"
 },
 {
 "id": "foto",
@@ -7077,7 +7548,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat zie je op de foto?",
-"exEn": "What do you see in the picture?"
+"exEn": "What do you see in the picture?",
+"level": "A2"
 },
 {
 "id": "plek",
@@ -7092,7 +7564,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is deze plek vrij?",
-"exEn": "Is this seat free?"
+"exEn": "Is this seat free?",
+"level": "A2"
 },
 {
 "id": "eerder",
@@ -7107,7 +7580,8 @@
 "note": "",
 "cue": "",
 "exNl": "Kun je eerder komen?",
-"exEn": "Can you come earlier?"
+"exEn": "Can you come earlier?",
+"level": "A2"
 },
 {
 "id": "missen",
@@ -7122,7 +7596,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik mis je.",
-"exEn": "I miss you."
+"exEn": "I miss you.",
+"level": "A2"
 },
 {
 "id": "baby",
@@ -7137,7 +7612,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het gaat goed met de baby.",
-"exEn": "The baby is fine."
+"exEn": "The baby is fine.",
+"level": "A2"
 },
 {
 "id": "sinds",
@@ -7152,7 +7628,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik woon sinds vorig jaar in Haarlem.",
-"exEn": "I've been living in Haarlem since last year."
+"exEn": "I've been living in Haarlem since last year.",
+"level": "A2"
 },
 {
 "id": "land",
@@ -7167,7 +7644,8 @@
 "note": "",
 "cue": "",
 "exNl": "Nederland is een klein land.",
-"exEn": "The Netherlands is a small country."
+"exEn": "The Netherlands is a small country.",
+"level": "A2"
 },
 {
 "id": "hetzelfde",
@@ -7182,7 +7660,8 @@
 "note": "with het-words; dezelfde with de-words",
 "cue": "with het-words",
 "exNl": "Ik wil hetzelfde, alstublieft.",
-"exEn": "I'd like the same, please."
+"exEn": "I'd like the same, please.",
+"level": "A2"
 },
 {
 "id": "snappen",
@@ -7197,7 +7676,8 @@
 "note": "spoken, informal for begrijpen",
 "cue": "informal",
 "exNl": "Ik snap het!",
-"exEn": "I get it!"
+"exEn": "I get it!",
+"level": "A2"
 },
 {
 "id": "verhaal",
@@ -7212,7 +7692,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik denk dat het verhaal waar is.",
-"exEn": "I think the story is true."
+"exEn": "I think the story is true.",
+"level": "A2"
 },
 {
 "id": "vergeten",
@@ -7227,7 +7708,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben het vergeten.",
-"exEn": "I forgot it."
+"exEn": "I forgot it.",
+"level": "A2"
 },
 {
 "id": "waarschijnlijk",
@@ -7242,7 +7724,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het gaat waarschijnlijk regenen.",
-"exEn": "It's probably going to rain."
+"exEn": "It's probably going to rain.",
+"level": "A2"
 },
 {
 "id": "bezig",
@@ -7257,7 +7740,8 @@
 "note": "ik ben bezig = I'm busy with something",
 "cue": "",
 "exNl": "Ben je bezig?",
-"exEn": "Are you busy?"
+"exEn": "Are you busy?",
+"level": "A2"
 },
 {
 "id": "terwijl",
@@ -7272,7 +7756,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik luister naar muziek terwijl ik werk.",
-"exEn": "I listen to music while I work."
+"exEn": "I listen to music while I work.",
+"level": "A2"
 },
 {
 "id": "veilig",
@@ -7287,7 +7772,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil dat je veilig bent.",
-"exEn": "I want you to be safe."
+"exEn": "I want you to be safe.",
+"level": "A2"
 },
 {
 "id": "hart",
@@ -7302,7 +7788,8 @@
 "note": "",
 "cue": "",
 "exNl": "Zijn hart klopt snel.",
-"exEn": "His heart is beating fast."
+"exEn": "His heart is beating fast.",
+"level": "A2"
 },
 {
 "id": "duidelijk",
@@ -7317,7 +7804,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is het duidelijk?",
-"exEn": "Is it clear?"
+"exEn": "Is it clear?",
+"level": "A2"
 },
 {
 "id": "vol",
@@ -7332,7 +7820,8 @@
 "note": "",
 "cue": "",
 "exNl": "De trein is vol.",
-"exEn": "The train is full."
+"exEn": "The train is full.",
+"level": "A2"
 },
 {
 "id": "baas",
@@ -7347,7 +7836,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn baas is aardig.",
-"exEn": "My boss is nice."
+"exEn": "My boss is nice.",
+"level": "A2"
 },
 {
 "id": "eerlijk",
@@ -7362,7 +7852,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik begrijp dat het niet eerlijk is.",
-"exEn": "I understand that it's not fair."
+"exEn": "I understand that it's not fair.",
+"level": "A2"
 },
 {
 "id": "gezicht",
@@ -7377,7 +7868,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik was mijn gezicht.",
-"exEn": "I'm washing my face."
+"exEn": "I'm washing my face.",
+"level": "A2"
 },
 {
 "id": "ver",
@@ -7392,7 +7884,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is niet ver van hier.",
-"exEn": "It's not far from here."
+"exEn": "It's not far from here.",
+"level": "A2"
 },
 {
 "id": "wakker",
@@ -7407,7 +7900,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ben je al wakker?",
-"exEn": "Are you awake yet?"
+"exEn": "Are you awake yet?",
+"level": "A2"
 },
 {
 "id": "nummer",
@@ -7422,7 +7916,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb het nummer niet.",
-"exEn": "I don't have the number."
+"exEn": "I don't have the number.",
+"level": "A2"
 },
 {
 "id": "fout",
@@ -7437,7 +7932,8 @@
 "note": "de fout = the mistake",
 "cue": "",
 "exNl": "Heb ik het fout?",
-"exEn": "Am I wrong?"
+"exEn": "Am I wrong?",
+"level": "A2"
 },
 {
 "id": "meteen",
@@ -7452,7 +7948,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik doe het meteen.",
-"exEn": "I'll do it right away."
+"exEn": "I'll do it right away.",
+"level": "A2"
 },
 {
 "id": "dezelfde",
@@ -7467,7 +7964,8 @@
 "note": "with de-words and plurals; hetzelfde with het-words",
 "cue": "with de-words and plurals",
 "exNl": "We wonen in dezelfde straat.",
-"exEn": "We live on the same street."
+"exEn": "We live on the same street.",
+"level": "A2"
 },
 {
 "id": "delen",
@@ -7482,7 +7980,8 @@
 "note": "",
 "cue": "",
 "exNl": "Zullen we de pizza delen?",
-"exEn": "Shall we share the pizza?"
+"exEn": "Shall we share the pizza?",
+"level": "A2"
 },
 {
 "id": "vallen",
@@ -7497,7 +7996,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben van de fiets gevallen.",
-"exEn": "I fell off my bike."
+"exEn": "I fell off my bike.",
+"level": "A2"
 },
 {
 "id": "buurt",
@@ -7512,7 +8012,8 @@
 "note": "",
 "cue": "",
 "exNl": "Woon je hier in de buurt?",
-"exEn": "Do you live around here?"
+"exEn": "Do you live around here?",
+"level": "A2"
 },
 {
 "id": "baan",
@@ -7527,7 +8028,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb een nieuwe baan.",
-"exEn": "I have a new job."
+"exEn": "I have a new job.",
+"level": "A2"
 },
 {
 "id": "inderdaad",
@@ -7542,7 +8044,8 @@
 "note": "",
 "cue": "agreeing",
 "exNl": "Ja, dat is inderdaad duur.",
-"exEn": "Yes, that is indeed expensive."
+"exEn": "Yes, that is indeed expensive.",
+"level": "A2"
 },
 {
 "id": "tijdens",
@@ -7557,7 +8060,8 @@
 "note": "",
 "cue": "",
 "exNl": "Tijdens de les praat ik Nederlands.",
-"exEn": "During the lesson I speak Dutch."
+"exEn": "During the lesson I speak Dutch.",
+"level": "A2"
 },
 {
 "id": "mond",
@@ -7572,7 +8076,8 @@
 "note": "",
 "cue": "",
 "exNl": "Doe je mond open.",
-"exEn": "Open your mouth."
+"exEn": "Open your mouth.",
+"level": "A2"
 },
 {
 "id": "overal",
@@ -7587,7 +8092,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb je overal gezocht.",
-"exEn": "I've been looking all over for you."
+"exEn": "I've been looking all over for you.",
+"level": "A2"
 },
 {
 "id": "daarna",
@@ -7602,7 +8108,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat zal ik daarna doen?",
-"exEn": "What shall I do next?"
+"exEn": "What shall I do next?",
+"level": "A2"
 },
 {
 "id": "hard",
@@ -7617,7 +8124,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet dat je hard werkt.",
-"exEn": "I know you work hard."
+"exEn": "I know you work hard.",
+"level": "A2"
 },
 {
 "id": "liever",
@@ -7632,7 +8140,8 @@
 "note": "ik drink liever thee = I'd rather have tea",
 "cue": "",
 "exNl": "Ik zeg het liever niet.",
-"exEn": "I'd rather not say."
+"exEn": "I'd rather not say.",
+"level": "A2"
 },
 {
 "id": "vanaf",
@@ -7647,7 +8156,8 @@
 "note": "vanaf maandag = from Monday on",
 "cue": "",
 "exNl": "Vanaf maandag werk ik thuis.",
-"exEn": "From Monday on I'm working from home."
+"exEn": "From Monday on I'm working from home.",
+"level": "A2"
 },
 {
 "id": "veranderen",
@@ -7662,7 +8172,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil niet dat je verandert.",
-"exEn": "I don't want you to change."
+"exEn": "I don't want you to change.",
+"level": "A2"
 },
 {
 "id": "ontmoeten",
@@ -7677,7 +8188,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb haar op het werk ontmoet.",
-"exEn": "I met her at work."
+"exEn": "I met her at work.",
+"level": "A2"
 },
 {
 "id": "allebei",
@@ -7692,7 +8204,8 @@
 "note": "",
 "cue": "",
 "exNl": "We komen allebei uit Spanje.",
-"exEn": "We're both from Spain."
+"exEn": "We're both from Spain.",
+"level": "A2"
 },
 {
 "id": "minder",
@@ -7707,7 +8220,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil minder suiker.",
-"exEn": "I want less sugar."
+"exEn": "I want less sugar.",
+"level": "A2"
 },
 {
 "id": "nergens",
@@ -7722,7 +8236,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kan mijn sleutel nergens vinden.",
-"exEn": "I can't find my key anywhere."
+"exEn": "I can't find my key anywhere.",
+"level": "A2"
 },
 {
 "id": "film",
@@ -7737,7 +8252,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet nog dat ik de film gezien heb.",
-"exEn": "I remember seeing the movie."
+"exEn": "I remember seeing the movie.",
+"level": "A2"
 },
 {
 "id": "noemen",
@@ -7752,7 +8268,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ze noemen hem Bob.",
-"exEn": "They call him Bob."
+"exEn": "They call him Bob.",
+"level": "A2"
 },
 {
 "id": "stil",
@@ -7767,7 +8284,8 @@
 "note": "",
 "cue": "silent",
 "exNl": "Het is te stil.",
-"exEn": "It's too quiet."
+"exEn": "It's too quiet.",
+"level": "A2"
 },
 {
 "id": "boos",
@@ -7782,7 +8300,8 @@
 "note": "",
 "cue": "",
 "exNl": "Je vrouw is boos op je.",
-"exEn": "Your wife is angry with you."
+"exEn": "Your wife is angry with you.",
+"level": "A2"
 },
 {
 "id": "licht",
@@ -7797,7 +8316,8 @@
 "note": "het licht = the light; licht = light (not dark, not heavy)",
 "cue": "",
 "exNl": "Het licht is aan.",
-"exEn": "The light is on."
+"exEn": "The light is on.",
+"level": "A2"
 },
 {
 "id": "persoon",
@@ -7812,7 +8332,8 @@
 "note": "",
 "cue": "",
 "exNl": "Een tafel voor één persoon, alstublieft.",
-"exEn": "A table for one, please."
+"exEn": "A table for one, please.",
+"level": "A2"
 },
 {
 "id": "normaal",
@@ -7827,7 +8348,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat is heel normaal.",
-"exEn": "That's completely normal."
+"exEn": "That's completely normal.",
+"level": "A2"
 },
 {
 "id": "grappig",
@@ -7842,7 +8364,8 @@
 "note": "",
 "cue": "",
 "exNl": "Denk je dat dat grappig is?",
-"exEn": "Do you think that's funny?"
+"exEn": "Do you think that's funny?",
+"level": "A2"
 },
 {
 "id": "vreemd",
@@ -7857,7 +8380,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik vind dat niet vreemd.",
-"exEn": "I don't think that's strange."
+"exEn": "I don't think that's strange.",
+"level": "A2"
 },
 {
 "id": "trouwen",
@@ -7872,7 +8396,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil met je trouwen.",
-"exEn": "I want to marry you."
+"exEn": "I want to marry you.",
+"level": "A2"
 },
 {
 "id": "herinneren",
@@ -7887,7 +8412,8 @@
 "note": "ik herinner me = I remember",
 "cue": "",
 "exNl": "Herinner je je dat?",
-"exEn": "Do you remember that?"
+"exEn": "Do you remember that?",
+"level": "A2"
 },
 {
 "id": "opnieuw",
@@ -7902,7 +8428,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik vraag het niet opnieuw.",
-"exEn": "I won't ask again."
+"exEn": "I won't ask again.",
+"level": "A2"
 },
 {
 "id": "perfect",
@@ -7917,7 +8444,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is het niet perfect?",
-"exEn": "Isn't it perfect?"
+"exEn": "Isn't it perfect?",
+"level": "A2"
 },
 {
 "id": "winnen",
@@ -7932,7 +8460,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wie heeft er gewonnen?",
-"exEn": "Who won?"
+"exEn": "Who won?",
+"level": "A2"
 },
 {
 "id": "leggen",
@@ -7947,7 +8476,8 @@
 "note": "",
 "cue": "",
 "exNl": "Leg het boek op de tafel.",
-"exEn": "Put the book on the table."
+"exEn": "Put the book on the table.",
+"level": "A2"
 },
 {
 "id": "verliezen",
@@ -7962,7 +8492,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil je niet verliezen.",
-"exEn": "I don't want to lose you."
+"exEn": "I don't want to lose you.",
+"level": "A2"
 },
 {
 "id": "vroeger",
@@ -7977,7 +8508,8 @@
 "note": "vroeger woonde ik in Rome = I used to live in Rome",
 "cue": "",
 "exNl": "Vroeger woonde ik in Rome.",
-"exEn": "I used to live in Rome."
+"exEn": "I used to live in Rome.",
+"level": "A2"
 },
 {
 "id": "slim",
@@ -7992,7 +8524,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben slim.",
-"exEn": "I am smart."
+"exEn": "I am smart.",
+"level": "A2"
 },
 {
 "id": "sturen",
@@ -8007,7 +8540,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik stuur je een boek.",
-"exEn": "I'm sending you a book."
+"exEn": "I'm sending you a book.",
+"level": "A2"
 },
 {
 "id": "ongeveer",
@@ -8022,7 +8556,8 @@
 "note": "",
 "cue": "roughly",
 "exNl": "Het is ongeveer tien minuten lopen.",
-"exEn": "It's about ten minutes on foot."
+"exEn": "It's about ten minutes on foot.",
+"level": "A2"
 },
 {
 "id": "lief",
@@ -8037,7 +8572,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat lief van je!",
-"exEn": "How sweet of you!"
+"exEn": "How sweet of you!",
+"level": "A2"
 },
 {
 "id": "bekend",
@@ -8052,7 +8588,8 @@
 "note": "",
 "cue": "",
 "exNl": "Amsterdam is heel bekend.",
-"exEn": "Amsterdam is very well known."
+"exEn": "Amsterdam is very well known.",
+"level": "A2"
 },
 {
 "id": "oom",
@@ -8067,7 +8604,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik dacht dat je de oom van Tom was.",
-"exEn": "I thought you were Tom's uncle."
+"exEn": "I thought you were Tom's uncle.",
+"level": "A2"
 },
 {
 "id": "ik-ben-verdwaald",
@@ -8082,7 +8620,8 @@
 "note": "",
 "cue": "",
 "exNl": "Sorry, ik ben verdwaald. Waar is het station?",
-"exEn": "Sorry, I'm lost. Where is the station?"
+"exEn": "Sorry, I'm lost. Where is the station?",
+"level": "A2"
 },
 {
 "id": "vertrekken",
@@ -8097,7 +8636,8 @@
 "note": "",
 "cue": "",
 "exNl": "De trein vertrekt om acht uur.",
-"exEn": "The train leaves at eight."
+"exEn": "The train leaves at eight.",
+"level": "A2"
 },
 {
 "id": "raar",
@@ -8112,7 +8652,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is raar.",
-"exEn": "It's strange."
+"exEn": "It's strange.",
+"level": "A2"
 },
 {
 "id": "sterk",
@@ -8127,7 +8668,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik was sterk.",
-"exEn": "I was strong."
+"exEn": "I was strong.",
+"level": "A2"
 },
 {
 "id": "gisteravond",
@@ -8142,7 +8684,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik denk dat het gisteravond is gebeurd.",
-"exEn": "I think it happened last night."
+"exEn": "I think it happened last night.",
+"level": "A2"
 },
 {
 "id": "vooral",
@@ -8157,7 +8700,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is vooral moeilijk voor mensen zoals ik.",
-"exEn": "It is especially difficult for people like me."
+"exEn": "It is especially difficult for people like me.",
+"level": "A2"
 },
 {
 "id": "trouwens",
@@ -8172,7 +8716,8 @@
 "note": "",
 "cue": "",
 "exNl": "Trouwens, ik moet je iets zeggen.",
-"exEn": "By the way, I have something to tell you."
+"exEn": "By the way, I have something to tell you.",
+"level": "A2"
 },
 {
 "id": "bedrijf",
@@ -8187,7 +8732,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij is de eigenaar van het bedrijf.",
-"exEn": "He is the owner of the company."
+"exEn": "He is the owner of the company.",
+"level": "A2"
 },
 {
 "id": "verkopen",
@@ -8202,7 +8748,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ze verkopen hier fietsen.",
-"exEn": "They sell bikes here."
+"exEn": "They sell bikes here.",
+"level": "A2"
 },
 {
 "id": "ik-heb-dorst",
@@ -8217,7 +8764,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb dorst.",
-"exEn": "I'm thirsty."
+"exEn": "I'm thirsty.",
+"level": "A2"
 },
 {
 "id": "hotel",
@@ -8232,7 +8780,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben in het hotel.",
-"exEn": "I'm at the hotel."
+"exEn": "I'm at the hotel.",
+"level": "A2"
 },
 {
 "id": "verliefd",
@@ -8247,7 +8796,8 @@
 "note": "verliefd op = in love with",
 "cue": "",
 "exNl": "Ik denk dat ik verliefd ben.",
-"exEn": "I think I'm in love."
+"exEn": "I think I'm in love.",
+"level": "A2"
 },
 {
 "id": "rug",
@@ -8262,7 +8812,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn rug doet pijn.",
-"exEn": "My back hurts."
+"exEn": "My back hurts.",
+"level": "A2"
 },
 {
 "id": "gevaarlijk",
@@ -8277,7 +8828,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is gevaarlijk!",
-"exEn": "It's dangerous!"
+"exEn": "It's dangerous!",
+"level": "A2"
 },
 {
 "id": "dragen",
@@ -8292,7 +8844,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik draag een jas.",
-"exEn": "I'm wearing a coat."
+"exEn": "I'm wearing a coat.",
+"level": "A2"
 },
 {
 "id": "prijs",
@@ -8307,7 +8860,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is de prijs?",
-"exEn": "What's the price?"
+"exEn": "What's the price?",
+"level": "A2"
 },
 {
 "id": "vliegtuig",
@@ -8322,7 +8876,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik denk dat ik het vliegtuig neem.",
-"exEn": "I think I'm going by plane."
+"exEn": "I think I'm going by plane.",
+"level": "A2"
 },
 {
 "id": "gezin",
@@ -8337,7 +8892,8 @@
 "note": "familie = the wider family",
 "cue": "",
 "exNl": "Ik ben de jongste in het gezin.",
-"exEn": "I'm the youngest in the family."
+"exEn": "I'm the youngest in the family.",
+"level": "A2"
 },
 {
 "id": "boot",
@@ -8352,7 +8908,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ging met de boot.",
-"exEn": "I went by boat."
+"exEn": "I went by boat.",
+"level": "A2"
 },
 {
 "id": "dom",
@@ -8367,7 +8924,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is niet dom.",
-"exEn": "It's not stupid."
+"exEn": "It's not stupid.",
+"level": "A2"
 },
 {
 "id": "duren",
@@ -8382,7 +8940,8 @@
 "note": "hoelang duurt het? = how long does it take?",
 "cue": "",
 "exNl": "Ik denk niet dat het lang zal duren.",
-"exEn": "I don't think it'll take long."
+"exEn": "I don't think it'll take long.",
+"level": "A2"
 },
 {
 "id": "reis",
@@ -8397,7 +8956,8 @@
 "note": "",
 "cue": "",
 "exNl": "De reis duurt twee uur.",
-"exEn": "The trip takes two hours."
+"exEn": "The trip takes two hours.",
+"level": "A2"
 },
 {
 "id": "zwaar",
@@ -8412,7 +8972,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat is te zwaar.",
-"exEn": "That's too heavy."
+"exEn": "That's too heavy.",
+"level": "A2"
 },
 {
 "id": "vliegen",
@@ -8427,7 +8988,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kan niet vliegen.",
-"exEn": "I can't fly."
+"exEn": "I can't fly.",
+"level": "A2"
 },
 {
 "id": "oog",
@@ -8442,7 +9004,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb iets in mijn oog.",
-"exEn": "I've got something in my eye."
+"exEn": "I've got something in my eye.",
+"level": "A2"
 },
 {
 "id": "dansen",
@@ -8457,7 +9020,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik was niet aan het dansen!",
-"exEn": "I wasn't dancing!"
+"exEn": "I wasn't dancing!",
+"level": "A2"
 },
 {
 "id": "helaas",
@@ -8472,7 +9036,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat weet ik helaas niet.",
-"exEn": "Unfortunately, I don't know."
+"exEn": "Unfortunately, I don't know.",
+"level": "A2"
 },
 {
 "id": "arm",
@@ -8487,7 +9052,8 @@
 "note": "also adjective: arm = poor",
 "cue": "",
 "exNl": "Hij heeft zijn arm gebroken.",
-"exEn": "He broke his arm."
+"exEn": "He broke his arm.",
+"level": "A2"
 },
 {
 "id": "lachen",
@@ -8502,7 +9068,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik was aan het lachen.",
-"exEn": "I was laughing."
+"exEn": "I was laughing.",
+"level": "A2"
 },
 {
 "id": "kapot",
@@ -8517,7 +9084,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is niet kapot.",
-"exEn": "It's not broken."
+"exEn": "It's not broken.",
+"level": "A2"
 },
 {
 "id": "kaart",
@@ -8532,7 +9100,8 @@
 "note": "",
 "cue": "",
 "exNl": "Heeft u een kaart van de stad?",
-"exEn": "Do you have a map of the city?"
+"exEn": "Do you have a map of the city?",
+"level": "A2"
 },
 {
 "id": "kerk",
@@ -8547,7 +9116,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil niet naar de kerk.",
-"exEn": "I don't want to go to church."
+"exEn": "I don't want to go to church.",
+"level": "A2"
 },
 {
 "id": "zon",
@@ -8562,7 +9132,8 @@
 "note": "",
 "cue": "",
 "exNl": "De zon schijnt.",
-"exEn": "The sun is shining."
+"exEn": "The sun is shining.",
+"level": "A2"
 },
 {
 "id": "brief",
@@ -8577,7 +9148,8 @@
 "note": "",
 "cue": "",
 "exNl": "Heb je de brief bij je?",
-"exEn": "Do you have the letter with you?"
+"exEn": "Do you have the letter with you?",
+"level": "A2"
 },
 {
 "id": "meestal",
@@ -8592,7 +9164,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat doe ik meestal niet alleen.",
-"exEn": "I don't usually do that by myself."
+"exEn": "I don't usually do that by myself.",
+"level": "A2"
 },
 {
 "id": "kiezen",
@@ -8607,7 +9180,8 @@
 "note": "",
 "cue": "",
 "exNl": "Je kan er maar één kiezen.",
-"exEn": "You can only choose one."
+"exEn": "You can only choose one.",
+"level": "A2"
 },
 {
 "id": "zee",
@@ -8622,7 +9196,8 @@
 "note": "",
 "cue": "",
 "exNl": "We gaan naar de zee.",
-"exEn": "We're going to the seaside."
+"exEn": "We're going to the seaside.",
+"level": "A2"
 },
 {
 "id": "hoog",
@@ -8637,7 +9212,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hoe hoog is het?",
-"exEn": "How high is it?"
+"exEn": "How high is it?",
+"level": "A2"
 },
 {
 "id": "sluiten",
@@ -8652,7 +9228,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wil de deur sluiten.",
-"exEn": "I want to close the door."
+"exEn": "I want to close the door.",
+"level": "A2"
 },
 {
 "id": "interessant",
@@ -8667,7 +9244,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat is niet interessant.",
-"exEn": "That's not interesting."
+"exEn": "That's not interesting.",
+"level": "A2"
 },
 {
 "id": "computer",
@@ -8682,7 +9260,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik werk op de computer.",
-"exEn": "I'm working on the computer."
+"exEn": "I'm working on the computer.",
+"level": "A2"
 },
 {
 "id": "uitleggen",
@@ -8697,7 +9276,8 @@
 "note": "separable: ik leg het uit = I'll explain it",
 "cue": "",
 "exNl": "Ik ga het je niet uitleggen.",
-"exEn": "I'm not going to explain it to you."
+"exEn": "I'm not going to explain it to you.",
+"level": "A2"
 },
 {
 "id": "muur",
@@ -8712,7 +9292,8 @@
 "note": "",
 "cue": "",
 "exNl": "De foto hangt aan de muur.",
-"exEn": "The photo is hanging on the wall."
+"exEn": "The photo is hanging on the wall.",
+"level": "A2"
 },
 {
 "id": "leeg",
@@ -8727,7 +9308,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is leeg.",
-"exEn": "It's empty."
+"exEn": "It's empty.",
+"level": "A2"
 },
 {
 "id": "vanmorgen",
@@ -8742,7 +9324,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dat heb ik vanmorgen nog gedaan.",
-"exEn": "I did that just this morning."
+"exEn": "I did that just this morning.",
+"level": "A2"
 },
 {
 "id": "heerlijk",
@@ -8757,7 +9340,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is heerlijk.",
-"exEn": "It's delicious."
+"exEn": "It's delicious.",
+"level": "A2"
 },
 {
 "id": "rennen",
@@ -8772,7 +9356,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik was aan het rennen.",
-"exEn": "I was running."
+"exEn": "I was running.",
+"level": "A2"
 },
 {
 "id": "verdienen",
@@ -8787,7 +9372,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is wat je verdient.",
-"exEn": "It's what you deserve."
+"exEn": "It's what you deserve.",
+"level": "A2"
 },
 {
 "id": "tante",
@@ -8802,7 +9388,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn tante woont in Rotterdam.",
-"exEn": "My aunt lives in Rotterdam."
+"exEn": "My aunt lives in Rotterdam.",
+"level": "A2"
 },
 {
 "id": "neus",
@@ -8817,7 +9404,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij heeft een grote neus.",
-"exEn": "He has a big nose."
+"exEn": "He has a big nose.",
+"level": "A2"
 },
 {
 "id": "broek",
@@ -8832,7 +9420,8 @@
 "note": "one broek = one pair of trousers",
 "cue": "",
 "exNl": "Dit is de broek die ik wil.",
-"exEn": "These are the trousers I want."
+"exEn": "These are the trousers I want.",
+"level": "A2"
 },
 {
 "id": "hangen",
@@ -8847,7 +9436,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn jas hangt daar.",
-"exEn": "My coat is hanging over there."
+"exEn": "My coat is hanging over there.",
+"level": "A2"
 },
 {
 "id": "mes",
@@ -8862,7 +9452,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kan het mes niet vinden.",
-"exEn": "I can't find the knife."
+"exEn": "I can't find the knife.",
+"level": "A2"
 },
 {
 "id": "donker",
@@ -8877,7 +9468,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hou niet van het donker.",
-"exEn": "I don't like the dark."
+"exEn": "I don't like the dark.",
+"level": "A2"
 },
 {
 "id": "dichtbij",
@@ -8892,7 +9484,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is dichtbij.",
-"exEn": "It's close."
+"exEn": "It's close.",
+"level": "A2"
 },
 {
 "id": "gooien",
@@ -8907,7 +9500,8 @@
 "note": "",
 "cue": "",
 "exNl": "Gooi het gewoon weg.",
-"exEn": "Just throw it away."
+"exEn": "Just throw it away.",
+"level": "A2"
 },
 {
 "id": "been",
@@ -8922,7 +9516,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik sta op één been.",
-"exEn": "I'm standing on one leg."
+"exEn": "I'm standing on one leg.",
+"level": "A2"
 },
 {
 "id": "verjaardag",
@@ -8937,7 +9532,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wanneer is je verjaardag?",
-"exEn": "When is your birthday?"
+"exEn": "When is your birthday?",
+"level": "A2"
 },
 {
 "id": "lift",
@@ -8952,7 +9548,8 @@
 "note": "",
 "cue": "",
 "exNl": "De lift deed het niet.",
-"exEn": "The lift wasn't working."
+"exEn": "The lift wasn't working.",
+"level": "A2"
 },
 {
 "id": "zingen",
@@ -8967,7 +9564,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ze zingt heel mooi.",
-"exEn": "She sings beautifully."
+"exEn": "She sings beautifully.",
+"level": "A2"
 },
 {
 "id": "knap",
@@ -8982,7 +9580,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij is knap.",
-"exEn": "He's good-looking."
+"exEn": "He's good-looking.",
+"level": "A2"
 },
 {
 "id": "ijs",
@@ -8997,7 +9596,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het ijs is lekker.",
-"exEn": "The ice cream is good."
+"exEn": "The ice cream is good.",
+"level": "A2"
 },
 {
 "id": "glas",
@@ -9012,7 +9612,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mag ik een glas water?",
-"exEn": "Can I have a glass of water?"
+"exEn": "Can I have a glass of water?",
+"level": "A2"
 },
 {
 "id": "bos",
@@ -9027,7 +9628,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ze is in het bos.",
-"exEn": "She's in the forest."
+"exEn": "She's in the forest.",
+"level": "A2"
 },
 {
 "id": "huilen",
@@ -9042,7 +9644,8 @@
 "note": "",
 "cue": "",
 "exNl": "Was je aan het huilen?",
-"exEn": "Were you crying?"
+"exEn": "Were you crying?",
+"level": "A2"
 },
 {
 "id": "jurk",
@@ -9057,7 +9660,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ze is tevreden met de jurk.",
-"exEn": "She is pleased with the dress."
+"exEn": "She is pleased with the dress.",
+"level": "A2"
 },
 {
 "id": "voet",
@@ -9072,7 +9676,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ga te voet.",
-"exEn": "I'm going on foot."
+"exEn": "I'm going on foot.",
+"level": "A2"
 },
 {
 "id": "gratis",
@@ -9087,7 +9692,8 @@
 "note": "vrij = free (not busy)",
 "cue": "",
 "exNl": "Ik geef het je gratis.",
-"exEn": "I'll give it to you for nothing."
+"exEn": "I'll give it to you for nothing.",
+"level": "A2"
 },
 {
 "id": "passen",
@@ -9102,7 +9708,8 @@
 "note": "",
 "cue": "",
 "exNl": "Denk je dat het zal passen?",
-"exEn": "Do you think it'll fit?"
+"exEn": "Do you think it'll fit?",
+"level": "A2"
 },
 {
 "id": "boom",
@@ -9117,7 +9724,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben onder de boom.",
-"exEn": "I'm under the tree."
+"exEn": "I'm under the tree.",
+"level": "A2"
 },
 {
 "id": "dak",
@@ -9132,7 +9740,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben op het dak.",
-"exEn": "I'm on the roof."
+"exEn": "I'm on the roof.",
+"level": "A2"
 },
 {
 "id": "schoon",
@@ -9147,7 +9756,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is niet schoon.",
-"exEn": "It's not clean."
+"exEn": "It's not clean.",
+"level": "A2"
 },
 {
 "id": "vieren",
@@ -9162,7 +9772,8 @@
 "note": "",
 "cue": "",
 "exNl": "We vieren mijn verjaardag.",
-"exEn": "We're celebrating my birthday."
+"exEn": "We're celebrating my birthday.",
+"level": "A2"
 },
 {
 "id": "hoelang",
@@ -9177,7 +9788,8 @@
 "note": "hoelang duurt het? = how long does it take?",
 "cue": "",
 "exNl": "Hoelang heb ik?",
-"exEn": "How long do I have?"
+"exEn": "How long do I have?",
+"level": "A2"
 },
 {
 "id": "bouwen",
@@ -9192,7 +9804,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ze zullen een huis voor je bouwen.",
-"exEn": "They'll build you a house."
+"exEn": "They'll build you a house.",
+"level": "A2"
 },
 {
 "id": "krant",
@@ -9207,7 +9820,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is dat de krant van vandaag?",
-"exEn": "Is that today's newspaper?"
+"exEn": "Is that today's newspaper?",
+"level": "A2"
 },
 {
 "id": "fles",
@@ -9222,7 +9836,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat zit er in de fles?",
-"exEn": "What's in the bottle?"
+"exEn": "What's in the bottle?",
+"level": "A2"
 },
 {
 "id": "taxi",
@@ -9237,7 +9852,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik zit in de taxi.",
-"exEn": "I'm in the taxi."
+"exEn": "I'm in the taxi.",
+"level": "A2"
 },
 {
 "id": "binnenkort",
@@ -9252,7 +9868,8 @@
 "note": "",
 "cue": "in the coming days or weeks",
 "exNl": "Ik zie je binnenkort.",
-"exEn": "I'll see you soon."
+"exEn": "I'll see you soon.",
+"level": "A2"
 },
 {
 "id": "doos",
@@ -9267,7 +9884,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het zit in de doos.",
-"exEn": "It is in the box."
+"exEn": "It is in the box.",
+"level": "A2"
 },
 {
 "id": "wind",
@@ -9282,7 +9900,8 @@
 "note": "",
 "cue": "",
 "exNl": "Er is veel wind vandaag.",
-"exEn": "It's very windy today."
+"exEn": "It's very windy today.",
+"level": "A2"
 },
 {
 "id": "brug",
@@ -9297,7 +9916,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben dicht bij de brug.",
-"exEn": "I am close to the bridge."
+"exEn": "I am close to the bridge.",
+"level": "A2"
 },
 {
 "id": "jas",
@@ -9312,7 +9932,8 @@
 "note": "",
 "cue": "",
 "exNl": "Doe je jas aan, het is koud.",
-"exEn": "Put your coat on, it's cold."
+"exEn": "Put your coat on, it's cold.",
+"level": "A2"
 },
 {
 "id": "trap",
@@ -9327,7 +9948,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ga de trap op.",
-"exEn": "I am going up the stairs."
+"exEn": "I am going up the stairs.",
+"level": "A2"
 },
 {
 "id": "openen",
@@ -9342,7 +9964,8 @@
 "note": "spoken more often: opendoen",
 "cue": "",
 "exNl": "De winkel opent om negen uur.",
-"exEn": "The shop opens at nine."
+"exEn": "The shop opens at nine.",
+"level": "A2"
 },
 {
 "id": "zomer",
@@ -9357,7 +9980,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hou van de zomer.",
-"exEn": "I love summer."
+"exEn": "I love summer.",
+"level": "A2"
 },
 {
 "id": "afspreken",
@@ -9372,7 +9996,8 @@
 "note": "separable: we spreken af om acht uur",
 "cue": "",
 "exNl": "Zullen we morgen afspreken?",
-"exEn": "Shall we meet up tomorrow?"
+"exEn": "Shall we meet up tomorrow?",
+"level": "A2"
 },
 {
 "id": "strand",
@@ -9387,7 +10012,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb een huis op het strand.",
-"exEn": "I have a house on the beach."
+"exEn": "I have a house on the beach.",
+"level": "A2"
 },
 {
 "id": "dik",
@@ -9402,7 +10028,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben niet dik!",
-"exEn": "I'm not fat!"
+"exEn": "I'm not fat!",
+"level": "A2"
 },
 {
 "id": "laag",
@@ -9417,7 +10044,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is erg laag.",
-"exEn": "It's very low."
+"exEn": "It's very low.",
+"level": "A2"
 },
 {
 "id": "taart",
@@ -9432,7 +10060,8 @@
 "note": "",
 "cue": "",
 "exNl": "Weet je waar de taart is?",
-"exEn": "Do you know where the cake is?"
+"exEn": "Do you know where the cake is?",
+"level": "A2"
 },
 {
 "id": "gezond",
@@ -9447,7 +10076,8 @@
 "note": "",
 "cue": "",
 "exNl": "Fruit is gezond.",
-"exEn": "Fruit is healthy."
+"exEn": "Fruit is healthy.",
+"level": "A2"
 },
 {
 "id": "tuin",
@@ -9462,7 +10092,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben in de tuin.",
-"exEn": "I am in the garden."
+"exEn": "I am in the garden.",
+"level": "A2"
 },
 {
 "id": "opstaan",
@@ -9477,7 +10108,8 @@
 "note": "separable: ik sta om zeven uur op",
 "cue": "",
 "exNl": "Ik sta elke dag om zeven uur op.",
-"exEn": "I get up at seven every day."
+"exEn": "I get up at seven every day.",
+"level": "A2"
 },
 {
 "id": "saai",
@@ -9492,7 +10124,8 @@
 "note": "",
 "cue": "",
 "exNl": "Denk je dat het hier saai is?",
-"exEn": "Do you think it's boring here?"
+"exEn": "Do you think it's boring here?",
+"level": "A2"
 },
 {
 "id": "kip",
@@ -9507,7 +10140,8 @@
 "note": "",
 "cue": "",
 "exNl": "We eten kip met rijst.",
-"exEn": "We're having chicken with rice."
+"exEn": "We're having chicken with rice.",
+"level": "A2"
 },
 {
 "id": "zwemmen",
@@ -9522,7 +10156,8 @@
 "note": "",
 "cue": "",
 "exNl": "Kun je zwemmen?",
-"exEn": "Can you swim?"
+"exEn": "Can you swim?",
+"level": "A2"
 },
 {
 "id": "cadeau",
@@ -9537,7 +10172,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dank je voor het cadeau.",
-"exEn": "Thank you for the present."
+"exEn": "Thank you for the present.",
+"level": "A2"
 },
 {
 "id": "aankomen",
@@ -9552,7 +10188,8 @@
 "note": "separable: de trein komt om tien uur aan",
 "cue": "",
 "exNl": "Hoe laat komt de trein aan?",
-"exEn": "What time does the train arrive?"
+"exEn": "What time does the train arrive?",
+"level": "A2"
 },
 {
 "id": "buik",
@@ -9567,7 +10204,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb pijn in mijn buik.",
-"exEn": "I have a stomach ache."
+"exEn": "I have a stomach ache.",
+"level": "A2"
 },
 {
 "id": "leraar",
@@ -9582,7 +10220,8 @@
 "note": "a female teacher: de lerares",
 "cue": "",
 "exNl": "Ik moet de naam van de leraar weten.",
-"exEn": "I have to know the teacher's name."
+"exEn": "I have to know the teacher's name.",
+"level": "A2"
 },
 {
 "id": "bord",
@@ -9597,7 +10236,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb het bord niet gezien.",
-"exEn": "I didn't see the sign."
+"exEn": "I didn't see the sign.",
+"level": "A2"
 },
 {
 "id": "markt",
@@ -9612,7 +10252,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar is de markt?",
-"exEn": "Where is the market?"
+"exEn": "Where is the market?",
+"level": "A2"
 },
 {
 "id": "zwembad",
@@ -9627,7 +10268,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ga naar het zwembad.",
-"exEn": "I am going to the swimming pool."
+"exEn": "I am going to the swimming pool.",
+"level": "A2"
 },
 {
 "id": "winter",
@@ -9642,7 +10284,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hou van de winter.",
-"exEn": "I like winter."
+"exEn": "I like winter.",
+"level": "A2"
 },
 {
 "id": "nat",
@@ -9657,7 +10300,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn jas is nat.",
-"exEn": "My coat is wet."
+"exEn": "My coat is wet.",
+"level": "A2"
 },
 {
 "id": "regen",
@@ -9672,7 +10316,8 @@
 "note": "",
 "cue": "",
 "exNl": "De regen houdt niet op.",
-"exEn": "The rain won't stop."
+"exEn": "The rain won't stop.",
+"level": "A2"
 },
 {
 "id": "wassen",
@@ -9687,7 +10332,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat ben je aan het wassen?",
-"exEn": "What are you washing?"
+"exEn": "What are you washing?",
+"level": "A2"
 },
 {
 "id": "oor",
@@ -9702,7 +10348,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hoor niks met dit oor.",
-"exEn": "I can't hear anything with this ear."
+"exEn": "I can't hear anything with this ear.",
+"level": "A2"
 },
 {
 "id": "kaartje",
@@ -9717,7 +10364,8 @@
 "note": "",
 "cue": "",
 "exNl": "Een kaartje naar Amsterdam, alstublieft.",
-"exEn": "A ticket to Amsterdam, please."
+"exEn": "A ticket to Amsterdam, please.",
+"level": "A2"
 },
 {
 "id": "lelijk",
@@ -9732,7 +10380,8 @@
 "note": "",
 "cue": "",
 "exNl": "Vind je dat ik lelijk ben?",
-"exEn": "Do you think I'm ugly?"
+"exEn": "Do you think I'm ugly?",
+"level": "A2"
 },
 {
 "id": "zacht",
@@ -9747,7 +10396,8 @@
 "note": "",
 "cue": "",
 "exNl": "Dit bed is heel zacht.",
-"exEn": "This bed is very soft."
+"exEn": "This bed is very soft.",
+"level": "A2"
 },
 {
 "id": "dertig",
@@ -9762,7 +10412,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben nog niet eens dertig.",
-"exEn": "I'm not even thirty yet."
+"exEn": "I'm not even thirty yet.",
+"level": "A2"
 },
 {
 "id": "sneeuw",
@@ -9777,7 +10428,8 @@
 "note": "",
 "cue": "",
 "exNl": "We houden van de sneeuw.",
-"exEn": "We like the snow."
+"exEn": "We like the snow.",
+"level": "A2"
 },
 {
 "id": "sporten",
@@ -9792,7 +10444,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik sport twee keer per week.",
-"exEn": "I exercise twice a week."
+"exEn": "I exercise twice a week.",
+"level": "A2"
 },
 {
 "id": "suiker",
@@ -9807,7 +10460,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mag ik alsjeblieft de suiker?",
-"exEn": "Can I have the sugar, please?"
+"exEn": "Can I have the sugar, please?",
+"level": "A2"
 },
 {
 "id": "vijftien",
@@ -9822,7 +10476,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben vijftien. Waarom vraag je dat?",
-"exEn": "I'm fifteen. Why do you ask?"
+"exEn": "I'm fifteen. Why do you ask?",
+"level": "A2"
 },
 {
 "id": "bibliotheek",
@@ -9837,7 +10492,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik was in de bibliotheek.",
-"exEn": "I was in the library."
+"exEn": "I was in the library.",
+"level": "A2"
 },
 {
 "id": "vies",
@@ -9852,7 +10508,8 @@
 "note": "",
 "cue": "",
 "exNl": "De keuken is vies.",
-"exEn": "The kitchen is dirty."
+"exEn": "The kitchen is dirty.",
+"level": "A2"
 },
 {
 "id": "museum",
@@ -9867,7 +10524,8 @@
 "note": "plural also museums",
 "cue": "",
 "exNl": "Waar is het museum?",
-"exEn": "Where's the museum?"
+"exEn": "Where's the museum?",
+"level": "A2"
 },
 {
 "id": "roze",
@@ -9882,7 +10540,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb een roze auto.",
-"exEn": "I have a pink car."
+"exEn": "I have a pink car.",
+"level": "A2"
 },
 {
 "id": "kopje",
@@ -9897,7 +10556,8 @@
 "note": "een kopje koffie = a cup of coffee",
 "cue": "",
 "exNl": "Wil je een kopje thee?",
-"exEn": "Would you like a cup of tea?"
+"exEn": "Would you like a cup of tea?",
+"level": "A2"
 },
 {
 "id": "droog",
@@ -9912,7 +10572,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het is nog niet droog.",
-"exEn": "It is not yet dry."
+"exEn": "It is not yet dry.",
+"level": "A2"
 },
 {
 "id": "soep",
@@ -9927,7 +10588,8 @@
 "note": "",
 "cue": "",
 "exNl": "Wat is de soep van de dag?",
-"exEn": "What's the soup of the day?"
+"exEn": "What's the soup of the day?",
+"level": "A2"
 },
 {
 "id": "bestellen",
@@ -9942,7 +10604,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik weet niet wat ik moet bestellen.",
-"exEn": "I don't know what to order."
+"exEn": "I don't know what to order.",
+"level": "A2"
 },
 {
 "id": "vijftig",
@@ -9957,7 +10620,8 @@
 "note": "",
 "cue": "",
 "exNl": "Er kunnen vijftig mensen in de bus.",
-"exEn": "Fifty people can ride on the bus."
+"exEn": "Fifty people can ride on the bus.",
+"level": "A2"
 },
 {
 "id": "euro",
@@ -9972,7 +10636,8 @@
 "note": "tien euro (no -s after a number)",
 "cue": "",
 "exNl": "Een koffie kost drie euro.",
-"exEn": "A coffee costs three euros."
+"exEn": "A coffee costs three euros.",
+"level": "A2"
 },
 {
 "id": "zout",
@@ -9987,7 +10652,8 @@
 "note": "",
 "cue": "",
 "exNl": "\"Geef me alstublieft het zout.\" \"Hier.\"",
-"exEn": "\"Pass me the salt, please.\" \"Here you are.\""
+"exEn": "\"Pass me the salt, please.\" \"Here you are.\"",
+"level": "A2"
 },
 {
 "id": "schoonmaken",
@@ -10002,7 +10668,8 @@
 "note": "separable: ik maak het schoon",
 "cue": "",
 "exNl": "Zal ik de kamer schoonmaken?",
-"exEn": "Shall I clean the room?"
+"exEn": "Shall I clean the room?",
+"level": "A2"
 },
 {
 "id": "kwart",
@@ -10017,7 +10684,8 @@
 "note": "kwart over drie = quarter past three",
 "cue": "",
 "exNl": "Het is kwart over drie.",
-"exEn": "It's quarter past three."
+"exEn": "It's quarter past three.",
+"level": "A2"
 },
 {
 "id": "metro",
@@ -10032,7 +10700,8 @@
 "note": "",
 "cue": "",
 "exNl": "Laten we met de metro gaan.",
-"exEn": "Let's go by metro."
+"exEn": "Let's go by metro.",
+"level": "A2"
 },
 {
 "id": "broodje",
@@ -10047,7 +10716,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik koop een broodje op het station.",
-"exEn": "I'm buying a sandwich at the station."
+"exEn": "I'm buying a sandwich at the station.",
+"level": "A2"
 },
 {
 "id": "kan-ik-pinnen",
@@ -10062,7 +10732,8 @@
 "note": "",
 "cue": "",
 "exNl": "Kan ik hier pinnen?",
-"exEn": "Can I pay by card here?"
+"exEn": "Can I pay by card here?",
+"level": "A2"
 },
 {
 "id": "buurman",
@@ -10077,7 +10748,8 @@
 "note": "de buren = the neighbours; a female neighbour: de buurvrouw",
 "cue": "",
 "exNl": "De hond van de buurman is gevaarlijk.",
-"exEn": "The dog next door is dangerous."
+"exEn": "The dog next door is dangerous.",
+"level": "A2"
 },
 {
 "id": "schoen",
@@ -10092,7 +10764,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar is mijn andere schoen?",
-"exEn": "Where is my other shoe?"
+"exEn": "Where is my other shoe?",
+"level": "A2"
 },
 {
 "id": "bloem",
@@ -10107,7 +10780,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is de bloem echt?",
-"exEn": "Is the flower real?"
+"exEn": "Is the flower real?",
+"level": "A2"
 },
 {
 "id": "kwartier",
@@ -10122,7 +10796,8 @@
 "note": "over een kwartier = in fifteen minutes",
 "cue": "",
 "exNl": "De bus komt over een kwartier.",
-"exEn": "The bus comes in fifteen minutes."
+"exEn": "The bus comes in fifteen minutes.",
+"level": "A2"
 },
 {
 "id": "bruin",
@@ -10137,7 +10812,8 @@
 "note": "",
 "cue": "",
 "exNl": "Hij heeft bruine ogen.",
-"exEn": "He has brown eyes."
+"exEn": "He has brown eyes.",
+"level": "A2"
 },
 {
 "id": "lente",
@@ -10152,7 +10828,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hou niet van de lente.",
-"exEn": "I don't like spring."
+"exEn": "I don't like spring.",
+"level": "A2"
 },
 {
 "id": "regenen",
@@ -10167,7 +10844,8 @@
 "note": "het regent = it's raining",
 "cue": "",
 "exNl": "Als het regent, ga ik niet.",
-"exEn": "If it rains, I'm not going."
+"exEn": "If it rains, I'm not going.",
+"level": "A2"
 },
 {
 "id": "veertig",
@@ -10182,7 +10860,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben veertig.",
-"exEn": "I'm forty years old."
+"exEn": "I'm forty years old.",
+"level": "A2"
 },
 {
 "id": "trui",
@@ -10197,7 +10876,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik draag een warme trui.",
-"exEn": "I'm wearing a warm jumper."
+"exEn": "I'm wearing a warm jumper.",
+"level": "A2"
 },
 {
 "id": "oranje",
@@ -10212,7 +10892,8 @@
 "note": "the Dutch national colour",
 "cue": "",
 "exNl": "De auto is oranje.",
-"exEn": "The car is orange."
+"exEn": "The car is orange.",
+"level": "A2"
 },
 {
 "id": "beterschap",
@@ -10227,7 +10908,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ben je ziek? Beterschap!",
-"exEn": "Are you ill? Get well soon!"
+"exEn": "Are you ill? Get well soon!",
+"level": "A2"
 },
 {
 "id": "tand",
@@ -10242,7 +10924,8 @@
 "note": "",
 "cue": "",
 "exNl": "Laat mij de tand zien.",
-"exEn": "Show me the tooth."
+"exEn": "Show me the tooth.",
+"level": "A2"
 },
 {
 "id": "dun",
@@ -10257,7 +10940,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben niet dun.",
-"exEn": "I'm not thin."
+"exEn": "I'm not thin.",
+"level": "A2"
 },
 {
 "id": "zestien",
@@ -10272,7 +10956,8 @@
 "note": "",
 "cue": "",
 "exNl": "\"Hoe oud ben je?\" \"Ik ben zestien.\"",
-"exEn": "\"How old are you?\" \"I'm sixteen.\""
+"exEn": "\"How old are you?\" \"I'm sixteen.\"",
+"level": "A2"
 },
 {
 "id": "bon",
@@ -10287,7 +10972,8 @@
 "note": "spoken also: het bonnetje",
 "cue": "",
 "exNl": "Mag ik de bon?",
-"exEn": "Can I have the receipt?"
+"exEn": "Can I have the receipt?",
+"level": "A2"
 },
 {
 "id": "rijst",
@@ -10302,7 +10988,8 @@
 "note": "",
 "cue": "",
 "exNl": "Je bent de rijst vergeten.",
-"exEn": "You forgot the rice."
+"exEn": "You forgot the rice.",
+"level": "A2"
 },
 {
 "id": "dertien",
@@ -10317,7 +11004,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik woon op nummer dertien.",
-"exEn": "I live at number thirteen."
+"exEn": "I live at number thirteen.",
+"level": "A2"
 },
 {
 "id": "veertien",
@@ -10332,7 +11020,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben veertien jaar oud.",
-"exEn": "I am fourteen years old."
+"exEn": "I am fourteen years old.",
+"level": "A2"
 },
 {
 "id": "grijs",
@@ -10347,7 +11036,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb grijs haar.",
-"exEn": "I have grey hair."
+"exEn": "I have grey hair.",
+"level": "A2"
 },
 {
 "id": "herfst",
@@ -10362,7 +11052,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik hou van de herfst.",
-"exEn": "I love autumn."
+"exEn": "I love autumn.",
+"level": "A2"
 },
 {
 "id": "sap",
@@ -10377,7 +11068,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het sap is op.",
-"exEn": "The juice has run out."
+"exEn": "The juice has run out.",
+"level": "A2"
 },
 {
 "id": "vertraging",
@@ -10392,7 +11084,8 @@
 "note": "you hear it a lot at the station",
 "cue": "",
 "exNl": "De trein heeft vertraging.",
-"exEn": "The train is delayed."
+"exEn": "The train is delayed.",
+"level": "A2"
 },
 {
 "id": "achttien",
@@ -10407,7 +11100,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben achttien.",
-"exEn": "I'm eighteen."
+"exEn": "I'm eighteen.",
+"level": "A2"
 },
 {
 "id": "gemeente",
@@ -10422,7 +11116,8 @@
 "note": "plural also gemeentes; where you register your address",
 "cue": "",
 "exNl": "Ik moet naar de gemeente.",
-"exEn": "I have to go to the town hall."
+"exEn": "I have to go to the town hall.",
+"level": "A2"
 },
 {
 "id": "kassa",
@@ -10437,7 +11132,8 @@
 "note": "",
 "cue": "",
 "exNl": "Waar is de kassa?",
-"exEn": "Where's the checkout?"
+"exEn": "Where's the checkout?",
+"level": "A2"
 },
 {
 "id": "balkon",
@@ -10452,7 +11148,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben op het balkon.",
-"exEn": "I'm on the balcony."
+"exEn": "I'm on the balcony.",
+"level": "A2"
 },
 {
 "id": "apotheek",
@@ -10467,7 +11164,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik moet naar de apotheek.",
-"exEn": "I have to go to the pharmacy."
+"exEn": "I have to go to the pharmacy.",
+"level": "A2"
 },
 {
 "id": "lepel",
@@ -10482,7 +11180,8 @@
 "note": "",
 "cue": "",
 "exNl": "De lepel is gebogen.",
-"exEn": "The spoon is bent."
+"exEn": "The spoon is bent.",
+"level": "A2"
 },
 {
 "id": "zeventien",
@@ -10497,7 +11196,8 @@
 "note": "",
 "cue": "",
 "exNl": "Mijn zus is zeventien.",
-"exEn": "My sister is seventeen."
+"exEn": "My sister is seventeen.",
+"level": "A2"
 },
 {
 "id": "vork",
@@ -10512,7 +11212,8 @@
 "note": "",
 "cue": "",
 "exNl": "De vork is weg.",
-"exEn": "The fork is missing."
+"exEn": "The fork is missing.",
+"level": "A2"
 },
 {
 "id": "plein",
@@ -10527,7 +11228,8 @@
 "note": "",
 "cue": "",
 "exNl": "Het café is aan het plein.",
-"exEn": "The café is on the square."
+"exEn": "The café is on the square.",
+"level": "A2"
 },
 {
 "id": "banaan",
@@ -10542,7 +11244,8 @@
 "note": "",
 "cue": "",
 "exNl": "De banaan viel van de boom.",
-"exEn": "The banana fell from the tree."
+"exEn": "The banana fell from the tree.",
+"level": "A2"
 },
 {
 "id": "boterham",
@@ -10557,7 +11260,8 @@
 "note": "the typical Dutch lunch",
 "cue": "",
 "exNl": "Ik eet een boterham met kaas.",
-"exEn": "I'm eating a cheese sandwich."
+"exEn": "I'm eating a cheese sandwich.",
+"level": "A2"
 },
 {
 "id": "halte",
@@ -10572,7 +11276,8 @@
 "note": "de bushalte = the bus stop",
 "cue": "",
 "exNl": "Ik stap uit bij de volgende halte.",
-"exEn": "I'm getting off at the next stop."
+"exEn": "I'm getting off at the next stop.",
+"level": "A2"
 },
 {
 "id": "bakker",
@@ -10587,7 +11292,8 @@
 "note": "naar de bakker = to the bakery",
 "cue": "",
 "exNl": "Ik haal brood bij de bakker.",
-"exEn": "I'm getting bread at the bakery."
+"exEn": "I'm getting bread at the bakery.",
+"level": "A2"
 },
 {
 "id": "paars",
@@ -10602,7 +11308,8 @@
 "note": "",
 "cue": "",
 "exNl": "Is het paars?",
-"exEn": "Is it purple?"
+"exEn": "Is it purple?",
+"level": "A2"
 },
 {
 "id": "pinnen",
@@ -10617,7 +11324,8 @@
 "note": "kan ik pinnen? = can I pay by card?",
 "cue": "",
 "exNl": "Ik pin altijd.",
-"exEn": "I always pay by card."
+"exEn": "I always pay by card.",
+"level": "A2"
 },
 {
 "id": "negentien",
@@ -10632,7 +11340,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik ben negentien jaar oud.",
-"exEn": "I am nineteen years old."
+"exEn": "I am nineteen years old.",
+"level": "A2"
 },
 {
 "id": "tomaat",
@@ -10647,7 +11356,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik heb de tomaat gesneden.",
-"exEn": "I sliced the tomato."
+"exEn": "I sliced the tomato.",
+"level": "A2"
 },
 {
 "id": "perron",
@@ -10662,7 +11372,8 @@
 "note": "",
 "cue": "",
 "exNl": "Ik wacht op het perron.",
-"exEn": "I'm waiting on the platform."
+"exEn": "I'm waiting on the platform.",
+"level": "A2"
 },
 {
 "id": "huisarts",
@@ -10677,7 +11388,8 @@
 "note": "in the Netherlands you see your huisarts first",
 "cue": "",
 "exNl": "Bel eerst de huisarts.",
-"exEn": "Call the GP first."
+"exEn": "Call the GP first.",
+"level": "A2"
 },
 {
 "id": "sinaasappel",
@@ -10692,7 +11404,8 @@
 "note": "plural also sinaasappelen",
 "cue": "",
 "exNl": "De sinaasappel is van de boom gevallen.",
-"exEn": "The orange has fallen from the tree."
+"exEn": "The orange has fallen from the tree.",
+"level": "A2"
 },
 {
 "id": "gracht",
@@ -10707,7 +11420,8 @@
 "note": "",
 "cue": "",
 "exNl": "We wonen aan een gracht.",
-"exEn": "We live on a canal."
+"exEn": "We live on a canal.",
+"level": "A2"
 },
 {
 "id": "hagelslag",
@@ -10722,7 +11436,8 @@
 "note": "very Dutch: on bread for breakfast",
 "cue": "",
 "exNl": "Ik eet brood met hagelslag.",
-"exEn": "I'm eating bread with chocolate sprinkles."
+"exEn": "I'm eating bread with chocolate sprinkles.",
+"level": "A2"
 },
 {
 "id": "zo-n",
@@ -10737,6 +11452,7 @@
 "note": "zo'n mooi huis = such a nice house",
 "cue": "",
 "exNl": "Wat een mooi huis! Ik wil ook zo'n huis.",
-"exEn": "What a nice house! I want a house like that too."
+"exEn": "What a nice house! I want a house like that too.",
+"level": "A2"
 }
 ]

@@ -280,6 +280,10 @@ function renderDone(msg = 'All done for now!'): void {
 type WordFilter = 'all' | 'new' | 'learning' | 'known' | 'paused' | 'leech' | 'flagged'
 let wordFilter: WordFilter = 'all'
 let wordSearch = ''
+let wordLevel = 'all' // 'all' | 'A1' | 'A2' ...
+let wordKind: 'all' | 'word' | 'phrase' = 'all'
+const isPhrase = (e: Entry) => e.pos.includes('phrase') || /\s/.test(e.word)
+const LEVELS = [...new Set(entries.map((e) => e.level))]
 
 function wordStatus(e: Entry): { label: WordFilter; card?: StoredCard } {
   const c = progress.cards[`${e.id}|nl-en`]
@@ -297,6 +301,8 @@ function wordRows(): string {
     if (wordFilter === 'leech') { if (!s.card?.leech) return false }
     else if (wordFilter === 'flagged') { if (!progress.flags?.[e.id]) return false }
     else if (wordFilter !== 'all' && s.label !== wordFilter) return false
+    if (wordLevel !== 'all' && e.level !== wordLevel) return false
+    if (wordKind !== 'all' && isPhrase(e) !== (wordKind === 'phrase')) return false
     return !q || e.word.toLowerCase().includes(q) || e.en.toLowerCase().includes(q)
   })
   if (!rows.length) return '<p class="hint">No words here.</p>'
@@ -304,7 +310,7 @@ function wordRows(): string {
     const s = wordStatus(e)
     const due = s.card && s.card.fsrs.state !== State.New && !s.card.suspended ? ` · next ${formatWhen(s.card)}` : ''
     return `<div class="wrow">
-      <div class="wtext"><b>${dutchHtml(e)}</b><span>${esc(e.en)}</span>${progress.flags?.[e.id] ? `<span class="flagtxt">⚑ ${esc(progress.flags[e.id])} <button class="linkbtn" data-unflag="${e.id}">remove</button></span>` : ''}</div>
+      <div class="wtext"><b>${dutchHtml(e)} <span class="lvl">${esc(e.level)}</span></b><span>${esc(e.en)}</span>${progress.flags?.[e.id] ? `<span class="flagtxt">⚑ ${esc(progress.flags[e.id])} <button class="linkbtn" data-unflag="${e.id}">remove</button></span>` : ''}</div>
       <span class="pill p-${s.label}">${s.label}${s.card?.leech ? ' · leech' : ''}${due}</span>
       <button class="btn small" data-pause="${e.id}">${s.label === 'paused' ? 'Resume' : 'Pause'}</button>
     </div>`
@@ -313,10 +319,15 @@ function wordRows(): string {
 
 function renderWords(): void {
   const f = (id: WordFilter, label: string) => `<button class="chip ${wordFilter === id ? 'on' : ''}" data-filter="${id}">${label}</button>`
+  const n = (pred: (e: Entry) => boolean) => entries.filter(pred).length
+  const lv = (id: string, label: string) => `<button class="chip ${wordLevel === id ? 'on' : ''}" data-wlevel="${id}">${label}</button>`
+  const kd = (id: typeof wordKind, label: string) => `<button class="chip ${wordKind === id ? 'on' : ''}" data-wkind="${id}">${label}</button>`
   app.innerHTML = `
   <main class="page">
-    <header class="top"><h1>Words</h1><p class="sub">Our pack: A1 and early A2 · ${entries.length} words</p></header>
+    <header class="top"><h1>Words</h1><p class="sub">Our pack: ${entries.length} words and phrases</p></header>
     <input class="search" type="search" placeholder="Search Dutch or English" value="${esc(wordSearch)}" data-search>
+    <div class="chips">${lv('all', 'All levels')}${LEVELS.map((l) => lv(l, `${l} (${n((e) => e.level === l)})`)).join('')}</div>
+    <div class="chips">${kd('all', 'Both')}${kd('word', `Words (${n((e) => !isPhrase(e) && (wordLevel === 'all' || e.level === wordLevel))})`)}${kd('phrase', `Phrases (${n((e) => isPhrase(e) && (wordLevel === 'all' || e.level === wordLevel))})`)}</div>
     <div class="chips">${f('all', 'All')}${f('new', 'New')}${f('learning', 'Learning')}${f('known', 'Known')}${f('paused', 'Paused')}${f('leech', 'Leeches')}${f('flagged', `Reported (${Object.keys(progress.flags ?? {}).length})`)}</div>
     ${wordFilter === 'flagged' && Object.keys(progress.flags ?? {}).length ? '<button class="btn" data-act="copyflags">Copy the list, to send to Claude</button>' : ''}
     <p class="hint">Pause a word you already know or don't want to study. It stops coming back until you resume it.</p>
@@ -858,7 +869,7 @@ function route(): void {
 }
 
 app.addEventListener('click', async (ev) => {
-  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-mic],[data-set],[data-filter],[data-pause],[data-unflag],[data-w],[data-sent]')
+  const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-act],[data-grade],[data-say],[data-mic],[data-set],[data-filter],[data-wlevel],[data-wkind],[data-pause],[data-unflag],[data-w],[data-sent]')
   if (!el) return
   if (el.dataset.w) { ev.stopPropagation(); return showWord(el.dataset.w, el.dataset.form ?? '') }
   if (el.dataset.sent !== undefined) { // tap a sentence: show or hide its English
@@ -871,6 +882,8 @@ app.addEventListener('click', async (ev) => {
   if (el.dataset.mic !== undefined) { ev.stopPropagation(); return openMic(el) }
   if (el.dataset.grade) return answer(Number(el.dataset.grade))
   if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; return renderWords() }
+  if (el.dataset.wlevel) { wordLevel = el.dataset.wlevel; return renderWords() }
+  if (el.dataset.wkind) { wordKind = el.dataset.wkind as typeof wordKind; return renderWords() }
   if (el.dataset.pause) return togglePause(el.dataset.pause)
   if (el.dataset.unflag) { delete progress.flags![el.dataset.unflag]; save(progress); return renderWords() }
   if (el.dataset.set) {
