@@ -10,7 +10,7 @@ import * as cloud from './cloud'
 import { mergeProgress } from './merge'
 import { type Book, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, putMeta, readBookFile, saveBook, setPack } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
-import { day, defaultSettings, load, onSave, reset, restore, save, STEPS_RE } from './store'
+import { day, defaultSettings, load, migrate, onSave, reset, restore, save, STEPS_RE } from './store'
 import type { Entry, Progress, Settings, StoredCard } from './types'
 
 const entries = (pack as Entry[]).slice().sort((a, b) => a.order - b.order)
@@ -700,7 +700,7 @@ function accountHtml(): string {
     <p class="hint">Sign in to keep your progress on all your devices and to get sound-by-sound pronunciation scores.</p>
     <label class="item"><b>Email</b><input type="email" data-login-email value="${esc(loginEmail)}" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
     <button class="btn primary" data-act="cloud-link">${linkSent ? 'Send again' : 'Email me a sign-in link'}</button>
-    ${linkSent ? `<p class="hint">Sent. Open the link on this device, or type the 6-digit code from the email:</p>
+    ${linkSent ? `<p class="hint">Sent. Open the link on this device. If the email shows a code, you can type it here instead:</p>
       <label class="item"><b>Code</b><input type="text" data-login-code inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
       <button class="btn" data-act="cloud-code">Sign in with the code</button>` : ''}
     ${cloud.googleOn() ? '<button class="btn" data-act="cloud-google">Sign in with Google</button>' : ''}`
@@ -731,7 +731,8 @@ async function syncNow(): Promise<void> {
   syncing = true
   clearTimeout(syncTimer)
   try {
-    const remote = await cloud.pull()
+    const pulled = await cloud.pull()
+    const remote = pulled ? migrate(pulled) : null // an older app version may have saved it
     const before = JSON.stringify(progress)
     const merged = mergeProgress(progress, remote)
     progress = merged

@@ -63,7 +63,7 @@ function mergeIds(p: Progress): void {
 }
 
 /** One-time updates of saved settings when a default changes, and moved word ids. */
-function migrate(p: Progress): Progress {
+export function migrate(p: Progress): Progress {
   p.settings = { ...defaultSettings, ...p.settings }
   p.flags ??= {}
   mergeIds(p)

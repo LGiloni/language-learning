@@ -1,0 +1,134 @@
+// Account, sync and Azure scoring against a faked Supabase (no real server, no email sent).
+// Usage: node tests/cloud.mjs <shot-dir>
+import { chromium } from 'playwright-core'
+const out = process.argv[2] || '.'
+const URL = process.env.APP_URL || 'http://localhost:4173/'
+const REF = 'lhgfcxvcrpkkvlccdirm'
+const browser = await chromium.launch({ channel: 'msedge', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] })
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: 'block', permissions: ['microphone'] })
+const page = await ctx.newPage()
+const errors = []
+page.on('pageerror', (e) => errors.push(String(e)))
+let failed = 0
+const check = (ok, msg) => { console.log(ok ? 'ok  ' : 'FAIL', msg); if (!ok) failed++ }
+const prog = () => page.evaluate(() => JSON.parse(localStorage.getItem('dutch.progress.v1') || 'null'))
+
+// ---------- fake server ----------
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url')
+const exp = Math.floor(Date.now() / 1000) + 3600
+const user = { id: '00000000-0000-0000-0000-000000000001', email: 'tester@example.com', aud: 'authenticated', role: 'authenticated' }
+const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user.id, email: user.email, role: 'authenticated', exp })}.sig`
+const tokenKey = `sb-${REF}-auth-token`
+const sessionJson = JSON.stringify({ access_token: jwt, refresh_token: 'r', expires_in: 3600, expires_at: exp, token_type: 'bearer', user })
+
+let allowed = true
+let cloudRow = null // what the 'database' holds
+const pushes = []
+const pronCalls = []
+await ctx.route(`https://${REF}.supabase.co/**`, async (route) => {
+  const req = route.request(), u = new globalThis.URL(req.url())
+  const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' }
+  const json = (body, status = 200) => route.fulfill({ status, headers: { ...cors, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  if (req.method() === 'OPTIONS') return route.fulfill({ status: 200, headers: cors, body: '' })
+  if (u.pathname === '/rest/v1/rpc/is_allowed') return json(allowed)
+  if (u.pathname === '/rest/v1/progress' && req.method() === 'GET') return json(cloudRow ? [{ data: cloudRow }] : [])
+  if (u.pathname === '/rest/v1/progress' && req.method() === 'POST') {
+    const body = JSON.parse(req.postData())
+    const row = Array.isArray(body) ? body[0] : body
+    pushes.push(row); cloudRow = row.data
+    return route.fulfill({ status: 201, headers: cors, body: '' })
+  }
+  if (u.pathname === '/auth/v1/otp') return json({})
+  if (u.pathname === '/auth/v1/verify') return json({ ...JSON.parse(sessionJson), user })
+  if (u.pathname === '/auth/v1/user') return json(user)
+  if (u.pathname === '/auth/v1/logout') return route.fulfill({ status: 204, headers: cors, body: '' })
+  if (u.pathname === '/functions/v1/pron') {
+    const text = u.searchParams.get('text')
+    pronCalls.push({ text, size: req.postDataBuffer()?.length ?? 0, auth: req.headers().authorization ?? '' })
+    const ws = text.replace(/[.,!?]/g, '').split(/\s+/)
+    return json({ status: 'Success', heard: text, score: 77, accuracy: 70, fluency: 90, completeness: 100,
+      words: ws.map((w, i) => ({ word: w.toLowerCase(), accuracy: i === 0 ? 95 : 70, error: 'None', sounds: [...w].map(() => (i === 0 ? 95 : 70)) })) })
+  }
+  return json({ error: `not faked: ${req.method()} ${u.pathname}` }, 404)
+})
+
+// ---------- 1. signed out: the account section, sending a link, typing the code ----------
+await page.goto(URL)
+await page.evaluate(() => localStorage.clear())
+await page.goto(URL + '#/settings')
+await page.reload()
+await page.click('summary:has-text("Account and sync")')
+check(await page.locator('[data-act=cloud-link]').count() === 1, 'signed out: "Email me a sign-in link" shown')
+await page.click('[data-act=cloud-link]')
+await page.waitForTimeout(300)
+check(await page.locator('[data-login-code]').count() === 0, 'no email typed: nothing sent')
+await page.fill('[data-login-email]', 'tester@example.com')
+await page.click('[data-act=cloud-link]')
+await page.waitForSelector('[data-login-code]')
+check(true, 'link sent, code field shown')
+// the cloud already has a card from another device
+cloudRow = { version: 1, cards: { 'huis|nl-en': { key: 'huis|nl-en', entryId: 'huis', dir: 'nl-en', fsrs: { reps: 4, lastReviewAt: '2026-12-20T10:00:00.000Z', dueAt: '2027-01-05T10:00:00.000Z', state: 2 } } },
+  days: {}, log: [{ t: 1766224800000, key: 'huis|nl-en', grade: 3 }], settings: { newPerDay: 15 }, settingsAt: Date.now(), settingsVersion: 3 }
+await page.fill('[data-login-code]', '12345678')
+await page.click('[data-act=cloud-code]')
+await page.waitForSelector('[data-test=sync]', { timeout: 10000 })
+await page.waitForFunction(() => /synced/i.test(document.querySelector('[data-test=sync]')?.textContent ?? ''), null, { timeout: 10000 }).catch(async () => console.log('DEBUG', await page.locator('.sect-body').filter({ hasText: 'Signed in' }).textContent(), errors))
+check((await page.locator('[data-test=account]').textContent()).includes('tester@example.com'), 'signed in with the code, email shown')
+let p = await prog()
+check(!!p.cards['huis|nl-en'], 'sync: card from the other device is now on this device')
+check(p.settings.newPerDay === 15, 'sync: newer settings from the other device used')
+check(pushes.length >= 1 && pushes.at(-1).user_id === user.id && !!pushes.at(-1).data.cards['huis|nl-en'], 'sync: merged progress sent to the cloud')
+await page.screenshot({ path: `${out}/cloud-settings.png` })
+
+// ---------- 2. a review here is synced (debounced), the remote card kept ----------
+const before = pushes.length
+await page.evaluate(() => { location.hash = '#/' })
+await page.click('[data-act=study]')
+await page.click('[data-act=reveal]')
+await page.click('[data-grade="3"]')
+await page.click('[data-act=home]').catch(() => {})
+await page.evaluate(() => { location.hash = '#/settings' })
+await page.click('summary:has-text("Account and sync")')
+await page.click('[data-act=cloud-sync]')
+await page.waitForTimeout(800)
+p = await prog()
+const last = pushes.at(-1)
+check(pushes.length > before && Object.keys(last.data.cards).length >= 2 && last.data.log.length >= 2, 'Sync now: new review and the other device\'s card both in the cloud')
+
+// ---------- 3. Azure scoring in Speak ----------
+await page.evaluate(() => { location.hash = '#/speak/sound/g' })
+await page.waitForSelector('.prow [data-mic]')
+const target = await page.locator('.prow [data-mic]').first().getAttribute('data-mic')
+await page.locator('.prow [data-mic]').first().click()
+await page.waitForSelector('.practice:not([hidden])')
+check((await page.locator('.practice .hint.small').textContent()).includes('Scored per word and sound'), 'practice sheet says Azure scoring is on')
+await page.click('[data-p=check]')
+await page.waitForTimeout(1500)
+await page.click('[data-p=check]') // stop: sends what was recorded
+await page.waitForSelector('.pscore', { timeout: 15000 })
+check(pronCalls.length === 1 && pronCalls[0].text === target && pronCalls[0].size > 1000 && pronCalls[0].auth === `Bearer ${jwt}`, `recording sent for "${target}" with the sign-in token (${pronCalls[0]?.size} bytes)`)
+check((await page.locator('.pscore').textContent()).startsWith('77%'), 'Azure score shown')
+check(await page.locator('.ptarget .hit').count() >= 1, 'well-said word is green')
+check(await page.locator('[data-p=mine]').count() === 1, '"Play mine" after a scored check')
+p = await prog()
+check((p.soundScores ?? []).length > 0, `per-sound scores saved (${(p.soundScores ?? []).length})`)
+await page.screenshot({ path: `${out}/cloud-azure.png` })
+await page.click('[data-p=close]')
+
+// ---------- 4. not approved: no sync, no Azure; sign out ----------
+allowed = false
+await page.evaluate(() => { location.hash = '#/settings' })
+await page.reload()
+await page.waitForSelector('.warn:has-text("not approved")', { timeout: 10000, state: 'attached' })
+await page.evaluate(() => document.querySelectorAll('details.sect').forEach((d) => (d.open = true)))
+check(true, 'not approved: warning shown')
+page.once('dialog', (d) => d.accept())
+await page.click('[data-act=cloud-out]')
+await page.waitForSelector('[data-act=cloud-link]')
+check(await page.evaluate((k) => !localStorage.getItem(k), tokenKey), 'signed out: sign-in removed from this device')
+check(!!(await prog()).cards['huis|nl-en'], 'signed out: progress stays on the device')
+
+check(errors.length === 0, `no page errors ${errors.join(' | ')}`)
+await browser.close()
+console.log(failed ? `${failed} FAILED` : 'all passed')
+process.exit(failed ? 1 : 0)
