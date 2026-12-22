@@ -83,7 +83,8 @@ function renderHome(): void {
     <header class="top"><h1>Vandaag</h1><p class="sub">${dateStr} · Dutch</p></header>
     <section class="panel hero">
       <div class="big-count"><span class="num" data-test="total">${total}</span><span class="lbl">to study</span></div>
-      <p class="split"><span class="c-review">${dueCount} review${dueCount === 1 ? '' : 's'}</span> · <span class="c-new">${newCount} new</span> · ${d.reviews + d.newSeen + d.reverseSeen} done today</p>
+      <p class="split"><span class="c-review">${dueCount} review${dueCount === 1 ? '' : 's'}</span> · <span class="c-new">${newCount} new</span></p>
+      <p class="split" data-test="done">Done today: ${d.newSeen} new · ${d.reverseSeen} reverse · ${d.reviews} review${d.reviews === 1 ? '' : 's'}</p>
       ${total > 0
         ? `<button class="btn primary" data-act="study">Study</button>`
         : `<p class="done-msg">All done for today. Nice work!</p>`}
