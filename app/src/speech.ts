@@ -43,14 +43,19 @@ export async function downloadVoices(step: (have: number, total: number) => void
   const cache = await caches.open(AUDIO_CACHE)
   const have = new Set((await cache.keys()).map((r) => r.url))
   const all = clipUrls(), todo = all.filter((u) => !have.has(u))
-  let done = all.length - todo.length, failed = 0
+  let done = all.length - todo.length
+  const failed: string[] = []
   step(done, all.length)
+  const get = (u: string) => cache.add(u).then(() => { done++ }, () => { failed.push(u) })
   for (let i = 0; i < todo.length; i += 4) {
     if (stopped()) return false
-    await Promise.all(todo.slice(i, i + 4).map((u) => cache.add(u).then(() => done++, () => failed++)))
+    await Promise.all(todo.slice(i, i + 4).map(get))
     step(done, all.length)
   }
-  return failed === 0
+  // a file that failed (a network hiccup) gets one more try at the end
+  const again = failed.splice(0)
+  for (const u of again) { if (stopped()) return false; await get(u); step(done, all.length) }
+  return failed.length === 0
 }
 
 export async function removeVoices(): Promise<void> {
