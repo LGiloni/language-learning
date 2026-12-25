@@ -2,8 +2,8 @@
 Usage: python -I scripts/export_pack.py data/clean/a1_pack.csv app/src/data/a1.json"""
 import csv, json, re, sys, pathlib
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-# course level by study order: the A1 core (batch 1), then A2 (batch 2 on). Add a B1 start here when it comes.
-LEVELS = [(1, 'A1'), (399, 'A2')]
+# course level by study order: the A1 core (batch 1), A2 (batches 2-3), B1 (batch 4 on).
+LEVELS = [(1, 'A1'), (399, 'A2'), (1108, 'B1')]
 level = lambda order: [l for start, l in LEVELS if order >= start][-1]
 seen, entries = set(), []
 for r in csv.DictReader(open(src, encoding='utf-8-sig')):

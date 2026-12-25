@@ -73,7 +73,7 @@ check(ph > 30 && ph < 100 && (await page.locator('.wrow').first().textContent())
 await page.click('[data-wlevel=A2]')
 check(await page.locator('.wrow .lvl:text-is("A1")').count() === 0 && await page.locator('.wrow').count() < ph, 'A2 phrases')
 await page.click('[data-wlevel=all]'); await page.click('[data-wkind=all]')
-check(await page.locator('.wrow').count() === 1107, 'all 1107 again')
+check(await page.locator('.wrow').count() === 1495, 'all 1495 again')
 
 // leech: a card forgotten for the 8th time is marked; with "pause" it is paused
 p = await prog()
