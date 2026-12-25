@@ -159,7 +159,7 @@ h1, h2 { margin: 0; }
 .wtext { grid-area: text; display: flex; flex-direction: column; }
 .wtext span { color: var(--muted); font-size: 0.9rem; }
 .wrow .pill { grid-area: pill; font-size: 0.75rem; color: var(--muted); }
-.wrow .btn { grid-area: btn; }
+.wrow .btn, .wrow > .speak, .wrow > .pill + .pill { grid-area: btn; }
 .p-known { color: var(--review) !important; }
 .p-learning { color: var(--learn) !important; }
 .p-paused { color: var(--again) !important; }

@@ -207,14 +207,16 @@ export function setPack(entries: Entry[]): void {
 }
 
 const startsSentence = (nl: string, at: number) => at === 0 || /[.!?:"“”'‘’»«\u2014]\s*$/.test(nl.slice(0, at))
-/** Names in the book: words written with a capital in the middle of a sentence, and never in small letters. */
+/** Names in the book: words written with a capital in the middle of a sentence, and (almost) never in small
+ * letters: "Jan" 288 times and "jan" once is a name, not January. */
 export function bookNames(b: Book): Set<string> {
-  const lower = new Set<string>(), cap = new Set<string>()
+  const lower = new Map<string, number>(), cap = new Map<string, number>()
+  const add = (m: Map<string, number>, w: string) => m.set(w, (m.get(w) ?? 0) + 1)
   for (const c of b.chapters) for (const x of c.s) for (const m of x.matchAll(TOKEN)) {
-    if (/^\p{Ll}/u.test(m[0])) lower.add(low(m[0]))
-    else if (!startsSentence(x, m.index!)) cap.add(low(m[0]))
+    if (/^\p{Ll}/u.test(m[0])) add(lower, low(m[0]))
+    else if (!startsSentence(x, m.index!)) add(cap, low(m[0]))
   }
-  return new Set([...cap].filter((w) => !lower.has(w)))
+  return new Set([...cap].filter(([w, n]) => { const l = lower.get(w) ?? 0; return l === 0 || (n >= 20 && n >= 50 * l) }).map(([w]) => w))
 }
 
 const TOKEN = /\p{L}+(?:['’]\p{L}+)*/gu

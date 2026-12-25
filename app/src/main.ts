@@ -471,9 +471,68 @@ async function renderBook(id: string): Promise<void> {
     <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(book.title)}</b><span></span></header>
     <p class="sub">${esc(book.author)}${book.author ? ' · ' : ''}${pct(all)} of the words</p>
     ${meta.last !== undefined ? `<a class="btn primary" href="#/book/${id}/${meta.last}">Continue: ${esc(book.chapters[meta.last].title)}</a>` : ''}
+    <a class="btn" href="#/book/${id}/words" data-test="book-words">Words in this book</a>
     <section class="panel tlist">${book.chapters.map((c, i) => `<a class="trow" href="#/book/${id}/${i}"><span class="ttext"><b>${esc(c.title)}</b><span>${c.s.length} sentences</span></span>
       <span class="pill">${pct(coverage({ s: sents[i] }))}</span></a>`).join('')}</section>
     <button class="btn danger" data-act="book-del" data-id="${id}">Delete this book</button>
+  </main>${nav('read')}`
+}
+
+/** Words in a book, most common first: the pack words you have not studied yet, and the words not in the pack. */
+const bwShow = { pack: 30, dict: 30 }
+let bwBook = ''
+function bookWordList(sents: Sentence[][]): { counts: [string, number][]; total: number } {
+  const n = new Map<string, number>()
+  let total = 0
+  for (const ch of sents) for (const x of ch) for (const [, , r] of x.w) {
+    if (r.startsWith('n:')) continue
+    total++
+    n.set(r, (n.get(r) ?? 0) + 1)
+  }
+  return { counts: [...n].sort((a, b) => b[1] - a[1]), total }
+}
+/** Pack words of the book to study next, most common first (not started, not paused). */
+const bookTodo = (counts: [string, number][]) => counts.filter(([r]) => r.startsWith('e:') && wordStatus(byId.get(r.slice(2))!).label === 'new')
+async function renderBookWords(id: string): Promise<void> {
+  const bc = await openBook(id)
+  if (!bc) { location.hash = '#/read'; return }
+  if (bwBook !== id) { bwBook = id; bwShow.pack = 30; bwShow.dict = 30 }
+  const { counts, total } = bookWordList(bc.sents)
+  const share = (k: number) => Math.round((100 * k) / Math.max(1, total))
+  let known = 0, inPack = 0
+  for (const [r, k] of counts) if (r.startsWith('e:')) { inPack += k; if (isStarted(r.slice(2))) known += k }
+  const todo = bookTodo(counts), dictW = counts.filter(([r]) => { if (!r.startsWith('d:')) return false; const [w, , en] = dictLemma(Number(r.slice(2))); return w.length > 1 && !/^(abbreviation|initialism|symbol)/i.test(en) })
+  const top = todo.slice(0, 20), topGain = top.reduce((a, [, k]) => a + k, 0)
+  const queued = new Set(progress.queued ?? [])
+  const packRow = ([r, k]: [string, number]) => {
+    const e = byId.get(r.slice(2))!
+    return `<div class="wrow" data-bw="${e.id}">
+      <div class="wtext"><b>${dutchHtml(e)} <span class="lvl">${esc(e.level)}</span></b><span>${esc(e.en)}</span></div>
+      <span class="pill">${k}× in the book</span>
+      ${queued.has(e.id) ? '<span class="pill p-learning">next ✓</span>' : `<button class="btn small" data-act="bw-q" data-id="${e.id}">Study next</button>`}
+    </div>`
+  }
+  const dictRow = ([r, k]: [string, number]) => {
+    const w = wordInfo(r), full = w.article ? `${w.article} ${w.word}` : w.word
+    return `<div class="wrow">
+      <div class="wtext"><b>${w.article ? `<span class="art art-${w.article}">${w.article}</span> ` : ''}${esc(w.word)}</b><span>${esc(w.en)}</span></div>
+      <span class="pill">${k}× in the book</span>
+      ${speakBtn(full)}
+    </div>`
+  }
+  const more = (k: 'pack' | 'dict', n: number) => (n > bwShow[k] ? `<button class="btn small" data-act="bw-more" data-k="${k}">Show ${Math.min(50, n - bwShow[k])} more (${n - bwShow[k]} left)</button>` : '')
+  app.innerHTML = `
+  <main class="page">
+    <header class="study-top"><a class="close" href="#/book/${id}" aria-label="Back">←</a><b>Words in this book</b><span></span></header>
+    <p class="sub" data-test="bw-sum">${esc(bc.book.title)}: you know <b>${share(known)}%</b> of the words. All the words of your pack make <b>${share(inPack)}%</b>.</p>
+    <h2 class="group">In your pack, not studied yet: ${todo.length}</h2>
+    ${todo.length ? `<p class="hint">Most common in the book first. The top ${top.length} take you from ${share(known)}% to ${share(known + topGain)}%.</p>
+    <button class="btn primary" data-act="bw-top" data-test="bw-top">Study the top ${top.length} first</button>
+    <section class="panel wlist" data-test="bw-pack">${todo.slice(0, bwShow.pack).map(packRow).join('')}</section>${more('pack', todo.length)}`
+    : '<p class="hint">You have started every pack word in this book.</p>'}
+    <h2 class="group">Not in your pack yet: ${dictW.length}</h2>
+    <p class="hint">Meanings from Wiktionary, automatic, so some are rough. Our next word batches add the most common of these.</p>
+    <section class="panel wlist" data-test="bw-dict">${dictW.slice(0, bwShow.dict).map(dictRow).join('')}</section>${more('dict', dictW.length)}
   </main>${nav('read')}`
 }
 
@@ -1195,6 +1254,8 @@ function route(): void {
   if (h.startsWith('#/settings')) return renderSettings()
   if (h.startsWith('#/words')) return renderWords()
   if (h.startsWith('#/read/')) { readOpen.clear(); return renderText(decodeURIComponent(h.slice(7))) }
+  const bw = h.match(/^#\/book\/([^/]+)\/words/)
+  if (bw) { void renderBookWords(bw[1]); return }
   const bm = h.match(/^#\/book\/([^/]+)(?:\/(\d+))?/)
   if (bm) { readOpen.clear(); void (bm[2] === undefined ? renderBook(bm[1]) : renderChapter(bm[1], Number(bm[2]))); return }
   if (h.startsWith('#/read')) return renderReadList()
@@ -1374,6 +1435,31 @@ app.addEventListener('click', async (ev) => {
       return
     }
     case 'sheet-close': document.querySelector<HTMLElement>('[data-sheet]')!.hidden = true; return
+    case 'bw-q': {
+      queueWord(el.dataset.id!)
+      el.outerHTML = '<span class="pill p-learning">next ✓</span>'
+      return
+    }
+    case 'bw-top': {
+      if (!bookCache) return
+      const ids = bookTodo(bookWordList(bookCache.sents).counts).slice(0, 20).map(([r]) => r.slice(2))
+      progress.queued = [...ids, ...(progress.queued ?? []).filter((x) => !ids.includes(x))]
+      save(progress)
+      toast(`These ${ids.length} words come first in your new words.`)
+      const y = scrollY
+      await renderBookWords(bookCache.book.id)
+      scrollTo(0, y)
+      return
+    }
+    case 'bw-more': {
+      if (!bookCache) return
+      const k = el.dataset.k as 'pack' | 'dict'
+      bwShow[k] += 50
+      const y = scrollY
+      await renderBookWords(bookCache.book.id)
+      scrollTo(0, y)
+      return
+    }
     case 'queue': {
       const id = el.dataset.id!
       queueWord(id)
