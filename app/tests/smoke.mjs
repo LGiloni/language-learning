@@ -20,7 +20,7 @@ await page.evaluate(() => localStorage.clear())
 await page.reload()
 check(await total() === 10, 'fresh start: 10 new words to study')
 await page.screenshot({ path: `${out}/1-home.png` })
-check(await page.locator('[data-test=split] span').count() >= 1 && (await page.textContent('[data-test=split]')).includes('new words'), `today split at the top: ${(await page.textContent('[data-test=split]')).replace(/\s+/g, ' ')}`)
+check(await page.locator('[data-test=split] span').count() >= 1 && (await page.textContent('[data-test=split]')).includes('new'), `today split at the top: ${(await page.textContent('[data-test=split]')).replace(/\s+/g, ' ')}`)
 check((await page.textContent('[data-fc-detail]')).startsWith('Tomorrow') && await page.locator('.bars .bar').count() === 7, 'week chart: today and 6 days, tomorrow in one line')
 await page.click('.bar[data-i="3"]')
 check(/NL→EN · \d+ EN→NL/.test(await page.textContent('[data-fc-detail]')), `tap a bar: ${await page.textContent('[data-fc-detail]')}`)
@@ -60,9 +60,9 @@ check(await total() === 10, '+10 new words adds 10 for today')
 // tomorrow: 10 reverse cards + 10 new words
 await setOffset(1 * DAY)
 const split = await page.textContent('[data-test=split]')
-const num = (label) => Number(split.match(new RegExp(`(\\d+) ${label}`))?.[1] ?? 0)
-const newTomorrow = num('new words') + num('new English → Dutch')
-check(newTomorrow === 20 && num('new words') === 10, `tomorrow: 10 new words + 10 English to Dutch cards as new (got ${newTomorrow}; total with reviews ${await total()})`)
+const num = (label) => Number(split.match(new RegExp(`(\\d+) ${label}(?! EN)`))?.[1] ?? 0)
+const newTomorrow = num('new') + num('new EN→NL')
+check(newTomorrow === 20 && num('new') === 10, `tomorrow: 10 new words + 10 English to Dutch cards as new (got ${newTomorrow}; total with reviews ${await total()})`)
 await page.click('[data-act=study]')
 let sawReverse = false
 for (let i = 0; i < 4; i++) {
@@ -87,7 +87,8 @@ for (let i = 0; i < 70; i++) {
 }
 await page.evaluate((v) => { localStorage.setItem('dutch.progress.v1', JSON.stringify(v)); localStorage.setItem('dutch.debugOffsetMs', '0') }, p)
 await page.reload()
-check(await page.isVisible('text=Fewer new words today'), 'big backlog: app says fewer new words today')
+const backlogNew = Number((await page.textContent('[data-test=split]')).match(/(\d+) new(?! EN)/)?.[1] ?? 0)
+check(backlogNew < 10, `big backlog: fewer new words today (${backlogNew})`)
 await page.screenshot({ path: `${out}/8-backlog.png` })
 
 // settings persist

@@ -85,13 +85,14 @@ function weekPlan(today: ReturnType<typeof computeToday>, t: Date): DayPlan[] {
 }
 /** Today's cards by kind, one short row each (kinds with none are left out). */
 function splitHtml(f: DayPlan): string {
-  const rows: [number, string, string][] = [[f.fwd, 's-fwd', 'review Dutch → English'], [f.rev, 's-rev', 'review English → Dutch'], [f.nw, 's-new', 'new words'], [f.nr, 's-new', 'new English → Dutch']]
-  return `<div class="split4" data-test="split">${rows.filter(([n]) => n).map(([n, c, l]) => `<span><i class="${c}"></i><b>${n}</b> ${l}</span>`).join('')}</div>`
+  const rows: [number, string, string][] = [[f.fwd, 's-fwd', 'NL→EN'], [f.rev, 's-rev', 'EN→NL'], [f.nw, 's-new', 'new'], [f.nr, 's-new', 'new EN→NL']]
+  return `<p class="split4" data-test="split">${rows.filter(([n]) => n).map(([n, c, l]) => `<span><i class="${c}"></i>${n} ${l}</span>`).join('')}</p>`
 }
 function planText(f: DayPlan, i: number): string {
-  const day = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : f.date.toLocaleDateString('en-GB', { weekday: 'long' })
+  const name = i === 1 ? 'Tomorrow' : f.date.toLocaleDateString('en-GB', { weekday: 'long' })
   const nu = f.nw + f.nr
-  return `<b>${day} ${f.fwd + f.rev + nu}</b> · ${f.fwd} NL→EN · ${f.rev} EN→NL${nu ? ` · ${i ? '~' : ''}${nu} new` : ''}`
+  if (i === 0) { const d = day(progress, dayKey(now())); return `<b>Done today ${d.newSeen + d.reverseSeen + d.reviews}</b> · ${d.newSeen} new · ${d.reverseSeen} new EN→NL · ${d.reviews} reviews` }
+  return `<b>${name} ${f.fwd + f.rev + nu}</b> · ${f.fwd} NL→EN · ${f.rev} EN→NL${nu ? ` · ${i ? '~' : ''}${nu} new` : ''}`
 }
 function renderHome(): void {
   const t = now()
@@ -112,7 +113,6 @@ function renderHome(): void {
     <section class="panel hero">
       <div class="big-count"><span class="num" data-test="total">${total}</span><span class="lbl">to study</span></div>
       ${splitHtml(plan[0])}
-      <p class="split" data-test="done">Done today: ${d.newSeen} new · ${d.reverseSeen} reverse · ${d.reviews} review${d.reviews === 1 ? '' : 's'}</p>
       ${total > 0
         ? `<button class="btn primary" data-act="study">Study</button>`
         : `<p class="done-msg">All done for today. Nice work!</p>`}
@@ -120,11 +120,10 @@ function renderHome(): void {
         <button class="btn" data-act="quick" ${dueCount ? '' : 'disabled'}>Quick ${progress.settings.quickMinutes} min</button>
         <button class="btn" data-act="more" data-n="10">+10 new words</button>
       </div>
-      ${today.reduced ? `<p class="hint">Fewer new words today: you have ${today.backlog} reviews waiting. They come first.</p>` : ''}
       ${today.learningLater.length && !total ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(today.learningLater[0])}.</p>` : ''}
     </section>
     <section class="panel">
-      <h2>This week</h2>
+      <h2>This week <span class="done-today" data-test="done">Done today: ${d.newSeen + d.reverseSeen + d.reviews}</span></h2>
       <div class="bars">${plan.map((f, i) => {
         const h = (n: number) => `height:${Math.round((n / max) * 100)}%`
         const all = f.fwd + f.rev + f.nw + f.nr
@@ -133,9 +132,7 @@ function renderHome(): void {
           <span class="d">${i === 0 ? 'Today' : f.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span></button>`
       }).join('')}
       </div>
-      <p class="legend"><span><i class="s-fwd"></i>Review NL→EN</span><span><i class="s-rev"></i>Review EN→NL</span><span><i class="s-new"></i>New</span></p>
       <p class="hint" data-fc-detail>${planText(plan[1], 1)}</p>
-      <p class="hint">Tap a day. New cards come back after 1 to 3 days, so later days grow.</p>
     </section>
     <section class="panel stats">
       <div><b>${started}</b><span>words started</span></div>

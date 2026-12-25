@@ -278,6 +278,7 @@ progress[data-dl-bar] { width: 100%; height: 10px; margin: 8px 0; accent-color: 
 .player .ra-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--line); margin-left: 8px; transition: background 0.1s; }
 .player .ra-dot.on { background: var(--again); }
 .sheet-sent .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.split4 { display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
-.split4 b { color: var(--ink, inherit); display: inline-block; min-width: 2.2em; text-align: right; margin-right: 4px; }
-.split4 i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.split4 { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 0.95rem; color: var(--muted); }
+.split4 span { white-space: nowrap; }
+.split4 i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.done-today { float: right; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
