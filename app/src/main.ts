@@ -1110,7 +1110,8 @@ function accountHtml(): string {
       <button class="btn" data-act="cloud-code">Sign in with the code</button>` : ''}
     ${cloud.googleOn() ? '<button class="btn" data-act="cloud-google">Sign in with Google</button>' : ''}`
   const ok = cloud.isApproved()
-  const when = lastSync ? `Last synced ${formatAgo(Date.now() - lastSync)}.` : 'Not synced yet.'
+  const at = new Date(lastSync), sameDay = at.toDateString() === new Date().toDateString()
+  const when = lastSync ? `Last synced ${sameDay ? 'today' : at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} at ${at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}.` : 'Not synced yet.'
   return `
     <p class="hint" data-test="account">Signed in as <b>${esc(cloud.email() ?? '')}</b>.</p>
     ${ok === false ? '<p class="hint warn">This account is not approved yet, so nothing is synced. Ask the app owner to add your email.</p>'
@@ -1118,11 +1119,10 @@ function accountHtml(): string {
       : `<p class="hint" data-test="sync">${syncErr ? `Sync problem: ${esc(syncErr)}` : esc(when)}</p><button class="btn" data-act="cloud-sync">Sync now</button>`}
     <button class="btn" data-act="cloud-out">Sign out</button>`
 }
-const formatAgo = (ms: number) => (ms < 60_000 ? 'just now' : ms < 3_600_000 ? `${Math.round(ms / 60_000)} min ago` : ms < 86_400_000 ? `${Math.round(ms / 3_600_000)} h ago` : `${Math.round(ms / 86_400_000)} days ago`)
 
 // ---------- sync ----------
 // Pull the cloud copy, merge it with this device (merge.ts), push the result. Never during a study session or practice.
-let lastSync = 0, syncErr = '', syncing = false, syncTimer = 0
+let lastSync = Number(localStorage.getItem('dutch.lastSync')) || 0, syncErr = '', syncing = false, syncTimer = 0
 const canSync = () => cloud.signedIn() && cloud.isApproved() === true && navigator.onLine
 function syncSoon(ms = 20_000): void {
   if (!canSync()) return
@@ -1143,7 +1143,7 @@ async function syncNow(): Promise<void> {
     progress = merged
     save(progress, true)
     await cloud.push(merged)
-    lastSync = Date.now()
+    lastSync = Date.now(); localStorage.setItem('dutch.lastSync', String(lastSync))
     syncErr = ''
     if (JSON.stringify(progress) !== before) {
       await applySettings()
