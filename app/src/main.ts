@@ -106,10 +106,11 @@ function renderHome(): void {
   const started = new Set(cards.map((c) => c.entryId)).size
   const known = cards.filter((c) => c.dir === 'nl-en' && c.fsrs.state === State.Review).length
   const d = day(progress, dayKey(t))
-  const dateStr = t.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  const nlDay = t.toLocaleDateString('nl-NL', { weekday: 'long' }), nlDate = t.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })
+  const enDay = t.toLocaleDateString('en-GB', { weekday: 'long' })
   app.innerHTML = `
   <main class="page">
-    <header class="top"><h1>Vandaag</h1><p class="sub">${dateStr} · Dutch</p></header>
+    <header class="top day-top" data-test="day"><b>${nlDay}</b> ${nlDate} <span class="sub">· ${enDay}</span></header>
     <section class="panel hero">
       <div class="big-count"><span class="num" data-test="total">${total}</span><span class="lbl">to study</span></div>
       ${splitHtml(plan[0])}
