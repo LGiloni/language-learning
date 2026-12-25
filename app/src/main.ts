@@ -66,14 +66,36 @@ async function applySettings(): Promise<void> {
 }
 
 // ---------- home ----------
+type DayPlan = { date: Date; fwd: number; rev: number; nw: number; nr: number }
+/** Today and the next 6 days: reviews already planned (per side), and the new cards your settings will add. */
+function weekPlan(today: ReturnType<typeof computeToday>, t: Date): DayPlan[] {
+  const st = progress.settings
+  const due = [...today.reviews, ...today.learningNow]
+  const out: DayPlan[] = [{ date: t, fwd: due.filter((c) => c.dir !== 'en-nl').length, rev: due.filter((c) => c.dir === 'en-nl').length, nw: today.newWords.length, nr: today.reverseNew.length }]
+  // English->Dutch cards waiting to start, and words not started yet, after today's new ones
+  let pending = Object.values(progress.cards).filter((c) => c.dir === 'en-nl' && c.fsrs.state === State.New && !c.suspended).length - today.reverseNew.length + today.newWords.length
+  let left = entries.filter((e) => !progress.cards[`${e.id}|nl-en`]).length - today.newWords.length
+  for (const f of forecast(progress, t, 6)) {
+    const nr = st.reverse ? Math.min(Math.max(0, pending), st.reverseShareLimit ? Math.floor(st.newPerDay / 2) : st.newPerDay) : 0
+    const nw = Math.min(Math.max(0, left), st.reverseShareLimit ? st.newPerDay - nr : st.newPerDay)
+    out.push({ date: f.date, fwd: f.fwd, rev: f.rev, nw, nr })
+    pending += nw - nr; left -= nw
+  }
+  return out
+}
+function planText(f: DayPlan, i: number): string {
+  const day = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : f.date.toLocaleDateString('en-GB', { weekday: 'long' })
+  const rv = f.fwd + f.rev, nu = f.nw + f.nr
+  return `<b>${day}: ${rv + nu} cards.</b> ${rv} review${rv === 1 ? '' : 's'} (${f.fwd} Dutch→English, ${f.rev} English→Dutch)${nu ? ` + ${i === 0 ? '' : 'about '}${nu} new (${f.nw} new words, ${f.nr} English→Dutch of words you know)` : ''}.${i > 0 ? ' Cards you learn before then come back after 1 to 3 days, so this grows.' : ''}`
+}
 function renderHome(): void {
   const t = now()
   const today = computeToday(progress, entries, t)
   const dueCount = today.reviews.length + today.learningNow.length
   const newCount = today.newWords.length + today.reverseNew.length
   const total = dueCount + newCount
-  const fc = forecast(progress, t)
-  const max = Math.max(5, ...fc.map((f) => f.count))
+  const plan = weekPlan(today, t)
+  const max = Math.max(5, ...plan.map((f) => f.fwd + f.rev + f.nw + f.nr))
   const cards = Object.values(progress.cards).filter((c) => c.fsrs.state !== State.New)
   const started = new Set(cards.map((c) => c.entryId)).size
   const known = cards.filter((c) => c.dir === 'nl-en' && c.fsrs.state === State.Review).length
@@ -97,12 +119,17 @@ function renderHome(): void {
       ${today.learningLater.length && !total ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(today.learningLater[0])}.</p>` : ''}
     </section>
     <section class="panel">
-      <h2>Next 7 days</h2>
-      <div class="bars">${fc.map((f) => `
-        <div class="bar"><span class="n">${f.count || ''}</span><i style="height:${Math.round((f.count / max) * 100)}%"></i>
-        <span class="d">${f.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span></div>`).join('')}
+      <h2>This week</h2>
+      <div class="bars">${plan.map((f, i) => {
+        const h = (n: number) => `height:${Math.round((n / max) * 100)}%`
+        const all = f.fwd + f.rev + f.nw + f.nr
+        return `<button class="bar ${i === 0 ? 'sel' : ''}" data-act="fc" data-i="${i}"><span class="n">${all || ''}</span>
+          <span class="stack"><i class="s-new" style="${h(f.nw + f.nr)}"></i><i class="s-rev" style="${h(f.rev)}"></i><i class="s-fwd" style="${h(f.fwd)}"></i></span>
+          <span class="d">${i === 0 ? 'Today' : f.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span></button>`
+      }).join('')}
       </div>
-      <p class="hint">Reviews already planned. New words you learn today add to these.</p>
+      <p class="legend"><span><i class="s-fwd"></i>Review NL→EN</span><span><i class="s-rev"></i>Review EN→NL</span><span><i class="s-new"></i>New</span></p>
+      <p class="hint" data-fc-detail>${planText(plan[0], 0)}</p>
     </section>
     <section class="panel stats">
       <div><b>${started}</b><span>words started</span></div>
@@ -1259,6 +1286,13 @@ app.addEventListener('click', async (ev) => {
     case 'read-view': {
       readLines() ? localStorage.removeItem('dutch.readView') : localStorage.setItem('dutch.readView', 'lines')
       return rerenderReader()
+    }
+    case 'fc': {
+      const i = Number(el.dataset.i), t = now(), plan = weekPlan(computeToday(progress, entries, t), t)
+      document.querySelectorAll('.bar.sel').forEach((b) => b.classList.remove('sel'))
+      el.classList.add('sel')
+      document.querySelector('[data-fc-detail]')!.innerHTML = planText(plan[i], i)
+      return
     }
     case 'pl-play': return player.on ? plStop() : void plRun()
     case 'pl-prev': return plGo(player.i - 1)

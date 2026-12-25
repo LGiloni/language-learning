@@ -129,12 +129,13 @@ export function pickNext(p: Progress, today: Today, answered: number, now: Date)
 }
 
 /** Reviews due on each of the next n days (from tomorrow), for the forecast. */
-export function forecast(p: Progress, now: Date, n = 7): { key: string; date: Date; count: number }[] {
-  const out: { key: string; date: Date; count: number }[] = []
+/** Reviews already planned for the next n days: count, and split by side (fwd Dutch->English, rev English->Dutch). */
+export function forecast(p: Progress, now: Date, n = 7): { key: string; date: Date; count: number; fwd: number; rev: number }[] {
+  const out: { key: string; date: Date; count: number; fwd: number; rev: number }[] = []
   let start = endOfDay(now)
   for (let i = 0; i < n; i++) {
     const date = new Date(start.getTime() + 2 * 3600e3) // safely inside the day
-    out.push({ key: dayKey(date), date, count: 0 })
+    out.push({ key: dayKey(date), date, count: 0, fwd: 0, rev: 0 })
     start = endOfDay(date)
   }
   const idx = new Map(out.map((o, i) => [o.key, i]))
@@ -142,7 +143,7 @@ export function forecast(p: Progress, now: Date, n = 7): { key: string; date: Da
     if (c.fsrs.state === State.New || c.suspended) continue
     if (c.dir === 'en-nl' && !p.settings.reverse) continue
     const i = idx.get(dayKey(new Date(c.fsrs.dueAt)))
-    if (i !== undefined) out[i].count++
+    if (i !== undefined) { out[i].count++; c.dir === 'en-nl' ? out[i].rev++ : out[i].fwd++ }
   }
   return out
 }
