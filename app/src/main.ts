@@ -83,10 +83,15 @@ function weekPlan(today: ReturnType<typeof computeToday>, t: Date): DayPlan[] {
   }
   return out
 }
+/** Today's cards by kind, one short row each (kinds with none are left out). */
+function splitHtml(f: DayPlan): string {
+  const rows: [number, string, string][] = [[f.fwd, 's-fwd', 'review Dutch → English'], [f.rev, 's-rev', 'review English → Dutch'], [f.nw, 's-new', 'new words'], [f.nr, 's-new', 'new English → Dutch']]
+  return `<div class="split4" data-test="split">${rows.filter(([n]) => n).map(([n, c, l]) => `<span><i class="${c}"></i><b>${n}</b> ${l}</span>`).join('')}</div>`
+}
 function planText(f: DayPlan, i: number): string {
   const day = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : f.date.toLocaleDateString('en-GB', { weekday: 'long' })
-  const rv = f.fwd + f.rev, nu = f.nw + f.nr
-  return `<b>${day}: ${rv + nu} cards.</b> ${rv} review${rv === 1 ? '' : 's'} (${f.fwd} Dutch→English, ${f.rev} English→Dutch)${nu ? ` + ${i === 0 ? '' : 'about '}${nu} new (${f.nw} new words, ${f.nr} English→Dutch of words you know)` : ''}.${i > 0 ? ' Cards you learn before then come back after 1 to 3 days, so this grows.' : ''}`
+  const nu = f.nw + f.nr
+  return `<b>${day} ${f.fwd + f.rev + nu}</b> · ${f.fwd} NL→EN · ${f.rev} EN→NL${nu ? ` · ${i ? '~' : ''}${nu} new` : ''}`
 }
 function renderHome(): void {
   const t = now()
@@ -106,7 +111,7 @@ function renderHome(): void {
     <header class="top"><h1>Vandaag</h1><p class="sub">${dateStr} · Dutch</p></header>
     <section class="panel hero">
       <div class="big-count"><span class="num" data-test="total">${total}</span><span class="lbl">to study</span></div>
-      <p class="split"><span class="c-review">${dueCount} review${dueCount === 1 ? '' : 's'}</span> · <span class="c-new">${newCount} new</span></p>
+      ${splitHtml(plan[0])}
       <p class="split" data-test="done">Done today: ${d.newSeen} new · ${d.reverseSeen} reverse · ${d.reviews} review${d.reviews === 1 ? '' : 's'}</p>
       ${total > 0
         ? `<button class="btn primary" data-act="study">Study</button>`
@@ -123,13 +128,14 @@ function renderHome(): void {
       <div class="bars">${plan.map((f, i) => {
         const h = (n: number) => `height:${Math.round((n / max) * 100)}%`
         const all = f.fwd + f.rev + f.nw + f.nr
-        return `<button class="bar ${i === 0 ? 'sel' : ''}" data-act="fc" data-i="${i}"><span class="n">${all || ''}</span>
+        return `<button class="bar ${i === 1 ? 'sel' : ''}" data-act="fc" data-i="${i}"><span class="n">${all || ''}</span>
           <span class="stack"><i class="s-new" style="${h(f.nw + f.nr)}"></i><i class="s-rev" style="${h(f.rev)}"></i><i class="s-fwd" style="${h(f.fwd)}"></i></span>
           <span class="d">${i === 0 ? 'Today' : f.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span></button>`
       }).join('')}
       </div>
       <p class="legend"><span><i class="s-fwd"></i>Review NL→EN</span><span><i class="s-rev"></i>Review EN→NL</span><span><i class="s-new"></i>New</span></p>
-      <p class="hint" data-fc-detail>${planText(plan[0], 0)}</p>
+      <p class="hint" data-fc-detail>${planText(plan[1], 1)}</p>
+      <p class="hint">Tap a day. New cards come back after 1 to 3 days, so later days grow.</p>
     </section>
     <section class="panel stats">
       <div><b>${started}</b><span>words started</span></div>
