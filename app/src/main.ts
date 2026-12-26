@@ -103,8 +103,8 @@ function renderHome(): void {
   const plan = weekPlan(today, t)
   const max = Math.max(5, ...plan.map((f) => f.fwd + f.rev + f.nw + f.nr))
   const cards = Object.values(progress.cards).filter((c) => c.fsrs.state !== State.New)
-  const started = new Set(cards.map((c) => c.entryId)).size
-  const known = cards.filter((c) => c.dir === 'nl-en' && knownWell(c)).length
+  const stages = { learning: 0, getting: 0, known: 0 }
+  for (const c of cards) if (c.dir === 'nl-en' && !c.suspended) stages[stageOf(c)]++
   const tToday = practisedSecs(dayKey(t))
   let tWeek = 0
   for (let i = 0; i < 7; i++) tWeek += practisedSecs(dayKey(new Date(t.getTime() - i * 86400e3)))
@@ -140,9 +140,9 @@ function renderHome(): void {
     </section>
     <section class="panel">
       <div class="stats" data-test="stats">
-        <div><b>${started}</b><span>words started</span></div>
-        <div><b>${known}</b><span>known 3+ weeks</span></div>
-        <div><b>${entries.length}</b><span>in the pack</span></div>
+        <div><b>${stages.learning}</b><span>learning</span></div>
+        <div><b>${stages.getting}</b><span>getting there</span></div>
+        <div><b>${stages.known}</b><span>known</span></div>
       </div>
       <p class="time-line" data-test="time">Practised today <b>${fmtTime(tToday)}</b> · last 7 days <b>${fmtTime(tWeek)}</b></p>
     </section>
@@ -316,7 +316,9 @@ function renderDone(msg = 'All done for now!'): void {
 }
 
 // ---------- words ----------
-type WordFilter = 'all' | 'new' | 'learning' | 'known' | 'paused' | 'leech' | 'flagged'
+type WordFilter = 'all' | 'new' | 'learning' | 'getting' | 'known' | 'paused' | 'leech' | 'flagged'
+const LABEL: Record<string, string> = { getting: 'getting there' }
+const labelOf = (l: string) => LABEL[l] ?? l
 let wordFilter: WordFilter = 'all'
 let wordSearch = ''
 let wordLevel = 'all' // 'all' | 'A1' | 'A2' ...
@@ -324,8 +326,13 @@ let wordKind: 'all' | 'word' | 'phrase' = 'all'
 const isPhrase = (e: Entry) => e.pos.includes('phrase') || /\s/.test(e.word)
 const LEVELS = [...new Set(entries.map((e) => e.level))]
 
-/** Known well: a review card you remember for 3 weeks or more (like Anki's 'mature'). Before that it is learning. */
-const knownWell = (c: StoredCard) => c.fsrs.state === State.Review && !!c.fsrs.lastReviewAt && Date.parse(c.fsrs.dueAt) - Date.parse(c.fsrs.lastReviewAt) >= 21 * 86400e3
+/** How well a started word is remembered, by the wait before its next review (a forgotten word drops back to
+ * minutes, so it stays 'learning'): under a week learning, 1 to 3 weeks getting there, 3+ weeks known. */
+function stageOf(c: StoredCard): 'learning' | 'getting' | 'known' {
+  if (c.fsrs.state !== State.Review || !c.fsrs.lastReviewAt) return 'learning'
+  const days = (Date.parse(c.fsrs.dueAt) - Date.parse(c.fsrs.lastReviewAt)) / 86400e3
+  return days >= 21 ? 'known' : days >= 7 ? 'getting' : 'learning'
+}
 
 // ---------- time practised ----------
 // Study: the answer times in the log (each card at most a minute, also for days before this was added).
@@ -360,8 +367,7 @@ function wordStatus(e: Entry): { label: WordFilter; card?: StoredCard } {
   if (!c) return { label: 'new' }
   if (c.suspended) return { label: 'paused', card: c }
   if (c.fsrs.state === State.New) return { label: 'new', card: c }
-  if (knownWell(c)) return { label: 'known', card: c }
-  return { label: 'learning', card: c }
+  return { label: stageOf(c), card: c }
 }
 
 function wordRows(): string {
@@ -381,7 +387,7 @@ function wordRows(): string {
     const due = s.card && s.card.fsrs.state !== State.New && !s.card.suspended ? ` · next ${formatWhen(s.card)}` : ''
     return `<div class="wrow">
       <div class="wtext"><b>${dutchHtml(e)} <span class="lvl">${esc(e.level)}</span></b><span>${esc(e.en)}</span>${progress.flags?.[e.id] ? `<span class="flagtxt">⚑ ${esc(progress.flags[e.id])} <button class="linkbtn" data-unflag="${e.id}">remove</button></span>` : ''}</div>
-      <span class="pill p-${s.label}">${s.label}${s.card?.leech ? ' · leech' : ''}${due}</span>
+      <span class="pill p-${s.label}">${labelOf(s.label)}${s.card?.leech ? ' · leech' : ''}${due}</span>
       <button class="btn small" data-pause="${e.id}">${s.label === 'paused' ? 'Resume' : 'Pause'}</button>
     </div>`
   }).join('')
@@ -398,7 +404,7 @@ function renderWords(): void {
     <input class="search" type="search" placeholder="Search Dutch or English" value="${esc(wordSearch)}" data-search>
     <div class="chips">${lv('all', 'All levels')}${LEVELS.map((l) => lv(l, `${l} (${n((e) => e.level === l)})`)).join('')}</div>
     <div class="chips">${kd('all', 'Both')}${kd('word', `Words (${n((e) => !isPhrase(e) && (wordLevel === 'all' || e.level === wordLevel))})`)}${kd('phrase', `Phrases (${n((e) => isPhrase(e) && (wordLevel === 'all' || e.level === wordLevel))})`)}</div>
-    <div class="chips">${f('all', 'All')}${f('new', 'New')}${f('learning', 'Learning')}${f('known', 'Known')}${f('paused', 'Paused')}${f('leech', 'Leeches')}${f('flagged', `Reported (${Object.keys(progress.flags ?? {}).length})`)}</div>
+    <div class="chips">${f('all', 'All')}${f('new', 'New')}${f('learning', 'Learning')}${f('getting', 'Getting there')}${f('known', 'Known')}${f('paused', 'Paused')}${f('leech', 'Leeches')}${f('flagged', `Reported (${Object.keys(progress.flags ?? {}).length})`)}</div>
     ${wordFilter === 'flagged' && Object.keys(progress.flags ?? {}).length ? '<button class="btn" data-act="copyflags">Copy the list, to send to Claude</button>' : ''}
     <p class="hint">Pause a word you already know or don't want to study. It stops coming back until you resume it.</p>
     <section class="panel wlist" data-wlist>${wordRows()}</section>
@@ -886,7 +892,7 @@ function showWord(ref: string, form: string, si?: number): void {
   let status = ''
   if (w.entry) {
     const st = wordStatus(w.entry)
-    if (st.label !== 'new') status = `<p class="hint">In your pack: <span class="p-${st.label}">${st.label}</span></p>`
+    if (st.label !== 'new') status = `<p class="hint">In your pack: <span class="p-${st.label}">${labelOf(st.label)}</span></p>`
     else if (progress.queued?.includes(w.entry.id)) status = '<p class="hint">Comes next when you study.</p>'
     else status = `<button class="btn primary" data-act="queue" data-id="${w.entry.id}">Study this word next</button>`
   } else if (w.batch === 2) status = '<p class="hint">Coming in the next word batch.</p>'
