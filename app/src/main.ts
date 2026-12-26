@@ -1122,9 +1122,11 @@ function renderSettings(): void {
       <p class="hint" data-test="voice">${recordedCount() ? `Voice: recorded Dutch voice for all ${recordedCount()} words and sentences, also offline. Books: the same voice, made as you listen when signed in (kept for offline), otherwise the phone's voice.` : `Voice: ${v ? esc(v) : 'no Dutch voice found on this device. Install one in your phone settings (Text-to-speech, Dutch).'}`}</p>
       <button class="btn" data-say="Hoe gaat het met je?">Test the voice</button>`)}
     ${recordedCount() && canKeepOffline() ? section('Downloads for offline', `
-      <p class="hint">Voices you have played are kept already. Download a pack to hear its words and sentences without internet, only the ones you need. Best on Wi-Fi.</p>
-      ${[...voicePacks(), packAll()].map((k) => `<div class="item dl-pack" data-pack="${k.id}"><b>${esc(k.name)}</b><small>${esc(k.about)}</small><small data-dl-text>Checking…</small><progress data-dl-bar max="1" value="0"></progress>
-        <div class="row"><button class="btn ${k.id === 'all' ? 'primary' : ''}" data-act="dl-voices" data-pack="${k.id}">Download</button><button class="btn" data-act="dl-remove" data-pack="${k.id}" disabled>Remove</button></div></div>`).join('')}`) : ''}
+      <p class="hint">Voices to play without internet. Played ones are kept anyway.</p>
+      <div class="dl-list">${[...voicePacks(), packAll()].map((k) => `<div class="dl-pack ${k.id === 'all' ? 'dl-all' : ''}" data-pack="${k.id}">
+        <span class="dl-name"><b>${esc(k.name)}</b><small data-dl-text>${mbOf(k.urls.length)} MB</small></span>
+        <button class="btn small" data-act="dl-voices" data-pack="${k.id}">Get</button>
+        <progress data-dl-bar max="1" value="0"></progress></div>`).join('')}</div>`) : ''}
     ${cloud.configured() ? section('Account and sync', accountHtml(), cloud.signedIn() && cloud.isApproved() === false) : ''}
     ${section('Backup', `
       <p class="hint">${cloud.signedIn() && cloud.isApproved() ? 'Your progress is synced to your account. A backup file is still a good extra copy.' : 'Your progress is saved on this device only. Download a backup now and then, and to move to a new phone.'}</p>
@@ -1139,34 +1141,35 @@ function renderSettings(): void {
 // ---------- downloads for offline ----------
 // Voices come in packs: the words of each level (with their example sentences), and the reading texts
 // and sound lessons. 'all' is every voice.
-type VoicePack = { id: string; name: string; about: string; urls: string[] }
+type VoicePack = { id: string; name: string; urls: string[] }
 let packList: VoicePack[] | null = null
 function voicePacks(): VoicePack[] {
   if (packList) return packList
   packList = LEVELS.map((L) => {
     const es = entries.filter((e) => e.level === L)
-    return { id: L, name: `${L} words`, about: `${es.length} words and their example sentences`, urls: voiceUrls(es.flatMap((e) => [dutch(e), e.exNl].filter(Boolean))) }
+    return { id: L, name: `${L} words`, urls: voiceUrls(es.flatMap((e) => [dutch(e), e.exNl].filter(Boolean))) }
   })
   const inPacks = new Set(packList.flatMap((k) => k.urls))
-  packList.push({ id: 'read', name: 'Reading texts and sounds', about: 'the short texts, the story and the sound lessons', urls: allVoiceUrls().filter((u) => !inPacks.has(u)) })
+  packList.push({ id: 'read', name: 'Texts and sounds', urls: allVoiceUrls().filter((u) => !inPacks.has(u)) })
   return packList
 }
-const packAll = (): VoicePack => ({ id: 'all', name: 'Everything', about: 'all the packs above', urls: allVoiceUrls() })
+const packAll = (): VoicePack => ({ id: 'all', name: 'Everything', urls: allVoiceUrls() })
 const packOf = (id: string) => [...voicePacks(), packAll()].find((k) => k.id === id)!
 let dl: { stop: boolean; pack: string } | null = null // a download running
 const MB_PER_VOICE = 0.0134 // average file size
 const mbOf = (n: number) => Math.max(1, Math.round(n * MB_PER_VOICE))
 function dlShow(id: string, have: number, total: number): void {
-  const row = document.querySelector(`.dl-pack[data-pack="${id}"]`)
+  const row = document.querySelector<HTMLElement>(`.dl-pack[data-pack="${id}"]`)
   if (!row) return
   const t = row.querySelector('[data-dl-text]'), bar = row.querySelector<HTMLProgressElement>('[data-dl-bar]')
-  const mine = dl?.pack === id
+  const mine = dl?.pack === id, full = have >= total
   if (bar) { bar.max = total || 1; bar.value = have }
-  if (t) t.textContent = have >= total ? `All ${total} saved on this device (about ${mbOf(total)} MB).`
-    : `${have} of ${total} saved${mine ? '… downloading' : ''}. ${mine ? '' : `The rest is about ${mbOf(total - have)} MB.`}`
+  row.classList.toggle('part', have > 0 && !full || mine)
+  if (t) t.innerHTML = mine ? `${Math.round((100 * have) / Math.max(1, total))}%…`
+    : full ? `✓ ${mbOf(total)} MB <button class="linkbtn" data-act="dl-remove" data-pack="${id}">remove</button>`
+    : have ? `${mbOf(total - have)} of ${mbOf(total)} MB to get <button class="linkbtn" data-act="dl-remove" data-pack="${id}">remove</button>` : `${mbOf(total)} MB`
   const b = row.querySelector<HTMLButtonElement>('[data-act=dl-voices]')
-  if (b) { b.textContent = mine ? 'Stop' : have >= total ? 'Saved' : have ? 'Download the rest' : 'Download'; b.disabled = (!!dl && !mine) || (!dl && have >= total) }
-  row.querySelector<HTMLButtonElement>('[data-act=dl-remove]')?.toggleAttribute('disabled', !!dl || !have)
+  if (b) { b.textContent = mine ? 'Stop' : full ? 'Saved' : 'Get'; b.disabled = (!!dl && !mine) || (!dl && full) }
 }
 async function dlRefresh(): Promise<void> {
   const saved = await savedVoiceUrls()
