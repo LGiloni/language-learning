@@ -57,12 +57,23 @@ check(await total() === 0, 'home: nothing left today')
 await page.click('[data-act=more]')
 check(await total() === 10, '+10 new words adds 10 for today')
 
-// tomorrow: 10 reverse cards + 10 new words
+// tomorrow: the 10 Dutch to English reviews come first, their English to Dutch cards wait a day; 10 new words
 await setOffset(1 * DAY)
-const split = await page.textContent('[data-test=split]')
+let split = await page.textContent('[data-test=split]')
 const num = (label) => Number(split.match(new RegExp(`(\\d+) ${label}(?! EN)`))?.[1] ?? 0)
-const newTomorrow = num('new') + num('new EN→NL')
-check(newTomorrow === 20 && num('new') === 10, `tomorrow: 10 new words + 10 English to Dutch cards as new (got ${newTomorrow}; total with reviews ${await total()})`)
+check(num('NL→EN') === 10 && num('new') === 10 && num('new EN→NL') === 0, `tomorrow: 10 Dutch to English reviews + 10 new words, English to Dutch waits (${split.trim()})`)
+await page.click('[data-act=study]')
+let n1 = 0
+while (await page.isVisible('.flash') && n1 < 80) {
+  if (!(await page.isVisible('.grade.g3'))) await page.click('[data-act=reveal]')
+  check(!(await page.isVisible('.word.en')) || n1 < 0, 'no English to Dutch card on the day its Dutch card is due')
+  await page.click('.grade.g3'); n1++
+}
+await page.click('[data-act=home]')
+// the day after: the first 10 words' English to Dutch cards come, between new words
+await setOffset(2 * DAY)
+split = await page.textContent('[data-test=split]')
+check(num('new EN→NL') >= 10 && num('new') === 10, `day 3: English to Dutch cards as new (${split.trim()})`)
 await page.click('[data-act=study]')
 let sawReverse = false
 for (let i = 0; i < 4; i++) {

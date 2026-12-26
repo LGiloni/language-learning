@@ -69,6 +69,13 @@ export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mod
       else if (due(c) < eod) learningLater.push(c)
     } else if (due(c) < eod && !buried(c)) reviewDue.push(c)
   }
+  // Dutch to English first: when both sides of a word are due today, the English to Dutch card waits
+  // until a later day (it would be buried once the Dutch one is answered anyway), so the sides alternate
+  if (st.burySiblings) {
+    const dutchToday = new Set([...learningNow, ...learningLater, ...reviewDue].filter((c) => c.dir === 'nl-en').map((c) => c.entryId))
+    const waits = (c: StoredCard) => c.dir === 'en-nl' && dutchToday.has(c.entryId)
+    for (const list of [reviewDue, reversePool]) for (let i = list.length - 1; i >= 0; i--) if (waits(list[i])) list.splice(i, 1)
+  }
   learningNow.sort((a, b) => due(a) - due(b))
   learningLater.sort((a, b) => due(a) - due(b))
   if (st.reviewSort === 'risk') {
