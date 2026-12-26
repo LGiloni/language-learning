@@ -22,7 +22,7 @@ export function mergeProgress(local: Progress, remote: Progress | null): Progres
   const days: Record<string, DayStats> = { ...remote.days }
   for (const [k, d] of Object.entries(local.days)) {
     const o = days[k]
-    days[k] = o ? { newSeen: Math.max(d.newSeen, o.newSeen), reverseSeen: Math.max(d.reverseSeen, o.reverseSeen), reviews: Math.max(d.reviews, o.reviews), extraNew: Math.max(d.extraNew, o.extraNew) } : d
+    days[k] = o ? { newSeen: Math.max(d.newSeen, o.newSeen), reverseSeen: Math.max(d.reverseSeen, o.reverseSeen), reviews: Math.max(d.reviews, o.reviews), extraNew: Math.max(d.extraNew, o.extraNew), secs: Math.max(d.secs ?? 0, o.secs ?? 0) } : d
   }
 
   const sk = (e: [string, boolean, number?], i: number) => (e[2] ? `${e[2]}|${e[0]}` : `old${i}|${e[0]}`)

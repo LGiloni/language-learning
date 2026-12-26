@@ -104,7 +104,10 @@ function renderHome(): void {
   const max = Math.max(5, ...plan.map((f) => f.fwd + f.rev + f.nw + f.nr))
   const cards = Object.values(progress.cards).filter((c) => c.fsrs.state !== State.New)
   const started = new Set(cards.map((c) => c.entryId)).size
-  const known = cards.filter((c) => c.dir === 'nl-en' && c.fsrs.state === State.Review).length
+  const known = cards.filter((c) => c.dir === 'nl-en' && knownWell(c)).length
+  const tToday = practisedSecs(dayKey(t))
+  let tWeek = 0
+  for (let i = 0; i < 7; i++) tWeek += practisedSecs(dayKey(new Date(t.getTime() - i * 86400e3)))
   const d = day(progress, dayKey(t))
   const nlDay = t.toLocaleDateString('nl-NL', { weekday: 'long' }), nlDate = t.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })
   const enDay = t.toLocaleDateString('en-GB', { weekday: 'long' })
@@ -135,10 +138,13 @@ function renderHome(): void {
       </div>
       <p class="hint" data-fc-detail>${planText(plan[1], 1)}</p>
     </section>
-    <section class="panel stats">
-      <div><b>${started}</b><span>words started</span></div>
-      <div><b>${known}</b><span>words learned</span></div>
-      <div><b>${entries.length}</b><span>words in the pack</span></div>
+    <section class="panel">
+      <div class="stats" data-test="stats">
+        <div><b>${started}</b><span>words started</span></div>
+        <div><b>${known}</b><span>known 3+ weeks</span></div>
+        <div><b>${entries.length}</b><span>in the pack</span></div>
+      </div>
+      <p class="time-line" data-test="time">Practised today <b>${fmtTime(tToday)}</b> · last 7 days <b>${fmtTime(tWeek)}</b></p>
     </section>
   </main>${nav('home')}`
 }
@@ -318,12 +324,43 @@ let wordKind: 'all' | 'word' | 'phrase' = 'all'
 const isPhrase = (e: Entry) => e.pos.includes('phrase') || /\s/.test(e.word)
 const LEVELS = [...new Set(entries.map((e) => e.level))]
 
+/** Known well: a review card you remember for 3 weeks or more (like Anki's 'mature'). Before that it is learning. */
+const knownWell = (c: StoredCard) => c.fsrs.state === State.Review && !!c.fsrs.lastReviewAt && Date.parse(c.fsrs.dueAt) - Date.parse(c.fsrs.lastReviewAt) >= 21 * 86400e3
+
+// ---------- time practised ----------
+// Study: the answer times in the log (each card at most a minute, also for days before this was added).
+// Read and Speak: the seconds the app was in use there (a tap, key or scroll in the last minute, or the
+// voice or mic running), kept in days[].secs.
+let lastActive = Date.now(), activeSecs = 0
+for (const ev of ['pointerdown', 'keydown', 'scroll', 'touchstart']) addEventListener(ev, () => { lastActive = Date.now() }, { passive: true, capture: true })
+setInterval(() => {
+  if (document.hidden || session) return
+  if (!/^#\/(read|book|speak)/.test(location.hash)) return
+  if (Date.now() - lastActive > 60_000 && !player.on && !ra.on) return
+  activeSecs += 15
+  if (activeSecs >= 60) keepActive()
+}, 15_000)
+function keepActive(): void {
+  if (!activeSecs) return
+  const d = day(progress, dayKey(now()))
+  d.secs = (d.secs ?? 0) + activeSecs
+  activeSecs = 0
+  save(progress, true)
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) keepActive() })
+function practisedSecs(key: string): number {
+  let ms = 0
+  for (const l of progress.log) if (dayKey(new Date(l.t)) === key) ms += Math.min(Math.max(0, l.ms), 60_000)
+  return Math.round(ms / 1000) + (progress.days[key]?.secs ?? 0) + (key === dayKey(now()) ? activeSecs : 0)
+}
+const fmtTime = (s: number) => { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` }
+
 function wordStatus(e: Entry): { label: WordFilter; card?: StoredCard } {
   const c = progress.cards[`${e.id}|nl-en`]
   if (!c) return { label: 'new' }
   if (c.suspended) return { label: 'paused', card: c }
   if (c.fsrs.state === State.New) return { label: 'new', card: c }
-  if (c.fsrs.state === State.Review) return { label: 'known', card: c }
+  if (knownWell(c)) return { label: 'known', card: c }
   return { label: 'learning', card: c }
 }
 

@@ -76,6 +76,8 @@ export interface DayStats {
   reverseSeen: number
   reviews: number
   extraNew: number
+  /** seconds on Read and Speak (study time comes from the answer times in the log) */
+  secs?: number
 }
 
 export interface LogItem {
