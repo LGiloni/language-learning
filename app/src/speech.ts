@@ -69,21 +69,23 @@ export async function initSpeech(): Promise<void> {
 // ---------- voices for offline: downloaded only when asked (Settings > Downloads for offline) ----------
 // A voice that was played once is kept anyway (service worker cache 'audio').
 const AUDIO_CACHE = 'audio'
-const clipUrls = () => [...new Set(Object.values(clips))].map((f) => new URL(`audio/${f}`, location.href).href)
+const toUrl = (f: string) => new URL(`audio/${f}`, location.href).href
+const clipUrls = () => [...new Set(Object.values(clips))].map(toUrl)
 export const canKeepOffline = () => typeof caches !== 'undefined'
-
-export async function voicesSaved(): Promise<{ have: number; total: number }> {
-  const total = clipUrls().length
-  if (!canKeepOffline() || !total) return { have: 0, total }
-  const have = new Set((await (await caches.open(AUDIO_CACHE)).keys()).map((r) => r.url))
-  return { have: clipUrls().filter((u) => have.has(u)).length, total }
+/** Every voice file, and the voice files of some texts (texts with no recording are left out): for download packs. */
+export const allVoiceUrls = clipUrls
+export const voiceUrls = (texts: string[]) => [...new Set(texts.map((t) => clips[clean(t)]).filter(Boolean))].map(toUrl)
+/** The voice files saved on this device. */
+export async function savedVoiceUrls(): Promise<Set<string>> {
+  if (!canKeepOffline()) return new Set()
+  return new Set((await (await caches.open(AUDIO_CACHE)).keys()).map((r) => r.url))
 }
 
 /** Fetch the voices not saved yet, 4 at a time. Returns true when all are saved. */
-export async function downloadVoices(step: (have: number, total: number) => void, stopped: () => boolean): Promise<boolean> {
+export async function downloadVoices(step: (have: number, total: number) => void, stopped: () => boolean, all = clipUrls()): Promise<boolean> {
   const cache = await caches.open(AUDIO_CACHE)
   const have = new Set((await cache.keys()).map((r) => r.url))
-  const all = clipUrls(), todo = all.filter((u) => !have.has(u))
+  const todo = all.filter((u) => !have.has(u))
   let done = all.length - todo.length
   const failed: string[] = []
   step(done, all.length)
@@ -99,8 +101,12 @@ export async function downloadVoices(step: (have: number, total: number) => void
   return failed.length === 0
 }
 
-export async function removeVoices(): Promise<void> {
-  if (canKeepOffline()) { await caches.delete(AUDIO_CACHE); await caches.delete('tts') }
+/** Remove saved voices: these files, or with none given all of them (book voices too). */
+export async function removeVoices(urls?: string[]): Promise<void> {
+  if (!canKeepOffline()) return
+  if (!urls) { await caches.delete(AUDIO_CACHE); await caches.delete('tts'); return }
+  const cache = await caches.open(AUDIO_CACHE)
+  await Promise.all(urls.map((u) => cache.delete(u)))
 }
 
 export const recordedCount = () => Object.keys(clips).length
