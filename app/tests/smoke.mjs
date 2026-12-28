@@ -40,12 +40,16 @@ check((await page.textContent('.word')).trim() === 'ik', `undo brings back "ik" 
 
 // study everything with Good: 10 new words, each twice (learning step), then done
 let answers = 0
+const easyNew = [], easyAgain = []
 while (await page.isVisible('.flash') && answers < 60) {
   if (!(await page.isVisible('.grade.g3'))) await page.click('[data-act=reveal]')
   if (answers === 7) await page.screenshot({ path: `${out}/4-noun.png` })
+  const isNew = await page.isVisible('.tag.new'), easyOff = await page.isDisabled('.grade.g4')
+  if (isNew) easyNew.push(!easyOff); else easyAgain.push(easyOff)
   await page.click('.grade.g3'); answers++
 }
 check(answers === 20, `10 new words answered twice each (got ${answers} answers)`)
+check(easyNew.length === 10 && easyNew.every(Boolean) && easyAgain.length === 10 && easyAgain.every(Boolean), `Easy open on a first view, greyed when the word comes back the same day (${easyNew.filter(Boolean).length}/${easyNew.length}, ${easyAgain.filter(Boolean).length}/${easyAgain.length})`)
 check(await page.isVisible('.done'), 'done screen after the session')
 await page.screenshot({ path: `${out}/5-done.png` })
 let p = await prog()

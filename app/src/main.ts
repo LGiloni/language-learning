@@ -200,6 +200,7 @@ function renderCard(): void {
   const fsrs = card ? card.fsrs : newCard(t)
   const dues = previewDue(fsrs, t)
   const labels = ['Again', 'Hard', 'Good', 'Easy']
+  const noEasy = easyLocked(card)
   const pos = e.pos.split('/').map((x) => POS[x] ?? x).join(' · ')
   const front = dir === 'nl-en'
     ? `<div class="word">${dutchHtml(e)}</div><div class="btns">${speakBtn(dutch(e))}${cardMic(dutch(e))}</div>`
@@ -229,7 +230,7 @@ function renderCard(): void {
     </section>
     <footer class="grades">
       ${s.revealed
-        ? labels.map((l, i) => `<button class="grade g${i + 1}" data-grade="${i + 1}"><b>${l}</b><span>${formatInterval(dues[i] - t.getTime())}</span></button>`).join('')
+        ? labels.map((l, i) => `<button class="grade g${i + 1}" data-grade="${i + 1}" ${i === 3 && noEasy ? 'disabled title="Seen today already: Good is enough"' : ''}><b>${l}</b><span>${formatInterval(dues[i] - t.getTime())}</span></button>`).join('')
         : `<button class="btn primary wide" data-act="reveal">Show answer</button>`}
     </footer>
   </main>`
@@ -361,6 +362,16 @@ function practisedSecs(key: string): number {
   return Math.round(ms / 1000) + (progress.days[key]?.secs ?? 0) + (key === dayKey(now()) ? activeSecs : 0)
 }
 const fmtTime = (s: number) => { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` }
+
+/** No Easy for a card seen earlier today, or still in its short steps after a miss: knowing it again
+ * minutes later is expected, Good is the right answer. */
+function easyLocked(card?: StoredCard | null): boolean {
+  if (!card) return false
+  if (card.fsrs.state === State.Learning || card.fsrs.state === State.Relearning) return true
+  const today = dayKey(now())
+  for (let i = progress.log.length - 1; i >= 0 && dayKey(new Date(progress.log[i].t)) === today; i--) if (progress.log[i].key === card.key) return true
+  return false
+}
 
 function wordStatus(e: Entry): { label: WordFilter; card?: StoredCard } {
   const c = progress.cards[`${e.id}|nl-en`]
@@ -1635,7 +1646,7 @@ app.addEventListener('input', (ev) => {
 document.addEventListener('keydown', (ev) => {
   if (!session?.current || practiceOpen()) return
   if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); reveal() }
-  else if (['1', '2', '3', '4'].includes(ev.key)) answer(Number(ev.key))
+  else if (['1', '2', '3', '4'].includes(ev.key) && !(ev.key === '4' && easyLocked(currentInfo().card))) answer(Number(ev.key))
   else if (ev.key === 'z' && (ev.ctrlKey || ev.metaKey)) undo()
 })
 

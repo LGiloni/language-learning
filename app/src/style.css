@@ -295,3 +295,4 @@ progress[data-dl-bar] { width: 100%; height: 10px; margin: 8px 0; accent-color: 
 .split4 span { white-space: nowrap; }
 .split4 i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
 .done-today { float: right; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.grade:disabled { opacity: 0.35; cursor: default; }
