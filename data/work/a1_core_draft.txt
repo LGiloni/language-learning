@@ -20,7 +20,7 @@ sorry | | | | phrase | sorry | polite | |
 pardon | | | | phrase | excuse me; pardon? | polite | | 
 het spijt me | | | | phrase | I'm sorry | polite | | 
 hoe gaat het? | | | | phrase | how are you? | talk | | 
-goed, en met jou? | | | | phrase | fine, and you? | talk | | 
+goed, en met jou? | | | | phrase | fine, and you? (literally: good, and with you?) | talk | | 
 prima | | | | phrase | fine; great | talk | | 
 oké | | | | phrase | okay | talk | | 
 ja | | | | interj | yes | talk | | 
@@ -29,7 +29,7 @@ natuurlijk | | | | adv | of course | talk | |
 ik heet ... | | | | phrase | my name is ... | talk | | 
 hoe heet je? | | | | phrase | what's your name? | talk | | 
 waar kom je vandaan? | | | | phrase | where are you from? | talk | | 
-ik kom uit ... | | | | phrase | I'm from ... | talk | | 
+ik kom uit ... | | | | phrase | I come from ...; I'm from ... | talk | | 
 leuk je te ontmoeten | | | | phrase | nice to meet you | talk | | 
 ik spreek een beetje Nederlands | | | | phrase | I speak a little Dutch | talk | | 
 spreekt u Engels? | | | | phrase | do you speak English? | talk | | 
@@ -82,8 +82,8 @@ niets | | | | pron | nothing | pronouns | | spoken also: niks
 alles | | | | pron | everything | pronouns | | 
 iedereen | | | | pron | everyone | pronouns | | 
 niemand | | | | pron | nobody | pronouns | | 
-de | article | | | art | the | grammar | | for de-words and all plurals
-het | | | | art/pron | the (for het-words); it | grammar | | het huis = the house; het is koud = it's cold
+de | article | | | art | the | grammar | | for most nouns and all plurals: de tafel, de huizen | as in de tafel
+het | | | | art/pron | the; it | grammar | | Dutch has two words for 'the': de and het. Each noun takes one, so learn it with the noun: de tafel, het huis. Het also means 'it': het is koud = it's cold | as in het huis
 een | article | | | art | a; an | grammar | | één (with accents) = one
 wie | | | | q | who | questions | | | question: who?
 wat | | | | q | what | questions | | 
