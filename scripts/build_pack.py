@@ -107,7 +107,7 @@ for r in sorted(rows, key=lambda r: (r['batch'], r['freq_rank'])):
     outrows.append({**r, 'example_nl': s[2] if s else '', 'example_en': s[3] if s else '',
                     'example_source': ('own' if s[1] == 'own' else f'tatoeba:{s[1]}') if s else '', 'nt2lex_level': lvl, 'dehet_check': check})
 out.parent.mkdir(exist_ok=True)
-fields = ['order', 'dutch', 'hint', 'article', 'plural', 'pos', 'english', 'theme', 'note',
+fields = ['order', 'batch', 'dutch', 'hint', 'article', 'plural', 'pos', 'english', 'theme', 'note',
           'example_nl', 'example_en', 'example_source', 'freq_rank', 'nt2lex_level', 'dehet_check', 'forms', 'cue', 'your_comment']
 with open(out, 'w', encoding='utf-8-sig', newline='') as f:
     w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore'); w.writeheader()

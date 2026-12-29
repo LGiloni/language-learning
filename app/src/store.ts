@@ -43,6 +43,15 @@ const MERGED: Record<string, string> = {
   'dag-greeting': 'dag', 'dag-day': 'dag',
 }
 
+/** Entries taken out of the pack (2026-12-29: phrases that only repeat two pack words). Their cards go, on every
+ * device: migrate also runs on the synced copy, so another device can't bring them back. */
+const REMOVED = new Set(['de-rekening-alstublieft', 'geen-probleem', 'geen-idee', 'goed-idee', 'op-tijd'])
+function dropRemoved(p: Progress): void {
+  for (const [k, c] of Object.entries(p.cards)) if (REMOVED.has(c.entryId)) delete p.cards[k]
+  for (const id of Object.keys(p.flags ?? {})) if (REMOVED.has(id)) delete p.flags![id]
+  if (p.queued) p.queued = p.queued.filter((id) => !REMOVED.has(id))
+}
+
 function mergeIds(p: Progress): void {
   const reps = (c: StoredCard) => Number(c.fsrs.reps ?? 0)
   for (const [k, c] of Object.entries(p.cards)) {
@@ -67,6 +76,7 @@ export function migrate(p: Progress): Progress {
   p.settings = { ...defaultSettings, ...p.settings }
   p.flags ??= {}
   mergeIds(p)
+  dropRemoved(p)
   if ((p.settingsVersion ?? 1) < 2) p.settings.desiredRetention = 0.95
   if ((p.settingsVersion ?? 1) < 3) p.settings.practiceMic = false // the Speak tab came; study cards without a mic by default
   p.settingsVersion = SETTINGS_VERSION

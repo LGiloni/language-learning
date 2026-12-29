@@ -131,7 +131,6 @@ samen | We eten samen. | We're eating together.
 vandaag | Vandaag is het mooi weer. | The weather is nice today.
 thuis | Ben je thuis? | Are you home?
 tot morgen | Doei, tot morgen! | Bye, see you tomorrow!
-geen probleem | Geen probleem, ik help je graag. | No problem, I'm happy to help.
 bijna | Ik ben bijna klaar. | I'm almost done.
 vroeg | Het is nog vroeg. | It's still early.
 stoppen | De bus stopt hier. | The bus stops here.
@@ -792,9 +791,7 @@ wat leuk! | Je komt ook? Wat leuk! | You're coming too? How nice!
 het gaat goed | Het gaat goed met me. | I'm doing fine.
 hoe was het? | Hoe was het op school? | How was school?
 ik heb het druk | Ik heb het druk deze week. | I'm busy this week.
-goed idee! | Zullen we gaan fietsen? Goed idee! | Shall we go cycling? Good idea!
 in orde | Is alles in orde? | Is everything all right?
-op tijd | De trein is op tijd. | The train is on time.
 heen en weer | De hond rent heen en weer. | The dog runs back and forth.
 
 # --- batch 4 (added 2026-12-25) ---

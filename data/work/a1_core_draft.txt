@@ -37,16 +37,13 @@ ik begrijp het niet | | | | phrase | I don't understand | talk | |
 kunt u dat herhalen? | | | | phrase | can you repeat that? | talk | | 
 wat betekent ...? | | | | phrase | what does ... mean? | talk | | 
 ik weet het niet | | | | phrase | I don't know | talk | | 
-geen idee | | | | phrase | no idea | talk | | 
 dat klopt | | | | phrase | that's right | talk | | 
-geen probleem | | | | phrase | no problem | talk | | 
 maakt niet uit | | | | phrase | it doesn't matter | talk | | 
 jammer | | | | phrase | what a pity; too bad | talk | | 
 een momentje | | | | phrase | just a moment | talk | | 
 ik wil graag ... | | | | phrase | I would like ... | shopping | | polite way to order or ask
 mag ik ...? | | | | phrase | may I have ...?; can I ...? | shopping | | 
 hoeveel kost het? | | | | phrase | how much is it? | shopping | | 
-de rekening, alstublieft | | | | phrase | the bill, please | shopping | | 
 waar is ...? | | | | phrase | where is ...? | talk | | 
 eet smakelijk | | | | phrase | enjoy your meal | food | | said before eating
 proost | | | | phrase | cheers | food | | 
@@ -1106,9 +1103,7 @@ wat leuk! | | | | phrase | how nice! | talk | |
 het gaat goed | | | | phrase | it's going well; I'm fine | talk | |
 hoe was het? | | | | phrase | how was it? | talk | |
 ik heb het druk | | | | phrase | I'm busy | talk | |
-goed idee! | | | | phrase | good idea! | talk | |
 in orde | | | | phrase | all right; in order | talk | | is alles in orde? = is everything all right?
-op tijd | | | | phrase | on time | time | |
 heen en weer | | | | phrase | back and forth | grammar | |
 
 # --- batch 4 (added 2026-12-25) ---
