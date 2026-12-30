@@ -66,14 +66,14 @@ check(await page.locator('.wrow').count() === 1, 'search "koffie" finds de koffi
 await page.fill('[data-search]', '')
 await page.dispatchEvent('[data-search]', 'input')
 await page.click('[data-wlevel=A1]')
-check(await page.locator('.wrow').count() === 395 && await page.locator('.wrow .lvl:text-is("A2")').count() === 0, 'level A1: the 395 A1 words')
+check(await page.locator('.wrow').count() === 635 && await page.locator('.wrow .lvl:text-is("A2")').count() === 0, 'level A1: the 635 A1 words')
 await page.click('[data-wkind=phrase]')
 const ph = await page.locator('.wrow').count()
 check(ph > 30 && ph < 100 && (await page.locator('.wrow').first().textContent()).includes(' '), `A1 phrases only (${ph})`)
 await page.click('[data-wlevel=A2]')
 check(await page.locator('.wrow .lvl:text-is("A1")').count() === 0 && await page.locator('.wrow').count() < ph, 'A2 phrases')
 await page.click('[data-wlevel=all]'); await page.click('[data-wkind=all]')
-check(await page.locator('.wrow').count() === 1951, 'all 1951 again')
+check(await page.locator('.wrow').count() === 2555, 'all 2555 again')
 
 // a card of a phrase taken out of the pack is dropped from the saved progress
 p = await prog()

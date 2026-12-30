@@ -84,7 +84,7 @@ const row = (id) => `.dl-pack[data-pack="${id}"]`
 const rowText = (id) => page.textContent(`${row(id)} [data-dl-text]`)
 await page.waitForFunction(() => /^\d+ MB$/.test(document.querySelector('.dl-pack[data-pack="A1"] [data-dl-text]')?.textContent ?? ''))
 const packs = await page.$$eval('.dl-pack', (rs) => rs.map((r) => r.dataset.pack))
-check(packs.join(',') === 'A1,A2,B1,read,all', `download packs: ${packs.join(', ')}`)
+check(packs.join(',') === 'A1,A2,B1,B2,read,all', `download packs: ${packs.join(', ')}`)
 // one pack: A1 only
 await page.click(`${row('A1')} [data-act=dl-voices]`)
 await page.waitForFunction(() => document.querySelector('.dl-pack[data-pack="A1"] [data-act=dl-voices]')?.textContent === 'Stop')

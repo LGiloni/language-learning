@@ -21,7 +21,7 @@ def norm(s):
 rows, batch = [], 1
 for line in open(src, encoding='utf-8'):
     m = re.match(r'# --- batch (\d+)', line)
-    if m: batch = int(m.group(1))       # later batches come after the earlier ones in the study order
+    if m: batch = int(m.group(1))       # batch 1 comes first in the study order, the rest goes by usage
     if not line.strip() or line.startswith('#'): continue
     f = [x.strip() for x in line.rstrip('\n').split('|')]
     rows.append({**dict(zip(COLS, f + [''] * (len(COLS) - len(f)))), 'batch': batch})
@@ -87,6 +87,35 @@ def freq(r):
     m = max(R(t) for t in toks) if toks else 60000
     return m // 4 if r['pos'] == 'phrase' else m  # phrases are worth more than their rarest word
 
+# How much a word is used, 0 = most: a blend of log ranks in film subtitles (speech, half the weight), Dutch
+# textbooks (NT2Lex) and the user's books, so a list with a slant (crime films, children's books) can't decide alone.
+def ranks(counts): return {w: i for i, w in enumerate(sorted(counts, key=lambda w: -counts[w]), 1)}
+tb, bk = {}, {}
+for r in csv.DictReader(open(root/'data/raw/nt2lex/NT2Lex-CGN-v01.tsv', encoding='utf-8'), delimiter='\t'):
+    n = sum(float(r[f'F@{L}']) for L in order if r[f'F@{L}'] not in ('-', ''))
+    tb[r['word'].lower()] = max(tb.get(r['word'].lower(), 0), n)
+for r in csv.DictReader(open(root/'data/raw/book_words.tsv', encoding='utf-8'), delimiter='\t'):  # text_words.py BOOKS --out ... --top 0
+    bk[r['word'].lower()] = int(r['count'])
+tb, bk = ranks(tb), ranks(bk)
+owners = {}  # form -> words that have it: 'dood' (dead) must not make 'doden' (to kill) look common, nor 'wilde' (wanted) 'wild'
+for r in rows:
+    for f in {r['dutch'].lower(), *(x.strip().lower() for x in r['forms'].split(';') if x.strip())}: owners.setdefault(f, set()).add(r['dutch'])
+# films and children's books hardly have the words of daily life here: those themes count as twice as common,
+# and the ones you need most when living in the Netherlands (HERE, picked by hand) come right after the most used words
+DAILY = {'food', 'shopping', 'transport', 'home', 'polite'}
+HERE = set('''pinnen overstappen instappen uitstappen reserveren afrekenen bushalte perron stoplicht huisarts apotheek
+afspraak verkouden kruispunt gemeente formulier invullen handtekening rijbewijs parkeren bestelling korting verzekering
+verkeer oversteken storing linksaf rechtsaf bestellen paspoort tandarts recept hoofdpijn uitgang ingang wachtwoord opladen
+datum achternaam voornaam agenda solliciteren sollicitatie salaris belasting vergunning aanvragen handdoek zeep pakje
+bezorgen spoor vertraging griep koorts huren'''.split())
+OWN = {'verboden', 'afgelopen', 'bereid', 'teleurgesteld', 'verlies'}  # shared with a verb, but common as this word too
+def usage(r):
+    if ' ' in r['dutch'] or r['pos'] == 'phrase': return math.log(r['freq_rank'] + 1)
+    w = r['dutch'].lower().strip('!?')
+    said = [R(f) for f in {w, *(x.strip().lower() for x in r['forms'].split(';') if x.strip())} if len(owners[f]) == 1 or f in OWN and f == w]
+    said = min(said) if said else 3 * tb.get(w, 20000)  # every form is shared (kom = bowl, but also 'come'): go by the textbooks
+    return .5 * math.log(said + 1) + .25 * math.log(tb.get(w, 20000)) + .25 * math.log(bk.get(w, 20000)) - (.7 if r['theme'] in DAILY else 0)
+
 flags = []
 outrows = []
 for r in rows:
@@ -106,6 +135,12 @@ for r in sorted(rows, key=lambda r: (r['batch'], r['freq_rank'])):
             flags.append(f"{r['dutch']}: we say {r['article']}, Tatoeba {check}")
     outrows.append({**r, 'example_nl': s[2] if s else '', 'example_en': s[3] if s else '',
                     'example_source': ('own' if s[1] == 'own' else f'tatoeba:{s[1]}') if s else '', 'nt2lex_level': lvl, 'dehet_check': check})
+# study order: the A1 core (batch 1) as it was, then every other word by usage, whatever its batch
+score = {id(r): usage(r) for r in outrows if r['batch'] > 1}
+early = sorted(score.values())[400]  # HERE words come at the latest around here
+for r in outrows:
+    if id(r) in score and r['dutch'] in HERE: score[id(r)] = min(score[id(r)], early + score[id(r)] / 100)
+outrows.sort(key=lambda r: (0, r['freq_rank']) if r['batch'] == 1 else (1, score[id(r)]))
 out.parent.mkdir(exist_ok=True)
 fields = ['order', 'batch', 'dutch', 'hint', 'article', 'plural', 'pos', 'english', 'theme', 'note',
           'example_nl', 'example_en', 'example_source', 'freq_rank', 'nt2lex_level', 'dehet_check', 'forms', 'cue', 'your_comment']

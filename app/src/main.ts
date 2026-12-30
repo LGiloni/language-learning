@@ -325,7 +325,7 @@ let wordSearch = ''
 let wordLevel = 'all' // 'all' | 'A1' | 'A2' ...
 let wordKind: 'all' | 'word' | 'phrase' = 'all'
 const isPhrase = (e: Entry) => e.pos.includes('phrase') || /\s/.test(e.word)
-const LEVELS = [...new Set(entries.map((e) => e.level))]
+const LEVELS = [...new Set(entries.map((e) => e.level))].sort()
 
 /** How well a started word is remembered, by the wait before its next review (a forgotten word drops back to
  * minutes, so it stays 'learning'): under a week learning, 1 to 3 weeks getting there, 3+ weeks known. */
