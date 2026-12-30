@@ -12,7 +12,7 @@ import { mergeProgress } from './merge'
 import { type Book, type BookMeta, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, packBook, putBook, putMeta, readBookFile, saveBook, setPack, unpackBook } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
 import { day, defaultSettings, load, migrate, onSave, reset, restore, save, STEPS_RE } from './store'
-import type { Entry, Progress, Settings, StoredCard } from './types'
+import type { BookState, Entry, Progress, Settings, StoredCard } from './types'
 
 const entries = (pack as Entry[]).slice().sort((a, b) => a.order - b.order)
 const byId = new Map(entries.map((e) => [e.id, e]))
@@ -581,6 +581,15 @@ function renderReadList(): void {
 
 /** Your books: the ones on this device, then the ones in your library that this device does not have yet. */
 let libCache: cloud.LibBook[] | null = null
+const BOOK_STATES: [BookState, string][] = [['reading', 'Reading'], ['todo', 'To read'], ['done', 'Finished']]
+/** A book is 'to read' until you open a chapter; finished when you say so. */
+const bookState = (id: string, last?: number): BookState => progress.books?.[id]?.[0] ?? (last !== undefined ? 'reading' : 'todo')
+function setBookState(id: string, s: BookState): void {
+  progress.books = { ...progress.books, [id]: [s, Date.now()] }
+  save(progress)
+}
+/** Which groups are open, as left on this device; at first Reading, or To read when you are not reading any. */
+const bookFold = (): Partial<Record<BookState, boolean>> => JSON.parse(localStorage.getItem('dutch.bookFold') || '{}')
 async function showBooks(): Promise<void> {
   const el = document.querySelector('[data-books]')
   if (!el) return
@@ -594,9 +603,14 @@ async function showBooks(): Promise<void> {
   const away = (lib ?? []).filter((b) => !here.has(b.id))
   const notSaved = lib ? bs.filter((b) => !inLib.has(b.id)).length : 0
   const mb = (n: number) => (n < 100_000 ? '0.1' : (n / 1e6).toFixed(1))
-  el.innerHTML = bs.map((b) => `<a class="trow" href="#/book/${b.id}"><span class="ttext"><b>${esc(b.title)}</b><span>${esc(b.author ? b.author + ' · ' : '')}${b.chapters.length} chapters · ${b.sentences} sentences</span></span></a>`).join('')
-    + (away.length ? `<p class="hint" data-test="lib-head">In your library, not on this device:</p>` : '')
-    + away.map((b) => `<div class="trow" data-lib="${esc(b.id)}"><span class="ttext"><b>${esc(b.title)}</b><span>${esc(b.author ? b.author + ' · ' : '')}${mb(b.size)} MB</span></span><button class="btn small" data-act="lib-get" data-id="${esc(b.id)}">Get</button></div>`).join('')
+  const rows: Record<BookState, string[]> = { reading: [], todo: [], done: [] }
+  for (const b of bs) rows[bookState(b.id, b.last)].push(`<a class="trow" href="#/book/${b.id}"><span class="ttext"><b>${esc(b.title)}</b><span>${esc(b.author ? b.author + ' · ' : '')}${b.chapters.length} chapters · ${b.sentences} sentences</span></span></a>`)
+  for (const b of away) rows[bookState(b.id)].push(`<div class="trow" data-lib="${esc(b.id)}"><span class="ttext"><b>${esc(b.title)}</b><span>${esc(b.author ? b.author + ' · ' : '')}${mb(b.size)} MB</span></span><button class="btn small" data-act="lib-get" data-id="${esc(b.id)}">Get</button></div>`)
+  const fold = bookFold()
+  el.innerHTML = BOOK_STATES.filter(([s]) => rows[s].length).map(([s, name]) => {
+    const open = fold[s] ?? (s === 'reading' || (s === 'todo' && !rows.reading.length))
+    return `<details class="bgroup" data-bgroup="${s}" ${open ? 'open' : ''}><summary data-act="book-fold" data-s="${s}"><b>${name}</b> <span>${rows[s].length}</span></summary>${rows[s].join('')}</details>`
+  }).join('')
     + (notSaved ? `<p class="hint" data-test="lib-unsaved">${notSaved === 1 ? '1 book on this device is' : `${notSaved} books on this device are`} not in your library yet. <button class="linkbtn" data-act="lib-save">Save to library</button></p>` : '')
     || '<p class="hint">No books yet.</p>'
 }
@@ -627,6 +641,7 @@ async function renderBook(id: string): Promise<void> {
     <header class="study-top"><a class="close" href="#/read" aria-label="Back">←</a><b>${esc(book.title)}</b><span></span></header>
     <p class="sub">${esc(book.author)}${book.author ? ' · ' : ''}${pct(all)} of the words</p>
     ${meta.last !== undefined ? `<a class="btn primary" href="#/book/${id}/${meta.last}">Continue: ${esc(book.chapters[meta.last].title)}</a>` : ''}
+    <div class="chips" data-test="book-state">${BOOK_STATES.map(([s, name]) => `<button class="chip ${bookState(id, meta.last) === s ? 'on' : ''}" data-act="book-state" data-id="${id}" data-s="${s}">${name}</button>`).join('')}</div>
     <a class="btn" href="#/book/${id}/words" data-test="book-words">Words in this book</a>
     <section class="panel tlist">${book.chapters.map((c, i) => `<a class="trow" href="#/book/${id}/${i}"><span class="ttext"><b>${esc(c.title)}</b><span>${c.s.length} sentences</span></span>
       <span class="pill">${pct(coverage({ s: sents[i] }))}</span></a>`).join('')}</section>
@@ -728,6 +743,7 @@ async function renderChapter(id: string, n: number): Promise<void> {
   const [bc, meta] = await Promise.all([openBook(id), getMeta(id)])
   if (!bc || !meta || !bc.book.chapters[n]) { location.hash = `#/book/${id}`; return }
   curSents = bc.sents[n]
+  if (bookState(id) === 'todo') setBookState(id, 'reading')
   meta.last = n
   putMeta(meta).catch(() => {})
   const last = bc.book.chapters.length - 1
@@ -737,7 +753,7 @@ async function renderChapter(id: string, n: number): Promise<void> {
     <p class="hint">Chapter ${n + 1} of ${last + 1}</p>
     ${readShowEn && curSents.some((x) => !x.en) ? `<p class="hint" data-en-status>Getting the English…</p>` : ''}
     <section class="panel text" data-text="book">${textHtml(curSents)}</section>
-    <div class="row">${n > 0 ? `<a class="btn" href="#/book/${id}/${n - 1}">← Previous</a>` : ''}${n < last ? `<a class="btn primary" href="#/book/${id}/${n + 1}">Next chapter →</a>` : ''}</div>
+    <div class="row">${n > 0 ? `<a class="btn" href="#/book/${id}/${n - 1}">← Previous</a>` : ''}${n < last ? `<a class="btn primary" href="#/book/${id}/${n + 1}">Next chapter →</a>` : bookState(id) === 'done' ? '' : `<button class="btn primary" data-act="book-done" data-id="${id}">Finished the book ✓</button>`}</div>
     ${playerBar()}
     <div class="sheet" data-sheet hidden></div>
   </main>${nav('read')}`
@@ -1392,6 +1408,7 @@ async function syncNow(): Promise<void> {
       await applySettings()
       const h = location.hash || '#/'
       if (!session && !practiceOpen() && !pickOpen() && (h === '#/' || h.startsWith('#/words') || h.startsWith('#/speak'))) route()
+      else if (h === '#/read') void showBooks()
     }
   } catch (e) {
     syncErr = (e as Error).message || 'failed'
@@ -1585,6 +1602,18 @@ app.addEventListener('click', async (ev) => {
       progress.settingsAt = Date.now()
       save(progress)
       return route()
+    case 'book-fold': // the browser opens or closes the group itself; this only remembers it
+      localStorage.setItem('dutch.bookFold', JSON.stringify({ ...bookFold(), [el.dataset.s!]: !(el.parentElement as HTMLDetailsElement).open }))
+      return
+    case 'book-state':
+      setBookState(el.dataset.id!, el.dataset.s as BookState)
+      el.parentElement!.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === el))
+      return
+    case 'book-done':
+      setBookState(el.dataset.id!, 'done')
+      toast('Finished. Well done!')
+      location.hash = '#/read'
+      return
     case 'book-del': {
       const id = el.dataset.id!
       if (!confirm('Delete this book from this device?')) return

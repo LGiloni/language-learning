@@ -92,6 +92,8 @@ export interface LogItem {
   ms: number
 }
 
+export type BookState = 'reading' | 'todo' | 'done'
+
 export interface Progress {
   version: 1
   cards: Record<string, StoredCard>
@@ -108,6 +110,8 @@ export interface Progress {
   speech?: [string, boolean, number?][] // [word, understood, time]
   /** Azure scores per sound: [sound id, 0..100, time] */
   soundScores?: [string, number, number][]
+  /** each book: reading, to read or finished, and when that was set (sync: the newer wins) */
+  books?: Record<string, [BookState, number]>
   /** when 'Delete all progress' was used (sync: the newer reset wins) */
   resetAt?: number
   /** when a setting last changed (sync: the newer settings win) */

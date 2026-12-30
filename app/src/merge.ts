@@ -32,6 +32,9 @@ export function mergeProgress(local: Progress, remote: Progress | null): Progres
   const ss = new Map<string, [string, number, number]>()
   for (const e of [...(remote.soundScores ?? []), ...(local.soundScores ?? [])]) ss.set(`${e[2]}|${e[0]}|${e[1]}`, e)
 
+  const books = { ...remote.books }
+  for (const [id, b] of Object.entries(local.books ?? {})) if (!books[id] || b[1] >= books[id][1]) books[id] = b
+
   const newerSettings = (local.settingsAt ?? 0) >= (remote.settingsAt ?? 0) ? local : remote
   return {
     ...remote, ...local,
@@ -40,7 +43,7 @@ export function mergeProgress(local: Progress, remote: Progress | null): Progres
     settingsVersion: Math.max(local.settingsVersion ?? 1, remote.settingsVersion ?? 1),
     flags: { ...remote.flags, ...local.flags },
     queued: [...new Set([...(local.queued ?? []), ...(remote.queued ?? [])])],
-    speech,
+    speech, books,
     soundScores: [...ss.values()].sort((a, b) => a[2] - b[2]).slice(-5000),
     spoken: { ...remote.spoken, ...local.spoken },
     spokenMarks: { ...remote.spokenMarks, ...local.spokenMarks },

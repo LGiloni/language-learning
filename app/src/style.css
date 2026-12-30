@@ -311,3 +311,11 @@ progress[data-dl-bar] { width: 100%; height: 10px; margin: 8px 0; accent-color: 
 .pick .chip small { color: var(--muted); }
 .pick .chip.on { color: var(--accent); }
 .pick .chip:disabled { opacity: 0.45; }
+
+/* your books: reading, to read, finished */
+.bgroup summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 10px 0; }
+.bgroup summary::-webkit-details-marker { display: none; }
+.bgroup summary span { color: var(--muted); }
+.bgroup summary::after { content: '›'; margin-left: auto; font-size: 1.4rem; line-height: 1; color: var(--muted); transition: transform 0.15s; }
+.bgroup[open] summary::after { transform: rotate(90deg); }
+.bgroup + .bgroup { border-top: 1px solid var(--line); }

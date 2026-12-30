@@ -27,6 +27,8 @@ ok(m.speech!.length === 2, 'speech union')
 ok(m.settings.x === 'b', 'newer settings win')
 ok(m.queued!.length === 2 && m.flags!.w1 === 'odd', 'queued and flags union')
 ok(JSON.stringify(mergeProgress(b, a).cards) === JSON.stringify(m.cards), 'same cards either direction')
+const bk = mergeProgress(base({ books: { x: ['done', 9], y: ['todo', 1] } }), base({ books: { x: ['reading', 5], y: ['reading', 3], z: ['todo', 2] } })).books!
+ok(bk.x[0] === 'done' && bk.y[0] === 'reading' && bk.z[0] === 'todo', 'books: the newer status wins')
 const r = mergeProgress(base({ resetAt: 500 }), b)
 ok(Object.keys(r.cards).length === 0, 'newer reset wins outright')
 ok(mergeProgress(a, null) === a, 'no cloud copy: local as is')
