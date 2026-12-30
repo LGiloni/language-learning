@@ -2,7 +2,7 @@ import './style.css'
 import pack from './data/a1.json'
 import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
-import { computeToday, forecast, pickNext, type Mode, type Next } from './queue'
+import { computeToday, forecast, newPool, pickNext, TOPICS, type Mode, type Next } from './queue'
 import { allVoiceUrls, canKeepOffline, downloadVoices, initSpeech, recordedCount, prepare, removeVoices, savedVoiceUrls, setRemoteVoice, speak, stopSpeech, voiceName, voiceUrls } from './speech'
 import { type AzureWord, azureOn, canCheck, lcsPairs, micBtn as mic, onCheckResult, openPractice, practiceOpen, scoreWav, setScorer, words as spokenWords } from './pronounce'
 import { recordStream } from './wav'
@@ -74,7 +74,7 @@ function weekPlan(today: ReturnType<typeof computeToday>, t: Date): DayPlan[] {
   const out: DayPlan[] = [{ date: t, fwd: due.filter((c) => c.dir !== 'en-nl').length, rev: due.filter((c) => c.dir === 'en-nl').length, nw: today.newWords.length, nr: today.reverseNew.length }]
   // English->Dutch cards waiting to start, and words not started yet, after today's new ones
   let pending = Object.values(progress.cards).filter((c) => c.dir === 'en-nl' && c.fsrs.state === State.New && !c.suspended).length - today.reverseNew.length + today.newWords.length
-  let left = entries.filter((e) => !progress.cards[`${e.id}|nl-en`]).length - today.newWords.length
+  let left = newPool(progress, entries).pool.length - today.newWords.length
   for (const f of forecast(progress, t, 6)) {
     const nr = st.reverse ? Math.min(Math.max(0, pending), st.reverseShareLimit ? Math.floor(st.newPerDay / 2) : st.newPerDay) : 0
     const nw = Math.min(Math.max(0, left), st.reverseShareLimit ? st.newPerDay - nr : st.newPerDay)
@@ -124,6 +124,7 @@ function renderHome(): void {
         <button class="btn" data-act="quick" ${dueCount ? '' : 'disabled'}>Quick ${progress.settings.quickMinutes} min</button>
         <button class="btn" data-act="more" data-n="10">+10 new words</button>
       </div>
+      <button class="src" data-act="pick">New words: <b data-test="src">${esc(sourceName())}</b> <i>change</i></button>
       ${today.learningLater.length && !total ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(today.learningLater[0])}.</p>` : ''}
     </section>
     <section class="panel">
@@ -146,7 +147,104 @@ function renderHome(): void {
       </div>
       <p class="time-line" data-test="time">Practised today <b>${fmtTime(tToday)}</b> · last 7 days <b>${fmtTime(tWeek)}</b></p>
     </section>
+    <div data-pick></div>
   </main>${nav('home')}`
+}
+
+// ---------- new words from ----------
+/** The name of the choice in use; 'Most useful' again once a choice has run out. */
+function sourceName(): string {
+  const st = progress.settings, id = st.newFrom.slice(2)
+  if (!st.newFrom || !newPool(progress, entries).chosen) return 'Most useful'
+  return st.newFrom.startsWith('b:') ? st.newBook!.name : TOPICS[id] ?? id
+}
+const shortTitle = (t: string) => t.split(/ - |: /)[0]
+/** How often each pack word is in a book; counted once per book and pack, then kept with the book. */
+async function bookCounts(m: BookMeta): Promise<NonNullable<BookMeta['words']>> {
+  const v = `${entries.length}`
+  if (m.words?.v === v) return m.words
+  const [book] = await Promise.all([getBook(m.id), loadDict()])
+  const { counts, total } = bookWordList(book ? linkBook(book) : [])
+  const words = { v, total, n: counts.filter(([r]) => r.startsWith('e:')).map(([r, k]) => [r.slice(2), k] as [string, number]) }
+  const cur = await getMeta(m.id)
+  if (cur) await putMeta({ ...cur, words })
+  return words
+}
+/** The words to learn for a book, most common in it first, until you know 90% of its words (then 95%, then all). */
+function bookNeed(w: NonNullable<BookMeta['words']>): string[] {
+  const isNew = (id: string) => wordStatus(byId.get(id)!).label === 'new'
+  const n = w.n.filter(([id]) => byId.has(id))
+  const known = n.reduce((a, [id, k]) => a + (isNew(id) ? 0 : k), 0)
+  const todo = n.filter(([id]) => isNew(id))
+  for (const goal of [0.9, 0.95]) {
+    if (known >= goal * w.total) continue
+    let have = known, i = 0
+    while (i < todo.length && have < goal * w.total) have += todo[i++][1]
+    return todo.slice(0, i).map(([id]) => id)
+  }
+  return todo.map(([id]) => id)
+}
+const pickOpen = () => !!document.querySelector('.pick')
+async function openPicker(): Promise<void> {
+  const on = sourceName() === 'Most useful' ? '' : progress.settings.newFrom
+  const chip = (id: string, name: string, n: number | string) =>
+    `<button class="chip ${on === id ? 'on' : ''}" data-act="pick-set" data-from="${esc(id)}" ${n === 0 ? 'disabled' : ''}><span>${esc(name)}</span>${n === '' ? '' : ` <small>${n}</small>`}</button>`
+  const left = (from: string) => newPool({ ...progress, settings: { ...progress.settings, newFrom: from } }, entries).chosen
+  const part = (name: string, chips: string) => `<div><h3>${name}</h3><div class="chips">${chips}</div></div>`
+  const el = document.querySelector<HTMLElement>('[data-pick]')!
+  el.innerHTML = `<div class="dim" data-act="pick-close"></div><div class="sheet"><div class="sheet-in pick">
+    <button class="close" data-act="pick-close" aria-label="Close">✕</button>
+    <h2>New words from</h2>
+    <div class="chips">${chip('', 'Most useful', '')}</div>
+    ${part('Topic', Object.entries(TOPICS).map(([id, name]) => chip(`t:${id}`, name, left(`t:${id}`))).join(''))}
+    <div data-pick-books></div>
+    ${part('Level', LEVELS.filter((l) => /^[ABC]\d$/.test(l)).map((l) => chip(`l:${l}`, l, left(`l:${l}`))).join(''))}
+  </div></div>`
+  // books: the ones on this device, then the ones only in your library (fetched when chosen)
+  const box = el.querySelector<HTMLElement>('[data-pick-books]')!
+  const here = await listBooks().catch(() => [] as BookMeta[])
+  let away: { id: string; title: string }[] = []
+  const show = () => {
+    const all = [...here.map((b) => ({ id: b.id, title: b.title, n: b.words?.v === `${entries.length}` ? bookNeed(b.words).length : '' as number | '' })), ...away.map((b) => ({ ...b, n: '' as number | '' }))]
+      .sort((a, b) => a.title.localeCompare(b.title, 'nl', { numeric: true }))
+    box.innerHTML = all.length ? part('Book', all.map((b) => chip(`b:${b.id}`, shortTitle(b.title), b.n)).join('')) : ''
+  }
+  show()
+  if (cloud.signedIn() && cloud.isApproved() === null) await cloud.checkApproved().catch(() => null)
+  if (cloud.libraryOn()) {
+    const lib = await cloud.libraryList().catch(() => [] as cloud.LibBook[])
+    away = lib.filter((b) => !here.some((h) => h.id === b.id))
+    if (box.isConnected) show()
+  }
+  for (const b of here) { // count the words of new books one by one, the numbers fill in
+    if (!box.isConnected) return
+    if (b.words?.v === `${entries.length}`) continue
+    b.words = await bookCounts(b)
+    if (box.isConnected) show()
+    await new Promise((r) => setTimeout(r, 30))
+  }
+}
+async function pickSource(from: string, el: HTMLButtonElement): Promise<void> {
+  const st = progress.settings
+  let book: Settings['newBook']
+  if (from.startsWith('b:')) {
+    const id = from.slice(2)
+    el.disabled = true; el.insertAdjacentHTML('beforeend', ' <small>…</small>')
+    try {
+      const meta = (await getMeta(id)) ?? await saveBook(await unpackBook(await cloud.libraryGet(id)))
+      book = { name: shortTitle(meta.title), ids: bookNeed(await bookCounts(meta)) }
+    } catch (e) {
+      toast(`Could not get the book: ${(e as Error).message}`)
+      if (pickOpen()) void openPicker()
+      return
+    }
+    if (!book.ids.length) { toast('You have started all our words of this book.'); if (pickOpen()) void openPicker(); return }
+    if (!el.isConnected && !pickOpen()) return // closed while the book was loading
+  }
+  st.newFrom = from
+  if (book) st.newBook = book; else delete st.newBook
+  progress.settingsAt = Date.now(); save(progress)
+  renderHome()
 }
 
 function formatWhen(c: StoredCard): string {
@@ -509,9 +607,13 @@ async function openBook(id: string): Promise<typeof bookCache> {
   if (bookCache?.book.id === id) return bookCache
   const [book] = await Promise.all([getBook(id), loadDict()])
   if (!book) return null
-  const names = bookNames(book)
-  bookCache = { book, sents: book.chapters.map((c) => { const ps = new Set(c.p ?? []); return c.s.map((nl, i) => ({ nl, en: c.en?.[i] ?? '', w: linkSentence(nl, names), ...(ps.has(i) ? { p: 1 } : {}) })) }) }
+  bookCache = { book, sents: linkBook(book) }
   return bookCache
+}
+/** Every sentence of a book with its words linked to their meanings (loadDict first). */
+function linkBook(book: Book): Sentence[][] {
+  const names = bookNames(book)
+  return book.chapters.map((c) => { const ps = new Set(c.p ?? []); return c.s.map((nl, i) => ({ nl, en: c.en?.[i] ?? '', w: linkSentence(nl, names), ...(ps.has(i) ? { p: 1 } : {}) })) })
 }
 
 async function renderBook(id: string): Promise<void> {
@@ -1289,7 +1391,7 @@ async function syncNow(): Promise<void> {
     if (JSON.stringify(progress) !== before) {
       await applySettings()
       const h = location.hash || '#/'
-      if (!session && !practiceOpen() && (h === '#/' || h.startsWith('#/words') || h.startsWith('#/speak'))) route()
+      if (!session && !practiceOpen() && !pickOpen() && (h === '#/' || h.startsWith('#/words') || h.startsWith('#/speak'))) route()
     }
   } catch (e) {
     syncErr = (e as Error).message || 'failed'
@@ -1393,6 +1495,9 @@ app.addEventListener('click', async (ev) => {
       day(progress, dayKey(t)).extraNew += Number(el.dataset.n ?? 10)
       save(progress)
       return el.dataset.act === 'more' ? renderHome() : startSession('normal')
+    case 'pick': return void openPicker()
+    case 'pick-close': return renderHome()
+    case 'pick-set': return void pickSource(el.dataset.from!, el as HTMLButtonElement)
     case 'export': return exportBackup()
     case 'dl-voices': return dlStart(el.dataset.pack ?? 'all')
     case 'dl-remove': {

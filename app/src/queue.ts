@@ -7,7 +7,7 @@
 import { dayKey, endOfDay, startOfDay } from './clock'
 import { recall, State } from './srs'
 import { day } from './store'
-import type { Entry, Progress, StoredCard } from './types'
+import type { Entry, Progress, Settings, StoredCard } from './types'
 
 export type Mode = 'normal' | 'quick'
 const LEARN_AHEAD_MS = 20 * 60e3
@@ -31,6 +31,33 @@ export function hash(s: string): number {
   let h = 2166136261
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
   return h >>> 0
+}
+
+/** A word of a book set (Harry Potter): only given as a new word when you study a book. */
+export const inSet = (e: Entry) => !/^[ABC]\d$/.test(e.level)
+export const TOPICS: Record<string, string> = {
+  food: 'Food', body: 'Body and health', home: 'Home', work: 'Work', transport: 'Travel', nature: 'Nature', school: 'School', shopping: 'Shopping',
+}
+/** The words of a choice in 'New words from' (Settings.newFrom), in study order. */
+export function wordsFrom(st: Pick<Settings, 'newFrom' | 'newBook'>, entries: Entry[]): Entry[] {
+  const [kind, id] = [st.newFrom.slice(0, 2), st.newFrom.slice(2)]
+  if (kind === 't:') return entries.filter((e) => e.theme === id && !inSet(e))
+  if (kind === 'l:') return entries.filter((e) => e.level === id)
+  if (kind === 'b:') { const by = new Map(entries.map((e) => [e.id, e])); return (st.newBook?.ids ?? []).map((i) => by.get(i)!).filter(Boolean) }
+  return []
+}
+/** Words not started yet, in the order they come: the choice first, then the most useful ones (so when the choice
+ * runs out, study goes on by itself). chosen: how many of the choice are left. */
+export function newPool(p: Progress, entries: Entry[]): { pool: Entry[]; chosen: number } {
+  // a word is new until its Dutch to English card was answered once (a paused word is left out)
+  const started = new Set(Object.values(p.cards).filter((c) => c.dir === 'nl-en' && (c.fsrs.state !== State.New || c.suspended)).map((c) => c.entryId))
+  const order = (l: Entry[]) => {
+    const f = l.filter((e) => !started.has(e.id))
+    return p.settings.newOrder === 'random' ? f.sort((a, b) => hash(a.id) - hash(b.id)) : f
+  }
+  const chosen = order(wordsFrom(p.settings, entries))
+  const queued = (p.queued ?? []).filter((id) => !started.has(id)).map((id) => entries.find((e) => e.id === id)!).filter(Boolean)
+  return { pool: [...new Set([...queued, ...chosen, ...order(entries.filter((e) => !inSet(e)))])], chosen: chosen.length }
 }
 
 export function newLimitFor(p: Progress, backlog: number, extra: number): { limit: number; reduced: boolean } {
@@ -92,13 +119,7 @@ export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mod
     let newRoom = Math.max(0, limit - d.newSeen - (st.reverseShareLimit ? d.reverseSeen : 0))
     // like Anki: unless switched off, new cards also stop when the review limit is reached
     if (!st.newIgnoreReviewLimit && st.maxReviews > 0) newRoom = Math.min(newRoom, Math.max(0, reviewRoom - reviews.length))
-    // a word is new until its Dutch to English card was answered once (a paused word is left out)
-    const started = new Set(Object.values(p.cards).filter((c) => c.dir === 'nl-en' && (c.fsrs.state !== State.New || c.suspended)).map((c) => c.entryId))
-    let pool = entries.filter((e) => !started.has(e.id))
-    if (st.newOrder === 'random') pool = pool.sort((a, b) => hash(a.id) - hash(b.id))
-    const queued = (p.queued ?? []).filter((id) => !started.has(id))
-    if (queued.length) pool = [...queued.map((id) => pool.find((e) => e.id === id)!).filter(Boolean), ...pool.filter((e) => !queued.includes(e.id))]
-    newWords = pool.slice(0, newRoom)
+    newWords = newPool(p, entries).pool.slice(0, newRoom)
     const order = new Map(entries.map((e) => [e.id, e.order]))
     reversePool.sort((a, b) => order.get(a.entryId)! - order.get(b.entryId)!)
     const revRoom = st.reverseShareLimit ? newRoom : Math.max(0, st.newPerDay + d.extraNew - d.reverseSeen)

@@ -1507,7 +1507,7 @@ gevangenis |  | de | gevangenissen | noun | prison | places |  |
 moord |  | de | moorden | noun | murder | talk |  |
 team |  | het | teams | noun | team | people |  |
 ring |  | de | ringen | noun | ring | things |  |
-wagen |  | de | wagens | noun | car; wagon | trantalk |  |  | also 'wagon'
+wagen |  | de | wagens | noun | car; wagon | transport |  |  | also 'wagon'
 vijand |  | de | vijanden | noun | enemy | people |  |
 haten |  |  |  | verb | to hate | verbs | haat;haat;haten;haatte;haatten |
 lieverd |  | de | lieverds | noun | darling; sweetheart | people |  |
@@ -1601,7 +1601,7 @@ misdaad |  | de | misdaden | noun | crime | talk |  |
 glijden |  |  |  | verb | to slide; to slip | verbs | glijd;glijdt;glijden;gleed;gleden |
 stroom |  | de | stromen | noun | electricity; stream | nature |  |
 stromen |  |  |  | verb | to flow; to stream | verbs | stroom;stroomt;stromen;stroomde;stroomden |
-snelheid |  | de | snelheden | noun | speed | trantalk |  |
+snelheid |  | de | snelheden | noun | speed | transport |  |
 aarzelen |  |  |  | verb | to hesitate | verbs | aarzel;aarzelt;aarzelen;aarzelde;aarzelden |
 verstand |  | het |  | noun | mind; common sense | body |  | verstand hebben van = to know about
 bidden |  |  |  | verb | to pray | verbs | bid;bidt;bidden;bad;baden |
@@ -1737,7 +1737,7 @@ artikel |  | het | artikelen | noun | article; item | school |  |
 vandaar |  |  |  | adv | that's why; hence | grammar |  |  | short answer
 teruggaan |  |  |  | verb | to go back | verbs | teruggaan;teruggegaan | separable
 officier |  | de | officieren | noun | officer | people |  |
-helm |  | de | helmen | noun | helmet | trantalk |  |
+helm |  | de | helmen | noun | helmet | transport |  |
 ketting |  | de | kettingen | noun | chain; necklace | things |  |
 radio |  | de | radio's | noun | radio | things |  |
 ellende |  | de |  | noun | misery | talk |  |
@@ -1804,7 +1804,7 @@ gids |  | de | gidsen | noun | guide | people |  |
 stemming |  | de | stemmingen | noun | mood; vote | talk |  |  | or a vote
 humeur |  | het | humeuren | noun | mood | talk |  |  | of one person
 plegen |  |  |  | verb | to commit (a crime) | verbs | pleeg;pleegt;plegen;pleegde;pleegden |
-tocht |  | de | tochten | noun | trip; trek | trantalk |  |  | a long one
+tocht |  | de | tochten | noun | trip; trek | transport |  |  | a long one
 versieren |  |  |  | verb | to decorate | verbs | versier;versiert;versieren;versierde;versierden |
 beker |  | de | bekers | noun | mug; cup | things |  |  | mug, or a prize
 verantwoordelijkheid |  | de | verantwoordelijkheden | noun | responsibility | talk |  |
@@ -1928,7 +1928,7 @@ loslaten |  |  |  | verb | to let go | verbs | loslaten;losgelaten | separable
 bot |  | het | botten | noun | bone | body |  |
 gevoelig |  |  |  | adj | sensitive | adjectives | gevoelige |
 misselijk |  |  |  | adj | nauseous; sick | body | misselijke |  | in your stomach
-garage |  | de | garages | noun | garage | trantalk |  | also where your car is repaired
+garage |  | de | garages | noun | garage | transport |  | also where your car is repaired
 scherm |  | het | schermen | noun | screen | things |  |
 pagina |  | de | pagina's | noun | page | school |  |
 tekst |  | de | teksten | noun | text | school |  |
@@ -1958,9 +1958,9 @@ uitmaken |  |  |  | verb | to matter; to break up | verbs | uitmaken;uitgemaakt 
 blijken |  |  |  | verb | to turn out (to be) | verbs | blijkt;blijken;bleek;bleken |
 omdraaien |  |  |  | verb | to turn around | verbs | omdraaien;omgedraaid | separable
 # --- batch 6 (added 2026-12-30) ---
-bushalte |  | de | bushaltes | noun | bus stop | trantalk |  |
-benzine |  | de |  | noun | petrol | trantalk |  |
-wiel |  | het | wielen | noun | wheel | trantalk |  |
+bushalte |  | de | bushaltes | noun | bus stop | transport |  |
+benzine |  | de |  | noun | petrol | transport |  |
+wiel |  | het | wielen | noun | wheel | transport |  |
 zakdoek |  | de | zakdoeken | noun | handkerchief; tissue | things |  |
 huishouden |  | het | huishoudens | noun | housekeeping; household | home |  |
 lerares |  | de | leraressen | noun | teacher | school |  |  | a woman
@@ -1985,10 +1985,10 @@ favoriet |  |  |  | adj | favourite | adjectives | favoriete |
 activiteit |  | de | activiteiten | noun | activity | talk |  |
 organisatie |  | de | organisaties | noun | organisation | work |  |
 product |  | het | producten | noun | product | shopping |  |
-route |  | de | routes | noun | route | trantalk |  |
+route |  | de | routes | noun | route | transport |  |
 website |  | de | websites | noun | website | things |  |
 autorijden |  |  |  | verb | to drive (a car) | verbs | autorijden;autogereden | separable
-rijbewijs |  | het | rijbewijzen | noun | driving licence | trantalk |  |
+rijbewijs |  | het | rijbewijzen | noun | driving licence | transport |  |
 afvallen |  |  |  | verb | to lose weight; to fall off | verbs | afvallen;afgevallen | separable
 weleens |  |  |  | adv | ever; sometimes | time |  |  | at some time
 ongelukkig |  |  |  | adj | unhappy | adjectives | ongelukkige |
@@ -2024,7 +2024,7 @@ envelop |  | de | enveloppen | noun | envelope | things |  |
 voorraad |  | de | voorraden | noun | stock; supply | things |  |
 reiziger |  | de | reizigers | noun | traveller; passenger | people |  |
 wijd |  |  |  | adj | wide; loose | adjectives | wijde |  | clothes
-bocht |  | de | bochten | noun | bend; turn | trantalk |  |  | in a road
+bocht |  | de | bochten | noun | bend; turn | transport |  |  | in a road
 romantisch |  |  |  | adj | romantic | adjectives | romantische |
 meekomen |  |  |  | verb | to come along | verbs | meekomen;meegekomen | separable
 bloeden |  |  |  | verb | to bleed | verbs | bloed;bloedt;bloeden;bloedde;bloedden |
@@ -2098,7 +2098,7 @@ slordig |  |  |  | adj | sloppy; untidy | adjectives | slordige |
 knoop |  | de | knopen | noun | button; knot | things |  |  | on your coat
 alcohol |  | de |  | noun | alcohol | food |  |
 handtekening |  | de | handtekeningen | noun | signature | work |  |
-verkeer |  | het |  | noun | traffic | trantalk |  |
+verkeer |  | het |  | noun | traffic | transport |  |
 plassen |  |  |  | verb | to pee | verbs | plas;plast;plassen;plaste;plasten |  | informal
 smeren |  |  |  | verb | to spread; to smear | verbs | smeer;smeert;smeren;smeerde;smeerden |
 ruit |  | de | ruiten | noun | window pane | home |  |
@@ -2145,7 +2145,7 @@ politiebureau |  | het | politiebureaus | noun | police station | places |  |
 scheef |  |  |  | adj | crooked | adjectives | scheve |
 datum |  | de | data | noun | date | time |  |
 belangstelling |  | de |  | noun | interest | talk |  |  | formal
-wandeling |  | de | wandelingen | noun | walk | trantalk |  |
+wandeling |  | de | wandelingen | noun | walk | transport |  |
 bijeenkomst |  | de | bijeenkomsten | noun | gathering; meeting | work |  |  | a group event
 ergeren |  |  |  | verb | to annoy | verbs | erger;ergert;ergeren;ergerde;ergerden | zich ergeren aan = to be annoyed by
 studie |  | de | studies | noun | study; studies | school |  |
@@ -2164,7 +2164,7 @@ vouwen |  |  |  | verb | to fold | verbs | vouw;vouwt;vouwen;vouwde;vouwden |
 verlopen |  |  |  | verb | to expire; to go (well, badly) | verbs | verloopt;verlopen;verliep;verliepen |
 verzorgen |  |  |  | verb | to look after; to care for | verbs | verzorg;verzorgt;verzorgen;verzorgde;verzorgden |
 besteden |  |  |  | verb | to spend | verbs | besteed;besteedt;besteden;besteedde;besteedden |  | time or money
-bagage |  | de |  | noun | luggage | trantalk |  |
+bagage |  | de |  | noun | luggage | transport |  |
 actief |  |  |  | adj | active | adjectives | actieve |
 dagelijks |  |  |  | adj/adv | daily | time | dagelijkse |
 parkeren |  |  |  | verb | to park | verbs | parkeer;parkeert;parkeren;parkeerde;parkeerden |
@@ -2241,7 +2241,7 @@ bioscoop |  | de | bioscopen | noun | cinema | places |  |
 weduwe |  | de | weduwen | noun | widow | people |  |
 verslag |  | het | verslagen | noun | report | work |  |  | what happened
 beheersen |  |  |  | verb | to control; to master | verbs | beheers;beheerst;beheersen;beheerste;beheersten |
-rit |  | de | ritten | noun | ride; drive | trantalk |  |
+rit |  | de | ritten | noun | ride; drive | transport |  |
 discussie |  | de | discussies | noun | discussion; argument | talk |  |  | a debate
 momenteel |  |  |  | adv | at the moment; currently | time |  |
 behoefte |  | de | behoeften | noun | need | talk |  | behoefte hebben aan = to need
@@ -2286,7 +2286,7 @@ kamp |  | het | kampen | noun | camp | places |  |
 kamperen |  |  |  | verb | to camp | verbs | kampeer;kampeert;kamperen;kampeerde;kampeerden |
 aangeven |  |  |  | verb | to indicate; to pass; to report | verbs | aangeven;aangegeven | separable | indicate, pass
 onderdeel |  | het | onderdelen | noun | part; component | things |  |  | of a machine
-voertuig |  | het | voertuigen | noun | vehicle | trantalk |  |
+voertuig |  | het | voertuigen | noun | vehicle | transport |  |
 overwegen |  |  |  | verb | to consider | verbs | overweeg;overweegt;overwegen;overwoog;overwogen |
 gegevens |  | de | gegevens | noun | data; details | things |  | always plural
 noteren |  |  |  | verb | to note down | verbs | noteer;noteert;noteren;noteerde;noteerden |  | formal
@@ -2311,7 +2311,7 @@ beschouwen |  |  |  | verb | to regard; to consider | verbs | beschouw;beschouwt
 bedrag |  | het | bedragen | noun | amount | shopping |  |  | of money
 serie |  | de | series | noun | series | things |  |
 kwaliteit |  | de | kwaliteiten | noun | quality | talk |  |
-vrachtwagen |  | de | vrachtwagens | noun | lorry; truck | trantalk |  |
+vrachtwagen |  | de | vrachtwagens | noun | lorry; truck | transport |  |
 bestuurder |  | de | bestuurders | noun | driver | people |  |  | of any vehicle
 toestaan |  |  |  | verb | to allow; to permit | verbs | toestaan;toegestaan | separable
 oordeel |  | het | oordelen | noun | judgement; opinion | talk |  |  | judgement
@@ -2385,7 +2385,7 @@ constant |  |  |  | adj/adv | constant; constantly | time | constante |  | like 
 verwarring |  | de |  | noun | confusion | talk |  |
 zinloos |  |  |  | adj | pointless | adjectives | zinloze |
 kabel |  | de | kabels | noun | cable | things |  |
-bestemming |  | de | bestemmingen | noun | destination | trantalk |  |
+bestemming |  | de | bestemmingen | noun | destination | transport |  |
 beleid |  | het |  | noun | policy | work |  |
 eveneens |  |  |  | adv | also; likewise | grammar |  |  | formal
 bescheiden |  |  |  | adj | modest | adjectives |  |
@@ -2420,7 +2420,7 @@ sollicitatie |  | de | sollicitaties | noun | job application | work |  |
 solliciteren |  |  |  | verb | to apply (for a job) | verbs | solliciteer;solliciteert;solliciteren;solliciteerde;solliciteerden | solliciteren naar = to apply for
 respecteren |  |  |  | verb | to respect | verbs | respecteer;respecteert;respecteren;respecteerde;respecteerden |
 vervoeren |  |  |  | verb | to transport | verbs | vervoer;vervoert;vervoeren;vervoerde;vervoerden |
-vervoer |  | het |  | noun | transport | trantalk |  | openbaar vervoer = public transport
+vervoer |  | het |  | noun | transport | transport |  | openbaar vervoer = public transport
 daarentegen |  |  |  | adv | on the other hand | grammar |  |  | formal
 kampioen |  | de | kampioenen | noun | champion | people |  |
 techniek |  | de | technieken | noun | technology; technique | nature |  |
@@ -2562,3 +2562,280 @@ vergunning |  | de | vergunningen | noun | permit; licence | work |  |
 terras |  | het | terrassen | noun | terrace; outdoor café | places |  |
 verschijnsel |  | het | verschijnselen | noun | phenomenon; symptom | talk |  |
 huidig |  |  |  | adj | current; present | time | huidige |  | of now
+
+# --- batch 101: Harry Potter set, apart from the A1-B2 lists (added 2026-12-30) ---
+bezem |  | de | bezems | noun | broom | things |  |
+uil |  | de | uilen | noun | owl | nature |  |
+mantel |  | de | mantels | noun | cloak | things |  |
+tovenaar |  | de | tovenaars | noun | wizard | people |  |
+mompelen |  |  |  | verb | to mumble | verbs | mompel;mompelt;mompelen;mompelde;mompelden |
+toverstok |  | de | toverstokken | noun | wand | things |  |  | the usual word
+toverstaf |  | de | toverstaven | noun | wand | things |  |  | a longer one
+madame |  | de | madames | noun | madam | people |  |  | French style
+draak |  | de | draken | noun | dragon | nature |  |
+trol |  | de | trollen | noun | troll | people |  |
+haastig |  |  |  | adj | hurried; hastily | adjectives | haastige |
+gouden |  |  |  | adj | golden | adjectives |  |
+zilveren |  |  |  | adj | silver | adjectives |  |  | adjective
+duister |  |  |  | adj | dark; sinister | adjectives | duistere |  | also 'sinister'
+duisternis |  | de |  | noun | darkness | nature |  |
+ketel |  | de | ketels | noun | kettle; cauldron | home |  |
+bezemsteel |  | de | bezemstelen | noun | broomstick | things |  |
+eerstejaars |  | de | eerstejaars | noun | first-year (student) | people |  |
+litteken |  | het | littekens | noun | scar | body |  |
+kasteel |  | het | kastelen | noun | castle | places |  |
+leerlingenkamer |  | de | leerlingenkamers | noun | common room | places |  | a Harry Potter word
+gewaad |  | het | gewaden | noun | robe | things |  |
+toverkunst |  | de | toverkunsten | noun | magic (the art) | school |  |  | the art
+magie |  | de |  | noun | magic | talk |  |  | like the English word
+magisch |  |  |  | adj | magical | adjectives | magische |
+toveren |  |  |  | verb | to do magic | verbs | tover;tovert;toveren;toverde;toverden |
+betoveren |  |  |  | verb | to enchant; to put a spell on | verbs | betover;betovert;betoveren;betoverde;betoverden |
+heks |  | de | heksen | noun | witch | people |  |
+spreuk |  | de | spreuken | noun | spell; saying | things |  |
+bezwering |  | de | bezweringen | noun | charm; spell | things |  |  | charm
+toverdrank |  | de | toverdranken | noun | potion | food |  |
+toverwereld |  | de |  | noun | wizarding world | places |  |
+nijdig |  |  |  | adj | angry; cross | adjectives | nijdige |  | cross
+snauwen |  |  |  | verb | to snap; to snarl | verbs | snauw;snauwt;snauwen;snauwde;snauwden |  | speak angrily
+eenhoorn |  | de | eenhoorns | noun | unicorn | nature |  |
+grommen |  |  |  | verb | to growl | verbs | grom;gromt;grommen;gromde;gromden |
+reus |  | de | reuzen | noun | giant | people |  |
+reusachtig |  |  |  | adj | gigantic; huge | adjectives | reusachtige |  | like a giant
+gigantisch |  |  |  | adj | gigantic | adjectives | gigantische |  | like the English word
+hollen |  |  |  | verb | to run | verbs | hol;holt;hollen;holde;holden |  | fast, informal
+sprinten |  |  |  | verb | to sprint | verbs | sprint;sprint;sprinten;sprintte;sprintten |
+sjokken |  |  |  | verb | to trudge | verbs | sjok;sjokt;sjokken;sjokte;sjokten |
+schuifelen |  |  |  | verb | to shuffle | verbs | schuifel;schuifelt;schuifelen;schuifelde;schuifelden |
+marcheren |  |  |  | verb | to march | verbs | marcheer;marcheert;marcheren;marcheerde;marcheerden |
+passeren |  |  |  | verb | to pass | verbs | passeer;passeert;passeren;passeerde;passeerden |
+arriveren |  |  |  | verb | to arrive | verbs | arriveer;arriveert;arriveren;arriveerde;arriveerden |  | formal
+kobold |  | de | kobolden | noun | goblin | people |  |
+kabouter |  | de | kabouters | noun | gnome | people |  |
+dwerg |  | de | dwergen | noun | dwarf | people |  |
+centaur |  | de | centauren | noun | centaur | nature |  |
+monster |  | het | monsters | noun | monster | nature |  |
+weerwolf |  | de | weerwolven | noun | werewolf | nature |  |
+feniks |  | de | feniksen | noun | phoenix | nature |  |
+fabeldier |  | het | fabeldieren | noun | mythical creature | nature |  |
+voldoende |  |  |  | adj | sufficient; enough | adjectives |  |  | more formal
+bezemkast |  | de | bezemkasten | noun | broom cupboard | home |  |
+kleerkast |  | de | kleerkasten | noun | wardrobe | home |  |
+nachtkast |  | de | nachtkasten | noun | bedside table | home |  |
+hemelbed |  | het | hemelbedden | noun | four-poster bed | home |  |
+kussensloop |  | het | kussenslopen | noun | pillowcase | home |  |
+verbijsterd |  |  |  | adj | stunned; bewildered | adjectives | verbijsterde |
+kluis |  | de | kluizen | noun | safe; vault | places |  |  | for money
+speler |  | de | spelers | noun | player | people |  |
+zweven |  |  |  | verb | to float; to hover | verbs | zweef;zweeft;zweven;zweefde;zweefden |  | in the air
+fladderen |  |  |  | verb | to flutter | verbs | fladder;fladdert;fladderen;fladderde;fladderden |
+flappen |  |  |  | verb | to flap | verbs | flap;flapt;flappen;flapte;flapten |
+onzichtbaarheidsmantel |  | de | onzichtbaarheidsmantels | noun | invisibility cloak | things |  | a Harry Potter word
+piepklein |  |  |  | adj | tiny | adjectives | piepkleine |
+ploffen |  |  |  | verb | to flop; to thud | verbs | plof;ploft;ploffen;plofte;ploften |
+lijf |  | het | lijven | noun | body | body |  |  | more informal
+kruk |  | de | krukken | noun | stool; crutch | home |  |
+tulband |  | de | tulbanden | noun | turban | things |  |
+grinniken |  |  |  | verb | to chuckle | verbs | grinnik;grinnikt;grinniken;grinnikte;grinnikten |
+grijnzen |  |  |  | verb | to grin | verbs | grijns;grijnst;grijnzen;grijnsde;grijnsden |
+grijns |  | de | grijnzen | noun | grin | body |  |
+betrappen |  |  |  | verb | to catch (in the act) | verbs | betrap;betrapt;betrappen;betrapte;betrapten |
+kreunen |  |  |  | verb | to groan; to moan | verbs | kreun;kreunt;kreunen;kreunde;kreunden |
+aanstaren |  |  |  | verb | to stare at | verbs | aanstaren;aangestaard | separable
+schokken |  |  |  | verb | to shock; to jolt | verbs | schok;schokt;schokken;schokte;schokten |
+snikken |  |  |  | verb | to sob | verbs | snik;snikt;snikken;snikte;snikten |
+jammeren |  |  |  | verb | to wail | verbs | jammer;jammert;jammeren;jammerde;jammerden |
+hijgen |  |  |  | verb | to pant | verbs | hijg;hijgt;hijgen;hijgde;hijgden |
+snakken |  |  |  | verb | to crave; to gasp (for) | verbs | snak;snakt;snakken;snakte;snakten | snakken naar = to gasp for, to long for
+tribune |  | de | tribunes | noun | stand (for spectators) | places |  |
+toeschouwer |  | de | toeschouwers | noun | spectator | people |  |
+jager |  | de | jagers | noun | hunter | people |  |
+bulderen |  |  |  | verb | to roar; to bellow | verbs | bulder;buldert;bulderen;bulderde;bulderden |  | a person, the wind
+brullen |  |  |  | verb | to roar | verbs | brul;brult;brullen;brulde;brulden |
+krijsen |  |  |  | verb | to shriek | verbs | krijs;krijst;krijsen;krijste;krijsten |
+kreet |  | de | kreten | noun | cry; shout | talk |  |
+heffen |  |  |  | verb | to raise; to lift | verbs | hef;heft;heffen;hief;hieven |  | a glass, formal
+piepen |  |  |  | verb | to squeak; to beep | verbs | piep;piept;piepen;piepte;piepten |
+kraken |  |  |  | verb | to creak; to crack | verbs | kraak;kraakt;kraken;kraakte;kraakten |
+kil |  |  |  | adj | chilly; cold | adjectives | kille |  | unpleasant
+ijzig |  |  |  | adj | icy | adjectives | ijzige |
+kar |  | de | karren | noun | cart | transport |  |
+kerker |  | de | kerkers | noun | dungeon | places |  |
+luik |  | het | luiken | noun | hatch; shutter | home |  |
+smijten |  |  |  | verb | to fling | verbs | smijt;smijt;smijten;smeet;smeten |  | throw hard
+knipperen |  |  |  | verb | to blink; to flicker | verbs | knipper;knippert;knipperen;knipperde;knipperden |
+verroeren |  |  |  | verb | to stir; to move | verbs | verroer;verroert;verroeren;verroerde;verroerden | zich verroeren = to move
+schrapen |  |  |  | verb | to scrape | verbs | schraap;schraapt;schrapen;schraapte;schraapten | je keel schrapen = to clear your throat
+merkwaardig |  |  |  | adj | peculiar; remarkable | adjectives | merkwaardige |
+portret |  | het | portretten | noun | portrait | things |  |
+portretgat |  | het | portretgaten | noun | portrait hole | places |  | a Harry Potter word
+opluchting |  | de |  | noun | relief | talk |  |
+perkament |  | het | perkamenten | noun | parchment | things |  |
+gretig |  |  |  | adj | eager | adjectives | gretige |
+schooljaar |  | het | schooljaren | noun | school year | time |  |
+tweelingbroer |  | de | tweelingbroers | noun | twin brother | people |  |
+gedaante |  | de | gedaanten | noun | figure; shape | people |  |  | someone you can't see well
+slaapzaal |  | de | slaapzalen | noun | dormitory | places |  |
+ziekenzaal |  | de | ziekenzalen | noun | infirmary; hospital wing | places |  |
+tentamen |  | het | tentamens | noun | exam | school |  |  | at university
+woest |  |  |  | adj | fierce; wild; furious | adjectives | woeste |
+sissen |  |  |  | verb | to hiss | verbs | sis;sist;sissen;siste;sisten |
+vaal |  |  |  | adj | faded; pale | adjectives | vale |
+moeizaam |  |  |  | adj | laborious; with difficulty | adjectives | moeizame |
+hut |  | de | hutten | noun | hut; cabin | places |  |
+krot |  | het | krotten | noun | slum; shack | places |  |
+ietsje |  |  |  | adv | a tiny bit | grammar |  |
+krabbelen |  |  |  | verb | to scribble; to scratch | verbs | krabbel;krabbelt;krabbelen;krabbelde;krabbelden | overeind krabbelen = to scramble up | behind the ears, or scribble
+hutkoffer |  | de | hutkoffers | noun | trunk | things |  |
+coupé |  | de | coupés | noun | train compartment | transport |  |
+klassenoudste |  | de | klassenoudsten | noun | prefect | people |  | a Harry Potter word
+schoolhoofd |  | het | schoolhoofden | noun | head teacher | people |  |
+indelen |  |  |  | verb | to divide up; to sort into groups | verbs | indelen;ingedeeld | separable
+voetstap |  | de | voetstappen | noun | footstep | body |  |
+baron |  | de | baronnen | noun | baron | people |  |
+kist |  | de | kisten | noun | chest; box; coffin | things |  |  | wooden
+krat |  | het | kratten | noun | crate | things |  |
+ploeg |  | de | ploegen | noun | team; shift | people |  |  | cycling, workers
+ten slotte |  |  |  | adv | finally; lastly | time |  |  | last in a list
+trappen |  |  |  | verb | to kick; to pedal | verbs | trap;trapt;trappen;trapte;trapten |
+in vredesnaam |  |  |  | adv | for heaven's sake | talk |  |
+rukken |  |  |  | verb | to tug; to yank | verbs | ruk;rukt;rukken;rukte;rukten |
+grissen |  |  |  | verb | to snatch | verbs | gris;grist;grissen;griste;gristen |
+oorverdovend |  |  |  | adj | deafening | adjectives | oorverdovende |
+boosaardig |  |  |  | adj | malicious; evil | adjectives | boosaardige |
+venijnig |  |  |  | adj | vicious; spiteful | adjectives | venijnige |
+opgewekt |  |  |  | adj | cheerful | adjectives | opgewekte |
+worstje |  | het | worstjes | noun | small sausage | food |  |
+genoegen |  | het | genoegens | noun | pleasure | talk |  |  | formal
+wenden |  |  |  | verb | to turn | verbs | wend;wendt;wenden;wendde;wendden | zich wenden tot = to turn to | formal
+keren |  |  |  | verb | to turn (round) | verbs | keer;keert;keren;keerde;keerden |  | a car
+spiegelbeeld |  | het | spiegelbeelden | noun | reflection | things |  |
+voegen |  |  |  | verb | to add; to join | verbs | voeg;voegt;voegen;voegde;voegden | zich voegen bij = to join | also 'to join'
+broertje |  | het | broertjes | noun | little brother | people |  |
+scoren |  |  |  | verb | to score | verbs | scoor;scoort;scoren;scoorde;scoorden |
+juffrouw |  | de | juffrouwen | noun | miss; (woman) teacher | people |  |  | old-fashioned
+turen |  |  |  | verb | to peer | verbs | tuur;tuurt;turen;tuurde;tuurden |
+motorfiets |  | de | motorfietsen | noun | motorbike | transport |  |  | the full word
+harig |  |  |  | adj | hairy | adjectives | harige |
+uiteinde |  | het | uiteinden | noun | end; tip | things |  |  | of a stick or rope
+bonzen |  |  |  | verb | to pound; to bang | verbs | bons;bonst;bonzen;bonsde;bonsden |
+spek |  | het |  | noun | bacon | food |  |
+oplopen |  |  |  | verb | to walk up; to rise; to catch | verbs | oplopen;opgelopen | separable | walk up, or rise
+afschuw |  | de |  | noun | horror; disgust | talk |  |
+opblazen |  |  |  | verb | to blow up; to inflate | verbs | opblazen;opgeblazen | separable
+ontwijken |  |  |  | verb | to dodge; to avoid | verbs | ontwijk;ontwijkt;ontwijken;ontweek;ontweken |
+krassen |  |  |  | verb | to scratch; to screech | verbs | kras;krast;krassen;kraste;krasten |  | a surface, or with a pen
+haard |  | de | haarden | noun | fireplace; hearth | home |  |
+haardvuur |  | het | haardvuren | noun | open fire | home |  |
+rots |  | de | rotsen | noun | rock | nature |  |  | big, by the sea
+binnenlaten |  |  |  | verb | to let in | verbs | binnenlaten;binnengelaten | separable
+terreinknecht |  | de | terreinknechten | noun | groundskeeper | people |  | a Harry Potter word
+ministerie |  | het | ministeries | noun | ministry | work |  |
+glanzen |  |  |  | verb | to gleam; to shine | verbs | glans;glanst;glanzen;glansde;glansden |  | hair, a floor
+glimmen |  |  |  | verb | to gleam | verbs | glim;glimt;glimmen;glom;glommen |  | shoes, metal
+blinken |  |  |  | verb | to sparkle; to gleam | verbs | blink;blinkt;blinken;blonk;blonken |  | very clean
+verheugen |  |  |  | verb | to look forward | verbs | verheug;verheugt;verheugen;verheugde;verheugden | zich verheugen op = to look forward to
+vonk |  | de | vonken | noun | spark | things |  |
+zigzaggen |  |  |  | verb | to zigzag | verbs | zigzag;zigzagt;zigzaggen;zigzagde;zigzagden |
+gejuich |  | het |  | noun | cheering | talk |  |
+onthoofden |  |  |  | verb | to behead | verbs | onthoofd;onthoofdt;onthoofden;onthoofdde;onthoofdden |
+bloederig |  |  |  | adj | bloody; gory | adjectives | bloederige |
+harnas |  | het | harnassen | noun | suit of armour | things |  |
+fluitje |  | het | fluitjes | noun | whistle | things |  |
+training |  | de | trainingen | noun | training (session) | school |  |
+bieb |  | de | biebs | noun | library | places |  |  | informal
+schaakstuk |  | het | schaakstukken | noun | chess piece | things |  |
+gefluister |  | het |  | noun | whispering | talk |  |
+erfgenaam |  | de | erfgenamen | noun | heir | people |  |
+kooi |  | de | kooien | noun | cage | things |  |
+tralie |  | de | tralies | noun | bar (of a cage) | things |  | achter de tralies = behind bars
+inkt |  | de |  | noun | ink | things |  |
+veer |  | de | veren | noun | feather; spring | things |  |  | a metal coil, or a feather
+dol |  |  |  | adj | crazy; mad | adjectives | dolle | dol zijn op = to be crazy about | dol op = mad about
+menigte |  | de | menigten | noun | crowd | people |  |
+zwaard |  | het | zwaarden | noun | sword | things |  |
+vuurrood |  |  |  | adj | bright red | colours | vuurrode |
+verstijven |  |  |  | verb | to stiffen; to freeze | verbs | verstijf;verstijft;verstijven;verstijfde;verstijfden |  | with fear
+vervolgen |  |  |  | verb | to continue; to prosecute | verbs | vervolg;vervolgt;vervolgen;vervolgde;vervolgden |  | a story, a road
+fronsen |  |  |  | verb | to frown | verbs | frons;fronst;fronsen;fronste;fronsten |
+tunnel |  | de | tunnels | noun | tunnel | places |  |
+kaak |  | de | kaken | noun | jaw | body |  |
+schor |  |  |  | adj | hoarse | body | schorre |
+schril |  |  |  | adj | shrill | adjectives | schrille |
+pijp |  | de | pijpen | noun | pipe | things |  |  | for smoking, or water
+roerloos |  |  |  | adj | motionless | adjectives | roerloze |
+kas |  | de | kassen | noun | greenhouse | places |  |
+dader |  | de | daders | noun | culprit | people |  |
+dwars |  |  |  | adj | crosswise; contrary | adjectives | dwarse |
+glippen |  |  |  | verb | to slip | verbs | glip;glipt;glippen;glipte;glipten |  | away, inside
+exemplaar |  | het | exemplaren | noun | copy; specimen | things |  |  | of a book
+feestmaal |  | het | feestmalen | noun | feast | food |  |
+slak |  | de | slakken | noun | snail; slug | nature |  |
+slaken |  |  |  | verb | to utter (a cry, a sigh) | verbs | slaak;slaakt;slaken;slaakte;slaakten |
+wiens |  |  |  | pron | whose | pronouns |  |  | formal, a man's
+heg |  | de | heggen | noun | hedge | nature |  |
+onaangenaam |  |  |  | adj | unpleasant | adjectives | onaangename |
+gloed |  | de |  | noun | glow | nature |  |
+knal |  | de | knallen | noun | bang | talk |  |
+dreun |  | de | dreunen | noun | thud; blow | talk |  |
+dof |  |  |  | adj | dull; muffled | adjectives | doffe |  | sound, colour
+wand |  | de | wanden | noun | wall | home |  |  | inside
+aandachtig |  |  |  | adj | attentive; intently | adjectives | aandachtige |
+galmen |  |  |  | verb | to echo; to resound | verbs | galm;galmt;galmen;galmde;galmden |
+bengelen |  |  |  | verb | to dangle | verbs | bengel;bengelt;bengelen;bengelde;bengelden |
+brandstof |  | de | brandstoffen | noun | fuel | things |  |
+zuiver |  |  |  | adj | pure | adjectives | zuivere |  | clean, unmixed
+massief |  |  |  | adj | solid; massive | adjectives | massieve |  | all the way through
+marmeren |  |  |  | adj | marble | adjectives |  |
+kristallen |  |  |  | adj | crystal | adjectives |  |
+bol |  | de | bollen | noun | sphere; bulb | things |  |
+vuurwerk |  | het |  | noun | fireworks | things |  |
+rapen |  |  |  | verb | to pick up | verbs | raap;raapt;rapen;raapte;raapten |  | from the ground
+verlichten |  |  |  | verb | to light up; to relieve | verbs | verlicht;verlicht;verlichten;verlichtte;verlichtten |
+staf |  | de | staven | noun | staff | things |  |  | a stick
+divers |  |  |  | adj | various; diverse | adjectives | diverse |
+uitzonderlijk |  |  |  | adj | exceptional | adjectives | uitzonderlijke |
+zicht |  | het |  | noun | sight; view | talk |  |  | how far you can see
+wenkbrauw |  | de | wenkbrauwen | noun | eyebrow | body |  |
+standbeeld |  | het | standbeelden | noun | statue | places |  |
+nest |  | het | nesten | noun | nest | nature |  |
+snavel |  | de | snavels | noun | beak | body |  |
+mysterieus |  |  |  | adj | mysterious | adjectives | mysterieuze |
+angstaanjagend |  |  |  | adj | terrifying | adjectives | angstaanjagende |
+deinzen |  |  |  | verb | to recoil | verbs | deins;deinst;deinzen;deinsde;deinsden | achteruit deinzen = to back away
+paniekerig |  |  |  | adj | panicky | adjectives | paniekerige |
+deuropening |  | de | deuropeningen | noun | doorway | home |  |
+gebaren |  |  |  | verb | to gesture | verbs | gebaar;gebaart;gebaren;gebaarde;gebaarden |
+omslag |  | de | omslagen | noun | cover | things |  |  | of a book
+elleboog |  | de | ellebogen | noun | elbow | body |  |
+verte |  | de |  | noun | distance | places |  | in de verte = in the distance | far away
+nors |  |  |  | adj | surly; gruff | adjectives | norse |
+grimmig |  |  |  | adj | grim | adjectives | grimmige |
+wegkomen |  |  |  | verb | to get away | verbs | wegkomen;weggekomen | separable
+levend |  |  |  | adj | living; alive | adjectives | levende |
+giftand |  | de | giftanden | noun | venomous fang | body |  |
+geluidloos |  |  |  | adj | silent; without a sound | adjectives | geluidloze |
+onderscheiding |  | de | onderscheidingen | noun | award; distinction | talk |  |
+vallei |  | de | valleien | noun | valley | nature |  |
+waarschuwing |  | de | waarschuwingen | noun | warning | talk |  |
+talloos |  |  |  | adj | countless | adjectives | talloze |
+met behulp van |  |  |  | prep | with the help of; using | grammar |  |
+dichtslaan |  |  |  | verb | to slam shut | verbs | dichtslaan;dichtgeslagen | separable
+vrijlaten |  |  |  | verb | to release | verbs | vrijlaten;vrijgelaten | separable
+abrupt |  |  |  | adj | abrupt | adjectives | abrupte |
+stamelen |  |  |  | verb | to stammer | verbs | stamel;stamelt;stamelen;stamelde;stamelden |
+spatten |  |  |  | verb | to splash | verbs | spat;spat;spatten;spatte;spatten |
+dienaar |  | de | dienaren | noun | servant | people |  |
+villa |  | de | villa's | noun | villa | places |  |
+kortaf |  |  |  | adj | curt | adjectives |  |
+klauw |  | de | klauwen | noun | claw | body |  |
+gedaanteverwisseling |  | de | gedaanteverwisselingen | noun | transformation; transfiguration | school |  | also a school subject in Harry Potter
+schoolterrein |  | het | schoolterreinen | noun | school grounds | places |  |
+beven |  |  |  | verb | to tremble | verbs | beef;beeft;beven;beefde;beefden |
+voorpoot |  | de | voorpoten | noun | front paw | body |  |
+schuilen |  |  |  | verb | to shelter; to hide | verbs | schuil;schuilt;schuilen;schuilde;schuilden |  | from the rain
+zwerkbal |  | het |  | noun | Quidditch | things |  | a Harry Potter word
+opheffen |  |  |  | verb | to lift; to abolish | verbs | opheffen;opgeheven | separable
+bar |  | de | bars | noun | bar | places |  |
+glimp |  | de | glimpen | noun | glimpse | talk |  | een glimp opvangen van = to catch a glimpse of
+verzorging |  | de |  | noun | care | body |  |

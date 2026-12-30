@@ -73,7 +73,7 @@ check(ph > 30 && ph < 100 && (await page.locator('.wrow').first().textContent())
 await page.click('[data-wlevel=A2]')
 check(await page.locator('.wrow .lvl:text-is("A1")').count() === 0 && await page.locator('.wrow').count() < ph, 'A2 phrases')
 await page.click('[data-wlevel=all]'); await page.click('[data-wkind=all]')
-check(await page.locator('.wrow').count() === 2555, 'all 2555 again')
+check(await page.locator('.wrow').count() === 2830, 'all 2830 again')
 
 // a card of a phrase taken out of the pack is dropped from the saved progress
 p = await prog()

@@ -21,7 +21,7 @@ def norm(s):
 rows, batch = [], 1
 for line in open(src, encoding='utf-8'):
     m = re.match(r'# --- batch (\d+)', line)
-    if m: batch = int(m.group(1))       # batch 1 comes first in the study order, the rest goes by usage
+    if m: batch = int(m.group(1))       # batch 1 comes first in the study order, the rest goes by usage; batches over 100 are sets for a book, after all others
     if not line.strip() or line.startswith('#'): continue
     f = [x.strip() for x in line.rstrip('\n').split('|')]
     rows.append({**dict(zip(COLS, f + [''] * (len(COLS) - len(f)))), 'batch': batch})
@@ -76,10 +76,12 @@ def example(r):
 
 alls = [norm(l.split('\t')[1]) for l in open(root/'data/work/tatoeba_nl_en.tsv', encoding='utf-8')]
 blob = ' ' + ' | '.join(alls) + ' '
+skip = r'(?<! is)(?<! was)(?<! wordt)(?<! heb)(?<! dat)(?<!omdat)'  # 'is het maandag' is not 'het maandag'
+pairs = collections.Counter(re.findall(skip + r' (de|het) (?=(\S+) )', blob))  # all in one pass, a search per noun took minutes
 def dehet(w):
-    w = re.escape(norm(w))
-    skip = r'(?<! is)(?<! was)(?<! wordt)(?<! heb)(?<! dat)(?<!omdat)'  # 'is het maandag' is not 'het maandag'
-    return len(re.findall(skip + rf' de {w} ', blob)), len(re.findall(skip + rf' het {w} ', blob))
+    w = norm(w)
+    if ' ' in w: return tuple(len(re.findall(skip + rf' {a} {re.escape(w)} ', blob)) for a in ('de', 'het'))
+    return pairs['de', w], pairs['het', w]
 
 def freq(r):
     if r['forms']: return min(R(f) for f in r['forms'].split(';'))
@@ -99,6 +101,7 @@ for r in csv.DictReader(open(root/'data/raw/book_words.tsv', encoding='utf-8'), 
 tb, bk = ranks(tb), ranks(bk)
 owners = {}  # form -> words that have it: 'dood' (dead) must not make 'doden' (to kill) look common, nor 'wilde' (wanted) 'wild'
 for r in rows:
+    if r['batch'] > 100: continue  # a book set must not move the regular words
     for f in {r['dutch'].lower(), *(x.strip().lower() for x in r['forms'].split(';') if x.strip())}: owners.setdefault(f, set()).add(r['dutch'])
 # films and children's books hardly have the words of daily life here: those themes count as twice as common,
 # and the ones you need most when living in the Netherlands (HERE, picked by hand) come right after the most used words
@@ -112,7 +115,7 @@ OWN = {'verboden', 'afgelopen', 'bereid', 'teleurgesteld', 'verlies'}  # shared 
 def usage(r):
     if ' ' in r['dutch'] or r['pos'] == 'phrase': return math.log(r['freq_rank'] + 1)
     w = r['dutch'].lower().strip('!?')
-    said = [R(f) for f in {w, *(x.strip().lower() for x in r['forms'].split(';') if x.strip())} if len(owners[f]) == 1 or f in OWN and f == w]
+    said = [R(f) for f in {w, *(x.strip().lower() for x in r['forms'].split(';') if x.strip())} if len(owners.get(f, ())) <= 1 or f in OWN and f == w]
     said = min(said) if said else 3 * tb.get(w, 20000)  # every form is shared (kom = bowl, but also 'come'): go by the textbooks
     return .5 * math.log(said + 1) + .25 * math.log(tb.get(w, 20000)) + .25 * math.log(bk.get(w, 20000)) - (.7 if r['theme'] in DAILY else 0)
 
@@ -136,11 +139,11 @@ for r in sorted(rows, key=lambda r: (r['batch'], r['freq_rank'])):
     outrows.append({**r, 'example_nl': s[2] if s else '', 'example_en': s[3] if s else '',
                     'example_source': ('own' if s[1] == 'own' else f'tatoeba:{s[1]}') if s else '', 'nt2lex_level': lvl, 'dehet_check': check})
 # study order: the A1 core (batch 1) as it was, then every other word by usage, whatever its batch
-score = {id(r): usage(r) for r in outrows if r['batch'] > 1}
+score = {id(r): usage(r) for r in outrows if 1 < r['batch'] <= 100}
 early = sorted(score.values())[400]  # HERE words come at the latest around here
 for r in outrows:
     if id(r) in score and r['dutch'] in HERE: score[id(r)] = min(score[id(r)], early + score[id(r)] / 100)
-outrows.sort(key=lambda r: (0, r['freq_rank']) if r['batch'] == 1 else (1, score[id(r)]))
+outrows.sort(key=lambda r: (0, r['freq_rank']) if r['batch'] == 1 else (1, score[id(r)]) if r['batch'] <= 100 else (r['batch'], usage(r)))
 out.parent.mkdir(exist_ok=True)
 fields = ['order', 'batch', 'dutch', 'hint', 'article', 'plural', 'pos', 'english', 'theme', 'note',
           'example_nl', 'example_en', 'example_source', 'freq_rank', 'nt2lex_level', 'dehet_check', 'forms', 'cue', 'your_comment']

@@ -2248,3 +2248,280 @@ vergunning | Voor een terras heb je een vergunning nodig. | You need a permit fo
 terras | We zitten op het terras in de zon. | We are sitting on the terrace in the sun.
 verschijnsel | Dat is een bekend verschijnsel. | That is a well-known phenomenon.
 huidig | Wat is uw huidige adres? | What is your current address?
+
+# --- batch 101: Harry Potter set (added 2026-12-30) ---
+bezem | De bezem staat in de kast. | The broom is in the cupboard.
+uil | Een uil slaapt overdag. | An owl sleeps during the day.
+mantel | Hij draagt een lange zwarte mantel. | He is wearing a long black cloak.
+tovenaar | De oude tovenaar heeft een witte baard. | The old wizard has a white beard.
+mompelen | Je moet niet zo mompelen. | You shouldn't mumble like that.
+toverstok | Ze zwaait met haar toverstok. | She waves her wand.
+toverstaf | De tovenaar pakt zijn toverstaf. | The wizard takes his wand.
+madame | Madame, uw taxi is er. | Madam, your taxi is here.
+draak | De draak spuwt vuur. | The dragon breathes fire.
+trol | Er zit een trol onder de brug. | There is a troll under the bridge.
+haastig | Hij liep haastig weg. | He walked away hurriedly.
+gouden | Ze draagt een gouden ketting. | She is wearing a golden necklace.
+zilveren | Hij kreeg een zilveren beker. | He got a silver cup.
+duister | Het was een duister bos. | It was a dark forest.
+duisternis | We zagen niets in de duisternis. | We saw nothing in the darkness.
+ketel | Er staat een ketel op het vuur. | There is a kettle on the fire.
+bezemsteel | De heks vliegt op een bezemsteel. | The witch flies on a broomstick.
+eerstejaars | De eerstejaars kennen de weg nog niet. | The first-years don't know the way yet.
+litteken | Hij heeft een litteken op zijn voorhoofd. | He has a scar on his forehead.
+kasteel | Het kasteel staat op een heuvel. | The castle is on a hill.
+leerlingenkamer | Ze maken hun huiswerk in de leerlingenkamer. | They do their homework in the common room.
+gewaad | Alle leerlingen dragen een zwart gewaad. | All the pupils wear a black robe.
+toverkunst | Op deze school leer je toverkunst. | At this school you learn magic.
+magie | Hij gelooft in magie. | He believes in magic.
+magisch | Het was een magisch moment. | It was a magical moment.
+toveren | Ik kan niet toveren! | I can't do magic!
+betoveren | De heks wil hem betoveren. | The witch wants to put a spell on him.
+heks | De heks woont in het bos. | The witch lives in the forest.
+spreuk | Ken je de juiste spreuk? | Do you know the right spell?
+bezwering | Ze oefenen een moeilijke bezwering. | They are practising a difficult charm.
+toverdrank | De toverdrank smaakt vies. | The potion tastes nasty.
+toverwereld | In de toverwereld is alles anders. | In the wizarding world everything is different.
+nijdig | Ze keek hem nijdig aan. | She looked at him crossly.
+snauwen | Je hoeft niet zo te snauwen. | There's no need to snap like that.
+eenhoorn | Mijn dochter tekent een eenhoorn. | My daughter is drawing a unicorn.
+grommen | De hond gromt naar de postbode. | The dog growls at the postman.
+reus | De reus is drie meter lang. | The giant is three metres tall.
+reusachtig | Hij heeft reusachtige handen. | He has huge hands.
+gigantisch | Het is een gigantisch gebouw. | It is a gigantic building.
+hollen | De kinderen hollen naar buiten. | The children run outside.
+sprinten | Ze sprinten naar de bus. | They sprint to the bus.
+sjokken | We sjokken door de sneeuw. | We trudge through the snow.
+schuifelen | Opa schuifelt naar zijn stoel. | Grandpa shuffles to his chair.
+marcheren | De soldaten marcheren door de stad. | The soldiers march through the city.
+passeren | We passeren nu de grens. | We are now passing the border.
+arriveren | De gasten arriveren om acht uur. | The guests arrive at eight o'clock.
+kobold | De kobold bewaakt het goud. | The goblin guards the gold.
+kabouter | Er staat een kabouter in de tuin. | There is a gnome in the garden.
+dwerg | De dwerg heeft een lange baard. | The dwarf has a long beard.
+centaur | Een centaur is half mens, half paard. | A centaur is half human, half horse.
+monster | Er zit een monster onder mijn bed! | There is a monster under my bed!
+weerwolf | Bij volle maan wordt hij een weerwolf. | At full moon he becomes a werewolf.
+feniks | De feniks is een vogel van vuur. | The phoenix is a bird of fire.
+fabeldier | Een draak is een fabeldier. | A dragon is a mythical creature.
+voldoende | We hebben voldoende tijd. | We have sufficient time.
+bezemkast | Hij slaapt in de bezemkast. | He sleeps in the broom cupboard.
+kleerkast | Mijn jas hangt in de kleerkast. | My coat is in the wardrobe.
+nachtkast | Mijn bril ligt op de nachtkast. | My glasses are on the bedside table.
+hemelbed | De koningin slaapt in een hemelbed. | The queen sleeps in a four-poster bed.
+kussensloop | Het kussensloop is vies. | The pillowcase is dirty.
+verbijsterd | Iedereen keek verbijsterd. | Everyone looked stunned.
+kluis | Het geld ligt in de kluis. | The money is in the safe.
+speler | Elke speler krijgt vijf kaarten. | Every player gets five cards.
+zweven | De ballon zweeft door de lucht. | The balloon is floating through the air.
+fladderen | Een vlinder fladdert door de tuin. | A butterfly flutters through the garden.
+flappen | De vlaggen flappen in de wind. | The flags are flapping in the wind.
+onzichtbaarheidsmantel | Onder de onzichtbaarheidsmantel ziet niemand je. | Under the invisibility cloak nobody sees you.
+piepklein | Ze wonen in een piepklein huis. | They live in a tiny house.
+ploffen | Hij ploft op de bank. | He flops onto the sofa.
+lijf | Ik heb pijn in mijn hele lijf. | My whole body hurts.
+kruk | Ga maar op die kruk zitten. | Just sit on that stool.
+tulband | De professor draagt een tulband. | The professor wears a turban.
+grinniken | Ze grinniken om de grap. | They chuckle at the joke.
+grijnzen | Waarom grijns je zo? | Why are you grinning like that?
+grijns | Hij heeft een brede grijns. | He has a broad grin.
+betrappen | De leraar kan ons betrappen. | The teacher might catch us.
+kreunen | Hij kreunt van de pijn. | He groans with pain.
+aanstaren | Je moet mensen niet zo aanstaren. | You shouldn't stare at people like that.
+schokken | Het nieuws zal iedereen schokken. | The news will shock everyone.
+snikken | Het meisje snikt zacht. | The girl is sobbing softly.
+jammeren | De baby blijft maar jammeren. | The baby keeps wailing.
+hijgen | De hond hijgt van de hitte. | The dog is panting from the heat.
+snakken | Ik snak naar een kop koffie. | I'm dying for a cup of coffee.
+tribune | De tribune zit vol. | The stand is full.
+toeschouwer | De toeschouwers juichen. | The spectators are cheering.
+jager | De jager loopt door het bos. | The hunter walks through the forest.
+bulderen | Hij buldert van het lachen. | He is roaring with laughter.
+brullen | De leeuw brult hard. | The lion roars loudly.
+krijsen | De vogels krijsen boven zee. | The birds shriek above the sea.
+kreet | We hoorden een kreet. | We heard a cry.
+heffen | We heffen het glas op jullie! | We raise our glasses to you!
+piepen | De deur piept. | The door squeaks.
+kraken | De trap kraakt een beetje. | The stairs creak a bit.
+kil | Het is kil in de kelder. | It is chilly in the cellar.
+ijzig | Er staat een ijzige wind. | There is an icy wind.
+kar | Het paard trekt de kar. | The horse pulls the cart.
+kerker | De les is in een koude kerker. | The lesson is in a cold dungeon.
+luik | Onder het tapijt zit een luik. | There is a trapdoor under the carpet.
+smijten | Je moet niet met de deur smijten. | You shouldn't slam the door.
+knipperen | Het licht knippert. | The light is flickering.
+verroeren | Hij durft zich niet te verroeren. | He doesn't dare to move.
+schrapen | Hij schraapt zijn keel. | He clears his throat.
+merkwaardig | Dat is een merkwaardig verhaal. | That is a peculiar story.
+portret | Er hangt een portret van de koning. | There is a portrait of the king.
+portretgat | Ze klimmen door het portretgat. | They climb through the portrait hole.
+opluchting | Wat een opluchting! | What a relief!
+perkament | Hij schrijft op een stuk perkament. | He writes on a piece of parchment.
+gretig | Ze neemt een gretige hap. | She takes an eager bite.
+schooljaar | Het schooljaar begint in september. | The school year starts in September.
+tweelingbroer | Dit is mijn tweelingbroer. | This is my twin brother.
+gedaante | Er stond een donkere gedaante bij de deur. | There was a dark figure by the door.
+slaapzaal | Er staan vijf bedden in de slaapzaal. | There are five beds in the dormitory.
+ziekenzaal | Hij ligt al twee dagen op de ziekenzaal. | He has been in the hospital wing for two days.
+tentamen | Morgen heb ik een tentamen. | Tomorrow I have an exam.
+woest | De zee is woest vandaag. | The sea is wild today.
+sissen | De slang sist. | The snake is hissing.
+vaal | Hij draagt een vale spijkerbroek. | He is wearing faded jeans.
+moeizaam | Hij loopt nog moeizaam. | He still walks with difficulty.
+hut | We slapen in een hut in de bergen. | We are sleeping in a hut in the mountains.
+krot | Ze wonen in een oud krot. | They live in an old shack.
+ietsje | Kan het ietsje zachter? | Can it be a tiny bit quieter?
+krabbelen | Ze krabbelt iets op een papiertje. | She scribbles something on a piece of paper.
+hutkoffer | Zijn hutkoffer is te zwaar. | His trunk is too heavy.
+coupé | Deze coupé is vol. | This compartment is full.
+klassenoudste | De klassenoudste brengt hen naar boven. | The prefect takes them upstairs.
+schoolhoofd | Het schoolhoofd wil je spreken. | The head teacher wants to speak to you.
+indelen | Ze gaan de leerlingen indelen in groepen. | They are going to sort the pupils into groups.
+voetstap | Ik hoor voetstappen in de gang. | I hear footsteps in the corridor.
+baron | De baron woont in een groot kasteel. | The baron lives in a big castle.
+kist | De kist zit op slot. | The chest is locked.
+krat | Er staat een krat bier in de schuur. | There is a crate of beer in the shed.
+ploeg | Onze ploeg heeft gewonnen. | Our team has won.
+ten slotte | En ten slotte wil ik iedereen bedanken. | And finally I want to thank everyone.
+trappen | Je mag niet tegen de deur trappen. | You mustn't kick the door.
+in vredesnaam | Wat doe je in vredesnaam? | What on earth are you doing?
+rukken | De hond rukt aan de riem. | The dog tugs at the lead.
+grissen | Hij wil de brief uit mijn hand grissen. | He wants to snatch the letter out of my hand.
+oorverdovend | Het lawaai is oorverdovend. | The noise is deafening.
+boosaardig | Hij heeft een boosaardige lach. | He has an evil laugh.
+venijnig | Dat was een venijnige opmerking. | That was a spiteful remark.
+opgewekt | Ze is altijd opgewekt. | She is always cheerful.
+worstje | We eten worstjes van de barbecue. | We are eating sausages from the barbecue.
+genoegen | Het was me een genoegen. | It was my pleasure.
+wenden | U kunt zich tot de politie wenden. | You can turn to the police.
+keren | Je mag hier niet keren. | You're not allowed to turn round here.
+spiegelbeeld | Ze ziet haar spiegelbeeld in het water. | She sees her reflection in the water.
+voegen | Voeg wat suiker bij het mengsel. | Add some sugar to the mixture.
+broertje | Mijn broertje is zes. | My little brother is six.
+scoren | Wie gaat er scoren? | Who is going to score?
+juffrouw | De juffrouw leest een verhaal voor. | The teacher is reading a story aloud.
+turen | Hij tuurt in de verte. | He peers into the distance.
+motorfiets | Hij komt op een grote motorfiets. | He comes on a big motorbike.
+harig | De spin heeft harige poten. | The spider has hairy legs.
+uiteinde | Hij pakt het uiteinde van het touw. | He takes the end of the rope.
+bonzen | Iemand bonst op de deur. | Someone is banging on the door.
+spek | Wil je eieren met spek? | Do you want eggs with bacon?
+oplopen | De kosten blijven oplopen. | The costs keep rising.
+afschuw | Ze keek vol afschuw naar het beest. | She looked at the creature in horror.
+opblazen | We moeten nog vijftig ballonnen opblazen. | We still have to blow up fifty balloons.
+ontwijken | Hij kan de bal net ontwijken. | He can just dodge the ball.
+krassen | Je sleutels krassen op de tafel. | Your keys are scratching the table.
+haard | We zitten bij de haard. | We are sitting by the fireplace.
+haardvuur | Het haardvuur maakt de kamer warm. | The open fire warms the room.
+rots | De vogels zitten op de rots. | The birds are sitting on the rock.
+binnenlaten | Kun je de kat binnenlaten? | Can you let the cat in?
+terreinknecht | De terreinknecht woont in een hut. | The groundskeeper lives in a hut.
+ministerie | Ze werkt bij een ministerie. | She works at a ministry.
+glanzen | Je haar glanst mooi. | Your hair shines beautifully.
+glimmen | Zijn schoenen glimmen. | His shoes are gleaming.
+blinken | De ramen blinken weer. | The windows are sparkling again.
+verheugen | Ik verheug me op de vakantie. | I'm looking forward to the holidays.
+vonk | De vonken vliegen uit het vuur. | The sparks are flying out of the fire.
+zigzaggen | De fietser zigzagt door het verkeer. | The cyclist zigzags through the traffic.
+gejuich | We hoorden gejuich uit het stadion. | We heard cheering from the stadium.
+onthoofden | De koning liet zijn vijanden onthoofden. | The king had his enemies beheaded.
+bloederig | Het is een bloederige film. | It is a gory film.
+harnas | In de gang staat een oud harnas. | There is an old suit of armour in the corridor.
+fluitje | De juf blaast op haar fluitje. | The teacher blows her whistle.
+training | De training begint om zeven uur. | Training starts at seven o'clock.
+bieb | Ik zit de hele dag in de bieb. | I'm in the library all day.
+schaakstuk | Er mist een schaakstuk. | A chess piece is missing.
+gefluister | Ik hoor gefluister achter de deur. | I hear whispering behind the door.
+erfgenaam | Hij is de enige erfgenaam. | He is the only heir.
+kooi | De vogel zit in een kooi. | The bird is in a cage.
+tralie | De dief zit achter de tralies. | The thief is behind bars.
+inkt | Mijn pen heeft geen inkt meer. | My pen has no ink left.
+veer | Hij schrijft met een veer. | He writes with a feather.
+dol | Ik ben dol op chocola. | I'm crazy about chocolate.
+menigte | Ik zag hem in de menigte. | I saw him in the crowd.
+zwaard | De ridder heeft een zwaard. | The knight has a sword.
+vuurrood | Hij werd vuurrood. | He turned bright red.
+verstijven | Ik verstijf altijd van angst. | I always freeze with fear.
+vervolgen | We vervolgen onze reis morgen. | We continue our journey tomorrow.
+fronsen | Waarom frons je? | Why are you frowning?
+tunnel | De trein rijdt door een tunnel. | The train goes through a tunnel.
+kaak | Mijn kaak doet pijn. | My jaw hurts.
+schor | Ik ben schor van het schreeuwen. | I'm hoarse from shouting.
+schril | Ze heeft een schrille stem. | She has a shrill voice.
+pijp | Opa rookt een pijp. | Grandpa smokes a pipe.
+roerloos | De kat zit roerloos bij het raam. | The cat sits motionless by the window.
+kas | De tomaten groeien in de kas. | The tomatoes are growing in the greenhouse.
+dader | De politie zoekt de dader. | The police are looking for the culprit.
+dwars | De boom ligt dwars over de weg. | The tree is lying across the road.
+glippen | De kat glipt naar buiten. | The cat slips outside.
+exemplaar | Dit is mijn laatste exemplaar. | This is my last copy.
+feestmaal | Er wacht ons een feestmaal. | A feast awaits us.
+slak | Er kruipt een slak over het pad. | A snail is crawling across the path.
+slaken | Ze slaakt een diepe zucht. | She heaves a deep sigh.
+wiens | De man wiens fiets gestolen is, belt de politie. | The man whose bike was stolen is calling the police.
+heg | We knippen de heg in juni. | We cut the hedge in June.
+onaangenaam | Dat was een onaangename verrassing. | That was an unpleasant surprise.
+gloed | Ik zie de gloed van het vuur. | I see the glow of the fire.
+knal | We hoorden een harde knal. | We heard a loud bang.
+dreun | De boom viel met een dreun. | The tree fell with a thud.
+dof | Ik hoorde een doffe klap. | I heard a dull thud.
+wand | Er hangt een klok aan de wand. | There is a clock on the wall.
+aandachtig | Ze luistert aandachtig. | She listens attentively.
+galmen | Zijn stem galmt door de kerk. | His voice echoes through the church.
+bengelen | Zijn benen bengelen boven het water. | His legs dangle above the water.
+brandstof | De auto heeft geen brandstof meer. | The car has run out of fuel.
+zuiver | De lucht is hier zuiver. | The air is pure here.
+massief | De deur is van massief hout. | The door is made of solid wood.
+marmeren | De bank heeft een marmeren vloer. | The bank has a marble floor.
+kristallen | Ze kijkt in haar kristallen bol. | She is looking into her crystal ball.
+bol | De aarde is een bol. | The earth is a sphere.
+vuurwerk | We kijken naar het vuurwerk. | We are watching the fireworks.
+rapen | De kinderen rapen kastanjes in het bos. | The children are gathering chestnuts in the forest.
+verlichten | Kaarsen verlichten de kamer. | Candles light up the room.
+staf | De oude man loopt met een staf. | The old man walks with a staff.
+divers | Er zijn diverse oplossingen. | There are various solutions.
+uitzonderlijk | Ze heeft een uitzonderlijk talent. | She has an exceptional talent.
+zicht | Door de mist is het zicht slecht. | Because of the fog visibility is poor.
+wenkbrauw | Hij heeft dikke wenkbrauwen. | He has thick eyebrows.
+standbeeld | Er staat een standbeeld op het plein. | There is a statue in the square.
+nest | De vogels bouwen een nest. | The birds are building a nest.
+snavel | De eend heeft een gele snavel. | The duck has a yellow beak.
+mysterieus | Ze kreeg een mysterieuze brief. | She got a mysterious letter.
+angstaanjagend | Het was een angstaanjagend geluid. | It was a terrifying sound.
+deinzen | Ze deinzen achteruit voor het monster. | They back away from the monster.
+paniekerig | Doe niet zo paniekerig! | Don't be so panicky!
+deuropening | Hij staat in de deuropening. | He is standing in the doorway.
+gebaren | Hij gebaart dat we stil moeten zijn. | He gestures that we should be quiet.
+omslag | De omslag van het boek is groen. | The cover of the book is green.
+elleboog | Ik heb mijn elleboog gestoten. | I bumped my elbow.
+verte | In de verte zie je de bergen. | In the distance you can see the mountains.
+nors | De nieuwe buurman is een beetje nors. | The new neighbour is a bit surly.
+grimmig | De sfeer werd grimmig. | The atmosphere became grim.
+wegkomen | We moeten hier snel wegkomen. | We have to get away from here quickly.
+levend | Vissen zijn levende dieren. | Fish are living animals.
+giftand | De slang heeft twee giftanden. | The snake has two venomous fangs.
+geluidloos | De deur ging geluidloos open. | The door opened without a sound.
+onderscheiding | Hij kreeg een onderscheiding voor zijn moed. | He got an award for his courage.
+vallei | Er loopt een rivier door de vallei. | A river runs through the valley.
+waarschuwing | Dit is je laatste waarschuwing! | This is your last warning!
+talloos | Ik heb het talloze keren geprobeerd. | I have tried it countless times.
+met behulp van | Hij loopt met behulp van een stok. | He walks with the help of a stick.
+dichtslaan | Je moet de deur niet zo dichtslaan. | You shouldn't slam the door like that.
+vrijlaten | De politie moest hem vrijlaten. | The police had to release him.
+abrupt | Het gesprek kwam abrupt tot een einde. | The conversation came to an abrupt end.
+stamelen | Hij kon alleen maar stamelen. | He could only stammer.
+spatten | De regen spat tegen het raam. | The rain splashes against the window.
+dienaar | De koning roept zijn dienaar. | The king calls his servant.
+villa | Ze wonen in een grote villa. | They live in a big villa.
+kortaf | Hij was erg kortaf aan de telefoon. | He was very curt on the phone.
+klauw | De kat heeft scherpe klauwen. | The cat has sharp claws.
+gedaanteverwisseling | Morgen hebben we Gedaanteverwisseling. | Tomorrow we have Transfiguration.
+schoolterrein | Je mag het schoolterrein niet verlaten. | You may not leave the school grounds.
+beven | Zijn handen beven. | His hands are trembling.
+voorpoot | De hond geeft zijn voorpoot. | The dog gives its front paw.
+schuilen | We schuilen voor de regen. | We are sheltering from the rain.
+zwerkbal | Ze spelen zwerkbal op bezems. | They play Quidditch on broomsticks.
+opheffen | Ze willen de regel opheffen. | They want to abolish the rule.
+bar | We bestellen aan de bar. | We order at the bar.
+glimp | Ik zag een glimp van haar gezicht. | I caught a glimpse of her face.
+verzorging | De verzorging in dit ziekenhuis is goed. | The care in this hospital is good.

@@ -8,6 +8,7 @@ export const defaultSettings: Settings = {
   newIgnoreReviewLimit: false,
   learningSteps: '1m 10m',
   newOrder: 'pack',
+  newFrom: '',
   reverse: true,
   reverseShareLimit: false,
   relearningSteps: '10m',

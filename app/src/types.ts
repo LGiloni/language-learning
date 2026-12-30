@@ -13,7 +13,7 @@ export interface Entry {
   cue?: string
   exNl: string
   exEn: string
-  /** course level: A1 core, then A2 (from the study order, scripts/export_pack.py) */
+  /** course level A1..B2 (scripts/export_pack.py), or the name of a book set ('Harry Potter') */
   level: string
 }
 
@@ -46,6 +46,10 @@ export interface Settings {
   // new cards
   learningSteps: string // e.g. '1m 10m'
   newOrder: 'pack' | 'random'
+  /** where new words come from: '' most useful, 't:<topic>', 'l:<level>' or 'b:<book id>' */
+  newFrom: string
+  /** the chosen book: its short name, and the pack words to learn for it, most common in the book first */
+  newBook?: { name: string; ids: string[] }
   reverse: boolean
   reverseShareLimit: boolean // English to Dutch cards count towards new words a day
   // lapses

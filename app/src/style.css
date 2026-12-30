@@ -296,3 +296,18 @@ progress[data-dl-bar] { width: 100%; height: 10px; margin: 8px 0; accent-color: 
 .split4 i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
 .done-today { float: right; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
 .grade:disabled { opacity: 0.35; cursor: default; }
+
+/* new words from */
+.src { border: 0; background: none; padding: 4px 0; font: inherit; font-size: 0.95rem; color: var(--muted); align-self: flex-start; text-align: left; }
+.src b { color: var(--ink); }
+.src i { font-style: normal; color: var(--accent); margin-left: 4px; }
+.dim { position: fixed; inset: 0; background: rgb(0 0 0 / 0.4); z-index: 4; }
+.sheet-in.pick { gap: 14px; text-align: left; max-height: 78dvh; overflow-y: auto; }
+.pick h2 { margin: 0; font-size: 1.1rem; }
+.pick h3 { margin: 0 0 6px; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.pick .chips { gap: 6px; }
+.pick .chip { display: inline-flex; gap: 4px; align-items: baseline; max-width: 100%; padding: 7px 12px; font-size: 0.9rem; color: var(--ink); }
+.pick .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick .chip small { color: var(--muted); }
+.pick .chip.on { color: var(--accent); }
+.pick .chip:disabled { opacity: 0.45; }

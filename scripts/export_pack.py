@@ -6,12 +6,14 @@ src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 # words the textbooks don't list get the batch's fallback
 ORDER = ['A1', 'A2', 'B1', 'B2', 'C1']
 BATCH = {1: ('A1', 'A1'), 2: ('A2', 'A2'), 3: ('A2', 'A2'), 4: ('B1', 'B1'), 5: ('B1', 'B1')}  # hardest, not listed
+SETS = {101: 'Harry Potter'}  # book sets: their own name in place of a level, so they stay apart from the regular words
 nt = {}
 for r in csv.DictReader(open('data/raw/nt2lex/NT2Lex-CGN-v01.tsv', encoding='utf-8'), delimiter='\t'):
     for i, L in enumerate(ORDER):
         if r[f'F@{L}'] not in ('-', '') and float(r[f'F@{L}']) >= 2:
             nt[r['word'].lower()] = min(nt.get(r['word'].lower(), 9), i); break
 def level(batch, word):
+    if batch in SETS: return SETS[batch]
     top, unlisted = BATCH.get(batch, ('B2', 'B1'))
     return ORDER[min(nt[word.lower()], ORDER.index(top))] if word.lower() in nt else unlisted
 seen, entries = set(), []

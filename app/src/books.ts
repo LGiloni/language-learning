@@ -7,7 +7,9 @@ import type { Entry } from './types'
 /** s: the sentences; p: where paragraphs start (sentence index; books imported before it was kept have none) */
 export interface Chapter { title: string; s: string[]; p?: number[]; en?: string[] } // en: English per sentence, once translated
 export interface Book { id: string; title: string; author: string; chapters: Chapter[] }
-export interface BookMeta { id: string; title: string; author: string; chapters: string[]; sentences: number; added: number; last?: number }
+export interface BookMeta { id: string; title: string; author: string; chapters: string[]; sentences: number; added: number; last?: number
+  /** pack words in the book, most common first [entry id, times], and all its words; v: the pack it was counted with */
+  words?: { v: string; n: [string, number][]; total: number } }
 type Link = [number, number, string]
 
 // ---------- zip (an .epub is a zip file) ----------

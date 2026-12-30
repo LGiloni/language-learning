@@ -51,6 +51,7 @@ await page.goto(URL)
 await page.evaluate(async () => { localStorage.clear(); localStorage.setItem('dutch.readView', 'lines'); await new Promise((r) => { const q = indexedDB.deleteDatabase('dutch-books'); q.onsuccess = q.onerror = q.onblocked = r }) })
 await page.goto(URL + '#/read')
 await page.reload()
+await page.waitForFunction(() => /No books yet/.test(document.querySelector('[data-books]')?.textContent ?? ''), null, { timeout: 5000 }).catch(() => {})
 check((await page.locator('[data-books]').textContent()).includes('No books yet'), 'no books at first')
 
 // import the .epub
