@@ -42,7 +42,7 @@
 "en": "the; it",
 "theme": "grammar",
 "note": "Dutch has two words for 'the': de and het. Each noun takes one, so learn it with the noun: de tafel, het huis. Het also means 'it': het is koud = it's cold",
-"cue": "as in het huis",
+"cue": "the less common one, never for plurals",
 "exNl": "Het weer is mooi, het is warm.",
 "exEn": "The weather is nice, it's warm.",
 "level": "A1"
@@ -58,7 +58,7 @@
 "en": "the",
 "theme": "grammar",
 "note": "for most nouns and all plurals: de tafel, de huizen",
-"cue": "as in de tafel",
+"cue": "the more common one, also for all plurals",
 "exNl": "De trein is laat.",
 "exEn": "The train is late.",
 "level": "A1"
@@ -348,7 +348,7 @@
 "note": "",
 "cue": "",
 "exNl": "Ik kom uit Engeland.",
-"exEn": "I'm from England.",
+"exEn": "I come from England.",
 "level": "A1"
 },
 {
@@ -41034,7 +41034,7 @@
 "en": "crazy; mad",
 "theme": "adjectives",
 "note": "dol zijn op = to be crazy about",
-"cue": "dol op = mad about",
+"cue": "as in crazy about something",
 "exNl": "Ik ben dol op chocola.",
 "exEn": "I'm crazy about chocolate.",
 "level": "Harry Potter"

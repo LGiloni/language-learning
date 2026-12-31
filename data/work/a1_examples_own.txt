@@ -56,7 +56,7 @@ ons | Dit is ons huis. | This is our house.
 iets | Ik wil iets eten. | I want to eat something.
 daar | Daar is het station. | There's the station.
 jullie | Waar wonen jullie? | Where do you (all) live?
-ik kom uit ... | Ik kom uit Engeland. | I'm from England.
+ik kom uit ... | Ik kom uit Engeland. | I come from England.
 komen | Hij komt morgen. | He's coming tomorrow.
 deze | Ik neem deze. | I'll take this one.
 laat | Het is al laat. | It's already late.

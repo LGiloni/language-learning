@@ -79,8 +79,8 @@ niets | | | | pron | nothing | pronouns | | spoken also: niks
 alles | | | | pron | everything | pronouns | | 
 iedereen | | | | pron | everyone | pronouns | | 
 niemand | | | | pron | nobody | pronouns | | 
-de | article | | | art | the | grammar | | for most nouns and all plurals: de tafel, de huizen | as in de tafel
-het | | | | art/pron | the; it | grammar | | Dutch has two words for 'the': de and het. Each noun takes one, so learn it with the noun: de tafel, het huis. Het also means 'it': het is koud = it's cold | as in het huis
+de | article | | | art | the | grammar | | for most nouns and all plurals: de tafel, de huizen | the more common one, also for all plurals
+het | | | | art/pron | the; it | grammar | | Dutch has two words for 'the': de and het. Each noun takes one, so learn it with the noun: de tafel, het huis. Het also means 'it': het is koud = it's cold | the less common one, never for plurals
 een | article | | | art | a; an | grammar | | één (with accents) = one
 wie | | | | q | who | questions | | | question: who?
 wat | | | | q | what | questions | | 
@@ -2751,7 +2751,7 @@ kooi |  | de | kooien | noun | cage | things |  |
 tralie |  | de | tralies | noun | bar (of a cage) | things |  | achter de tralies = behind bars
 inkt |  | de |  | noun | ink | things |  |
 veer |  | de | veren | noun | feather; spring | things |  |  | a metal coil, or a feather
-dol |  |  |  | adj | crazy; mad | adjectives | dolle | dol zijn op = to be crazy about | dol op = mad about
+dol |  |  |  | adj | crazy; mad | adjectives | dolle | dol zijn op = to be crazy about | as in crazy about something
 menigte |  | de | menigten | noun | crowd | people |  |
 zwaard |  | het | zwaarden | noun | sword | things |  |
 vuurrood |  |  |  | adj | bright red | colours | vuurrode |
