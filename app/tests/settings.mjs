@@ -16,7 +16,8 @@ const check = (ok, msg) => { console.log(ok ? 'ok  ' : 'FAIL', msg); if (!ok) fa
 const total = async () => Number(await page.textContent('[data-test=total]'))
 const prog = () => page.evaluate(() => JSON.parse(localStorage.getItem('dutch.progress.v1') || 'null'))
 const setProg = async (p) => { await page.evaluate((v) => localStorage.setItem('dutch.progress.v1', JSON.stringify(v)), p); await page.reload() }
-const openAll = () => page.$$eval('details.sect', (ds) => ds.forEach((d) => (d.open = true)))
+// wait for the first draw, then find and open in one step ($$eval does it in two: a redraw in between leaves the new sections closed)
+const openAll = async () => { await page.waitForSelector('details.sect'); await page.evaluate(() => document.querySelectorAll('details.sect').forEach((d) => (d.open = true))) }
 
 await page.goto(URL)
 await page.evaluate(() => localStorage.clear())

@@ -12,6 +12,7 @@ import { mergeProgress } from './merge'
 import { type Book, type BookMeta, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, packBook, putBook, putMeta, readBookFile, saveBook, setPack, unpackBook } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
 import { day, defaultSettings, load, migrate, onSave, onSaveFail, reset, restore, save, STEPS_RE } from './store'
+import { axisStep, dayRange, hardest, remembered, wordsPerDay } from './stats'
 import type { BookState, Entry, Progress, Settings, StoredCard } from './types'
 
 const entries = (pack as Entry[]).slice().sort((a, b) => a.order - b.order)
@@ -146,9 +147,68 @@ function renderHome(): void {
         <div><b>${stages.known}</b><span>known</span></div>
       </div>
       <p class="time-line" data-test="time">Practised today <b>${fmtTime(tToday)}</b> · last 7 days <b>${fmtTime(tWeek)}</b></p>
+      <a class="more-link" href="#/progress">See your progress ›</a>
     </section>
     <div data-pick></div>
   </main>${nav('home')}`
+}
+
+// ---------- progress ----------
+const shortDay = (key: string) => new Date(`${key}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+let wordDays: { day: string; n: number }[] = []
+const PL = { w: 310, h: 110, right: 36 } // the chart's drawing size; right: room for the numbers
+const plX = (i: number) => 5 + (i * (PL.w - PL.right - 10)) / Math.max(1, wordDays.length - 1)
+function wordsChart(): string {
+  if (wordDays.length < 2) return ''
+  const L = wordDays.length - 1, top = wordDays[L].n, step = axisStep(top)
+  const y = (v: number) => PL.h - 4 - (v / Math.max(top, step)) * (PL.h - 14)
+  const pts = wordDays.map((d, i) => `${plX(i).toFixed(1)},${y(d.n).toFixed(1)}`).join(' ')
+  const lines = Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step)
+  return `<svg class="pl" viewBox="0 0 ${PL.w} ${PL.h + 18}" role="img" aria-label="Words started: ${wordDays[0].n} on ${shortDay(wordDays[0].day)}, ${top} today" data-words-chart>
+    ${lines.map((v) => `<line x1="0" x2="${PL.w - PL.right}" y1="${y(v)}" y2="${y(v)}"/><text x="${PL.w}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+    <polygon points="${plX(0)},${y(0)} ${pts} ${plX(L)},${y(0)}"/><polyline points="${pts}"/>
+    <line class="at" x1="${plX(L)}" x2="${plX(L)}" y1="6" y2="${y(0)}" hidden/><circle cx="${plX(L)}" cy="${y(top)}" r="4.5"/>
+    <text x="0" y="${PL.h + 14}">${shortDay(wordDays[0].day)}</text><text x="${PL.w - PL.right}" y="${PL.h + 14}" text-anchor="end">today</text></svg>`
+}
+const wordsNote = () => { const L = wordDays.length - 1; return `+${wordDays[L].n - (wordDays[L - 7]?.n ?? 0)} in the last 7 days` }
+/** Slide a finger or the mouse over the chart: that day's number instead of today's. */
+function wordsAt(svg: SVGElement, clientX: number | null): void {
+  const L = wordDays.length - 1, r = svg.getBoundingClientRect()
+  const x = clientX === null ? Infinity : ((clientX - r.left) / r.width) * PL.w
+  const i = Math.max(0, Math.min(L, Math.round(((x - 5) / (PL.w - PL.right - 10)) * L)))
+  const [px, py] = svg.querySelector('polyline')!.getAttribute('points')!.split(' ')[i].split(',')
+  const dot = svg.querySelector('circle')!, at = svg.querySelector('.at')!
+  dot.setAttribute('cx', px); dot.setAttribute('cy', py)
+  at.setAttribute('x1', px); at.setAttribute('x2', px); at.toggleAttribute('hidden', clientX === null)
+  document.querySelector('[data-test=p-words]')!.innerHTML = `<b>${wordDays[i].n}</b> <span>${clientX === null ? wordsNote() : i === L ? 'today' : `on ${shortDay(wordDays[i].day)}`}</span>`
+}
+function renderProgress(): void {
+  const t = now(), today = dayKey(t), month = t.getTime() - 30 * 86400e3, log = progress.log
+  const inPack = (id: string) => byId.has(id)
+  wordDays = wordsPerDay(log, inPack, today)
+  const weekAgo = new Date(t); weekAgo.setDate(t.getDate() - 6)
+  const mins = dayRange(dayKey(weekAgo), today).map((k) => ({ k, m: Math.round(practisedSecs(k) / 60) })), most = Math.max(1, ...mins.map((x) => x.m))
+  const all = remembered(log, month), hard = hardest(log, month, inPack)
+  const side = (name: string, dir: string) => { const r = remembered(log, month, dir); return r.n ? `<div class="rem"><span>${name}</span><i><u style="width:${r.pct}%"></u></i><b>${r.pct}%</b></div>` : '' }
+  app.innerHTML = `
+  <main class="page">
+    <header class="study-top"><a class="close" href="#/" aria-label="Back">←</a><b>Progress</b><span></span></header>
+    ${wordDays.length ? `<section class="panel"><h2>Words started</h2>
+      <p class="pbig" data-test="p-words"><b>${wordDays[wordDays.length - 1].n}</b> <span>${wordsNote()}</span></p>${wordsChart()}</section>`
+    : '<section class="panel"><p class="hint">Your progress shows here once you have studied some words.</p></section>'}
+    ${all.n ? `<section class="panel"><h2>Remembered <small>last 30 days</small></h2>
+      <p class="pbig" data-test="p-rem"><b>${all.pct}%</b> <span>of ${all.n} reviews, goal ${Math.round(progress.settings.desiredRetention * 100)}%</span></p>
+      ${side('NL→EN', '|nl-en')}${side('EN→NL', '|en-nl')}</section>` : ''}
+    <section class="panel"><h2>Minutes a day</h2>
+      <div class="pmin" data-test="p-min">${mins.map((x) => `<span><b>${x.m}</b><i style="height:${Math.round((70 * x.m) / most)}px"></i><small>${x.k === today ? 'Today' : new Date(`${x.k}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short' })}</small></span>`).join('')}</div></section>
+    ${hard.length ? `<section class="panel"><h2>Hardest words <small>last 30 days</small></h2>
+      <div data-test="p-hard">${hard.map(([id, n]) => { const e = byId.get(id)!; return `<div class="phard"><span><b>${dutchHtml(e)}</b> ${esc(e.en)}</span><small>missed ${n}×</small>${speakBtn(dutch(e))}</div>` }).join('')}</div></section>` : ''}
+  </main>${nav('home')}`
+  const svg = app.querySelector<SVGElement>('[data-words-chart]')
+  if (!svg) return
+  svg.addEventListener('pointerdown', (e) => wordsAt(svg, e.clientX))
+  svg.addEventListener('pointermove', (e) => wordsAt(svg, e.clientX))
+  svg.addEventListener('pointerleave', () => wordsAt(svg, null))
 }
 
 // ---------- new words from ----------
@@ -1446,7 +1506,7 @@ async function syncNow(): Promise<void> {
     if (JSON.stringify(progress) !== before) {
       await applySettings()
       const h = location.hash || '#/'
-      if (!session && !practiceOpen() && !pickOpen() && (h === '#/' || h.startsWith('#/words') || h.startsWith('#/speak'))) route()
+      if (!session && !practiceOpen() && !pickOpen() && (h === '#/' || h.startsWith('#/progress') || h.startsWith('#/words') || h.startsWith('#/speak'))) route()
       else if (h === '#/read') void showBooks()
     }
   } catch (e) {
@@ -1463,7 +1523,7 @@ function rerenderSettings(): void {
   const typed = document.querySelector<HTMLInputElement>('[data-login-code]')?.value ?? ''
   const mail = document.querySelector<HTMLInputElement>('[data-login-email]')?.value
   renderSettings()
-  for (const d of sects()) d.open = open.get(nameOf(d)) ?? false
+  if (open.size) for (const d of sects()) d.open = open.get(nameOf(d)) ?? false
   const m = document.querySelector<HTMLInputElement>('[data-login-email]')
   if (m && mail) m.value = mail
   const c = document.querySelector<HTMLInputElement>('[data-login-code]')
@@ -1501,8 +1561,9 @@ function route(): void {
   session = null
   if (player.on) plStop()
   if (ra.open) raEnd()
-  if (h.startsWith('#/settings')) return renderSettings()
+  if (h.startsWith('#/settings')) return rerenderSettings() // a late hashchange at startup can draw it twice: keep opened sections open
   if (h.startsWith('#/words')) return renderWords()
+  if (h.startsWith('#/progress')) return renderProgress()
   if (h.startsWith('#/read/')) { readOpen.clear(); return renderText(decodeURIComponent(h.slice(7))) }
   const bw = h.match(/^#\/book\/([^/]+)\/words/)
   if (bw) { void renderBookWords(bw[1]); return }

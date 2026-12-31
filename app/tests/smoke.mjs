@@ -108,7 +108,8 @@ await page.screenshot({ path: `${out}/8-backlog.png` })
 
 // settings persist
 await page.click('.tabs >> text=Settings')
-await page.$$eval('details.sect', (ds) => ds.forEach((d) => (d.open = true)))
+await page.waitForSelector('details.sect')
+await page.evaluate(() => document.querySelectorAll('details.sect').forEach((d) => (d.open = true))) // in one step, see settings.mjs
 await page.$eval('[data-slide=newPerDay]', (el) => {
   el.value = String(JSON.parse(el.dataset.values).indexOf(5))
   el.dispatchEvent(new Event('input', { bubbles: true }))

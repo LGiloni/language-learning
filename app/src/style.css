@@ -319,3 +319,32 @@ progress[data-dl-bar] { width: 100%; height: 10px; margin: 8px 0; accent-color: 
 .bgroup summary::after { content: '›'; margin-left: auto; font-size: 1.4rem; line-height: 1; color: var(--muted); transition: transform 0.15s; }
 .bgroup[open] summary::after { transform: rotate(90deg); }
 .bgroup + .bgroup { border-top: 1px solid var(--line); }
+
+/* progress page */
+.more-link { align-self: center; color: var(--accent); text-decoration: none; }
+.panel h2 small { font-weight: 400; color: var(--muted); }
+.pbig { margin: 0; color: var(--muted); }
+.pbig b { font-size: 1.9rem; color: var(--ink); }
+.pl { width: 100%; touch-action: pan-y; }
+.pl line { stroke: var(--line); }
+.pl line.at { stroke: var(--muted); }
+.pl line[hidden] { display: none; }
+.pl text { font-size: 11px; fill: var(--muted); }
+.pl polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.pl polygon { fill: var(--accent); opacity: 0.1; }
+.pl circle { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.rem { display: flex; align-items: center; gap: 10px; }
+.rem span { width: 58px; color: var(--muted); font-size: 0.9rem; }
+.rem i { flex: 1; height: 10px; border-radius: 0 5px 5px 0; background: var(--line); overflow: hidden; }
+.rem u { display: block; height: 100%; background: var(--accent); }
+.rem b { width: 46px; text-align: right; }
+.pmin { display: flex; gap: 8px; align-items: flex-end; }
+.pmin span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pmin b { font-size: 0.8rem; }
+.pmin i { width: 100%; max-width: 26px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.pmin small { color: var(--muted); }
+.phard { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.phard:last-child { border-bottom: 0; }
+.phard > span { flex: 1; color: var(--muted); }
+.phard > span > b { color: var(--ink); }
+.phard small { color: var(--muted); white-space: nowrap; }
