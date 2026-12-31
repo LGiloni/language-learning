@@ -4,6 +4,7 @@
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import { GOOGLE_SIGN_IN, SUPABASE_KEY, SUPABASE_URL } from './config'
 import type { AzureResult } from './pronounce'
+import { packProgress, unpackProgress } from './logpack'
 import type { Progress } from './types'
 
 let client: SupabaseClient | null = null
@@ -91,11 +92,11 @@ export async function signOut(): Promise<void> {
 export async function pull(): Promise<Progress | null> {
   const { data, error } = await (await sb()).from('progress').select('data').maybeSingle()
   if (error) throw new Error(error.message)
-  return (data?.data as Progress) ?? null
+  return data?.data ? unpackProgress(data.data) : null
 }
 
 export async function push(p: Progress): Promise<void> {
-  const { error } = await (await sb()).from('progress').upsert({ user_id: sess!.user.id, data: p, updated_at: new Date().toISOString() })
+  const { error } = await (await sb()).from('progress').upsert({ user_id: sess!.user.id, data: packProgress(p), updated_at: new Date().toISOString() })
   if (error) throw new Error(error.message)
 }
 

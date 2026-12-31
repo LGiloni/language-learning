@@ -1,3 +1,4 @@
+import { packProgress, unpackProgress } from './logpack'
 import type { DayStats, Progress, Settings, StoredCard } from './types'
 
 const KEY = 'dutch.progress.v1'
@@ -85,31 +86,39 @@ export function migrate(p: Progress): Progress {
 }
 
 export function load(): Progress {
+  const raw = localStorage.getItem(KEY)
+  if (!raw) return fresh()
+  let p: Progress
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return fresh()
-    const p = migrate(JSON.parse(raw) as Progress)
-    save(p) // keep migrated ids even before the next answer
-    return p
-  } catch {
+    p = migrate(unpackProgress(JSON.parse(raw)))
+  } catch { // unreadable: start empty, but keep what was there, so it can still be saved
+    try { localStorage.setItem(`${KEY}.damaged`, raw) } catch { /* no room for a copy */ }
     return fresh()
   }
+  save(p) // keep migrated ids even before the next answer
+  return p
 }
 
 let saved: () => void = () => {}
 /** Called after every save (the cloud sync waits a little, then syncs). */
 export function onSave(cb: () => void): void { saved = cb }
 
+let full: () => void = () => {}
+/** Called when the device has no room to save (the app goes on, and sync still works). */
+export function onSaveFail(cb: () => void): void { full = cb }
+
 export function save(p: Progress, quiet = false): void {
-  localStorage.setItem(KEY, JSON.stringify(p))
+  try { localStorage.setItem(KEY, JSON.stringify(packProgress(p))) } catch { full() }
   if (!quiet) saved()
 }
 
-/** Replace progress with a backup; returns false if the file does not look like one. */
-export function restore(json: string): Progress | null {
+/** Replace progress with a backup; returns null if the file does not look like one. everywhere: it also replaces
+ * the synced copy (else a 'Delete all progress' from after the backup would wipe it again at the next sync). */
+export function restore(json: string, everywhere = false): Progress | null {
   try {
-    const p = JSON.parse(json) as Progress
+    const p = unpackProgress(JSON.parse(json))
     if (p.version !== 1 || typeof p.cards !== 'object' || !Array.isArray(p.log)) return null
+    if (everywhere) p.resetAt = Date.now()
     save(migrate(p))
     return p
   } catch {

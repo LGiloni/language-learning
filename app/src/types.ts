@@ -35,6 +35,8 @@ export interface StoredCard {
   /** reverse cards only start the day after their word is learned */
   availableFrom?: number
   suspended?: boolean
+  /** when it was last paused or resumed (sync: the later one wins) */
+  pausedAt?: number
   leech?: boolean
 }
 
@@ -104,6 +106,8 @@ export interface Progress {
   settingsVersion?: number
   /** words reported as wrong: entry id -> what is wrong */
   flags?: Record<string, string>
+  /** when a report was made or cleared (sync: the later one wins) */
+  flagsAt?: Record<string, number>
   /** words picked in the reader with 'Study this word next': they come first among new words */
   queued?: string[]
   /** every word a speech check heard or missed: [word, understood], for the sound scores */

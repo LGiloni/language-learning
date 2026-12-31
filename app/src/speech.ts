@@ -29,7 +29,7 @@ function remoteClip(t: string): Promise<Blob | null> {
     if (!remote || remoteOff || !navigator.onLine) return null
     try {
       const b = await remote(t)
-      await c.put(key, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } }))
+      await c.put(key, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } })).catch(() => {}) // no room to keep it: still play it
       return b
     } catch (e) {
       if ((e as Error & { status?: number }).status === 429) remoteOff = true

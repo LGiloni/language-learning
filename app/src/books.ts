@@ -92,7 +92,8 @@ function addChapter(chs: Chapter[], title: string, pars: string[][]): void {
 }
 
 function resolve(base: string, href: string): string {
-  const parts = (base.includes('/') ? base.slice(0, base.lastIndexOf('/') + 1) : '').concat(decodeURIComponent(href.split('#')[0])).split('/')
+  try { href = decodeURIComponent(href.split('#')[0]) } catch { href = href.split('#')[0] } // a loose % in a file name
+  const parts = (base.includes('/') ? base.slice(0, base.lastIndexOf('/') + 1) : '').concat(href).split('/')
   const out: string[] = []
   for (const p of parts) p === '..' ? out.pop() : p && p !== '.' && out.push(p)
   return out.join('/')

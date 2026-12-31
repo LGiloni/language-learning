@@ -66,14 +66,17 @@ check(await page.locator('.wrow').count() === 1, 'search "koffie" finds de koffi
 await page.fill('[data-search]', '')
 await page.dispatchEvent('[data-search]', 'input')
 await page.click('[data-wlevel=A1]')
-check(await page.locator('.wrow').count() === 635 && await page.locator('.wrow .lvl:text-is("A2")').count() === 0, 'level A1: the 635 A1 words')
+const wcount = async () => Number((await page.textContent('[data-test=wcount]')).split(' ')[0])
+check(await wcount() === 635 && await page.locator('.wrow').count() === 100 && await page.locator('.wrow .lvl:text-is("A2")').count() === 0, 'level A1: the 635 A1 words')
 await page.click('[data-wkind=phrase]')
 const ph = await page.locator('.wrow').count()
 check(ph > 30 && ph < 100 && (await page.locator('.wrow').first().textContent()).includes(' '), `A1 phrases only (${ph})`)
 await page.click('[data-wlevel=A2]')
 check(await page.locator('.wrow .lvl:text-is("A1")').count() === 0 && await page.locator('.wrow').count() < ph, 'A2 phrases')
 await page.click('[data-wlevel=all]'); await page.click('[data-wkind=all]')
-check(await page.locator('.wrow').count() === 2830, 'all 2830 again')
+check(await wcount() === 2830, 'all 2830 again')
+await page.click('[data-act=words-more]')
+check(await page.locator('.wrow').count() === 300, 'Show more adds 200 rows')
 
 // a card of a phrase taken out of the pack is dropped from the saved progress
 p = await prog()
@@ -123,7 +126,7 @@ check(Object.keys((await prog()).cards).length === before, 'a wrong file is refu
 // bury siblings: forward card answered today -> its reverse card waits until tomorrow
 p = await prog()
 p.cards['je|en-nl'] = { key: 'je|en-nl', entryId: 'je', dir: 'en-nl', fsrs: { stability: 0, stabilityFast: 0, difficulty: 0, state: 0, scheduleStatus: 'new', dueAt: new Date().toISOString(), lastReviewAt: null, cardId: 'j', reps: 0, lapses: 0, scheduledDays: 0, learningStep: 0 }, availableFrom: 0 }
-p.log.push({ t: Date.now(), key: 'je|nl-en', grade: 3, before: 2, ms: 1000 })
+;(p.log ??= []).push({ t: Date.now(), key: 'je|nl-en', grade: 3, before: 2, ms: 1000 })
 await setProg(p)
 await page.goto(URL + '#/')
 const withBury = await total()
@@ -132,6 +135,15 @@ await setProg(p)
 await page.goto(URL + '#/')
 check(await total() === withBury + 1, `bury siblings hides the reverse card of a word seen today (${withBury} vs ${await total()})`)
 
+// the voice list arrives late (slow phone): the open section stays open
+{
+  const slow = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }), pg = await slow.newPage()
+  await pg.route('**/audio/index.json', async (r) => { await new Promise((x) => setTimeout(x, 1500)); await r.continue() })
+  await pg.goto(URL + '#/settings'); await pg.click('summary:has-text("Account and sync")'); await pg.fill('[data-login-email]', 'me@exa')
+  await pg.waitForSelector('summary:has-text("Downloads for offline")', { state: 'attached' })
+  check(await pg.isVisible('[data-login-email]') && await pg.inputValue('[data-login-email]') === 'me@exa', 'voices loaded late: the open section and the typed email stay')
+  await slow.close()
+}
 check(errors.length === 0, `no page errors ${errors.join(' | ')}`)
 await browser.close()
 console.log(failed ? `${failed} check(s) failed` : 'all checks passed')

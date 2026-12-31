@@ -14,7 +14,9 @@ export function mergeProgress(local: Progress, remote: Progress | null): Progres
   const cards: Record<string, StoredCard> = { ...remote.cards }
   for (const [k, c] of Object.entries(local.cards)) {
     const o = cards[k]
-    if (!o || t(c) > t(o) || (t(c) === t(o) && reps(c) >= reps(o))) cards[k] = c
+    const pick = !o || t(c) > t(o) || (t(c) === t(o) && reps(c) >= reps(o)) ? c : o
+    const other = pick === c ? o : c // paused or resumed later on the other device: that counts
+    cards[k] = other && (other.pausedAt ?? 0) > (pick.pausedAt ?? 0) ? { ...pick, suspended: other.suspended, pausedAt: other.pausedAt } : pick
   }
   const seen = new Set<string>()
   const log = [...local.log, ...remote.log].filter((l) => { const k = `${l.t}|${l.key}`; if (seen.has(k)) return false; seen.add(k); return true }).sort((a, b) => a.t - b.t)
@@ -35,13 +37,22 @@ export function mergeProgress(local: Progress, remote: Progress | null): Progres
   const books = { ...remote.books }
   for (const [id, b] of Object.entries(local.books ?? {})) if (!books[id] || b[1] >= books[id][1]) books[id] = b
 
+  // reports: made or cleared, the later one wins; the same time (from before this was kept): kept
+  const flags: Record<string, string> = {}, flagsAt: Record<string, number> = { ...remote.flagsAt }
+  for (const [id, at] of Object.entries(local.flagsAt ?? {})) flagsAt[id] = Math.max(at, flagsAt[id] ?? 0)
+  for (const id of new Set([...Object.keys(remote.flags ?? {}), ...Object.keys(local.flags ?? {})])) {
+    const la = local.flagsAt?.[id] ?? 0, ra = remote.flagsAt?.[id] ?? 0, a = local.flags?.[id], b = remote.flags?.[id]
+    const m = la > ra ? a : ra > la ? b : a ?? b
+    if (m) flags[id] = m
+  }
+
   const newerSettings = (local.settingsAt ?? 0) >= (remote.settingsAt ?? 0) ? local : remote
   return {
     ...remote, ...local,
     cards, log, days,
     settings: newerSettings.settings, settingsAt: newerSettings.settingsAt,
     settingsVersion: Math.max(local.settingsVersion ?? 1, remote.settingsVersion ?? 1),
-    flags: { ...remote.flags, ...local.flags },
+    flags, flagsAt,
     queued: [...new Set([...(local.queued ?? []), ...(remote.queued ?? [])])],
     speech, books,
     soundScores: [...ss.values()].sort((a, b) => a[2] - b[2]).slice(-5000),

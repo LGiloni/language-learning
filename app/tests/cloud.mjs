@@ -120,7 +120,28 @@ await page.click('[data-act=cloud-sync]')
 await page.waitForTimeout(800)
 p = await prog()
 const last = pushes.at(-1)
-check(pushes.length > before && Object.keys(last.data.cards).length >= 2 && last.data.log.length >= 2, 'Sync now: new review and the other device\'s card both in the cloud')
+check(pushes.length > before && Object.keys(last.data.cards).length >= 2 && last.data.logz.e.split(';').length > 2, 'Sync now: new review and the other device\'s card both in the cloud')
+
+// ---------- 2b. delete all progress, then restore a backup: the backup stays, also after a sync ----------
+{
+  const backup = Buffer.from(JSON.stringify(last.data)), n = Object.keys(last.data.cards).length
+  const yes = (d) => d.accept()
+  const sync = async () => { const k = pushes.length; await page.click('[data-act=cloud-sync]'); for (let i = 0; i < 40 && pushes.length === k; i++) await page.waitForTimeout(100); await page.waitForTimeout(200) }
+  page.on('dialog', yes)
+  await page.evaluate(() => { location.hash = '#/' }); await page.evaluate(() => { location.hash = '#/settings' })
+  await page.evaluate(() => document.querySelectorAll('details.sect').forEach((d) => { d.open = true }))
+  await page.click('[data-act=reset]')
+  await page.evaluate(() => document.querySelectorAll('details.sect').forEach((d) => { d.open = true }))
+  await sync()
+  check(Object.keys(pushes.at(-1).data.cards).length === 0, 'delete all progress: also gone from the cloud')
+  await page.waitForTimeout(20)
+  await page.setInputFiles('[data-import]', { name: 'backup.json', mimeType: 'application/json', buffer: backup })
+  await page.waitForFunction(() => /restored/.test(document.querySelector('.toast:last-of-type')?.textContent ?? ''))
+  await page.evaluate(() => document.querySelectorAll('details.sect').forEach((d) => { d.open = true }))
+  await sync()
+  check(Object.keys((await prog()).cards).length === n && Object.keys(pushes.at(-1).data.cards).length === n, `backup restored after that: all ${n} cards kept after a sync`)
+  page.off('dialog', yes)
+}
 
 // ---------- 3. Azure scoring in Speak ----------
 await page.evaluate(() => { location.hash = '#/speak/sound/g' })

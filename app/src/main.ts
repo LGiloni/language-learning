@@ -11,7 +11,7 @@ import * as cloud from './cloud'
 import { mergeProgress } from './merge'
 import { type Book, type BookMeta, bookNames, deleteBook, dictLemma, getBook, getMeta, linkSentence, listBooks, loadDict, packBook, putBook, putMeta, readBookFile, saveBook, setPack, unpackBook } from './books'
 import { initScheduler, newCard, previewDue, review, State } from './srs'
-import { day, defaultSettings, load, migrate, onSave, reset, restore, save, STEPS_RE } from './store'
+import { day, defaultSettings, load, migrate, onSave, onSaveFail, reset, restore, save, STEPS_RE } from './store'
 import type { BookState, Entry, Progress, Settings, StoredCard } from './types'
 
 const entries = (pack as Entry[]).slice().sort((a, b) => a.order - b.order)
@@ -259,7 +259,7 @@ interface Session {
   current: Next
   revealed: boolean
   shownAt: number
-  undo: string | null
+  undo: (() => void) | null
   undoNext: Next
 }
 let session: Session | null = null
@@ -348,10 +348,10 @@ function answer(grade: number): void {
   if (!s.current || !s.revealed) return
   const t = now()
   const st = progress.settings
-  s.undo = JSON.stringify(progress)
   s.undoNext = s.current
   const { entry, dir } = currentInfo()
   const key = `${entry.id}|${dir}`
+  s.undo = undoPoint(entry.id, dayKey(t))
   const card: StoredCard = progress.cards[key] ?? { key, entryId: entry.id, dir, fsrs: newCard(t) }
   const before = card.fsrs.state
   card.fsrs = review(card.fsrs, grade, t)
@@ -364,7 +364,7 @@ function answer(grade: number): void {
   const T = st.leechThreshold
   if (before === State.Review && grade === 1 && lapses >= T && (lapses - T) % Math.max(1, Math.ceil(T / 2)) === 0) {
     card.leech = true
-    if (st.leechAction === 'suspend') card.suspended = true
+    if (st.leechAction === 'suspend') { card.suspended = true; card.pausedAt = Date.now() }
     toast(`"${dutch(entry)}" is a leech: forgotten ${lapses} times.${card.suspended ? ' It is paused; find it under Words.' : ''}`)
   }
   // learned a word (first time it reaches the review stage): its English to Dutch card starts tomorrow
@@ -379,10 +379,24 @@ function answer(grade: number): void {
   nextCard()
 }
 
+/** What an answer changes (both cards of the word, today's counts, the log, the queue), to put it back. */
+function undoPoint(id: string, dk: string): () => void {
+  const keys = [`${id}|nl-en`, `${id}|en-nl`]
+  const was = JSON.stringify([keys.map((k) => progress.cards[k] ?? null), progress.days[dk] ?? null, progress.queued ?? null])
+  const n = progress.log.length
+  return () => {
+    const [cards, d, queued] = JSON.parse(was)
+    keys.forEach((k, i) => { if (cards[i]) progress.cards[k] = cards[i]; else delete progress.cards[k] })
+    if (d) progress.days[dk] = d; else delete progress.days[dk]
+    if (queued) progress.queued = queued; else delete progress.queued
+    progress.log = progress.log.slice(0, n)
+  }
+}
+
 function undo(): void {
   const s = session
   if (!s?.undo) return
-  progress = JSON.parse(s.undo)
+  s.undo()
   save(progress)
   s.current = s.undoNext
   s.undo = null
@@ -454,10 +468,19 @@ function keepActive(): void {
   save(progress, true)
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) keepActive() })
+let msDays: { log: Progress['log']; n: number; h: number; m: Map<string, number> } | null = null
+/** Answer time per study day, added up once (and again when the log or the start of the day changed). */
+function studyMs(): Map<string, number> {
+  const log = progress.log, h = progress.settings.dayStartHour
+  if (!msDays || msDays.log !== log || msDays.n > log.length || msDays.h !== h) msDays = { log, n: 0, h, m: new Map() }
+  for (; msDays.n < log.length; msDays.n++) {
+    const l = log[msDays.n], k = dayKey(new Date(l.t))
+    msDays.m.set(k, (msDays.m.get(k) ?? 0) + Math.min(Math.max(0, l.ms), 60_000))
+  }
+  return msDays.m
+}
 function practisedSecs(key: string): number {
-  let ms = 0
-  for (const l of progress.log) if (dayKey(new Date(l.t)) === key) ms += Math.min(Math.max(0, l.ms), 60_000)
-  return Math.round(ms / 1000) + (progress.days[key]?.secs ?? 0) + (key === dayKey(now()) ? activeSecs : 0)
+  return Math.round((studyMs().get(key) ?? 0) / 1000) + (progress.days[key]?.secs ?? 0) + (key === dayKey(now()) ? activeSecs : 0)
 }
 const fmtTime = (s: number) => { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` }
 
@@ -479,6 +502,7 @@ function wordStatus(e: Entry): { label: WordFilter; card?: StoredCard } {
   return { label: stageOf(c), card: c }
 }
 
+let wordShown = 100 // rows on screen: all 2,800 at once took seconds on a phone
 function wordRows(): string {
   const q = wordSearch.trim().toLowerCase()
   const rows = entries.filter((e) => {
@@ -491,7 +515,8 @@ function wordRows(): string {
     return !q || e.word.toLowerCase().includes(q) || e.en.toLowerCase().includes(q)
   })
   if (!rows.length) return '<p class="hint">No words here.</p>'
-  return rows.map((e) => {
+  const left = rows.length - wordShown
+  return `<p class="hint" data-test="wcount">${rows.length} ${rows.length === 1 ? 'word' : 'words'}</p>` + rows.slice(0, wordShown).map((e) => {
     const s = wordStatus(e)
     const due = s.card && s.card.fsrs.state !== State.New && !s.card.suspended ? ` · next ${formatWhen(s.card)}` : ''
     return `<div class="wrow">
@@ -499,7 +524,7 @@ function wordRows(): string {
       <span class="pill p-${s.label}">${labelOf(s.label)}${s.card?.leech ? ' · leech' : ''}${due}</span>
       <button class="btn small" data-pause="${e.id}">${s.label === 'paused' ? 'Resume' : 'Pause'}</button>
     </div>`
-  }).join('')
+  }).join('') + (left > 0 ? `<button class="btn small" data-act="words-more">Show ${Math.min(200, left)} more (${left} left)</button>` : '')
 }
 
 function renderWords(): void {
@@ -520,13 +545,21 @@ function renderWords(): void {
   </main>${nav('words')}`
 }
 
+/** Report a word, or clear its report (no message). */
+function setFlag(id: string, msg: string): void {
+  progress.flags ??= {}
+  if (msg) progress.flags[id] = msg; else delete progress.flags[id]
+  progress.flagsAt = { ...progress.flagsAt, [id]: Date.now() }
+  save(progress)
+}
+
 function togglePause(id: string): void {
   const t = now()
   const keys = [`${id}|nl-en`, `${id}|en-nl`]
   const fwd = progress.cards[keys[0]]
   const pause = !fwd?.suspended
   if (!fwd) progress.cards[keys[0]] = { key: keys[0], entryId: id, dir: 'nl-en', fsrs: newCard(t) }
-  for (const k of keys) if (progress.cards[k]) progress.cards[k].suspended = pause
+  for (const k of keys) if (progress.cards[k]) { progress.cards[k].suspended = pause; progress.cards[k].pausedAt = Date.now() }
   save(progress)
   document.querySelector('[data-wlist]')!.innerHTML = wordRows()
 }
@@ -632,7 +665,9 @@ function linkBook(book: Book): Sentence[][] {
 
 async function renderBook(id: string): Promise<void> {
   app.innerHTML = `<main class="page"><p class="hint">Opening the book…</p></main>${nav('read')}`
+  const h = location.hash
   const [bc, meta] = await Promise.all([openBook(id), getMeta(id)])
+  if (location.hash !== h) return // left while it was opening
   if (!bc || !meta) { location.hash = '#/read'; return }
   const { book, sents } = bc
   const all = coverage({ s: sents.flat() })
@@ -665,7 +700,9 @@ function bookWordList(sents: Sentence[][]): { counts: [string, number][]; total:
 /** Pack words of the book to study next, most common first (not started, not paused). */
 const bookTodo = (counts: [string, number][]) => counts.filter(([r]) => r.startsWith('e:') && wordStatus(byId.get(r.slice(2))!).label === 'new')
 async function renderBookWords(id: string): Promise<void> {
+  const h = location.hash
   const bc = await openBook(id)
+  if (location.hash !== h) return
   if (!bc) { location.hash = '#/read'; return }
   if (bwBook !== id) { bwBook = id; bwShow.pack = 30; bwShow.dict = 30 }
   const { counts, total } = bookWordList(bc.sents)
@@ -740,7 +777,9 @@ async function translateChapter(bc: NonNullable<typeof bookCache>, n: number): P
 }
 
 async function renderChapter(id: string, n: number): Promise<void> {
+  const h = location.hash
   const [bc, meta] = await Promise.all([openBook(id), getMeta(id)])
+  if (location.hash !== h) return // left while it was opening
   if (!bc || !meta || !bc.book.chapters[n]) { location.hash = `#/book/${id}`; return }
   curSents = bc.sents[n]
   if (bookState(id) === 'todo') setBookState(id, 'reading')
@@ -1418,14 +1457,25 @@ async function syncNow(): Promise<void> {
   if (location.hash.startsWith('#/settings')) rerenderSettings()
 }
 function rerenderSettings(): void {
-  const open = [...document.querySelectorAll('details.sect')].map((d) => (d as HTMLDetailsElement).open)
+  const sects = () => [...document.querySelectorAll<HTMLDetailsElement>('details.sect')]
+  const nameOf = (d: HTMLDetailsElement) => d.querySelector('summary')!.textContent!
+  const open = new Map(sects().map((d) => [nameOf(d), d.open])) // by name: a section can appear (Downloads, once the voices are known)
   const typed = document.querySelector<HTMLInputElement>('[data-login-code]')?.value ?? ''
+  const mail = document.querySelector<HTMLInputElement>('[data-login-email]')?.value
   renderSettings()
-  document.querySelectorAll('details.sect').forEach((d, i) => ((d as HTMLDetailsElement).open = open[i] ?? false))
+  for (const d of sects()) d.open = open.get(nameOf(d)) ?? false
+  const m = document.querySelector<HTMLInputElement>('[data-login-email]')
+  if (m && mail) m.value = mail
   const c = document.querySelector<HTMLInputElement>('[data-login-code]')
   if (c) c.value = typed
 }
 onSave(() => syncSoon())
+let saveWarned = 0
+onSaveFail(() => {
+  if (Date.now() - saveWarned < 600_000) return
+  saveWarned = Date.now()
+  toast(canSync() ? 'This device has no room left to save your progress. It still syncs to your account.' : 'This device has no room left to save your progress. Download a backup in Settings.')
+})
 cloud.onChange(() => {
   if (canSync()) void syncNow()
   if (location.hash.startsWith('#/settings')) rerenderSettings()
@@ -1484,21 +1534,18 @@ app.addEventListener('click', async (ev) => {
   if (el.dataset.say !== undefined) { ev.stopPropagation(); if (player.on) plStop(); say(el.dataset.say); return }
   if (el.dataset.mic !== undefined) { ev.stopPropagation(); if (player.on) plStop(); return openMic(el) }
   if (el.dataset.grade) return answer(Number(el.dataset.grade))
-  if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; return renderWords() }
-  if (el.dataset.wlevel) { wordLevel = el.dataset.wlevel; return renderWords() }
-  if (el.dataset.wkind) { wordKind = el.dataset.wkind as typeof wordKind; return renderWords() }
+  if (el.dataset.filter) { wordFilter = el.dataset.filter as WordFilter; wordShown = 100; return renderWords() }
+  if (el.dataset.wlevel) { wordLevel = el.dataset.wlevel; wordShown = 100; return renderWords() }
+  if (el.dataset.wkind) { wordKind = el.dataset.wkind as typeof wordKind; wordShown = 100; return renderWords() }
   if (el.dataset.pause) return togglePause(el.dataset.pause)
-  if (el.dataset.unflag) { delete progress.flags![el.dataset.unflag]; save(progress); return renderWords() }
+  if (el.dataset.unflag) { setFlag(el.dataset.unflag, ''); return renderWords() }
   if (el.dataset.set) {
     const k = el.dataset.set as Key
     const raw = el.dataset.val!
     ;(progress.settings as any)[k] = typeof defaultSettings[k] === 'number' ? Number(raw) : raw
     progress.settingsAt = Date.now(); save(progress)
     await applySettings()
-    const open = [...document.querySelectorAll('details.sect')].map((d) => (d as HTMLDetailsElement).open)
-    renderSettings()
-    document.querySelectorAll('details.sect').forEach((d, i) => ((d as HTMLDetailsElement).open = open[i]))
-    return
+    return rerenderSettings()
   }
   const t = now()
   switch (el.dataset.act) {
@@ -1512,6 +1559,7 @@ app.addEventListener('click', async (ev) => {
       day(progress, dayKey(t)).extraNew += Number(el.dataset.n ?? 10)
       save(progress)
       return el.dataset.act === 'more' ? renderHome() : startSession('normal')
+    case 'words-more': wordShown += 200; document.querySelector('[data-wlist]')!.innerHTML = wordRows(); return
     case 'pick': return void openPicker()
     case 'pick-close': return renderHome()
     case 'pick-set': return void pickSource(el.dataset.from!, el as HTMLButtonElement)
@@ -1687,9 +1735,7 @@ app.addEventListener('click', async (ev) => {
       const { entry } = currentInfo()
       const msg = prompt(`What is wrong with "${dutch(entry)}"? (translation, de/het, example...)`, progress.flags?.[entry.id] ?? '')
       if (msg === null) return
-      if (msg.trim()) progress.flags![entry.id] = msg.trim()
-      else delete progress.flags![entry.id]
-      save(progress)
+      setFlag(entry.id, msg.trim())
       toast(msg.trim() ? 'Reported. Find it under Words → Reported.' : 'Report removed')
       return renderCard()
     }
@@ -1755,8 +1801,9 @@ app.addEventListener('change', async (ev) => {
     }
   } else if (el.dataset.import !== undefined && el.files?.[0]) {
     const text = await el.files[0].text()
-    if (!confirm('Replace the progress on this device with this backup?')) return
-    const p = restore(text)
+    const synced = cloud.signedIn()
+    if (!confirm(synced ? 'Replace your progress with this backup, on this device and in your account (all synced devices)? Anything you did after the backup is lost.' : 'Replace the progress on this device with this backup?')) return
+    const p = restore(text, synced)
     if (!p) { toast('That file is not a backup from this app.'); return }
     progress = p
     await applySettings()
@@ -1772,7 +1819,7 @@ app.addEventListener('input', (ev) => {
     return
   }
   if (el.dataset.search !== undefined) {
-    wordSearch = el.value
+    wordSearch = el.value; wordShown = 100
     document.querySelector('[data-wlist]')!.innerHTML = wordRows()
   }
 })
