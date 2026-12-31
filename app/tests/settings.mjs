@@ -1,7 +1,7 @@
 // Settings, word list, backup and leech checks on a phone-sized screen.
 // Needs the built app on http://localhost:4173. Usage: node tests/settings.mjs <screenshot-dir>
 import { chromium } from 'playwright-core'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 const out = process.argv[2] || '.'
 const URL = process.env.APP_URL || 'http://localhost:4173/'
 const DAY = 86400e3
@@ -136,6 +136,22 @@ p.settings.burySiblings = false
 await setProg(p)
 await page.goto(URL + '#/')
 check(await extra() === withBury + 1 && await total() === day1, `bury siblings hides the reverse card of a word seen today (${withBury} vs ${await extra()}); today stays ${day1}`)
+
+// the sliders count for each direction apart: 30 reviews due and 30 new ones waiting per side
+{
+  const q = await prog(), P = JSON.parse(JSON.stringify(q)), ago = (d) => new Date(Date.now() - d * DAY).toISOString()
+  P.cards = {}; P.log = []; P.days = {}
+  const ids = JSON.parse(readFileSync('src/data/a1.json', 'utf8')).map((e) => e.id)
+  const put = (id, dir, state) => { P.cards[`${id}|${dir}`] = { key: `${id}|${dir}`, entryId: id, dir, availableFrom: 0, fsrs: { stability: 5, stabilityFast: 5, difficulty: 5, state, scheduleStatus: state ? 'review' : 'new', dueAt: ago(1), lastReviewAt: state ? ago(6) : null, cardId: id + dir, reps: state ? 3 : 0, lapses: 0, scheduledDays: 5, learningStep: 0 } } }
+  for (let i = 0; i < 30; i++) { put(ids[i], 'nl-en', 2); put(ids[30 + i], 'en-nl', 2); put(ids[60 + i], 'en-nl', 0) }
+  for (const [nw, rv] of [[20, 10], [5, 20], [15, 0]]) {
+    Object.assign(P.settings, { newPerDay: nw, maxReviews: rv, newIgnoreReviewLimit: true, burySiblings: true, autoReduceNew: true })
+    await setProg(P); await page.goto(URL + '#/')
+    const want = nw + (rv || 30)
+    check(await total() === want && await extra() === want, `new ${nw}, reviews ${rv || 'no limit'}: ${await total()} Dutch to English and ${await extra()} English to Dutch`)
+  }
+  await setProg(q)
+}
 
 // the voice list arrives late (slow phone): the open section stays open
 {
