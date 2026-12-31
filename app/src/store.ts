@@ -11,11 +11,10 @@ export const defaultSettings: Settings = {
   newOrder: 'pack',
   newFrom: '',
   reverse: true,
-  reverseShareLimit: false,
   relearningSteps: '10m',
   leechThreshold: 8,
   leechAction: 'tag',
-  newReviewOrder: 'mix',
+  newReviewOrder: 'after',
   reviewSort: 'risk',
   burySiblings: true,
   desiredRetention: 0.95, // beginner: gaps grow gently (2, 6, 16 days); refit FSRS on own data later
@@ -32,7 +31,7 @@ export const defaultSettings: Settings = {
 
 export const STEPS_RE = /^\s*\d+(\.\d+)?[mhd](\s+\d+(\.\d+)?[mhd])*\s*$/
 
-const SETTINGS_VERSION = 3
+const SETTINGS_VERSION = 4
 
 function fresh(): Progress {
   return { version: 1, cards: {}, days: {}, log: [], settings: { ...defaultSettings }, settingsVersion: SETTINGS_VERSION, flags: {} }
@@ -81,6 +80,7 @@ export function migrate(p: Progress): Progress {
   dropRemoved(p)
   if ((p.settingsVersion ?? 1) < 2) p.settings.desiredRetention = 0.95
   if ((p.settingsVersion ?? 1) < 3) p.settings.practiceMic = false // the Speak tab came; study cards without a mic by default
+  if ((p.settingsVersion ?? 1) < 4 && p.settings.newReviewOrder === 'mix') p.settings.newReviewOrder = 'after' // reviews first, then new words
   p.settingsVersion = SETTINGS_VERSION
   return p
 }

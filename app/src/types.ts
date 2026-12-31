@@ -53,7 +53,6 @@ export interface Settings {
   /** the chosen book: its short name, and the pack words to learn for it, most common in the book first */
   newBook?: { name: string; ids: string[] }
   reverse: boolean
-  reverseShareLimit: boolean // English to Dutch cards count towards new words a day
   // lapses
   relearningSteps: string
   leechThreshold: number

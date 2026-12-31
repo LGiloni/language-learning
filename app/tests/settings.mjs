@@ -13,7 +13,8 @@ const errors = []
 page.on('pageerror', (e) => errors.push(String(e)))
 let failed = 0
 const check = (ok, msg) => { console.log(ok ? 'ok  ' : 'FAIL', msg); if (!ok) failed++ }
-const total = async () => Number(await page.textContent('[data-test=total]'))
+const total = async () => Number(await page.getAttribute('[data-test=total]', 'data-n'))
+const extra = async () => (await page.locator('[data-test=extra]').count()) ? parseInt(await page.textContent('[data-test=extra]')) : 0
 const prog = () => page.evaluate(() => JSON.parse(localStorage.getItem('dutch.progress.v1') || 'null'))
 const setProg = async (p) => { await page.evaluate((v) => localStorage.setItem('dutch.progress.v1', JSON.stringify(v)), p); await page.reload() }
 // wait for the first draw, then find and open in one step ($$eval does it in two: a redraw in between leaves the new sections closed)
@@ -130,11 +131,11 @@ p.cards['je|en-nl'] = { key: 'je|en-nl', entryId: 'je', dir: 'en-nl', fsrs: { st
 ;(p.log ??= []).push({ t: Date.now(), key: 'je|nl-en', grade: 3, before: 2, ms: 1000 })
 await setProg(p)
 await page.goto(URL + '#/')
-const withBury = await total()
+const withBury = await extra(), day1 = await total()
 p.settings.burySiblings = false
 await setProg(p)
 await page.goto(URL + '#/')
-check(await total() === withBury + 1, `bury siblings hides the reverse card of a word seen today (${withBury} vs ${await total()})`)
+check(await extra() === withBury + 1 && await total() === day1, `bury siblings hides the reverse card of a word seen today (${withBury} vs ${await extra()}); today stays ${day1}`)
 
 // the voice list arrives late (slow phone): the open section stays open
 {

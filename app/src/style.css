@@ -50,12 +50,13 @@ h1, h2 { margin: 0; }
 .c-new { color: var(--new); font-weight: 600; }
 .c-learn { color: var(--learn); font-weight: 600; }
 .c-review { color: var(--review); font-weight: 600; }
-.done-msg { margin: 0; font-weight: 600; }
 
 .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 12px 18px; font-weight: 600; text-align: center; text-decoration: none; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-size: 1.1rem; padding: 14px; }
 .btn.danger { color: var(--again); align-self: flex-start; }
 .btn.wide { width: 100%; }
+.btn.extra { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: inherit; }
+.btn.extra .n { color: var(--muted); font-weight: 400; white-space: nowrap; }
 .row { display: flex; gap: 10px; }
 .row > * { flex: 1; }
 

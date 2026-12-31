@@ -38,7 +38,7 @@ await page.reload()
 await page.click('[data-act=study]')
 check(await page.locator('.front [data-mic]').count() === 0, 'study cards: no mic by default (old setting updated)')
 let p = await prog()
-check(p.settings.practiceMic === false && p.settingsVersion === 3, 'saved setting moved to off, version 3')
+check(p.settings.practiceMic === false && p.settingsVersion === 4, 'saved setting moved to off, version 4')
 
 // the Speak tab
 await page.goto(URL + '#/speak')

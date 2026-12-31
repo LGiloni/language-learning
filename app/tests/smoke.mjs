@@ -11,7 +11,8 @@ page.on('pageerror', (e) => errors.push(String(e)))
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
 let failed = 0
 const check = (ok, msg) => { console.log(ok ? 'ok  ' : 'FAIL', msg); if (!ok) failed++ }
-const total = async () => Number(await page.textContent('[data-test=total]'))
+const total = async () => Number(await page.getAttribute('[data-test=total]', 'data-n'))
+const extra = async () => (await page.locator('[data-test=extra]').count()) ? parseInt(await page.textContent('[data-test=extra]')) : 0
 const setOffset = async (ms) => { await page.evaluate((v) => localStorage.setItem('dutch.debugOffsetMs', String(v)), ms); await page.reload() }
 const prog = () => page.evaluate(() => JSON.parse(localStorage.getItem('dutch.progress.v1') || 'null'))
 
@@ -23,7 +24,7 @@ await page.screenshot({ path: `${out}/1-home.png` })
 check(await page.locator('[data-test=split] span').count() >= 1 && (await page.textContent('[data-test=split]')).includes('new'), `today split at the top: ${(await page.textContent('[data-test=split]')).replace(/\s+/g, ' ')}`)
 check((await page.textContent('[data-fc-detail]')).startsWith('Tomorrow') && await page.locator('.bars .bar').count() === 7, 'week chart: today and 6 days, tomorrow in one line')
 await page.click('.bar[data-i="3"]')
-check(/NL→EN · \d+ EN→NL/.test(await page.textContent('[data-fc-detail]')), `tap a bar: ${await page.textContent('[data-fc-detail]')}`)
+check(/^\w+ \d+ · \d+ NL→EN · ~\d+ new/.test(await page.textContent('[data-fc-detail]')), `tap a bar: ${await page.textContent('[data-fc-detail]')}`)
 
 await page.click('[data-act=study]')
 check((await page.textContent('.word')).trim() === 'ik', 'first card is "ik"')
@@ -57,15 +58,15 @@ const rev = Object.values(p.cards).filter((c) => c.dir === 'en-nl')
 check(rev.length === 10 && rev.every((c) => c.availableFrom > Date.now()), '10 English to Dutch cards created, starting tomorrow')
 
 await page.click('[data-act=home]')
-check(await total() === 0, 'home: nothing left today')
+check(await total() === 0 && (await page.textContent('.hero')).includes('Done for today') && await extra() === 0, 'home: done for today, no Extra yet')
 await page.click('[data-act=more]')
 check(await total() === 10, '+10 new words adds 10 for today')
 
 // tomorrow: the 10 Dutch to English reviews come first, their English to Dutch cards wait a day; 10 new words
 await setOffset(1 * DAY)
 let split = await page.textContent('[data-test=split]')
-const num = (label) => Number(split.match(new RegExp(`(\\d+) ${label}(?! EN)`))?.[1] ?? 0)
-check(num('NL→EN') === 10 && num('new') === 10 && num('new EN→NL') === 0, `tomorrow: 10 Dutch to English reviews + 10 new words, English to Dutch waits (${split.trim()})`)
+const num = (label) => Number(split.match(new RegExp(`(\\d+) ${label}`))?.[1] ?? 0)
+check(num('NL→EN') === 10 && num('new') === 10 && await extra() === 0, `tomorrow: 10 Dutch to English reviews + 10 new words, English to Dutch waits (${split.trim()})`)
 await page.click('[data-act=study]')
 let n1 = 0
 while (await page.isVisible('.flash') && n1 < 80) {
@@ -74,17 +75,38 @@ while (await page.isVisible('.flash') && n1 < 80) {
   await page.click('.grade.g3'); n1++
 }
 await page.click('[data-act=home]')
-// the day after: the first 10 words' English to Dutch cards come, between new words
+// the day after: the first 10 words' English to Dutch cards come, under Extra only
 await setOffset(2 * DAY)
 split = await page.textContent('[data-test=split]')
-check(num('new EN→NL') >= 10 && num('new') === 10, `day 3: English to Dutch cards as new (${split.trim()})`)
+const ex = await extra(), before = await total()
+check(ex === 10 && num('new') === 10 && !split.includes('EN→NL'), `day 3: ${ex} English to Dutch cards under Extra, not in Today (${split.trim()})`)
+await page.screenshot({ path: `${out}/6-home-extra.png` })
+// Today: Dutch to English reviews first, then the new words, never English to Dutch
 await page.click('[data-act=study]')
-let sawReverse = false
-for (let i = 0; i < 4; i++) {
-  if (await page.isVisible('.word.en')) { sawReverse = true; await page.screenshot({ path: `${out}/6-reverse.png` }); break }
+const kinds = []
+while (await page.isVisible('.flash') && kinds.length < 80) {
+  kinds.push(await page.isVisible('.word.en') ? 'E' : await page.isVisible('.tag.new') ? 'n' : 'r')
   await page.click('[data-act=reveal]'); await page.click('.grade.g3')
 }
-check(sawReverse, 'English to Dutch card appears between new words')
+check(!kinds.includes('E') && /^r*n{10}r*$/.test(kinds.join('')), `Today: reviews, then new words (${kinds.join('')})`)
+check((await page.textContent('.done h1')) === 'Done for today!' && await extra() === ex, 'finish screen: done for today, with the Extra button')
+await page.screenshot({ path: `${out}/6-done-extra.png` })
+await page.click('[data-act=home]')
+check(await total() === 0 && await extra() === ex, `home: done for today (was ${before}), Extra still there (${ex})`)
+// skipped for a day: Extra waits, Today is not changed by it
+await setOffset(3 * DAY)
+check(await extra() >= ex && num('EN→NL') === 0 && (await prog()).days && Number((await page.textContent('[data-test=split]')).match(/(\d+) new/)[1]) === 10, `a skipped Extra waits (${await extra()}), still 10 new words`)
+const today4 = await total()
+await page.click('[data-act=extra]')
+const ek = []
+while (await page.isVisible('.flash') && ek.length < 80) {
+  ek.push(await page.isVisible('.word.en'))
+  if (ek.length === 1) await page.screenshot({ path: `${out}/6-reverse.png` })
+  await page.click('[data-act=reveal]'); await page.click('.grade.g3')
+}
+check(ek.length >= 10 && ek.every(Boolean) && (await page.textContent('.done h1')) === 'Extra done!', `Extra: only English to Dutch cards (${ek.length} answers)`)
+await page.click('[data-act=home]')
+check(await page.isVisible('[data-test=extra-done]') && await total() === today4, `home: Extra done, Today unchanged (${await total()})`)
 
 // two weeks later: reviews due, quick mode shows only reviews
 await setOffset(14 * DAY)
@@ -102,9 +124,13 @@ for (let i = 0; i < 70; i++) {
 }
 await page.evaluate((v) => { localStorage.setItem('dutch.progress.v1', JSON.stringify(v)); localStorage.setItem('dutch.debugOffsetMs', '0') }, p)
 await page.reload()
-const backlogNew = Number((await page.textContent('[data-test=split]')).match(/(\d+) new(?! EN)/)?.[1] ?? 0)
+const backlogNew = Number((await page.textContent('[data-test=split]')).match(/(\d+) new/)?.[1] ?? 0)
 check(backlogNew < 10, `big backlog: fewer new words today (${backlogNew})`)
 await page.screenshot({ path: `${out}/8-backlog.png` })
+// the same pile on the English to Dutch side does not lower the new words
+for (const c of Object.values(p.cards)) if (c.entryId.startsWith('fake')) { delete p.cards[c.key]; c.dir = 'en-nl'; c.key = `${c.entryId}|en-nl`; p.cards[c.key] = c }
+await page.evaluate((v) => localStorage.setItem('dutch.progress.v1', JSON.stringify(v)), p); await page.reload()
+check(Number((await page.textContent('[data-test=split]')).match(/(\d+) new/)?.[1] ?? 0) > backlogNew && await extra() >= 70, `70 skipped Extra cards: new words stay (Extra ${await extra()})`)
 
 // settings persist
 await page.click('.tabs >> text=Settings')

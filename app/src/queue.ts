@@ -1,7 +1,9 @@
 // Which card comes next. Defaults:
 // - learning cards that are due come first (the short steps, e.g. 1 and 10 minutes)
 // - then reviews, the ones you are most likely to forget first, up to the daily review cap
-// - a new word after every few reviews, up to the daily new-word limit
+// - then the new words, up to the daily new-word limit
+// - English to Dutch is apart ('extra', its own button on Home): reviews first, then its new cards. Skipping it is fine:
+//   it never counts as unfinished work and never lowers the new words
 // - after missed days (a big backlog) fewer new words, so the pile shrinks
 // Most of this can be changed in Settings.
 import { dayKey, endOfDay, startOfDay } from './clock'
@@ -9,7 +11,7 @@ import { recall, State } from './srs'
 import { day } from './store'
 import type { Entry, Progress, Settings, StoredCard } from './types'
 
-export type Mode = 'normal' | 'quick'
+export type Mode = 'normal' | 'quick' | 'extra'
 const LEARN_AHEAD_MS = 20 * 60e3
 const NEW_EVERY = 4 // 'mix': one new card after every 4 answers, while reviews are waiting
 
@@ -25,6 +27,14 @@ export interface Today {
 }
 
 const due = (c: StoredCard) => new Date(c.fsrs.dueAt).getTime()
+
+/** English to Dutch reviews answered today (the day's own counter has both sides together). */
+export function extraReviews(p: Progress, now: Date): number {
+  const sod = startOfDay(now).getTime()
+  let n = 0
+  for (let i = p.log.length - 1; i >= 0 && p.log[i].t >= sod; i--) if (p.log[i].before === State.Review && p.log[i].key.endsWith('|en-nl')) n++
+  return n
+}
 
 /** Small stable hash, for a random order that stays the same between reloads. */
 export function hash(s: string): number {
@@ -70,7 +80,9 @@ export function newLimitFor(p: Progress, backlog: number, extra: number): { limi
   return { limit: limit + extra, reduced: limit < base }
 }
 
+/** The cards of one part of the day: Dutch to English and new words, or (mode 'extra') English to Dutch. */
 export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mode = 'normal'): Today {
+  const extra = mode === 'extra'
   const st = p.settings
   const t = now.getTime()
   const eod = endOfDay(now).getTime()
@@ -84,7 +96,7 @@ export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mod
   const buried = (c: StoredCard) =>
     st.burySiblings && answeredToday.has(`${c.entryId}|${c.dir === 'nl-en' ? 'en-nl' : 'nl-en'}`)
 
-  const learningNow: StoredCard[] = [], learningLater: StoredCard[] = [], reviewDue: StoredCard[] = [], reversePool: StoredCard[] = []
+  let learningNow: StoredCard[] = [], learningLater: StoredCard[] = [], reviewDue: StoredCard[] = [], reversePool: StoredCard[] = []
   for (const c of Object.values(p.cards)) {
     if (c.suspended) continue
     if (c.dir === 'en-nl' && !st.reverse) continue
@@ -103,6 +115,8 @@ export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mod
     const waits = (c: StoredCard) => c.dir === 'en-nl' && dutchToday.has(c.entryId)
     for (const list of [reviewDue, reversePool]) for (let i = list.length - 1; i >= 0; i--) if (waits(list[i])) list.splice(i, 1)
   }
+  const mine = (c: StoredCard) => (c.dir === 'en-nl') === extra
+  learningNow = learningNow.filter(mine); learningLater = learningLater.filter(mine); reviewDue = reviewDue.filter(mine)
   learningNow.sort((a, b) => due(a) - due(b))
   learningLater.sort((a, b) => due(a) - due(b))
   if (st.reviewSort === 'risk') {
@@ -110,20 +124,21 @@ export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mod
     reviewDue.sort((a, b) => risk.get(a.key)! - risk.get(b.key)!)
   } else if (st.reviewSort === 'due') reviewDue.sort((a, b) => due(a) - due(b))
   else reviewDue.sort((a, b) => hash(a.key + dk) - hash(b.key + dk))
-  const reviewRoom = st.maxReviews > 0 ? Math.max(0, st.maxReviews - d.reviews) : Infinity
+  const extraDone = st.maxReviews > 0 ? extraReviews(p, now) : 0
+  const reviewRoom = st.maxReviews > 0 ? Math.max(0, st.maxReviews - (extra ? extraDone : d.reviews - extraDone)) : Infinity
   const reviews = reviewDue.slice(0, reviewRoom)
 
-  const { limit, reduced } = newLimitFor(p, reviewDue.length, d.extraNew)
+  const { limit, reduced } = newLimitFor(p, reviewDue.length, extra ? 0 : d.extraNew)
   let newWords: Entry[] = [], reverseNew: StoredCard[] = []
-  if (mode === 'normal') {
-    let newRoom = Math.max(0, limit - d.newSeen - (st.reverseShareLimit ? d.reverseSeen : 0))
+  if (mode !== 'quick') {
+    let newRoom = Math.max(0, limit - (extra ? d.reverseSeen : d.newSeen))
     // like Anki: unless switched off, new cards also stop when the review limit is reached
     if (!st.newIgnoreReviewLimit && st.maxReviews > 0) newRoom = Math.min(newRoom, Math.max(0, reviewRoom - reviews.length))
-    newWords = newPool(p, entries).pool.slice(0, newRoom)
-    const order = new Map(entries.map((e) => [e.id, e.order]))
-    reversePool.sort((a, b) => order.get(a.entryId)! - order.get(b.entryId)!)
-    const revRoom = st.reverseShareLimit ? newRoom : Math.max(0, st.newPerDay + d.extraNew - d.reverseSeen)
-    reverseNew = reversePool.slice(0, revRoom)
+    if (extra) {
+      const order = new Map(entries.map((e) => [e.id, e.order]))
+      reversePool.sort((a, b) => order.get(a.entryId)! - order.get(b.entryId)!)
+      reverseNew = reversePool.slice(0, newRoom)
+    } else newWords = newPool(p, entries).pool.slice(0, newRoom)
   }
   return { learningNow, learningLater, reviews, newWords, reverseNew, backlog: reviewDue.length, newLimit: limit, reduced }
 }
@@ -136,7 +151,7 @@ export type Next =
 /** answered = cards answered so far in this session, to spread new cards between reviews. */
 export function pickNext(p: Progress, today: Today, answered: number, now: Date): Next {
   if (today.learningNow.length) return { kind: 'card', card: today.learningNow[0] }
-  const order = p.settings.newReviewOrder
+  const order = today.reverseNew.length ? 'after' : p.settings.newReviewOrder // extra: new cards only once its reviews are done
   const hasNew = today.newWords.length + today.reverseNew.length > 0
   const hasRev = today.reviews.length > 0
   let takeNew = false
@@ -146,9 +161,7 @@ export function pickNext(p: Progress, today: Today, answered: number, now: Date)
   }
   if (!takeNew && hasRev) return { kind: 'card', card: today.reviews[0] }
   if (hasNew) {
-    // with no limit sharing, alternate between fresh words and English to Dutch cards
-    const preferReverse = today.reverseNew.length && (answered % 2 === 1 || !today.newWords.length)
-    if (preferReverse) return { kind: 'card', card: today.reverseNew[0] }
+    if (today.reverseNew.length) return { kind: 'card', card: today.reverseNew[0] }
     return { kind: 'new', entry: today.newWords[0] }
   }
   const soon = today.learningLater[0]

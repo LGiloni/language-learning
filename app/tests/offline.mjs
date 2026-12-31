@@ -19,7 +19,7 @@ await page.click('[data-act=study]')
 await page.click('[data-act=reveal]')
 await page.click('.grade.g3')
 let p = await prog()
-check(p.settings.desiredRetention === 0.95 && p.settings.newPerDay === 12 && p.settingsVersion === 3, 'saved settings updated to 95%, other settings kept')
+check(p.settings.desiredRetention === 0.95 && p.settings.newPerDay === 12 && p.settingsVersion === 4, 'saved settings updated to 95%, other settings kept')
 
 // merged words: progress on 'het-article' and 'zijn-his' moves to 'het' and 'zijn'
 const card = (id, reps) => ({ key: `${id}|nl-en`, entryId: id, dir: 'nl-en', fsrs: { stability: 3, stabilityFast: 3, difficulty: 5, state: 2, scheduleStatus: 'review', dueAt: new Date(Date.now() + 86400e3).toISOString(), lastReviewAt: new Date().toISOString(), cardId: id, reps, lapses: 0, scheduledDays: 1, learningStep: 0 } })
@@ -66,7 +66,7 @@ await page.evaluate((c) => { localStorage.setItem('dutch.progress.v1', JSON.stri
   { ...card('u', 3), key: 'u|en-nl', dir: 'en-nl', fsrs: { ...card('u', 3).fsrs, dueAt: new Date(Date.now() - 86400e3).toISOString(), lastReviewAt: new Date(Date.now() - 3 * 86400e3).toISOString() } })
 await page.goto(URL)
 await page.reload()
-await page.click('[data-act=study]')
+await page.click('[data-act=extra]')
 check((await page.textContent('.cue'))?.includes('formal'), 'English->Dutch card for "u" shows the cue (formal)')
 await page.click('[data-act=reveal]')
 const others = await page.textContent('.others')
