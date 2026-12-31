@@ -2,8 +2,8 @@
 // - learning cards that are due come first (the short steps, e.g. 1 and 10 minutes)
 // - then reviews, the ones you are most likely to forget first, up to the daily review cap
 // - then the new words, up to the daily new-word limit
-// - English to Dutch is apart ('extra', its own button on Home): reviews first, then its new cards. Skipping it is fine:
-//   it never counts as unfinished work and never lowers the new words
+// - English to Dutch ('extra') only on days you add it (button on Home, DayStats.extra): it comes last, its reviews
+//   first, then its new cards. Skipping it is fine: it never lowers the new words
 // - after missed days (a big backlog) fewer new words, so the pile shrinks
 // Most of this can be changed in Settings.
 import { dayKey, endOfDay, startOfDay } from './clock'
@@ -21,6 +21,7 @@ export interface Today {
   reviews: StoredCard[]
   newWords: Entry[]
   reverseNew: StoredCard[]
+  extraReviews?: StoredCard[] // English to Dutch, on a day it was added
   backlog: number
   newLimit: number
   reduced: boolean
@@ -143,6 +144,19 @@ export function computeToday(p: Progress, entries: Entry[], now: Date, mode: Mod
   return { learningNow, learningLater, reviews, newWords, reverseNew, backlog: reviewDue.length, newLimit: limit, reduced }
 }
 
+export const extraOn = (p: Progress, now: Date) => (day(p, dayKey(now)).extra ?? 0) > 0
+
+/** What a session gives: today's part, plus English to Dutch on the days it was added. */
+export function todayList(p: Progress, entries: Entry[], now: Date, mode: Mode = 'normal'): Today {
+  const a = computeToday(p, entries, now, mode)
+  if (mode !== 'normal' || !extraOn(p, now)) return a
+  const x = computeToday(p, entries, now, 'extra')
+  const both = (l: StoredCard[], m: StoredCard[]) => [...l, ...m].sort((c, d) => due(c) - due(d))
+  return { ...a, learningNow: both(a.learningNow, x.learningNow), learningLater: both(a.learningLater, x.learningLater), extraReviews: x.reviews, reverseNew: x.reverseNew }
+}
+/** Learning cards that come back so soon that Study gives them right away. */
+export const soonCards = (t: Today, now: Date) => t.learningLater.filter((c) => due(c) - now.getTime() <= LEARN_AHEAD_MS)
+
 export type Next =
   | { kind: 'card'; card: StoredCard }
   | { kind: 'new'; entry: Entry }
@@ -151,8 +165,8 @@ export type Next =
 /** answered = cards answered so far in this session, to spread new cards between reviews. */
 export function pickNext(p: Progress, today: Today, answered: number, now: Date): Next {
   if (today.learningNow.length) return { kind: 'card', card: today.learningNow[0] }
-  const order = today.reverseNew.length ? 'after' : p.settings.newReviewOrder // extra: new cards only once its reviews are done
-  const hasNew = today.newWords.length + today.reverseNew.length > 0
+  const order = p.settings.newReviewOrder
+  const hasNew = today.newWords.length > 0
   const hasRev = today.reviews.length > 0
   let takeNew = false
   if (hasNew) {
@@ -160,10 +174,9 @@ export function pickNext(p: Progress, today: Today, answered: number, now: Date)
     else if (order === 'mix') takeNew = answered % NEW_EVERY === NEW_EVERY - 1
   }
   if (!takeNew && hasRev) return { kind: 'card', card: today.reviews[0] }
-  if (hasNew) {
-    if (today.reverseNew.length) return { kind: 'card', card: today.reverseNew[0] }
-    return { kind: 'new', entry: today.newWords[0] }
-  }
+  if (hasNew) return { kind: 'new', entry: today.newWords[0] }
+  const extra = today.extraReviews?.[0] ?? today.reverseNew[0] // its new cards only once its reviews are done
+  if (extra) return { kind: 'card', card: extra }
   const soon = today.learningLater[0]
   if (soon && due(soon) - now.getTime() <= LEARN_AHEAD_MS) return { kind: 'card', card: soon }
   return null

@@ -96,17 +96,35 @@ check(await total() === 0 && await extra() === ex, `home: done for today (was ${
 // skipped for a day: Extra waits, Today is not changed by it
 await setOffset(3 * DAY)
 check(await extra() >= ex && num('EN→NL') === 0 && (await prog()).days && Number((await page.textContent('[data-test=split]')).match(/(\d+) new/)[1]) === 10, `a skipped Extra waits (${await extra()}), still 10 new words`)
-const today4 = await total()
+// add it to today: one list, English to Dutch last; it can be taken out again
+const today4 = await total(), ex4 = await extra()
 await page.click('[data-act=extra]')
+check(await total() === today4 + ex4 && /EN→NL/.test(await page.textContent('[data-test=split]')), `added to today: ${today4} + ${ex4} = ${await total()}`)
+await page.screenshot({ path: `${out}/6-home-added.png` })
+await page.click('[data-act=extra]')
+check(await total() === today4 && await extra() === ex4, 'taken out again')
+await page.click('[data-act=extra]')
+await page.click('[data-act=study]')
 const ek = []
-while (await page.isVisible('.flash') && ek.length < 80) {
-  ek.push(await page.isVisible('.word.en'))
-  if (ek.length === 1) await page.screenshot({ path: `${out}/6-reverse.png` })
+while (await page.isVisible('.flash') && ek.length < 100) {
+  const en = await page.isVisible('.word.en')
+  if (en && !ek.includes('E')) await page.screenshot({ path: `${out}/6-reverse.png` })
+  ek.push(en ? 'E' : await page.isVisible('.tag.new') ? 'n' : 'r')
   await page.click('[data-act=reveal]'); await page.click('.grade.g3')
 }
-check(ek.length >= 10 && ek.every(Boolean) && (await page.textContent('.done h1')) === 'Extra done!', `Extra: only English to Dutch cards (${ek.length} answers)`)
+const ks = ek.join('')
+check(ks.lastIndexOf('n') < ks.indexOf('E') && ks.includes('n') && (ks.match(/E/g) ?? []).length >= ex4 && (await page.textContent('.done h1')) === 'Done for today!', `one session: reviews, new words, then English to Dutch (${ks})`)
 await page.click('[data-act=home]')
-check(await page.isVisible('[data-test=extra-done]') && await total() === today4, `home: Extra done, Today unchanged (${await total()})`)
+check(await total() === 0 && !(await page.isVisible('[data-act=extra]')), 'home: all done, nothing to add')
+// stopping while words come back in a few minutes is not "done for today"
+await page.click('[data-act=more]'); await page.click('[data-act=study]')
+await page.click('[data-act=reveal]'); await page.click('.grade.g3'); await page.click('[data-act=home]')
+p = await prog(); p.days[Object.keys(p.days).sort().at(-1)].extraNew = 0
+await page.evaluate((v) => localStorage.setItem('dutch.progress.v1', JSON.stringify(v)), p); await page.reload()
+check(await total() === 1 && (await page.textContent('.hero')).includes('to study'), 'a word that comes back in 10 minutes still counts as to study')
+// next day: not added by itself
+await setOffset(4 * DAY)
+check(!(await page.isVisible('[data-test=extra-on]')), 'the next day starts without English to Dutch')
 
 // two weeks later: reviews due, quick mode shows only reviews
 await setOffset(14 * DAY)

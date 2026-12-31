@@ -79,6 +79,7 @@ export interface Settings {
 export interface DayStats {
   newSeen: number
   reverseSeen: number
+  extra?: number // English to Dutch added to this day's list: when (ms), negative = taken out again
   reviews: number
   extraNew: number
   /** seconds on Read and Speak (study time comes from the answer times in the log) */

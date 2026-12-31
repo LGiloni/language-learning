@@ -2,7 +2,7 @@ import './style.css'
 import pack from './data/a1.json'
 import textsData from './data/texts.json'
 import { dayKey, endOfDay, formatInterval, now, setDayStart } from './clock'
-import { computeToday, extraReviews, forecast, newPool, pickNext, TOPICS, type Mode, type Next, type Today } from './queue'
+import { computeToday, extraOn, extraReviews, forecast, newPool, pickNext, soonCards, todayList, TOPICS, type Mode, type Next, type Today } from './queue'
 import { allVoiceUrls, canKeepOffline, downloadVoices, initSpeech, recordedCount, prepare, removeVoices, savedVoiceUrls, setRemoteVoice, speak, stopSpeech, voiceName, voiceUrls } from './speech'
 import { type AzureWord, azureOn, canCheck, lcsPairs, micBtn as mic, onCheckResult, openPractice, practiceOpen, scoreWav, setScorer, words as spokenWords } from './pronounce'
 import { recordStream } from './wav'
@@ -71,7 +71,7 @@ type DayPlan = { date: Date; fwd: number; rev: number; nw: number; nr: number }
 /** Today and the next 6 days: reviews already planned (per side), and the new cards your settings will add. */
 function weekPlan(today: Today, extra: Today, t: Date): DayPlan[] {
   const st = progress.settings
-  const due = (d: Today) => d.reviews.length + d.learningNow.length
+  const due = (d: Today) => d.reviews.length + d.learningNow.length + soonCards(d, t).length
   const out: DayPlan[] = [{ date: t, fwd: due(today), rev: due(extra), nw: today.newWords.length, nr: extra.reverseNew.length }]
   // English->Dutch cards waiting to start, and words not started yet, after today's new ones
   let pending = Object.values(progress.cards).filter((c) => c.dir === 'en-nl' && c.fsrs.state === State.New && !c.suspended).length - extra.reverseNew.length + today.newWords.length
@@ -86,34 +86,35 @@ function weekPlan(today: Today, extra: Today, t: Date): DayPlan[] {
 }
 /** Today's cards by kind, one short row each (kinds with none are left out). */
 function splitHtml(f: DayPlan): string {
-  const rows: [number, string, string][] = [[f.fwd, 's-fwd', 'NL→EN'], [f.nw, 's-new', f.nw === 1 ? 'new word' : 'new words']]
+  const rows: [number, string, string][] = [[f.fwd, 's-fwd', 'NL→EN'], [f.nw, 's-new', f.nw === 1 ? 'new word' : 'new words'], [extraOn(progress, f.date) ? f.rev + f.nr : 0, 's-rev', 'EN→NL']]
   return `<p class="split4" data-test="split">${rows.filter(([n]) => n).map(([n, c, l]) => `<span><i class="${c}"></i>${n} ${l}</span>`).join('')}</p>`
 }
 function planText(f: DayPlan, i: number): string {
   const name = i === 1 ? 'Tomorrow' : f.date.toLocaleDateString('en-GB', { weekday: 'long' })
   if (i === 0) {
     const d = day(progress, dayKey(now())), ex = extraReviews(progress, now())
-    return `<b>Done today ${d.newSeen + d.reverseSeen + d.reviews}</b> · ${Math.max(0, d.reviews - ex)} NL→EN · ${d.newSeen} new · ${d.reverseSeen + ex} extra`
+    return `<b>Done today ${d.newSeen + d.reverseSeen + d.reviews}</b> · ${Math.max(0, d.reviews - ex)} NL→EN · ${d.newSeen} new · ${d.reverseSeen + ex} EN→NL`
   }
-  return `<b>${name} ${f.fwd + f.nw}</b> · ${f.fwd} NL→EN${f.nw ? ` · ~${f.nw} new` : ''}${f.rev + f.nr ? ` · ~${f.rev + f.nr} extra` : ''}`
+  return `<b>${name} ${f.fwd + f.nw}</b> · ${f.fwd} NL→EN${f.nw ? ` · ~${f.nw} new` : ''}${f.rev + f.nr ? ` · +${f.rev + f.nr} extra` : ''}`
 }
-/** English to Dutch: its own button, for when there is time. '' when there is none (yet, or today). */
-const extraCount = (x: Today) => x.reviews.length + x.learningNow.length + x.reverseNew.length
+/** The button that adds English to Dutch to today's list, for when there is time. '' when there is none. */
 function extraHtml(x: Today): string {
-  const n = extraCount(x)
-  if (n) return `<button class="btn wide extra" data-act="extra"><span>Extra: English → Dutch</span><span class="n" data-test="extra">${n} card${n === 1 ? '' : 's'} ›</span></button>`
-  if (x.learningLater.length) return `<p class="hint">Extra: ${x.learningLater.length} card(s) come back ${formatWhen(x.learningLater[0])}.</p>`
-  if (day(progress, dayKey(now())).reverseSeen + extraReviews(progress, now())) return `<p class="hint" data-test="extra-done">✓ Extra done: English → Dutch</p>`
-  return ''
+  const n = x.reviews.length + x.learningNow.length + soonCards(x, now()).length + x.reverseNew.length
+  if (!n) return ''
+  return extraOn(progress, now())
+    ? `<button class="btn wide extra" data-act="extra" data-test="extra-on"><span>✓ English → Dutch added</span><span class="n">take out</span></button>`
+    : `<button class="btn wide extra" data-act="extra"><span>+ English → Dutch</span><span class="n" data-test="extra">${n} card${n === 1 ? '' : 's'}</span></button>`
 }
 function renderHome(): void {
   const t = now()
   const today = computeToday(progress, entries, t)
   const extra = computeToday(progress, entries, t, 'extra'), extraBox = extraHtml(extra)
   const dueCount = today.reviews.length + today.learningNow.length
-  const total = dueCount + today.newWords.length
   const plan = weekPlan(today, extra, t)
-  const max = Math.max(5, ...plan.map((f) => f.fwd + f.nw))
+  const added = extraOn(progress, t) ? plan[0].rev + plan[0].nr : 0 // English to Dutch, when added to today
+  const total = plan[0].fwd + plan[0].nw + added
+  const later = todayList(progress, entries, t).learningLater
+  const max = Math.max(5, total, ...plan.map((f) => f.fwd + f.nw))
   const cards = Object.values(progress.cards).filter((c) => c.fsrs.state !== State.New)
   const stages = { learning: 0, getting: 0, known: 0 }
   for (const c of cards) if (c.dir === 'nl-en' && !c.suspended) stages[stageOf(c)]++
@@ -127,23 +128,23 @@ function renderHome(): void {
   <main class="page">
     <header class="top day-top" data-test="day"><b>${nlDay}</b> ${nlDate} <span class="sub">· ${enDay}</span></header>
     <section class="panel hero">
-      <div class="big-count"><span class="num" data-test="total" data-n="${total}">${total || '✓'}</span><span class="lbl">${total ? 'to study' : 'Done for today'}</span></div>
+      <div class="big-count"><span class="num" data-test="total" data-n="${total}">${total || '✓'}</span><span class="lbl">${total ? 'to study' : later.length ? 'Done for now' : 'Done for today'}</span></div>
       ${total ? `${splitHtml(plan[0])}<button class="btn primary" data-act="study">Study</button>` : ''}
       <div class="row">
         ${total ? `<button class="btn" data-act="quick" ${dueCount ? '' : 'disabled'}>Quick ${progress.settings.quickMinutes} min</button>` : ''}
         <button class="btn" data-act="more" data-n="10">+10 new words</button>
       </div>
+      ${extraBox}
       <button class="src" data-act="pick">New words: <b data-test="src">${esc(sourceName())}</b> <i>change</i></button>
-      ${today.learningLater.length && !total ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(today.learningLater[0])}.</p>` : ''}
+      ${later.length && !total ? `<p class="hint">${later.length} card(s) come back ${formatWhen(later[0])}.</p>` : ''}
     </section>
-    ${extraBox && `<section class="panel">${extraBox}</section>`}
     <section class="panel">
       <h2>This week <span class="done-today" data-test="done">Done today: ${d.newSeen + d.reverseSeen + d.reviews}</span></h2>
       <div class="bars">${plan.map((f, i) => {
         const h = (n: number) => `height:${Math.round((n / max) * 100)}%`
-        const all = f.fwd + f.nw
+        const ex = i ? 0 : added, all = f.fwd + f.nw + ex
         return `<button class="bar ${i === 1 ? 'sel' : ''}" data-act="fc" data-i="${i}"><span class="n">${all || (i ? '' : '✓')}</span>
-          <span class="stack"><i class="s-new" style="${h(f.nw)}"></i><i class="s-fwd" style="${h(f.fwd)}"></i></span>
+          <span class="stack"><i class="s-rev" style="${h(ex)}"></i><i class="s-new" style="${h(f.nw)}"></i><i class="s-fwd" style="${h(f.fwd)}"></i></span>
           <span class="d">${i === 0 ? 'Today' : f.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span></button>`
       }).join('')}
       </div>
@@ -343,7 +344,7 @@ function nextCard(): void {
   const t = now()
   if (s.mode === 'quick' && t.getTime() - s.startedAt >= progress.settings.quickMinutes * 60e3)
     return renderDone(`Your ${progress.settings.quickMinutes} minutes are done.`)
-  s.current = pickNext(progress, computeToday(progress, entries, t, s.mode), s.answered, t)
+  s.current = pickNext(progress, todayList(progress, entries, t, s.mode), s.answered, t)
   s.revealed = false
   s.shownAt = t.getTime()
   if (!s.current) return renderDone()
@@ -361,7 +362,7 @@ function currentInfo(): { entry: Entry; dir: 'nl-en' | 'en-nl'; card: StoredCard
 function renderCard(): void {
   const s = session!
   const t = now()
-  const today = computeToday(progress, entries, t, s.mode)
+  const today = todayList(progress, entries, t, s.mode)
   const { entry: e, dir, card } = currentInfo()
   const isNew = !card || card.fsrs.state === State.New
   const fsrs = card ? card.fsrs : newCard(t)
@@ -387,7 +388,7 @@ function renderCard(): void {
       <button class="close" data-act="home" aria-label="Stop">✕</button>
       <div class="counts"><span class="c-new" title="new">${today.newWords.length + today.reverseNew.length}</span>
         <span class="c-learn" title="learning">${today.learningNow.length + today.learningLater.length}</span>
-        <span class="c-review" title="reviews">${today.reviews.length}</span></div>
+        <span class="c-review" title="reviews">${today.reviews.length + (today.extraReviews?.length ?? 0)}</span></div>
       <button class="undo" data-act="undo" ${s.undo ? '' : 'disabled'}>Undo</button>
     </header>
     <section class="flash ${s.revealed ? 'revealed' : ''}" data-act="${s.revealed ? '' : 'reveal'}">
@@ -478,20 +479,19 @@ function undo(): void {
 
 function renderDone(msg = ''): void {
   const t = now()
-  const extra = session?.mode === 'extra'
-  const today = computeToday(progress, entries, t, extra ? 'extra' : 'normal')
+  const today = todayList(progress, entries, t)
   const later = today.learningLater[0]
-  const left = today.reviews.length + today.newWords.length + today.reverseNew.length + today.learningNow.length
+  const left = today.reviews.length + (today.extraReviews?.length ?? 0) + today.newWords.length + today.reverseNew.length + today.learningNow.length
   app.innerHTML = `
   <main class="page">
     <section class="panel hero done">
-      <h1>${msg || (left || later ? 'All done for now!' : extra ? 'Extra done!' : 'Done for today!')}</h1>
+      <h1>${msg || (left || later ? 'All done for now!' : 'Done for today!')}</h1>
       <p>${session?.answered ?? 0} cards this session.</p>
       ${later ? `<p class="hint">${today.learningLater.length} card(s) come back ${formatWhen(later)}.</p>` : ''}
-      ${left ? `<button class="btn primary" data-act="${extra ? 'extra' : 'study'}">Keep going (${left} left)</button>` : ''}
-      ${extra || left ? '' : extraHtml(computeToday(progress, entries, t, 'extra'))}
+      ${left ? `<button class="btn primary" data-act="study">Keep going (${left} left)</button>` : ''}
+      ${left ? '' : extraHtml(computeToday(progress, entries, t, 'extra')).replace('data-act="extra"', 'data-act="extra-study"')}
       <div class="row">
-        ${extra ? '' : '<button class="btn" data-act="more-study" data-n="10">+10 new words</button>'}
+        <button class="btn" data-act="more-study" data-n="10">+10 new words</button>
         <button class="btn" data-act="home">Home</button>
       </div>
     </section>
@@ -1380,7 +1380,7 @@ function renderSettings(): void {
     ${section('New cards', `
       ${stepsInput('learningSteps', 'Learning steps', 'When a new word comes back on the same day, e.g. "1m 10m". After the last step FSRS plans the days. Keep steps under a day.')}
       ${item('Order of new words', '', chips('newOrder', ['pack', 'random'], (x) => (x === 'pack' ? 'Most useful first' : 'Random')))}
-      ${toggle('reverse', 'English → Dutch cards', 'Once you know a word, also practise it the other way: the Extra button on Home')}`)}
+      ${toggle('reverse', 'English → Dutch cards', 'Once you know a word, also practise it the other way: on Home you add them to a day')}`)}
     ${section('Lapses (forgotten words)', `
       ${stepsInput('relearningSteps', 'Relearning steps', 'When a forgotten word comes back on the same day, e.g. "10m".')}
       ${item('Leech threshold', 'A word you forgot this many times is marked as a leech.', slider('leechThreshold', range(3, 20)))}
@@ -1623,7 +1623,11 @@ app.addEventListener('click', async (ev) => {
     case 'home': session = null; location.hash = '#/'; return renderHome()
     case 'study': return startSession('normal')
     case 'quick': return startSession('quick')
-    case 'extra': return startSession('extra')
+    case 'extra':
+    case 'extra-study': // add English to Dutch to today's list (or take it out again)
+      day(progress, dayKey(t)).extra = extraOn(progress, t) && el.dataset.act === 'extra' ? -Date.now() : Date.now()
+      save(progress)
+      return el.dataset.act === 'extra' ? renderHome() : startSession('normal')
     case 'reveal': return reveal()
     case 'undo': return undo()
     case 'more':

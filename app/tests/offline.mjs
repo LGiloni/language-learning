@@ -62,11 +62,11 @@ const man = await page.evaluate(async () => (await fetch(document.querySelector(
 check(man.icons?.length >= 2 && man.display === 'standalone', 'install manifest with icons')
 
 // English->Dutch card: a cue tells same-English words apart, the back lists the others
-await page.evaluate((c) => { localStorage.setItem('dutch.progress.v1', JSON.stringify({ version: 1, settingsVersion: 2, cards: { [c.key]: c }, days: {}, log: [], settings: {} })) },
+await page.evaluate((c) => { localStorage.setItem('dutch.progress.v1', JSON.stringify({ version: 1, settingsVersion: 2, cards: { [c.key]: c }, days: {}, log: [], settings: { newPerDay: 0 } })) },
   { ...card('u', 3), key: 'u|en-nl', dir: 'en-nl', fsrs: { ...card('u', 3).fsrs, dueAt: new Date(Date.now() - 86400e3).toISOString(), lastReviewAt: new Date(Date.now() - 3 * 86400e3).toISOString() } })
 await page.goto(URL)
 await page.reload()
-await page.click('[data-act=extra]')
+await page.click('[data-act=extra]'); await page.click('[data-act=study]')
 check((await page.textContent('.cue'))?.includes('formal'), 'English->Dutch card for "u" shows the cue (formal)')
 await page.click('[data-act=reveal]')
 const others = await page.textContent('.others')
