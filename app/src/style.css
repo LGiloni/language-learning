@@ -55,6 +55,8 @@ h1, h2 { margin: 0; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-size: 1.1rem; padding: 14px; }
 .btn.danger { color: var(--again); align-self: flex-start; }
 .btn.wide { width: 100%; }
+[data-fc-detail] { font-size: 0.8rem; }
+[data-fc-detail] span { white-space: nowrap; }
 .btn.extra { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: inherit; }
 .btn.extra .n { color: var(--muted); font-weight: 400; white-space: nowrap; }
 .row { display: flex; gap: 10px; }

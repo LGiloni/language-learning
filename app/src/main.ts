@@ -90,12 +90,12 @@ function splitHtml(f: DayPlan): string {
   return `<p class="split4" data-test="split">${rows.filter(([n]) => n).map(([n, c, l]) => `<span><i class="${c}"></i>${n} ${l}</span>`).join('')}</p>`
 }
 function planText(f: DayPlan, i: number): string {
-  const name = i === 1 ? 'Tomorrow' : f.date.toLocaleDateString('en-GB', { weekday: 'long' })
+  const name = i === 1 ? 'Tomorrow' : f.date.toLocaleDateString('en-GB', { weekday: 'short' })
   if (i === 0) {
     const d = day(progress, dayKey(now())), ex = extraReviews(progress, now())
     return `<b>Done today ${d.newSeen + d.reverseSeen + d.reviews}</b> · ${Math.max(0, d.reviews - ex)} NL→EN · ${d.newSeen} new · ${d.reverseSeen + ex} EN→NL`
   }
-  return `<b>${name} ${f.fwd + f.nw}</b> · ${f.fwd} NL→EN${f.nw ? ` · ~${f.nw} new` : ''}${f.rev + f.nr ? ` · +${f.rev + f.nr} extra` : ''}`
+  return `<b>${name} ${f.fwd + f.nw}</b> · <span>${f.fwd} NL→EN</span>${f.nw ? ` · <span>~${f.nw} new</span>` : ''}${f.rev + f.nr ? ` · <span>+${f.rev + f.nr} EN→NL</span>` : ''}`
 }
 /** The button that adds English to Dutch to today's list, for when there is time. '' when there is none. */
 function extraHtml(x: Today): string {
