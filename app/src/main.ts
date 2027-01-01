@@ -27,7 +27,7 @@ const POS: Record<string, string> = {
   conj: 'conjunction', num: 'number', art: 'article', phrase: 'phrase', interj: 'interjection', q: 'question word',
 }
 /** Other words that share an English meaning with e, so an English->Dutch answer can be checked. */
-const meanings = (e: Entry) => e.en.split(';').map((m) => m.trim().toLowerCase())
+const meanings = (e: Entry) => e.en.split(/[;,](?![^(]*\))/).map((m) => m.trim().toLowerCase()) // ',' same meaning, ';' different ones
 function othersHtml(e: Entry): string {
   const lines = meanings(e).map((m) => {
     const ws = entries.filter((o) => o.id !== e.id && meanings(o).includes(m)).map((o) => dutch(o) + (o.cue ? ` (${o.cue})` : ''))

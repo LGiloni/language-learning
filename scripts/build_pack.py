@@ -161,7 +161,7 @@ print('SAME WORD TWICE, merge into one card:', dups) if dups else print('same wo
 # (the app lists the other words on the back of the card).
 mean = collections.defaultdict(list)
 for r in outrows:
-    for m in r['english'].split(';'): mean[m.strip().lower()].append(r)
+    for m in re.split(r'[;,](?![^(]*\))', r['english']): mean[m.strip().lower()].append(r)
 same = [f"{m}: " + ', '.join(f"{r['dutch']}" + (f" [{r['cue']}]" if r['cue'] else '') for r in rs)
         for m, rs in mean.items() if len(rs) > 1 and len({r['cue'] for r in rs}) < len(rs)]
 print('same English, not told apart by a cue (fine for true synonyms):', *same, sep='\n  ')

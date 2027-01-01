@@ -6,6 +6,7 @@ Goal: an Anki-like app for learning Dutch, built on our own clean word pack, lat
 - Build slowly: one step at a time, the user reviews data before it goes into the app.
 - The word pack is ours, built fresh from open sources; nothing is copied from Anki decks.
 - Every word entry is checked: de/het, plural, translation, example sentence.
+- Meanings: `,` between translations that mean the same (a, an), `;` between really different ones (you; your).
 - One card per Dutch word: same spelling with two meanings = one entry with both meanings (merged so far: het, zijn, weer, eten, dag; old ids are mapped in `app/src/store.ts` MERGED; entries taken out go in its REMOVED list, so their cards are dropped on every device). Words that share an English meaning get a `cue` (last column, e.g. 'formal') for the English->Dutch side; true synonyms are fine, the card back lists them. `build_pack.py` reports both: check its output after adding words.
 
 ## Where things are
